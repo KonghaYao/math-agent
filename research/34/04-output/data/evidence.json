@@ -1,0 +1,408 @@
+{
+  "plans": {
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "设 C 为长度 ≤ n 的 List Bool 有限集合且前缀无关（对任意 x≠y∈C，x 不是 y 的前缀且 y 不是 x 的前缀），则 Σ_{x∈C} 2^(n-|x|) ≤ 2^n，且等号成立当且仅当每个长度 n 的二进制字都存在前缀 x∈C。",
+      "statement_sha": "3df8bcdd931e50e618575910097494bbcc06937fe8005d72818945142dc1399e",
+      "representation": {
+        "name": "柱集（长度 n 扩展集）与不交并计数",
+        "definitions": [
+          "二进制字用 List Bool 表示，|x| = x.length，n : ℕ 为长度上界（附带假设 ∀ x∈C, x.length ≤ n）",
+          "对 x∈C 定义柱集 cyl x := { w : List Bool | w.length = n ∧ x <+: w }（x 是 w 的前缀），并证明其基数 card(cyl x) = 2^(n - x.length)",
+          "前缀无关性给出：若 x≠y∈C 则 cyl x ∩ cyl y = ∅（共同长度 n 的字不能有两个互为前缀关系的不同前缀）",
+          "目标不等式化为 card(⋃_{x∈C} cyl x) = Σ_{x∈C} 2^(n-|x|) ≤ card{ w | w.length = n } = 2^n",
+          "等号刻画：card(⋃ cyl x) = 2^n 当且仅当 ⋃_{x∈C} cyl x = { w | w.length = n }，即每个长度 n 字都有 C 中的前缀；通过 Finset.subset_iff / card_le_card 与 card_eq 双向证明"
+        ]
+      },
+      "created_at": "2026-12-09T19:53:42.490Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "设 C 是长度 ≤ n 的有限二元词表且两两互不为前缀，则 ∑_{x∈C} 2^(n−len(x)) ≤ 2^n，且等号成立当且仅当每个长度 n 的二元词都存在 C 中的前缀。",
+      "statement_sha": "d149351e964a3abda3873753a2647da30b690007fa6ba53b40fd5dc8fa5c2b1f",
+      "representation": {
+        "name": "二元树叶子计数（length-n 扩展集划分）",
+        "definitions": [
+          "word := List Bool，binWord n := {w : List Bool // w.length = n}，其基数为 2^n",
+          "前缀关系采用 x <+: w（List.IsPrefix），前缀可为空或等于整词；前缀无关假设 hpf : ∀ x ∈ C, ∀ y ∈ C, x <+: y → x = y（含 x = y 的情形）",
+          "码字扩展集 ext x := {w : List Bool // w.length = n ∧ x <+: w}；当 len(x) ≤ n 时通过双射 w ↦ w.drop x.length 与逆 u ↦ x ++ u 得 |ext x| = 2^(n−len(x))",
+          "Kraft 和 S := ∑_{x ∈ C.toFinset} 2^(n − x.length)，用 Finset 自动处理去重",
+          "并集 U := ⋃_{x∈C} ext x ⊆ binWord n；由前缀无关性可知各 ext x 两两不交，从而 |U| = S",
+          "由 |U| ≤ |binWord n| = 2^n 得到不等式；等号成立当且仅当 U = binWord n，即 ∀ w, w.length = n → ∃ x ∈ C, x <+: w"
+        ]
+      },
+      "created_at": "2026-12-09T19:53:44.480Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "对任意 n : Nat 与前缀无关的有限词表 C，若 ∀ x in C, x.length <= n，则 sum_{x in C} 2^(n - x.length) <= 2^n；且等号成立 iff ∀ v, v.length = n -> ∃ x in C, IsPrefix x v。",
+      "statement_sha": "9c6be02929c0a16787953b0980bb8e3846e64794aa26f35179423a1a467fbb7b",
+      "representation": {
+        "name": "binary trie / leaf-cylinder counting",
+        "definitions": [
+          "Word := List Bool，长度 := List.length；前缀关系 IsPrefix x v := ∀ i < x.length, v[i]? = x[i]?（自反，故空词与整词均可为前缀）。",
+          "Cyl n x := {v : List Bool // v.length = n ∧ IsPrefix x v}，当 x.length <= n 时其基数为 2^(n - x.length)（按剩余自由位计数）。",
+          "前缀无关性：对不同位置 x, y ∈ C，¬ IsPrefix x y 且 ¬ IsPrefix y x（由题设的不同位置互不为前缀得到，含排除重复元素）。",
+          "主和 S := ∑_{x ∈ C} 2^(n - x.length)；用 Finset 不交并的基数可加性把 S 与 ⋃_{x∈C} Cyl(n,x) 的基数等同，再用其 ⊆ 全体长度 n 词的集合得 S <= 2^n。",
+          "等号刻画：S = 2^n iff ⋃_{x∈C} Cyl(n,x) = {v | v.length = n} iff 每个长度 n 的词都有 C 中前缀；反方向由覆盖直接得到并集大小即 2^n。"
+        ]
+      },
+      "created_at": "2026-12-09T19:53:44.507Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "For every finite prefix-free list C of binary words with length ≤ n, the sum over x in C of 2^(n − length x) is at most 2^n, and this sum equals 2^n if and only if every binary word of length n has a prefix in C.",
+      "statement_sha": "3008d8aa457d711f04397cdee6cc695b9d3a9b632a7ed893ebbce659d896e3a3",
+      "representation": {
+        "name": "Length-n extension counting (disjoint-completion proof of Kraft's inequality)",
+        "definitions": [
+          "Binary words are `List Bool`; `u` is a prefix of `v` when `u <+: v` (List.IsPrefix), with `length u ≤ n` carried as a hypothesis for each `u ∈ C`.",
+          "`wordsOfLen n : List (List Bool)` enumerates all 2^n binary words of length n by structural recursion on n (each word of length k+1 is `false :: w` or `true :: w` for a word w of length k), with `length (wordsOfLen n) = 2^n` and `∀ w ∈ wordsOfLen n, w.length = n`.",
+          "For u with u.length ≤ n, `ext n u := (wordsOfLen n).filter (fun w => u <+: w)` is the set of length-n extensions of u; the map w ↦ w.drop u.length gives a bijection ext n u ≃ wordsOfLen (n − u.length), hence `(ext n u).length = 2^(n − u.length)`.",
+          "Disjointness lemma: if u and v are both prefixes of the same word w, then u <+: v or v <+: u (prefixes of a common list are comparable); combined with prefix-freeness of C this gives `ext n u` and `ext n v` disjoint for distinct u, v ∈ C.",
+          "Counting inequality: the filtered extensions of the members of C are pairwise disjoint sublists of `wordsOfLen n`, so `C.sum (fun u => 2^(n − u.length)) = (C.flatMap (ext n)).length ≤ (wordsOfLen n).length = 2^n`; equality holds iff the union covers all of `wordsOfLen n`, i.e. `∀ w, w.length = n → ∃ u ∈ C, u <+: w`.",
+          "Both directions of the equality clause follow from this equivalence: if equality holds the union has full size 2^n hence exhausts the length-n words, and conversely a covering union forces the disjoint union to have exactly `2^n` elements.",
+          "Final step: restate the counting result in Problem.lean's exact Target vocabulary (whatever combination of `List.sum`/`Finset.sum`, `Nat.pow`, and the given prefix predicate it uses), preserving `import Problem` as the only import and using no axioms, placeholders, metaprogramming, or native evaluation."
+        ]
+      },
+      "created_at": "2026-12-09T19:53:46.507Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "For every finite prefix-free list C of binary words of length ≤ n, ∑_{x∈C} 2^(n − |x|) ≤ 2^n, with equality iff every binary word of length n has some prefix in C.",
+      "statement_sha": "6254e73b21e8f432bee7ce3f0eca0bac7fef694b457a16efcbb5baed09ba21c8",
+      "representation": {
+        "name": "length-n extension sets (Kraft counting)",
+        "definitions": [
+          "Binary word: List Bool; |w| = w.length; word u is a prefix of v iff ∃ t, v = u ++ t (so empty and u = v allowed).",
+          "C is a finite list/finset of binary words with prefix-free: ∀ x∈C, ∀ y∈C, x ≠ y → ¬ x.isPrefix y ∧ ¬ y.isPrefix x; all x∈C satisfy x.length ≤ n.",
+          "Ext x = {w : List Bool | w.length = n ∧ ∃ t, w = x ++ t} for x ∈ C, so |Ext x| = 2^(n − x.length) when x.length ≤ n.",
+          "Prefix-freeness ⇒ Ext x ∩ Ext y = ∅ for x ≠ y; ⋃_{x∈C} Ext x ⊆ {w | w.length = n}, whose cardinality is 2^n.",
+          "Equality case: equality iff ⋃_{x∈C} Ext x = {w | w.length = n}, which is equivalent to every length-n word having a prefix in C."
+        ]
+      },
+      "created_at": "2026-12-09T19:53:52.517Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "设 C 为长度不超过 n 的二进制词组成的有限前缀无关集，则 Σ_{x∈C} 2^(n−|x|) ≤ 2^n，且等号成立当且仅当每个长度 n 的二进制词都以 C 中某词为前缀。",
+      "statement_sha": "7d4e3fb0c99ffb3a1f1f40eab91d2da5b384a2bb71ecf0eab9c5952956a9849e",
+      "representation": {
+        "name": "length-n cylinder sets over binary words",
+        "definitions": [
+          "word 取为 List Bool，长度 |x| := x.length，n : Nat；C : Finset (List Bool)",
+          "长度约束：∀ x ∈ C, x.length ≤ n",
+          "前缀无关：∀ x ∈ C, ∀ y ∈ C, x <+: y → x = y（即不同词之间不存在真前缀关系，<+: 为 List 前缀）",
+          "柱集：cyl x := { y : List Bool | y.length = n ∧ x <+: y }，作为长度 n 词全集上的 Finset，基数为 2^(n − x.length)",
+          "前缀无关性 ⇒ 不同 x, y ∈ C 的柱集两两不交，故 Σ_{x∈C} |cyl x| = |⋃_{x∈C} cyl x| ≤ 2^n",
+          "等号刻画：Σ_{x∈C} 2^(n−|x|) = 2^n ↔ ⋃_{x∈C} cyl x = 全体长度 n 词 ↔ ∀ w, w.length = n → ∃ x ∈ C, x <+: w"
+        ]
+      },
+      "created_at": "2026-12-09T19:53:58.525Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "For any finite prefix-free list C of binary words with |c| ≤ n: (∑ c ∈ C, 2^(n - |c|)) ≤ 2^n, and equality holds iff every binary word v of length n has some c ∈ C with c a prefix of v.",
+      "statement_sha": "14aff0420f02119ef3ff9c65a8d097b438f2ac46141d52e0b4df41599ac6e36d",
+      "representation": {
+        "name": "disjoint cylinders over length-n words (Kraft counting)",
+        "definitions": [
+          "A binary word is a List Bool; |w| := w.length.",
+          "Prefix: c is a prefix of w iff ∃ t, w = c ++ t (List.IsPrefix), allowing c = [] and c = w.",
+          "Prefix-free/antichain hypothesis: ∀ a ∈ C, ∀ b ∈ C, a ≠ b → ¬ a <+: b, with every |c| ≤ n (no duplicates, since a <+: a).",
+          "Universe U := {v : List Bool // v.length = n}, with card U = 2^n via the equivalence (Fin n → Bool) ≃ {v // v.length = n} given by List.ofFn.",
+          "Cylinder of c ∈ C: Z(c) := {v ∈ U // c <+: v}, with card Z(c) = 2^(n - |c|) via the bijection sending v to its tail of length n - |c| (the suffix after the prefix c), inverse t ↦ c ++ t.",
+          "Prefix-freeness makes the Z(c) pairwise disjoint (two prefixes of the same length-n word are comparable), so ∑_{c∈C} 2^(n - |c|) = card(⋃_{c∈C} Z(c)) by Finset.card_biUnion, hence ≤ card U = 2^n.",
+          "Equality case: the sum equals 2^n iff ⋃_{c∈C} Z(c) = U iff every binary word of length n has a prefix in C."
+        ]
+      },
+      "created_at": "2026-12-09T19:54:00.532Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "对任意自然数 n 与长度 ≤ n 的两两前缀自由的有限二进制字集 C，有 ∑_{x∈C} 2^(n−|x|) ≤ 2^n，且等号成立当且仅当每个长度 n 的二进制字都有 C 中某个字作为前缀。",
+      "statement_sha": "0ba2202302482e3c7332720f6d1082dd985dd26fad6fc5967b42de85b2e65358",
+      "representation": {
+        "name": "长度-n 扩展柱（cylinder）计数",
+        "definitions": [
+          "字 = List Bool，长度 = List.length，前缀 = List.isPrefix（<:+）；二进制指字母表 Bool。",
+          "allWords : Nat → List (List Bool)：allWords 0 = [[]]；allWords (k+1) = (allWords k).map (false :: ·) ++ (allWords k).map (true :: ·)。需证：长度 = 2^k、Nodup、每个成员长度 = k、以及完备性（任何长度 k 的字都在其中）。",
+          "扩展柱 ext x n := (allWords (n − x.length)).map (fun u => x ++ u)（在 x.length ≤ n 下）。需证：成员刻画 y ∈ ext x n ↔ y.length = n ∧ x <+: y；由 x ++ · 单射得 (ext x n).length = 2^(n − |x|)。",
+          "前缀自由前提：C.Pairwise (fun x y => x <+: y → x = y)（两方向），即不同位置互不为前缀；配合引理“同一字的两个前缀必可比较”：x <+: z → y <+: z → x <+: y ∨ y <+: x，得到 x ≠ y ∈ C 时 ext x n 与 ext y n 不交。",
+          "计数桥接：∑_{x∈C} 2^(n−|x|) = (C.flatMap (fun x => ext x n)).length ≤ (allWords n).length = 2^n，依据是两两不交的 Nodup 列表 flatMap 仍 Nodup 且为 allWords n 的子列表。",
+          "等号刻画：sum = 2^n ↔ C.flatMap (fun x => ext x n) = allWords n ↔ ∀ y, y.length = n → ∃ x ∈ C, x <+: y；利用 Nodup 子列表长度相等即列表相等。",
+          "若 Problem.lean 提供的是 Finset 形式，则等价改写为对 Finset.univ.filter (· <+: ·) 的基数计数（card_filter、card_biUnion 等），核心论证不变。"
+        ]
+      },
+      "created_at": "2026-12-09T19:54:00.538Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-h1-1",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "证明 Target：对任意 n 与长度不超过 n 的二元前缀无关有限词集 C，Σ_{x∈C} 2^(n−|x|) ≤ 2^n，且等号成立当且仅当每个长度 n 的二元词都以 C 中某词为前缀。",
+        "lean_name": "artifact-h1-1",
+        "artifact_sha": "38b148ac4f2e0d1f54b8572a8e86a321765d2f0ec5702b9c9df26f29db3afd3e",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T19:59:47.937Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-2",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "Proves Target: for every n and prefix code C with all codeword lengths at most n, Mass n C ≤ 2^n, and Mass n C = 2^n exactly when every length-n word has a member of C as a prefix. Proof by induction on n: base case reduces to C = [] or C = [[]]; step splits C by the first bit into tail lists (prefix-freeness and the mass identity Mass (n+1) C = Mass n (tailsF C) + Mass n (tailsT C) are preserved), both halves are bounded by 2^n, and equality forces both halves to saturate, which yields the covering condition in both directions.",
+        "lean_name": "artifact-s1-2",
+        "artifact_sha": "9908e4962b11e86f0842bf5e4cff284e9263a10cb8b1957c2dfce57425d43f92",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:00:03.872Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-3",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "证明 Target：对任意 n 与长度不超过 n 的二元前缀无关词表 C，Σ_{x∈C} 2^(n−|x|) ≤ 2^n，且等号成立当且仅当每个长度 n 的二元词都以 C 中某词为前缀。方法：按首比特切分（cut false/true），Mass (n+1) C = Mass n (cut false C) + Mass n (cut true C)，对 n 归纳，等式刻画由两个子表的归纳假设双向翻译覆盖条件。纯 core Lean 4.24，无 Mathlib，无 sorry/axiom。",
+        "lean_name": "artifact-h3-3",
+        "artifact_sha": "8a2ba1090e9ee693a70ce92b33ca29a9d80ca5451f5fcb4de0fd50452e338572",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:08:27.928Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-4",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "h2_target : Target —— Kraft 不等式及其等号刻画（Mass n C ≤ 2^n，且等号 iff 每个长度 n 词都有 C 中前缀），经 first-bit split 归纳证明；无 sorry、无额外公理、无新增 import。",
+        "lean_name": "artifact-h2-4",
+        "artifact_sha": "435e710fdac4045e5f7d90b20740aad0bbb78f0a728881695a512b50a90b661a",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:09:10.548Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-5",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "修复并重新发布 Target 的完整纯 core Lean 证明（首比特拆分、对 n 归纳）：Mass n C ≤ 2^n，且等号成立 iff 每个长度 n 词都有 C 中前缀。本轮修复了 core 中不可用的 by_contra（改用 by_cases），其余已验证的 base case 与 tailsF/tailsT 系列引理保持不变；文件同时包含 theorem target 与 theorem solution : Target。",
+        "lean_name": "artifact-s1-5",
+        "artifact_sha": "b1b203abd6b6182ff4670ec76bc59c78da27eef9602784c8f019f77aed86014b",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:18:07.111Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-6",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "修复并重新发布 Target 的完整纯 core Lean 证明：对任意 n 与长度 ≤ n 的二元前缀无关词表 C，Mass n C ≤ 2^n，且等号成立 iff 每个长度 n 的二元词都有 C 中某词作前缀。对 n 归纳、按首比特拆分为 tailsF/tailsT，核心恒等式 Mass (n+1) C = Mass n (tailsF C) + Mass n (tailsT C)；本轮仅修复上一轮检查报出的两处 mem_tailsF/mem_tailsT 方向错误（把 .mpr 改为 .mp，共 2 处），其余已通过类型检查的代码保持不变。文件含 theorem target 与 theorem solution : Target，无 sorry、无额外公理、无新增 import。",
+        "lean_name": "artifact-s1-6",
+        "artifact_sha": "c9f96e23b1a24a5a55d0c38e40a0a7327089bc69f2301030f1bf9cef63ad458b",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T20:25:35.805Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T19:59:51.845Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-1",
+        "detail": "lemma:draft",
+        "prior": "",
+        "hash": "6f316829e7baa29ea46eef92e6e7d904bac3bd3248cae91625bc31e9cb5ebe3c"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T20:00:08.450Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-2",
+        "detail": "lemma:draft",
+        "prior": "6f316829e7baa29ea46eef92e6e7d904bac3bd3248cae91625bc31e9cb5ebe3c",
+        "hash": "446633908a05f4c732c6594c2900fbe0e155d80edafafabc99c5ee46452357a7"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T20:08:32.434Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-3",
+        "detail": "lemma:draft",
+        "prior": "446633908a05f4c732c6594c2900fbe0e155d80edafafabc99c5ee46452357a7",
+        "hash": "6c029946dac167c242ed0c9b041f4ff914cf4c7a7cb9fa5da6304af386908fab"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T20:09:15.199Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-4",
+        "detail": "lemma:draft",
+        "prior": "6c029946dac167c242ed0c9b041f4ff914cf4c7a7cb9fa5da6304af386908fab",
+        "hash": "dcb31a470096916f41ba20dd63fd690f6597b8a1795b721947fda230b8637fe2"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T20:18:11.900Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-5",
+        "detail": "lemma:draft",
+        "prior": "dcb31a470096916f41ba20dd63fd690f6597b8a1795b721947fda230b8637fe2",
+        "hash": "4c344979b9fa7a37df2850bc1510aec196eb4e9c9b3f42166316720383dfb99e"
+      },
+      {
+        "seq": 6,
+        "at": "2026-12-09T20:25:44.694Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-6",
+        "detail": "lemma:local",
+        "prior": "4c344979b9fa7a37df2850bc1510aec196eb4e9c9b3f42166316720383dfb99e",
+        "hash": "1703ab6eed13ec90c7f9ee97d963864e0f6bb172e971bb0b7b465d956f0b5200"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [],
+  "fork": null,
+  "fork_results": [],
+  "fork_comparison": null,
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/34/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/34/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": {
+    "path": "02-run/selected/h2-000003.lean",
+    "sha256": "8270f2824111e04d9278c01a92b388147d9d02e0b50d946d25d00db375ff1282",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "errors": [
+    {
+      "at": "2026-12-09T20:16:36.934Z",
+      "seat": "h1",
+      "turn": 3,
+      "error": "parse_error"
+    }
+  ]
+}

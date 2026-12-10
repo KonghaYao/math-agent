@@ -1,0 +1,37 @@
+{
+  "dir": "/Users/konghayao/code/math/research/v4-sweep/dry-run/30/02-run/case",
+  "publicProblem": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+  "frozenProblem": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+  "info": {
+    "caseId": 30,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 4
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "OneToOne",
+        "kind": "def",
+        "line": 1
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 4
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

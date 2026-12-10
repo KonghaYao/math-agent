@@ -1,0 +1,42 @@
+{
+  "dir": "/research/33/02-run/case",
+  "publicProblem": "7ddd16e965bbf4a7ee4734cc89ce4f9c6516511a565b02f20dc143e898075644",
+  "frozenProblem": "7ddd16e965bbf4a7ee4734cc89ce4f9c6516511a565b02f20dc143e898075644",
+  "info": {
+    "caseId": 33,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 11
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Formula",
+        "kind": "inductive",
+        "line": 1
+      },
+      {
+        "name": "Holds",
+        "kind": "def",
+        "line": 6
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 11
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "7ddd16e965bbf4a7ee4734cc89ce4f9c6516511a565b02f20dc143e898075644"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

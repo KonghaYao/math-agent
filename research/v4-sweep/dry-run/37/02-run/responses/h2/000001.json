@@ -1,0 +1,6 @@
+{
+  "seat": "h2",
+  "turn": 1,
+  "at": "2026-12-09T14:43:01.296Z",
+  "text": "{\"action\":\"OFFER\",\"plan\":{\"statement\":\"h2: public-definition route B\",\"representation\":{\"name\":\"route-b\",\"definitions\":[\"def route-b\"]}},\"offer\":{\"demand\":\"demand-0001\",\"note\":\"route B may supply a conditional bridge\"}}"
+}

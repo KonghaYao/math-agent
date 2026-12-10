@@ -1,0 +1,36 @@
+{
+  "case": 28,
+  "mode": "full",
+  "out": "/research/28/02-run",
+  "seats": [
+    "s1",
+    "i1",
+    "i2",
+    "f1",
+    "f2",
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "budgets": {
+    "S": 18,
+    "I": 18,
+    "F": 18,
+    "H": 18
+  },
+  "model": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "started_target": "Case28.Target",
+  "mechanism": false,
+  "mathematics": false,
+  "incomplete": true,
+  "delta": {
+    "N_team_only": 0,
+    "N_solo_only": 0,
+    "delta_case": 0,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  }
+}

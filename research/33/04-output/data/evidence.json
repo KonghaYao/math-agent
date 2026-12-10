@@ -1,0 +1,351 @@
+{
+  "plans": {
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Target：∀ T, (有限子列表可满足) → ∃ v, ∀ p, T p → Holds v p",
+      "statement_sha": "ab5786e12d5303ad6be1f30ce58d6cf90542067e824bc69939771864ef88cd7d",
+      "representation": {
+        "name": "有限支撑一致性序列 + 对角极限",
+        "definitions": [
+          "Occurs i p：原子 i 出现在 p 中",
+          "ub p：p 中原子出现上界（atom i ↦ i+1，neg 保持，conj 相加）",
+          "Compat T σ n：∀ 有限 L⊆T，∃ v，v 在 <n 上与 σ 一致且 v ⊨ L",
+          "seq T：Nat.rec 逐原子用 Classical 判定扩展的赋值序列",
+          "对角赋值 v*(i)=seq T (i+1) i"
+        ]
+      },
+      "created_at": "2026-12-09T19:37:33.664Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "设 T 为 ℕ 变量上由 ¬、∧ 构造的命题公式理论；若 T 的每个有限子列表都可满足（或在唯一赋值意义下满足），则存在赋值 v : ℕ → Bool 使 v 满足 T 中全部公式。",
+      "statement_sha": "c1726b364700488d5cc48ffc372194616ccbdde2d45b0a81dc72d9e5742466ac",
+      "representation": {
+        "name": "有限子列表相容 + 典范极限赋值（唯一版）；备选极大相容集 + 真值引理（仅存在版）",
+        "definitions": [
+          "inductive Formula : Type | var : ℕ → Formula | neg : Formula → Formula | conj : Formula → Formula → Formula",
+          "abbrev Valuation := ℕ → Bool",
+          "def Sat (v : Valuation) : Formula → Prop | var n => v n = true | neg φ => ¬ Sat v φ | conj φ ψ => Sat v φ ∧ Sat v ψ",
+          "def Finsat (T : Formula → Prop) : Prop := ∀ L : List Formula, (∀ φ ∈ L, T φ) → ∃ v, ∀ φ ∈ L, Sat v φ",
+          "（唯一版核心引理）huniq : ∀ L, (∀ φ ∈ L, T φ) → ∃! v, ∀ φ ∈ L, Sat v φ；对 L1、L2 取 L1++L2 的唯一赋值，证明其同时等于 L1、L2 的唯一赋值，故所有有限子列表共享同一 v",
+          "（仅存在版）枚举 Formula（用编码函数 Formula → ℕ 与其左逆），沿枚举贪心扩张得到极大有限可满足集 M ⊇ T，定义 v n := true ↔ var n ∈ M，归纳证明真值引理 Sat v φ ↔ φ ∈ M，从而 v 满足 T",
+          "最终目标 ∃ v : Valuation, ∀ φ, T φ → Sat v φ；仅用 Lean 4.24.0 core（Classical.choice、List、Nat 递归），不引入新公理、占位符或元编程"
+        ]
+      },
+      "created_at": "2026-12-09T19:09:46.987Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "For any theory T of formulas over ℕ-indexed atoms, if every finite list of formulas from T is satisfied by some valuation ℕ → Bool, then there is a single valuation satisfying every formula in T.",
+      "statement_sha": "30745d6e14bde5ff206d8fe7593592e80ac692429c38f790e24bf73d47906512",
+      "representation": {
+        "name": "Compatible finite partial valuations as a binary tree with a diagonal branch",
+        "definitions": [
+          "Formula: inductive type with constructors atom : ℕ → Formula, neg : Formula → Formula, and : Formula → Formula → Formula (names to be matched to Problem.lean)",
+          "Sat : (ℕ → Bool) → Formula → Prop by recursion: Sat v (atom n) ↔ v n = true, Sat v (neg φ) ↔ ¬ Sat v φ, Sat v (and φ ψ) ↔ Sat v φ ∧ Sat v ψ",
+          "Finite satisfiability hypothesis: ∀ L : List Formula, (∀ φ, φ ∈ L → φ ∈ T) → ∃ v : ℕ → Bool, ∀ φ, φ ∈ L → Sat v φ (lists enumerate the finite subtheories)",
+          "Compatibility at level n: σ : Fin n → Bool is good iff for every finite L ⊆ T there is v : ℕ → Bool with (∀ i : Fin n, v i.1 = σ i) and v satisfies L; the empty assignment is good by hypothesis",
+          "Good-child lemma: for good σ : Fin n → Bool, at least one of σ extended by n ↦ false or by n ↦ true is good; otherwise finite refused sets S0, S1 ⊆ T exist for the two children, and a witness w for S0 ∪ S1 extending σ lies in one child, a contradiction",
+          "Branch construction: recursively pick good σ_n : Fin n → Bool with σ_{n+1} extending σ_n (dependent choice over the binary tree), then define v n := σ_{n+1} n",
+          "Bounded-variable lemma: Sat v φ depends only on v at the finitely many variables occurring in φ, so for φ ∈ T with all variables < N, goodness of σ_N applied to the singleton list [φ] gives w extending σ_N satisfying φ, and w agrees with v on those variables, hence Sat v φ",
+          "Conclusion: the diagonal v satisfies every φ ∈ T, establishing Target"
+        ]
+      },
+      "created_at": "2026-12-09T19:09:50.990Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "For every theory T of propositional formulas over ℕ-indexed variables (¬, ∧), if every finite list of formulas from T is satisfied by some valuation, then some valuation v : ℕ → Bool satisfies every formula of T.",
+      "statement_sha": "970314d6ef160fdced8c5913c8ad0ab7b997dfc960aaa8a2058987c4596b77a1",
+      "representation": {
+        "name": "Cantor-space prefix tree with a greedy infinite branch (König's lemma on partial valuations)",
+        "definitions": [
+          "Valuation v : ℕ → Bool; Sat v φ by recursion on the formula (var, neg, conj); theory T as a set/predicate of formulas.",
+          "bound : Formula → ℕ such that every variable occurring in φ is < bound φ; agreement lemma: if v, w : ℕ → Bool agree on all i < bound φ, then Sat v φ ↔ Sat w φ, proved by induction on φ with bound(¬ψ) = bound ψ and bound(ψ∧χ) = max (bound ψ) (bound χ).",
+          "Good σ for σ : Fin n → Bool := ∀ l : List Formula, (∀ φ ∈ l, φ ∈ T) → ∃ w : ℕ → Bool, (∀ i : Fin n, w i = σ i) ∧ ∀ φ ∈ l, Sat w φ; empty σ is Good exactly by the hypothesis.",
+          "Child lemma: Good σ → Good (extend σ true) ∨ Good (extend σ false), by contradiction: two bad children give witness lists l₁, l₂, then l₁ ++ l₂ has a witness w extending σ, and w n = true or false contradicts one of them.",
+          "Greedy branch: σ 0 = empty, σ (n+1) = extend σ true if Good, else extend σ false; prove Good (σ n) for all n by induction via the child lemma and classical decidability of Good, and prove σ (n+1) extends σ n.",
+          "Diagonal valuation v i := σ (i+1) i; prove ∀ n (i : Fin n), v i = σ n i by induction on n using the extension property.",
+          "Conclusion: for φ ∈ T let n := bound φ and l := [φ]; Good (σ n) gives w extending σ n with Sat w φ; v agrees with σ n, hence with w, below n = bound φ; the agreement lemma yields Sat v φ, giving ∃ v, ∀ φ ∈ T, Sat v φ, i.e. the goal Target."
+        ]
+      },
+      "created_at": "2026-12-09T19:10:07.019Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "设 T 为自然数下标变量上由否定与合取构成的公式集；若 T 的每个有限子表都可被某个赋值同时满足，则存在一个赋值同时满足 T 中所有公式。",
+      "statement_sha": "b92e46a74c78f059ac298a657b9bc2b544cd5d40cb7e518b0a88ce935023f306",
+      "representation": {
+        "name": "公式语法 + Tarski 满足关系 + 好部分赋值的无穷二叉树（König 路线）",
+        "definitions": [
+          "Formula 为归纳类型：var : Nat → Formula，neg : Formula → Formula，conj : Formula → Formula → Formula。",
+          "赋值 v : Nat → Bool；满足关系 sat : (Nat → Bool) → Formula → Prop 按结构递归定义：sat v (var n) 为 v n = true，sat v (neg φ) 为 ¬ sat v φ，sat v (conj φ ψ) 为 sat v φ ∧ sat v ψ。",
+          "理论 T : Formula → Prop；有限可满足假设 H : ∀ L : List Formula, (∀ f ∈ L, T f) → ∃ v, ∀ f ∈ L, sat v f。",
+          "好节点：对 p : Fin n → Bool，定义 Good n p := ∀ L : List Formula, (∀ f ∈ L, T f) → ∃ v, (∀ i : Fin n, v i = p i) ∧ ∀ f ∈ L, sat v f。Good 0 由 H 取空表得到。",
+          "二分引理：Good n p → Good (n+1) (p 延拓 x↦false) ∨ Good (n+1) (p 延拓 x↦true)。证法：若两者皆坏，取各自反例有限子表 L0、L1（均取自 T），则 L0 ++ L1 亦为 T 的有限子表，其任一满足赋值延拓 p 后在第 n 个变量上取 false 或 true，必落入某一反例，矛盾于 Good n p。",
+          "构造无穷枝：用经典逻辑对二分引理做判定，按 Nat.rec 递归维护带证明的二元组 (p, Good n p)；令 v i := 第 i+1 层部分赋值在 i 处的值，并对每个 n 保持 Good n (v 的前 n 位限制)。",
+          "有限性引理：sat v φ 只依赖于 v 在 φ 中出现变量（最大变量下标为界）上的取值，对出现变量作结构归纳即可；于是对 f ∈ T 取 n 大于 f 的所有变量下标，应用 Good n 于单元素表 [f] 得某 w 与 v 在前 n 位一致且 sat w f，由有限性引理得 sat v f，故 ∀ f, T f → sat v f，得到 Target。"
+        ]
+      },
+      "created_at": "2026-12-09T19:10:15.039Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "若理论 T 的每个有限子列表都存在满足其中全部公式的赋值，则存在一个赋值 v 满足 T 中全部公式。",
+      "statement_sha": "078702f8d1daf1b7a13b4c6bb383a0a09790dc0629ef468772f95080e96c0690",
+      "representation": {
+        "name": "good-partial-valuations",
+        "definitions": [
+          "部分赋值用 p : Nat → Bool 表示，只在前 n 个变量上受约束；相容性 Agree n p v := ∀ i, i < n → v i = p i；扩展 upd p n b := fun i => if i = n then b else p i。",
+          "Good n p := ∀ L : List Formula, (∀ φ ∈ L, T φ) → ∃ v, Agree n p v ∧ ∀ φ ∈ L, Sat v φ。",
+          "根：Good 0 (fun _ => false) 由题设（对有限列表的有限可满足性假设）直接得到。",
+          "分支引理：Good n p → ∃ b : Bool, Good (n+1) (upd p n b)。反设两支均不好，分别取出反例有限列表 L1、L2；对 L1 ++ L2 用 Good n p 得到相容赋值 v，再按 Bool 的两种取值（v n = true 或 false）分别与 L1 或 L2 的反例性质矛盾。",
+          "用 Classical.choice 沿 Nat.rec 构造 seq : ∀ n, {p : Nat → Bool // Good n p}（每步取分支引理给出的 b），定义 v i := (seq (i+1)).1 i，并证明单调相容性：i < m → (seq m).1 i = v i。",
+          "公式变量界 bound : Formula → Nat（结构递归），以及变量一致引理：若 bound φ ≤ m 且 w、v 在前 m 个变量上一致，则 Sat w φ ↔ Sat v φ（对 φ 结构归纳）。",
+          "收尾：对任意 φ ∈ T，把 Good (bound φ) (seq (bound φ)) 作用于有限列表 [φ]，得见证 w 满足 φ 且 w 与 v 在 φ 的变量上一致，故 Sat v φ；即 v 满足整个理论。"
+        ]
+      },
+      "created_at": "2026-12-09T19:10:33.070Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "Target: for every theory T of formulas over Nat atoms, if every finite T-list is satisfiable then some v : Nat → Bool satisfies all T-formulas.",
+      "statement_sha": "f7d11f39af88708b583fa0087d8396d5daf9ec8a7a8625c4b732d08bee07622b",
+      "representation": {
+        "name": "finite-agreement good nodes + diagonal (greedy per-variable finite satisfiability)",
+        "definitions": [
+          "UB n p: all atoms of p are < n (structural recursion).",
+          "Agree n u w := ∀ i < n, u i = w i; ext n v b := i ↦ if i = n then b else v i.",
+          "Good T n v := ∀ L : List Formula, (∀ p ∈ L, T p) → ∃ u, Agree n v u ∧ ∀ p ∈ L, Holds u p.",
+          "Good 0 v follows from the hypothesis; step lemma Good n v → Good (n+1) (ext n v b) for some b ∈ {false,true}, by the finite-satisfiability contradiction.",
+          "br : (n : Nat) → {v // Good T n v} by Nat.rec with Classical.choose; br (n+1) agrees with br n below n.",
+          "diag v i := (br (i+1)).1 i; v agrees with br n below n (induction).",
+          "For p ∈ T pick n with UB n p; Good (n+1) (br (n+1)) applied to [p] plus UB-monotonicity and holds_congr (truth depends only on atoms < n) give Holds v p."
+        ]
+      },
+      "created_at": "2026-12-09T19:26:19.694Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "对任意理论 T（ℕ 变元上仅含变元、否定、合取的公式集合），若 T 的每个有限公式列表都被某个赋值 v : ℕ → Bool 同时满足，则存在一个赋值 v 同时满足 T 的所有公式（可数命题逻辑紧致性）。",
+      "statement_sha": "72de8290b5c71df9b11bbe49530fd869411845b9940fb177e678ce24399401ce",
+      "representation": {
+        "name": "Lindenbaum maximal finitely-satisfiable extension + term valuation（基于 Nat 编码的可数枚举）",
+        "definitions": [
+          "FinSat (A : Formula → Prop) : Prop := ∀ L : List Formula, (∀ φ ∈ L, A φ) → ∃ v : Valuation, ∀ φ ∈ L, eval v φ = true（若 Problem 用 Set/Finset 则换成对应载体，后续证明与载体无关）。",
+          "单调性引理：A ⊆ B → FinSat B → FinSat A（有限列表的模型直接沿用）。",
+          "扩张引理：FinSat A → ¬ FinSat (A ⊕ φ) → FinSat (A ⊕ ¬φ)，其中 A ⊕ ψ := fun χ => A χ ∨ χ = ψ。证明：¬FinSat(A⊕φ) 给出有限 L ⊆ A⊕φ 不可满足；FinSat A 迫使 φ ∈ L，且 L 去掉 φ 后得有限 L₀ ⊆ A 使 L₀∪[φ] 不可满足；任取有限 L' ⊆ A⊕¬φ，若 ¬φ ∉ L' 则 L' ⊆ A 由 FinSat A 得模型，否则 L' = L₁∪[¬φ] 且 L₁ ⊆ A，FinSat A 给 L₁∪L₀ 的模型 v，v 不能使 φ 真（否则满足不可满足的 L₀∪[φ]），故 v 满足 ¬φ，从而满足 L'。",
+          "公式编码：单射 enc : Formula → ℕ，enc (var n) = pair 0 n，enc (neg φ) = pair 1 (enc φ)，enc (conj φ ψ) = pair 2 (pair (enc φ) (enc ψ))；pair 为单射 ℕ×ℕ→ℕ：优先用 core 的 Nat.pair/Nat.unpair_pair，否则定义 pair a b := (a+b+1)^2 + a 并证单射（令 s=a+b,t=c+d，若 s<t 则 (t+1)^2 ≥ (s+2)^2 = (s+1)^2+2s+3 > (s+1)^2+s ≥ (s+1)^2+a，与等式矛盾，故 s=t；再由 a=c 与加法左消去得 b=d）。enc 单射由 pair 单射与 tag 0/1/2 互异直接得到。",
+          "满射枚举：noncomputable def formulaAt (n : ℕ) : Formula := if h : ∃ φ, enc φ = n then Classical.choose h else var 0；引理 formulaAt_enc (φ) : formulaAt (enc φ) = φ，用 split_ifs：then 分支由 Classical.choose_spec 得 enc (choose h) = enc φ 再用 enc 单射，else 分支与 ⟨φ, rfl⟩ 矛盾。",
+          "单步扩张：extend A φ := if FinSat (A ⊕ φ) then A ⊕ φ else A ⊕ ¬φ（if 的判定用 Classical.propDecidable）。三条引理：(i) FinSat A → FinSat (extend A φ)（then 显然，else 用扩张引理）；(ii) A ⊆ extend A φ；(iii) extend A φ φ ∨ extend A φ (¬φ)（按 FinSat (A⊕φ) 分情况）。",
+          "阶段序列：stage 0 := T，stage (n+1) := extend (stage n) (formulaAt n)（Nat.rec 递归定义）。归纳证明 ∀ n, FinSat (stage n) 与单调性 n ≤ m → stage n ⊆ stage m。",
+          "极限理论：U φ := ∃ n, stage n φ。证明 (i) FinSat U：有限 L ⊆ U 时每个 φ ∈ L 有指标 n_φ，取 N = L.foldr (fun n acc => n + acc) 0，由单调性得 L ⊆ stage N，再用 FinSat (stage N)；(ii) 极大性：∀ φ, U φ ∨ U (¬φ)，因 φ = formulaAt (enc φ) 且第 enc φ 步由 extend (iii) 二选一加入并保持单调；(iii) 一致性：¬(U φ ∧ U (¬φ))，否则有限 L = [φ, ¬φ] ⊆ U 会被 FinSat U 的模型同时满足，但 eval v (¬φ) 与 eval v φ 相反，矛盾。",
+          "项赋值与真值引理：v n := decide (U (var n))（若 eval 取 Prop 则 v n := U (var n)）；对 φ 结构归纳证明 eval v φ = true ↔ U φ。var：decide_eq_true_iff。neg：eval v (¬φ)=true ↔ eval v φ=false ↔ ¬U φ（IH + Bool 情形分析）↔ U (¬φ)（极大性 + 一致性）。conj：eval v (φ∧ψ)=true ↔ eval v φ=true ∧ eval v ψ=true ↔ U φ ∧ U ψ ↔ U (φ∧ψ)；最后一环两方向都用极大性+一致性+有限不可满足列表：U φ ∧ U ψ → U (φ∧ψ) 时若 ¬(φ∧ψ) ∈ U 则 [φ,ψ,¬(φ∧ψ)] ⊆ U 不可满足；U (φ∧ψ) → U φ ∧ U ψ 时若 ¬φ ∈ U 则 [¬φ,φ∧ψ] ⊆ U 不可满足，ψ 同理。",
+          "收尾：T = stage 0 ⊆ U，故 ∀ φ, T φ → U φ，由真值引理得 eval v φ = true；于是 ∃ v, ∀ φ, T φ → eval v φ = true，即 Target。实现回合第一步先读 Problem.lean，按真实构造子名、eval 返回类型、Valuation 类型、理论与有限性载体（List/Finset、Set/谓词）机械适配，并保持文件只 `import Problem`。"
+        ]
+      },
+      "created_at": "2026-12-09T19:12:19.289Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-h3-1",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "证明 Target：对理论 T，若每个有限子列表可满足，则存在一个赋值满足 T 全部公式。构造 Option 值有限支撑部分赋值 σ_n，用『若两种取值都破坏有限可满足性，则合并两份坏有限子列表仍可满足』的扩展引理逐步扩展，得到嵌套序列与极限赋值；用原子出现界 ub 与一致性引理把 σ_{ub p} 的模型转移到极限赋值。",
+        "lean_name": "artifact-h3-1",
+        "artifact_sha": "caf33702f65b06d80a33199f2ad738e3c0ce898b45d8dad450e36b247de344b9",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T19:25:17.398Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-2",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Complete Lean 4 proof of Target: good-node tree (finite satisfiability always extendable by one variable) + Classical.choice branches + diagonal assignment; localization lemma transfers truth from nodes to the diagonal.",
+        "lean_name": "artifact-h2-2",
+        "artifact_sha": "c0f4616689164a8a59976300982553d8393ac12e32eab9b3583cbe8aaa81cbd2",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T19:26:19.694Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-3",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "证明 Target（命题逻辑紧致性）：对任意 T，若每个有限子列表可满足，则存在赋值满足 T 全部公式。构造 Compat T σ n（σ 在 <n 上与模型一致的有限可满足性），单步扩展引理合并两份『坏有限子列表』并由 v n 的取值矛盾得其一可扩展；用 Classical 判定逐原子扩展得 seq n，证明 Compat 与单调一致性；对角赋值 v*(i)=seq(i+1)(i) 与各 seq n 在 <n 上一致；定义原子出现上界 ub，用公式同余引理把 seq(ub p) 的有限模型转移到 v*，完成证明。",
+        "lean_name": "artifact-s1-3",
+        "artifact_sha": "e7532789326cea95266ba46b4de27f6a7023cdc9591a66d7b02331fd20181cb5",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T19:37:33.664Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "verifier",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-4",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "证明 Target：以有限前缀好赋值 Good T n v（每个有限 T-子列表都有模型与 v 在前 n 个变量一致）为节点，证逐步扩展引理（若两支都坏则取两份坏有限子列表，其并仍可满足，按该模型的第 n 位取值落入矛盾），用 Nat.rec 造相容链并由对角线取极限 v；再用原子界 Bounded 与 Holds 同态引理把第 n+1 层模型转移到 v，得 v 满足 T 全部公式。",
+        "lean_name": "artifact-h1-4",
+        "artifact_sha": "3b8a7a2fe1c786e67e9937826d7a9e31807d5270da6ad2d60b5eccea5b09ebe9",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T19:37:48.499Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T19:25:21.517Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-1",
+        "detail": "lemma:draft",
+        "prior": "",
+        "hash": "7c3f7019c19e4b759239cdcd3aa20d9926777e5251235c95f020f9453bb6c489"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T19:26:23.913Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-2",
+        "detail": "lemma:draft",
+        "prior": "7c3f7019c19e4b759239cdcd3aa20d9926777e5251235c95f020f9453bb6c489",
+        "hash": "d7d050c51610e63b3a5299cf9cafd43f463fb939312bb3e81a515f3a701643b2"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T19:37:38.469Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-3",
+        "detail": "lemma:draft",
+        "prior": "d7d050c51610e63b3a5299cf9cafd43f463fb939312bb3e81a515f3a701643b2",
+        "hash": "8fb3421d8e2754aab9c559d1199e607b3e56724a4c2f427be4dba8749e71d131"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T19:37:52.381Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-4",
+        "detail": "lemma:draft",
+        "prior": "8fb3421d8e2754aab9c559d1199e607b3e56724a4c2f427be4dba8749e71d131",
+        "hash": "7d4fd975742e925bff7077ea29058d702234c5a109f4a8b2c7fdb55743116d37"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [],
+  "fork": null,
+  "fork_results": [],
+  "fork_comparison": null,
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/33/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/33/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": {
+    "path": "02-run/selected/s1-000004.lean",
+    "sha256": "aa57f806c43cb43dac4628196084c06e0952b0731df95b10fd1355efdfac0158",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "errors": []
+}

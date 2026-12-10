@@ -1,0 +1,3 @@
+A space has open whole space and its open sets are closed under binary intersections and arbitrary unions. Any two distinct points have disjoint open neighborhoods. Call a subset compact if each cover by open sets admits a finite subcover. Prove that any two disjoint compact subsets are contained in disjoint open sets, one for each subset.
+
+Submit a Lean 4.24.0 file beginning with `import Problem` and proving the top-level `theorem solution : Target`. Keep Problem.lean unchanged. Use Lean core only, with no other imports, new axioms, placeholders, metaprogramming, native evaluation or outside material.

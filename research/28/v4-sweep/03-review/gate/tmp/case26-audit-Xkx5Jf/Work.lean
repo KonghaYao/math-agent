@@ -1,0 +1,1 @@
+Two self-contained Lean checks: (1) self_link_iff : link m x x ↔ m ∣ weight x, and A_of_weight : weight x = m → A m x; (2) link_swap and link_symm : link m x y ↔ link m y x. Together they show A is automatic on the weight-m locus and link is symmetric, hence the invariant content sits in B.

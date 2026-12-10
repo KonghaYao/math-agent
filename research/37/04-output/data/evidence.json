@@ -1,0 +1,603 @@
+{
+  "plans": {
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "对固定 n,E,T,u,v：若 T v = true，则 Count E T u v true ≤ Count E T u v false；一般情形 Claim 仍未解决，Counterexample 与 Claim 互斥。",
+      "statement_sha": "787a7a2a8f2070a685d2fa48c15948fa1c6c8a2f1b25dea69bb75b1100d6e940",
+      "representation": {
+        "name": "two-layer witness counting",
+        "definitions": "顶点 Vertex n = Fin n × Bool；层 false 用子集 A、层 true 用子集 B，竖边只在 T 为真的顶点上开放；Count 对 (A,B)∈Choices E×Choices E 计数 (u,false)→(v,layer) 的可达对数。关键结构引理：T v = true 时可在 v 处竖向落回同层，从而真目标见证集包含于假目标见证集。"
+      },
+      "created_at": "2026-12-09T22:37:27.398Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "layer_inv: Path (Linked T A B) (u,false) y → y.2 = false ∨ ∃ s, T s = true；推论 T≡false ⇒ Count E T u v true = 0 ≤ Count E T u v false。",
+      "statement_sha": "74c2afefa29256b0871bf1ee22ea9abdc3de8702d16a227494eed3bf297da603",
+      "representation": {
+        "name": "layer-invariant + zero double-sum",
+        "definitions": "F/Tr 分层可达集与关联簇刻画（仅作直观，不做形式化引入）"
+      },
+      "created_at": "2026-12-09T22:59:21.351Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "在剩余范围（u,v∉T、|T|≥2、n≥4、T≠V）判定 Claim：先证或反证中间命题 D(T)=N_same−N_cross 对 T 单调不增（D(V)=0）；已排除最小候选 K4−uv（558=558），并建立 v∈T、u∈T、T=V、|T|≤1 的等号/不等式归约。",
+      "statement_sha": "2d84b57a4d982661083804a520de5622a566c5da6b180a502785c227e0c1e24e",
+      "representation": {
+        "name": "二部分量图 H 的交替可达 + 端口对称归约",
+        "definitions": [
+          "H(A,B,T)：左点为 (V,A) 的连通分量、右点为 (V,B) 的连通分量，每个 t∈T 连边 comp_A(t)—comp_B(t)；(u,0)~(v,0) ⟺ comp_A(u)~comp_A(v)，(u,0)~(v,1) ⟺ comp_A(u)~comp_B(v)",
+          "逐 A 计数：N_same=Σ_A ([u~_A v]·2^{|E|} + [端口交叉掩码]·#{B:a~_B b})；N_cross=Σ_A [u 接端口]·#{B:v 接端口且 H-簇匹配}；对 K4−uv 的 32 个 A 掩码分类给出 558=558",
+          "端口对称：v∈T 时逐点相等（竖边）；u∈T 时 (A,B)↦(B,A)+换层给出总量相等；T=V 时两者都等于 [u~_{A∪B}v]；|T|=1 时 FKG 给出 N_same≥N_cross；T=∅ 时 N_cross=0",
+          "待检验中间命题：D(T)=N_same−N_cross 对 T 单调不增（逐端口加入不增 D），且 D(V)=0；若成立则 Claim 为真"
+        ]
+      },
+      "created_at": "2026-12-09T22:41:06.768Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "沿交汇图-交替链刻画继续：先证 Path 的对称/传递与层不变基础引理（本回合 Lean 检查），再尝试证明强对称恒等式 Count E T u v true = Count E T v u true 以及（当 u,v∉T）Count E T u v true = Count E T u v false；若在 n≤5 的结构化枚举中出现严格反例，则给出 Valid + 计数见证。",
+      "statement_sha": "966d2cbaef0c0518caac2a248fa861073e81f03b77c5c3ffc2a5dcf97fa40ccf",
+      "representation": {
+        "name": "junction-graph / alternating-chain（交汇图–交替链）",
+        "definitions": "层0用 A-边、层1用 B-边，t∈T 处竖边连接 (t,0) 与 (t,1)。收缩层内分量得二部交汇图：Count true 计 A(u)~B(v)，Count false 计 A(u)~A(v)；等价于奇长度交替链 u ~_A t1 ~_B t2 ~_A … ~_B v（ti∈T）。"
+      },
+      "created_at": "2026-12-09T22:41:01.537Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "Claim：∀ n E T u v, Valid E → Count E T u v true ≤ Count E T u v false。计划路线：(a) 4-着色 + 交汇图 J（A-分量、B-分量、S 处相接）表示；(b) 若 T v=true 或 T u=true 则等号（点对点横档 / 层交换重标号）；(c) 仅剩 T u=T v=false，对 v 的关联边局部求和得精确恒等式，Claim 化为 Σ_{A0,B0} 2^{−|Q|} ≥ Σ_{A0,B0} 2^{−|P|}；(d) 猜想需强化为对任意目标集 X 的加权命题 Σ 2^{−|R_t∩X|} ≥ Σ 2^{−|R_f∩X|}，再按顶点归纳（剥离 v），并用 X={v} 还原 Claim。",
+      "statement_sha": "769b9a6fe816398098592d0eedbfca972b0ed4cd43f55d604a2d96c5d8f686a7",
+      "representation": {
+        "name": "four-colouring / junction-graph (alternating-connectivity) representation",
+        "definitions": {
+          "colouring": "(A,B) ∈ Choices E × Choices E 视作每条边取 (inA,inB) ∈ {0,1}^2 的 4-着色，全部 4^{|E|} 个等权。",
+          "lift": "顶点集 Vertex n，边：同层 Joins (if layer then B else A)，加上 T x=true 处 (x,false)-(x,true) 横档；Count 统计 (u,false) 到 (v,layer) 的连通着色数。",
+          "junction graph J": "节点为 A-分量与 B-分量（由 A、B 分别生成），S={x | T x=true}；α—β 有边当且仅当 ∃x∈S, x∈α∩β。则 v∈F ⟺ α_v 与 α_u 在 J 中同分量；v∈Tset ⟺ β_v 与 α_u 同分量。",
+          "peeling identity": "对 T v=false，令 d=deg_E(v)、P={w∈N(v) | w_f 在 E−v 的提升图中可达}、Q={w∈N(v) | w_t 同理}。则 Count_{u→v_t}=Σ_{(A0,B0)∈4^{E−inc(v)}}(2^{2d}−2^{2d−|Q|})，Count_{u→v_f}=Σ(2^{2d}−2^{2d−|P|})；故 Claim ⟺ Σ 2^{−|Q|} ≥ Σ 2^{−|P|}。"
+        }
+      },
+      "created_at": "2026-12-09T22:35:40.870Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "There exist a finite connected simple graph G=(V,E), a subset T⊆V and vertices u,v∈V with u,v∉T such that #{(A,B)∈2^E×2^E : (u,0) and (v,0) are connected in the T-two-layer graph} < #{(A,B) : (u,0) and (v,1) are connected}; i.e. the proposed universal inequality is false and Counterexample is the correct top-level result.",
+      "statement_sha": "bd4f432146456a373f971f79eea8832056ff0e6255ee53c3fabee51b729e1a4c",
+      "representation": {
+        "name": "Explicit finite T-two-layer witness with exact 2^E×2^E connectivity counts",
+        "definitions": [
+          "Two-layer graph H_G,T(A,B): vertex set V×{0,1}; edges {(x,0)(y,0) : {x,y}∈A} ∪ {(x,1)(y,1) : {x,y}∈B} ∪ {{t,0}{t,1} : t∈T}; simple undirected connectivity is the usual reachability relation.",
+          "Counts: N0(u,v) = |{(A,B) ∈ 2^E × 2^E : (u,0) ~ (v,0) in H_G,T(A,B)}| and N1(u,v) = |{(A,B) : (u,0) ~ (v,1)}|, as natural numbers (all A,B equally weighted).",
+          "Witness certificate: list the finite (V,E,T,u,v); prove N0<N1 by partitioning 2^E×2^E into the 2^{2|E|} explicit bit-vectors and deciding reachability by a computable BFS/union-find function, so the inequality is a closed decidable arithmetic fact checkable by native_decide/decide; the strict loss is localized by exhibiting the excess of cross-connected configurations or by a counting table.",
+          "Symmetry reductions used only for orientation: v∈T ⇒ pointwise equivalence u0~v0 ⟺ u0~v1 (and u∈T likewise), and T=V gives equality for u≠v, so the witness must have u,v∉T; these observations constrain the search but are not needed in the final certificate."
+        ]
+      },
+      "created_at": "2026-12-09T22:23:45.240Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "证明 Claim：对任意有限连通简单无向图 E、T⊆V 与 u,v∈V，有 #{A,B: (u,0) 与 (v,0) 连通} ≥ #{A,B: (u,0) 与 (v,1) 连通}；并在 u,v∉T、∅⊊T⊊V 范围内验证不存在最小反例。",
+      "statement_sha": "4bac3f7de68f7e16e6a4d2862935edd4ff9835ea5028b5480aedcde2c4a4a512",
+      "representation": {
+        "name": "T-粘合双覆盖 + H-分量闭包 + 星形换层对合",
+        "definitions": {
+          "two_layer": "两图层顶点集 V×Bool；层0用A、层1用B，端口边 (w,false)-(w,true) 恒存在当且仅当 T w = true。",
+          "counts": "same(A,B) := Path (Linked T A B) (u,false) (v,false)；cross(A,B) := Path (Linked T A B) (u,false) (v,true)；Claim 即 Σ_{(A,B)} [cross] ≤ Σ_{(A,B)} [same]。",
+          "H_graph": "H(A,B)：左部为 A 的连通分量、右部为 B 的连通分量，每个 w∈T 在其 A-分量与 B-分量之间连一条边；K(u) 为 u 的 A-分量所在 H-分量。",
+          "reduction": "same(A,B) ⟺ comp_A(v)∈K(u)；cross(A,B) ⟺ comp_B(v)∈K(u)。故只需比较 v 落在 K(u) 的 A-侧还是 B-侧。",
+          "star_swap": "对顶点 w，把与 w 关联的所有边在 A/B 中的归属同时互换。该映射是 (A,B) 空间上的保测对合，且不改变 A∪B；用它把“进入 v 的层”从 A 翻到 B，从而在 T=V\\{u,v} 时给出 same 与 cross 的逐点交换。",
+          "closure": "K(u) 的顶点集是含 comp_A(u) 的最小集合，在 T-点上对 A-分量与 B-分量封闭；因 T 点两侧必同属一个 H-分量，V^A_K 与 V^B_K 的差异只能出现在 V\\T 上，这是不等式严格的唯一来源。",
+          "strategy": "(i) 证 u∈T 或 v∈T 时两计数相等；(ii) 用 v-星形对合把 cross(ω) 化成“末端层为0”的形式，得到 Σ same = Σ cross 当内部全端口；(iii) 对 |V| 归纳，用剥离 u 的星形对合把差值局部化到 G-{u,v} 上的同类比较；(iv) 形式化判据：若存在反例，则必有 u,v∉T 且某个 H-分量的 A-侧严格小于 B-侧贡献，可在该 (A,B) 上做有限枚举。"
+        }
+      },
+      "created_at": "2026-12-09T22:40:27.465Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "探明并形式化 Claim（∀ Valid E T u v, Count E T u v true ≤ Count E T u v false）或其否定 Counterexample。",
+      "statement_sha": "13b9b2dc568394ed7081693af89a82b6ce214139ed654af17c04a1def7d4fc13",
+      "representation": {
+        "name": "two-layer component graph reduction",
+        "definitions": [
+          "comp_A(x): Joins E 下 A⊆E 的含 x 连通分量",
+          "comp_B(x): 同理对 B",
+          "Γ(A,B,T): 左点为 A-分量、右点为 B-分量；每个 T t=true 的顶点 t 产生边 comp_A(t)—comp_B(t)",
+          "引理（待形式化）: Path (Linked T A B) (x,false) (y,true) ↔ Γ 中 comp_A(x) 与 comp_B(y) 连通；Path ... (y,false) ↔ comp_A(x) 与 comp_A(y) 连通",
+          "目标层引理（片段中已证）: T v=true ⇒ Path ... (v,true) ↔ Path ... (v,false)（点态）",
+          "计划: 由目标层引理化归 T v=false；对 |T| 归纳，基点 T={t} 用 FKG/正相关；一般情形尝试对 Γ 的分量结构做切换或对 |E| 删除-收缩归纳。"
+        ]
+      },
+      "created_at": "2026-12-09T22:35:48.910Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-i2-1",
+        "author": "i2",
+        "arm": "I",
+        "kind": "lemma",
+        "statement": "目标层竖边引理：若 T v = true，则对任意 A,B,u 有 Path (Linked T A B) (u,false) (v,true) ↔ Path (Linked T A B) (u,false) (v,false)（可经同一竖边双向跨越），因此 Count E T u v true = Count E T u v false；任何反例必须满足 T v = false。",
+        "lean_name": "artifact-i2-1",
+        "artifact_sha": "0ef3f63c959b1c9e8bfa4d99e69c088f48aa34a2436de4e5b3eceaaaba3b8332",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:35:48.910Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-f1-2",
+        "author": "f1",
+        "arm": "F",
+        "kind": "lemma",
+        "statement": "Claim 为假，Counterexample 为真。显式反例：n=4，E=[(0,1),(1,2),(2,3),(0,3)]（4-环），T(x)=(x=1∨x=3)，u=0，v=2。Valid E 成立，且手工枚举全部 16×16 对 (A,B) 得 Count E T 0 2 false=119 < Count E T 0 2 true=126（逐 A 的 B-计数表见 notes），故 Counterexample 成立。",
+        "lean_name": "artifact-f1-2",
+        "artifact_sha": "b961b0d2b8bb012c80dda772cadacdbae8123327e33024adb966ec711a62ee5b",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:36:13.518Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-f2-3",
+        "author": "f2",
+        "arm": "F",
+        "kind": "lemma",
+        "statement": "包三块独立可检验结果：(1) down_step：T v = true 时到 (v,true) 的路径可竖向落到 (v,false)；(2) count_mono + count_le_of_true_target：把“真目标路径蕴含假目标路径”逐点提升为 Count E T u v true ≤ Count E T u v false，即 T v = true 时 Claim 在该 (E,T,u,v) 成立；(3) not_claim_of_counterexample：Claim 与 Counterexample 互斥，反例成立即可否证 Claim。",
+        "lean_name": "artifact-f2-3",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T22:37:27.398Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "verifier",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-4",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "反例路线失败：最小候选 G=K4−uv（V={u,v,a,b}，E={ua,ub,va,vb,ab}，T={a,b}，u,v∉T）经 32×32 全枚举得 N_same=N_cross=558，并非反例。已证归约：v∈T 逐点相等；u∈T 总量相等；T=V 时两者都等于 A∪B 连通性；|T|≤1 时 N_same≥N_cross；T=∅ 时 N_cross=0。故任何反例须 u,v∉T、|T|≥2、n≥4、T≠V。",
+        "lean_name": "artifact-h1-4",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:41:06.768Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "H",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-5",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "已形式化：若 T v = true，则对每个 (A,B) 有 Path (Linked T A B) (u,false) (v,true) ↔ Path (Linked T A B) (u,false) (v,false)（经 v 处竖直边往返），从而 Count E T u v true = Count E T u v false；即 Claim 的边界情形 T v = true 取等号。该结论是两层分量分解路线的组成部分，不依赖 Valid E。",
+        "lean_name": "artifact-s1-5",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:41:30.039Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-6",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "独立全枚举推翻 artifact-f1-2：n=4 的 4-环、T={1,3}、u=0、v=2 时 Count E T 0 2 true = Count E T 0 2 false = 126（逐 A 表两列各和 126；按 B 闭式 16·7+2·7 与 3·9+3·9+6·12 亦为 126），故 119<126 不成立，该例不是反例。",
+        "lean_name": "artifact-h1-6",
+        "artifact_sha": "a964f4ef5aeb15c9fdc991afd3c2cc09878baa986656d0465ddda261cb4b45de",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T22:47:08.005Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "H",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-7",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "T u = true 边界引理：对任意 A,B，Path (Linked T A B) (u,false) (v,true) ↔ Path (Linked T B A) (u,false) (v,false)（层翻转×A/B 交换同构，再用 u 处竖边把起点平移到 false 层）。由此对双射 (A,B)↦(B,A) 求和得 Count E T u v true = Count E T u v false。结合 T v = true 的等号情形（s1-5/i2），任何严格反例必须同时满足 T u = false 与 T v = false。",
+        "lean_name": "artifact-s1-7",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:48:39.229Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "verifier",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-8",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Lean 校验两件事：(1) 若 T v = true，则对任意 n,E,A,B,u,v 有 Path (Linked T A B) (u,false) (v,true) ↔ Path (Linked T A B) (u,false) (v,false)（经 v 处竖边往返），从而 Count E T u v true = Count E T u v false，不依赖 Valid E；(2) 层交换同构 linked_swap：Linked T B A (swapLayer x) (swapLayer y) ↔ Linked T A B x y，从而 Path (Linked T A B) x y ↔ Path (Linked T B A) (swapLayer x) (swapLayer y)，即 (A,B) 的两层图与 (B,A) 的两层图经逐点换层同构（可用于 Count E T u v true = Count E T v u true 的重标号步骤）。反例进度：artifact-f1-2 的 4-环候选实例经独立全枚举为 126 = 126，不构成反例；Counterexample 仍无经校验实例，Claim 在 u,v∉T、|T|≥2 情形待定。",
+        "lean_name": "artifact-h2-8",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T22:50:07.976Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "H",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-9",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "f1/artifact-f1-2 的 n=4 反例不成立：对 E=[(0,1),(1,2),(2,3),(0,3)]、T(x)=(x=1∨x=3)、u=0,v=2 精确枚举全部 16×16 对 (A,B)，得 Count E T 0 2 true = 126 且 Count E T 0 2 false = 126（并非 119<126），故该实例不是 Counterexample。逐 A 的 (X,Y) 表与两路复核见 notes。Counterexample 至今无有效见证，Claim 仍未证明。",
+        "lean_name": "artifact-h3-9",
+        "artifact_sha": "6cf60571d230466885fe225eb1beb75e7933bec93bef96507926e75aaa6d9176",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T22:51:57.308Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-10",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "层不变式与零计数：从 (u,false) 可达的顶点若不存在真顶点则必在 false 层（layer_inv / not_path_true）；由此 T 恒为 false 时 Count E T u v true = 0 ≤ Count E T u v false，即 Claim 在该边界情形成立、Counterexample 不能取 T≡false（count_true_eq_zero_of_all_false / claim_of_all_false）。形式化了 Linked 的层结构、Path 归纳与 Choices 双重求和全零。",
+        "lean_name": "artifact-s1-10",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T22:59:21.351Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "verifier",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T22:35:53.452Z",
+        "action": "add",
+        "claim": "claim-artifact-i2-1",
+        "detail": "lemma:draft",
+        "prior": "",
+        "hash": "e195c8e72f561d1e2f8581667558a36d0f8e9d7d9e8e5aab4be079eb878d48ef"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T22:36:17.265Z",
+        "action": "add",
+        "claim": "claim-artifact-f1-2",
+        "detail": "lemma:draft",
+        "prior": "e195c8e72f561d1e2f8581667558a36d0f8e9d7d9e8e5aab4be079eb878d48ef",
+        "hash": "c20c77fb0182ee785eafa6920c612ed9a23160a63c6a7bfa5d56b5cb47bd100d"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T22:37:41.118Z",
+        "action": "add",
+        "claim": "claim-artifact-f2-3",
+        "detail": "lemma:local",
+        "prior": "c20c77fb0182ee785eafa6920c612ed9a23160a63c6a7bfa5d56b5cb47bd100d",
+        "hash": "ef2eed4b44ed00737ef9698bea7c56a467d2ce5243d627abd644a933592d148f"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T22:41:26.024Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-4",
+        "detail": "lemma:draft",
+        "prior": "ef2eed4b44ed00737ef9698bea7c56a467d2ce5243d627abd644a933592d148f",
+        "hash": "f4513984ab5aca63cc1b80d5008beb280c5e82df9fec09be89c804f966b5d378"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T22:41:37.284Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-5",
+        "detail": "lemma:draft",
+        "prior": "f4513984ab5aca63cc1b80d5008beb280c5e82df9fec09be89c804f966b5d378",
+        "hash": "c0de7138fcfd593f24e27631031db4960a5048a2a982be85a9f330fac8ae1cd1"
+      },
+      {
+        "seq": 6,
+        "at": "2026-12-09T22:47:15.052Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-6",
+        "detail": "lemma:local",
+        "prior": "c0de7138fcfd593f24e27631031db4960a5048a2a982be85a9f330fac8ae1cd1",
+        "hash": "3840f0dbb556145bc856d9fdbfbde5f3cc9d2096df1d0690d34e0c4e60906086"
+      },
+      {
+        "seq": 7,
+        "at": "2026-12-09T22:48:47.832Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-7",
+        "detail": "lemma:draft",
+        "prior": "3840f0dbb556145bc856d9fdbfbde5f3cc9d2096df1d0690d34e0c4e60906086",
+        "hash": "101253516fa31937c2b7e3c7afd1ab2670f574efa513d009664fb4ed71a923bb"
+      },
+      {
+        "seq": 8,
+        "at": "2026-12-09T22:50:19.058Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-8",
+        "detail": "lemma:local",
+        "prior": "101253516fa31937c2b7e3c7afd1ab2670f574efa513d009664fb4ed71a923bb",
+        "hash": "c06acd3c1917cda121d56e7db91b304adf388289378f854b28db4721d03ca974"
+      },
+      {
+        "seq": 9,
+        "at": "2026-12-09T22:52:04.121Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-9",
+        "detail": "lemma:local",
+        "prior": "c06acd3c1917cda121d56e7db91b304adf388289378f854b28db4721d03ca974",
+        "hash": "716dfbde193a88e74796f57caf08fdfc30781ef8db7e58c9754dc34141e98245"
+      },
+      {
+        "seq": 10,
+        "at": "2026-12-09T22:59:28.503Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-10",
+        "detail": "lemma:local",
+        "prior": "716dfbde193a88e74796f57caf08fdfc30781ef8db7e58c9754dc34141e98245",
+        "hash": "9b58b820be50ab483d82093ab30d33de072386bc7711d42da868a409942bbc14"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [
+    {
+      "at": "2026-12-09T22:59:21.351Z",
+      "from": "h3",
+      "to": "s1",
+      "claim": "claim-artifact-h3-9",
+      "artifact_sha": "6cf60571d230466885fe225eb1beb75e7933bec93bef96507926e75aaa6d9176",
+      "used_in_check": true,
+      "evidence": "turn 4 check 1 passed and mentions artifact-h3-9"
+    }
+  ],
+  "fork": {
+    "version": 1,
+    "id": "fork-c98d5ace2f71",
+    "frozen": {
+      "at": "2026-12-09T22:59:28.572Z",
+      "handoff": {
+        "from": "h3",
+        "to": "s1",
+        "claim": "claim-artifact-h3-9",
+        "artifact_sha": "6cf60571d230466885fe225eb1beb75e7933bec93bef96507926e75aaa6d9176",
+        "used_in_check": true
+      },
+      "pool_manifest": "c368bf2c73159b3a9921ad2eccc7daee5d2ce9c17369f273177d1e1fb47a12e2",
+      "workspaces": {
+        "s1": "904c294ad7b8b71fbde8fbe278c5fa876cebb0f4d8227a268c4464bd42515e77",
+        "i1": "73cda38f61e9e556bafa6885aea39d4041eb2e399491c1a969e574bbb20e37d1",
+        "i2": "9111c4cac6d7295148bca6b9a3c0c5f8f20711f12e6cc85513343e87f8385882",
+        "f1": "a2ad3dcc2839b169207398a5d3e33670e5fe830416ae2a58515407c2973de8fc",
+        "f2": "337b87a2ddefa27cd062759e0e4cdcb8c92e2ce7083c3d442fa6822b417e36d1",
+        "h1": "7afb09e4cca56c1db4548930fc0ba171a483654408f8c4f45831065ee65b132a",
+        "h2": "66746007fb97726dd34c96005ee4cf3398bd610269690fc58fe57e7f39ffd293",
+        "h3": "04d94166a891551be2c2a7fd4fc4f93809a44acf01704ed2153514bf60148ccb"
+      },
+      "remaining": {
+        "s1": 3,
+        "i1": 0,
+        "i2": 0,
+        "f1": 0,
+        "f2": 0,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "model": "deepseek-flash",
+      "build": "exp37-full-20261209T221653Z",
+      "lean": "4.24.0",
+      "prompt_sha": "97c77906246ae6386ad8df603f1c68a362a740ddcacfd25375a8db7abe72acec",
+      "seed": null,
+      "id": "c98d5ace2f71796bcd72bb17ecaacb315ef5652b48fcac30cd0a38e9d28114f8"
+    },
+    "branches": [
+      {
+        "receiver": "s1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp37-full-20261209T221653Z",
+        "lean": "4.24.0",
+        "prompt_sha": "97c77906246ae6386ad8df603f1c68a362a740ddcacfd25375a8db7abe72acec",
+        "seed": null,
+        "state_sha": "c98d5ace2f71796bcd72bb17ecaacb315ef5652b48fcac30cd0a38e9d28114f8",
+        "id": "A",
+        "delay": 0,
+        "materials": "immediate"
+      },
+      {
+        "receiver": "s1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp37-full-20261209T221653Z",
+        "lean": "4.24.0",
+        "prompt_sha": "97c77906246ae6386ad8df603f1c68a362a740ddcacfd25375a8db7abe72acec",
+        "seed": null,
+        "state_sha": "c98d5ace2f71796bcd72bb17ecaacb315ef5652b48fcac30cd0a38e9d28114f8",
+        "id": "B",
+        "delay": 2,
+        "materials": "delayed"
+      },
+      {
+        "receiver": "s1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp37-full-20261209T221653Z",
+        "lean": "4.24.0",
+        "prompt_sha": "97c77906246ae6386ad8df603f1c68a362a740ddcacfd25375a8db7abe72acec",
+        "seed": null,
+        "state_sha": "c98d5ace2f71796bcd72bb17ecaacb315ef5652b48fcac30cd0a38e9d28114f8",
+        "id": "C",
+        "delay": null,
+        "materials": "never"
+      }
+    ]
+  },
+  "fork_results": [
+    {
+      "branch": "A",
+      "solved": false,
+      "localClaims": [],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 1,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "B",
+      "solved": false,
+      "localClaims": [
+        "B:3:1",
+        "B:3:2"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 3,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "C",
+      "solved": false,
+      "localClaims": [],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 3,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    }
+  ],
+  "fork_comparison": {
+    "fork": "fork-c98d5ace2f71",
+    "A_minus_C": {
+      "solved": 0,
+      "turns": 0,
+      "checks": -2,
+      "tokens": null
+    },
+    "A_minus_B": {
+      "solved": 0,
+      "turns": 0,
+      "checks": -2,
+      "tokens": null
+    },
+    "scope": "single-case descriptive",
+    "non_v4_delta": true
+  },
+  "negative": {
+    "applicable": false,
+    "pass": true,
+    "badAxiomRejected": false,
+    "localLemmaRejected": false,
+    "detail": "process-only; no positive target gate",
+    "lean": {}
+  },
+  "target": null,
+  "errors": []
+}

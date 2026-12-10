@@ -1,0 +1,47 @@
+{
+  "dir": "/research/36/02-run/case",
+  "publicProblem": "88084be83506a5802e430773764da59c0cb09768332886042bc6a2a0b7e523b5",
+  "frozenProblem": "88084be83506a5802e430773764da59c0cb09768332886042bc6a2a0b7e523b5",
+  "info": {
+    "caseId": 36,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 16
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Ranking",
+        "kind": "structure",
+        "line": 1
+      },
+      {
+        "name": "Pairing",
+        "kind": "structure",
+        "line": 7
+      },
+      {
+        "name": "Stable",
+        "kind": "def",
+        "line": 13
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 16
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "88084be83506a5802e430773764da59c0cb09768332886042bc6a2a0b7e523b5"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

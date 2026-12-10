@@ -1,0 +1,550 @@
+{
+  "plans": {
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Target",
+      "statement_sha": "978354db0c00fc78c3a5524f462a73bc425df3fb2767e51a5f46352ae26ae6f9",
+      "representation": {
+        "name": "CBS trace/layer decomposition",
+        "definitions": {
+          "Layer": "def Layer {A B : Type} (f : A → B) (g : B → A) : Nat → A → Prop | 0, a => ∀ b : B, g b ≠ a | n+1, a => ∃ x : A, Layer f g n x ∧ g (f x) = a",
+          "Trace": "abbrev Trace {A B : Type} (f : A → B) (g : B → A) (a : A) : Prop := ∃ n : Nat, Layer f g n a",
+          "h": "h a = f a if Trace f g a; otherwise h a = Classical.choose (g-preimage of a)"
+        }
+      },
+      "created_at": "2026-12-09T16:53:04.400Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "Define A∞ = ⋃ₙ (g∘f)ⁿ(A ∖ range g) and B₁ = f '' A∞; set h a = f a on A∞ and h a = the unique b with g b = a on the complement, then prove h : A ≃ B is bijective and satisfies ∀ a, h a = f a ∨ g (h a) = a.",
+      "statement_sha": "c2b79c91ffd05643c1e7dc0ff4b50930d52576d59c243d6c13b02f9ab4d1a220",
+      "representation": {
+        "name": "König chain partition A∞ / complement",
+        "definitions": [
+          "Let Aseq : Nat → Set A with Aseq 0 = {a | a ∉ Set.range g} (the A-points not hit by g) and Aseq (n+1) = g '' (f '' Aseq n).",
+          "Let Ainf : Set A = ⋃ n, Aseq n, B₁ : Set B = f '' Ainf, and B₂ : Set B = B \\ B₁.",
+          "Prove the key partition identity g '' B₂ = Ainfᶜ: for a ∉ Ainf, a lies in range g and any g-preimage cannot lie in f '' Ainf; conversely, if g b ∉ Ainf with b ∉ f '' Ainf, injectivity of g gives the contradiction g b ∈ Aseq (n+1) for some n.",
+          "Use Subtype equivalences Ainf ≃ B₁ (restriction of f, surjective by definition of B₁) and Ainfᶜ ≃ B₂ (g restricted, reversed, surjective by the identity above), combined with A ≃ Ainf ⊕ Ainfᶜ and B ≃ B₁ ⊕ B₂, to obtain h : A ≃ B; equivalently define h a = if a ∈ Ainf then f a else Classical.choose (exists b, g b = a) and use Equiv.ofBijective.",
+          "Verify the pointwise constraint: if a ∈ Ainf then h a = f a by definition; otherwise Classical.choose_spec gives g (h a) = a. Handle empty A and B through the same construction, with Ainf = ∅ when A = ∅."
+        ]
+      },
+      "created_at": "2026-12-09T16:47:17.483Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "Target",
+      "statement_sha": "978354db0c00fc78c3a5524f462a73bc425df3fb2767e51a5f46352ae26ae6f9",
+      "representation": {
+        "name": "least closure InA of (A minus range g) under a ↦ g (f a); h = f inside InA, g-preimage outside",
+        "definitions": [
+          "inductive InA f g : A → Prop with base : ∀ a, (∀ b, g b ≠ a) → InA a and step : ∀ a, InA a → InA (g (f a))",
+          "Good f g a b := (InA a ∧ b = f a) ∨ (¬ InA a ∧ g b = a)",
+          "bij a := Classical.choose (good_exists a)"
+        ]
+      },
+      "created_at": "2026-12-09T16:54:24.224Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "For arbitrary types A B and injective f : A → B, g : B → A, there exists a bijection h : A → B such that for every a : A, either h a = f a or g (h a) = a.",
+      "statement_sha": "dc6e975e8dd5e6d8da211d3ba2576279ec6e3dcb9f95e0d2b68007f616d625c7",
+      "representation": {
+        "name": "nat-indexed Cantor–Bernstein chain",
+        "definitions": "A_0 a := ¬ ∃ b, g b = a; A_{n+1} a := ∃ a', A_n a' ∧ a = g (f a'); S a := ∃ n, A_n a; h a := f a if S a, otherwise the unique b with g b = a (exists because ¬A_0 a)."
+      },
+      "created_at": "2026-12-09T16:54:59.085Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "对任意类型 A、B（可为空）与单射 f : A → B、g : B → A，存在双射 h : A → B，使得 ∀ a : A, h a = f a ∨ g (h a) = a。",
+      "statement_sha": "fc0bdc09993db52cd3fd4cc9040105c3ce86d1c0328db5e44dbc5218445d56ba",
+      "representation": {
+        "name": "Knaster–Tarski 最小闭集（交集编码）+ 分段逆构造",
+        "definitions": [
+          "D : A → Prop := fun a => ∀ b : B, g b ≠ a（g 的像在 A 中的补集）",
+          "X : A → Prop := fun a => ∀ S : A → Prop, (∀ x, D x → S x) → (∀ x, S x → S (g (f x))) → S a（含 D 且对 g∘f 封闭的最小集合；用交集编码以避免 Set/inductive）",
+          "h : A → B := fun a => if X a then f a else Classical.choose（由 a ∉ X 推出 a ∉ D 而得 ∃ b, g b = a）；判定用 haveI := Classical.propDecidable，原像性质用 Classical.choose_spec 给出 g (h a) = a",
+          "引理 1（基础与封闭）：D x → X x；X x → X (g (f x))（直接对 X 的定义展开）",
+          "引理 2（前驱）：X a → D a ∨ ∃ a', X a' ∧ a = g (f a')；把 X a 应用于自指集合 S a := D a ∨ ∃ a', X a' ∧ a = g (f a')，验证 D ⊆ S 且 S 对 g∘f 封闭（后者用引理 1 的 X (g (f a'))）",
+          "引理 3（分段行为）：X a → h a = f a；¬ X a → g (h a) = a（后者：¬ X a ⇒ ¬ D a ⇒ 存在 b 使 g b = a，choose_spec 与 g 单射保证 h a 是 a 的唯一原像）",
+          "引理 4（单射）：对 X a1、X a2 分四种情形；同侧用 f 或 g 的单射；交叉情形由 g (f a1) = g (h a1) = g (h a2) = a2 与引理 1 的封闭性得 a2 ∈ X，矛盾",
+          "引理 5（满射）：对 b : B 取 a := g b；若 X a，用引理 2 排除 D a 后得 g b = a = g (f a') 且 X a'，由 g 单射得 b = f a' = h a'；若 ¬ X a，由引理 3 得 g (h a) = a = g b，再由 g 单射得 h a = b",
+          "结论组装：h 为双射（引理 4、5）且 ∀ a, h a = f a ∨ g (h a) = a（引理 3 按 X a 分支即得）；A 空或 B 空时由 f、g 的存在性推出两侧同空，结论仍成立"
+        ]
+      },
+      "created_at": "2026-12-09T16:47:57.567Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "对任意类型 A、B 及单射 f : A → B、g : B → A，存在双射 h : A → B，使得每个 a : A 都满足 h a = f a 或 g (h a) = a。",
+      "statement_sha": "ff392b1eace74d57d81a979bd51101db71e8bfcd69978c05aa4764ad13d1a167",
+      "representation": {
+        "name": "谓词层面的 Knaster–Tarski 最大不动点分解（只用 A → Prop，不依赖 Set API）",
+        "definitions": [
+          "img (f : A → B) (P : A → Prop) : B → Prop := fun b => ∃ a, P a ∧ f a = b（谓词形式的像）。",
+          "Φ (P : A → Prop) : A → Prop := fun x => ∀ b, g b = x → img f P b，即 A ∖ g '' (B ∖ f '' P) 的谓词编码。",
+          "S : A → Prop := fun x => ∀ T : A → Prop, (∀ y, Φ T y → T y) → T x，即所有前不动点之交；先证 Φ 单调，于是 Φ S ⊆ S 由定义直接得到，并且因 Φ S 也是前不动点而有 S ⊆ Φ S，从而 Φ S = S。",
+          "若 a 满足 ¬ S a，则由 ¬ Φ S a（利用 S = Φ S）得到 ∃ b, g b = a ∧ ¬ img f S b，再用 Classical.choose 取出该 b，并令 h a := if S a then f a else 该 b；于是在 S 上 h a = f a，在 S 外有 g (h a) = a。",
+          "双射性：f '' S 与所取补集中的 B ∖ f '' S 互不相交，且 f、g 单射，因此 h 是单射；满射性分两类处理——b ∈ f '' S 时由 f 命中，b ∉ f '' S 时由 h (g b) = b 命中（利用 g 的单射性）。"
+        ]
+      },
+      "created_at": "2026-12-09T16:48:05.583Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "对任意类型 A B 及单射 f : A → B、g : B → A，存在双射 h : A → B，使得 ∀ a, h a = f a ∨ g (h a) = a（含 A 或 B 为空的情形）。",
+      "statement_sha": "badfebf6c8a568875e7012645b1f2566f1f7bb7012b6d15bcf45ec0b7568d997",
+      "representation": {
+        "name": "T = g∘f 的轨道/链分解（Knaster–Tarski 型），仅用 core 的 Set、Function.iterate 与 Classical.choice",
+        "definitions": [
+          "A₀ : Set A := {a | a ∉ Set.range g}",
+          "T : A → A := fun a => g (f a)",
+          "S : Set A := {a | ∃ x ∈ A₀, ∃ k : Nat, T^[k] x = a}（即 ⋃ k, T^[k] '' A₀）",
+          "引理1：S ∩ Set.range g = T '' S（因 A₀ ∩ range g = ∅ 且 T '' S ⊆ range g）；用 g 的单射性推出 g ⁻¹' S = f '' S（正向由 g (f a) = T a ∈ S，反向对 b ∈ g ⁻¹' S 去掉 k = 0 的 A₀ 情形后取 g 单射）。",
+          "引理2：a ∉ S → a ∈ Set.range g（否则 a ∈ A₀ ⊆ S）。",
+          "h : A → B := fun a => if a ∈ S then f a else Classical.choose (引理2 给出的 ∃ b, g b = a)，并以 choose_spec 保证 g (h a) = a。",
+          "双射：f '' S = g ⁻¹' S 蕴含 f '' S 与 g ⁻¹' (A \\ S) 互补；两片内分别由 hf、hg 单射，跨片由互补性不相交，故 h 单射；任取 b ∈ B 按 g b ∈ S 与否分两类，分别经 f '' S = g ⁻¹' S 或构造得到原像，故 h 满射。",
+          "条件：a ∈ S 时 h a = f a；a ∉ S 时由构造 g (h a) = a。空类型时 A₀ = ∅、S = ∅，h 为空函数，结论空洞成立。"
+        ]
+      },
+      "created_at": "2026-12-09T16:48:07.595Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-h1-1",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "已发布 Target 的完整 Lean 证明：对任意类型 A B 与单射 f : A → B、g : B → A，存在双射 h : A → B 使 ∀ a, h a = f a ∨ g (h a) = a。构造：F s a := ¬∃ b, g b = a ∧ b ∉ f '' s 的全部闭集之交 U（Knaster–Tarski 最小不动点，交集编码），证明 F U = U；h 在 U 内取 f，在 U 外取 g 的唯一原像（对析取谓词整体使用 Classical.choose），随后验证单射、满射与逐点析取。仅使用核心 Lean 与标准经典公理。",
+        "lean_name": "artifact-h1-1",
+        "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T16:53:55.827Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-i1-2",
+        "author": "i1",
+        "arm": "I",
+        "kind": "lemma",
+        "statement": "证明 Target：对单射 f:A→B、g:B→A，存在双射 h:A→B 且 ∀a, h a = f a ∨ g(h a) = a（带局部证书的 Schröder–Bernstein）。",
+        "lean_name": "artifact-i1-2",
+        "artifact_sha": "0e614ba0df43de3acc98646f304ca03e824223f1995e599c9eec1bdcbc7fac93",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T16:54:16.019Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-3",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "公开 Target 的完整 Lean 证明：U 为所有满足 F s ⊆ s 的集合之交（F s a := ¬∃b, g b = a ∧ b ∉ img(s)，img(s)={b | ∃a, s a ∧ f a = b}），由 Knaster–Tarski 得 F U = U；h 在 U 上取 f a，在 U 外取满足 g b = a 且 b ∉ img(U) 的唯一 b；混合情形证明单射、满射及逐点证书 h a = f a ∨ g (h a) = a。Lean 片段待控制器编译。",
+        "lean_name": "artifact-s1-3",
+        "artifact_sha": "e068432860a2901a49448bd4716def8a3ae76b82ad32986d0c862c84bd3e2cfe",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T17:13:17.112Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-4",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Target 的完整 core Lean 4.24 证明：令 base a := ∀ b, g b ≠ a，U 为所有含 base 且对 a ↦ g (f a) 封闭的谓词之交；证明 W a := base a ∨ ∃ x, U x ∧ g (f x) = a 亦封闭，得分解引理 U a → base a ∨ 存在 U 中 g∘f 前驱。以 Classical.em/choose 定义 h：U 上取 f，U 外取 g 的唯一原像。跨片单射性由 U 对 g∘f 封闭排除，满射性按 g b ∈ U 分类（decomp 给出 f 前像，否则 g 的单射性给出 h (g b) = b），局部证书 h a = f a ∨ g (h a) = a 由构造直接得到。无 sorry、无额外公理、仅 import Problem。",
+        "lean_name": "artifact-h2-4",
+        "artifact_sha": "ee360bc5dc3b948dcfad58f0d9113b3ff2dc04a8865520440ead522f65a7e726",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T17:15:22.436Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T16:54:01.980Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-1",
+        "detail": "lemma:local",
+        "prior": "",
+        "hash": "e3932c3d266d7a8ef2d213f690fcb9051fb28d950adbc6c609a261a8fdd22893"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T16:54:22.211Z",
+        "action": "add",
+        "claim": "claim-artifact-i1-2",
+        "detail": "lemma:local",
+        "prior": "e3932c3d266d7a8ef2d213f690fcb9051fb28d950adbc6c609a261a8fdd22893",
+        "hash": "8867f606a2326724090c9a07950eed2bbeb71656614ca90df59820569657a266"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T17:13:20.180Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-3",
+        "detail": "lemma:draft",
+        "prior": "8867f606a2326724090c9a07950eed2bbeb71656614ca90df59820569657a266",
+        "hash": "8ac14a714dcdd05c071662cd0e85c3a0b62b52c412e6f1d0d5d0f10c45845dcc"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T17:15:25.570Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-4",
+        "detail": "lemma:draft",
+        "prior": "8ac14a714dcdd05c071662cd0e85c3a0b62b52c412e6f1d0d5d0f10c45845dcc",
+        "hash": "c68ba83ed0fcfe78c416e07caadf82f128924146fa358ea0ae7d549cf2d99ede"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [
+    {
+      "at": "2026-12-09T16:54:16.019Z",
+      "from": "h1",
+      "to": "i1",
+      "claim": "claim-artifact-h1-1",
+      "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-h1-1"
+    },
+    {
+      "at": "2026-12-09T16:54:24.224Z",
+      "from": "h1",
+      "to": "f2",
+      "claim": "claim-artifact-h1-1",
+      "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-h1-1"
+    },
+    {
+      "at": "2026-12-09T16:54:24.224Z",
+      "from": "i1",
+      "to": "f2",
+      "claim": "claim-artifact-i1-2",
+      "artifact_sha": "0e614ba0df43de3acc98646f304ca03e824223f1995e599c9eec1bdcbc7fac93",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-i1-2"
+    },
+    {
+      "at": "2026-12-09T16:54:59.085Z",
+      "from": "h1",
+      "to": "i2",
+      "claim": "claim-artifact-h1-1",
+      "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-h1-1"
+    },
+    {
+      "at": "2026-12-09T16:54:59.085Z",
+      "from": "i1",
+      "to": "i2",
+      "claim": "claim-artifact-i1-2",
+      "artifact_sha": "0e614ba0df43de3acc98646f304ca03e824223f1995e599c9eec1bdcbc7fac93",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-i1-2"
+    },
+    {
+      "at": "2026-12-09T17:12:20.952Z",
+      "from": "i1",
+      "to": "h1",
+      "claim": "claim-artifact-i1-2",
+      "artifact_sha": "0e614ba0df43de3acc98646f304ca03e824223f1995e599c9eec1bdcbc7fac93",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-i1-2"
+    },
+    {
+      "at": "2026-12-09T17:21:15.508Z",
+      "from": "h1",
+      "to": "s1",
+      "claim": "claim-artifact-h1-1",
+      "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+      "used_in_check": true,
+      "evidence": "turn 4 check 1 passed and mentions artifact-h1-1"
+    },
+    {
+      "at": "2026-12-09T17:21:15.508Z",
+      "from": "i1",
+      "to": "s1",
+      "claim": "claim-artifact-i1-2",
+      "artifact_sha": "0e614ba0df43de3acc98646f304ca03e824223f1995e599c9eec1bdcbc7fac93",
+      "used_in_check": true,
+      "evidence": "turn 4 check 1 passed and mentions artifact-i1-2"
+    }
+  ],
+  "fork": {
+    "version": 1,
+    "id": "fork-da93dea82d99",
+    "frozen": {
+      "at": "2026-12-09T17:25:29.880Z",
+      "handoff": {
+        "from": "h1",
+        "to": "i1",
+        "claim": "claim-artifact-h1-1",
+        "artifact_sha": "a11cfd45a460af7873f3a1eadac1829414a7ce1c42c30c1d811514a84ee375d1",
+        "used_in_check": true
+      },
+      "pool_manifest": "054c6a1a731275ff38fc314a49c4c363cf527dfc0e1da9fa5cb2c5026663973f",
+      "workspaces": {
+        "s1": "99967068fe92a5ae3ddc7bbc55f5b656dafa692da3e8c8872cd57efbdaea57a7",
+        "i1": "f6e27b499e8c83a70e14f1194fad885f401ee027ed868899e57d2facde092136",
+        "i2": "a9f97adb361547666284131b0de72220caa4e03751e25d1ddf6168ad9b2940d2",
+        "f1": "10bfed5bfb12713293ffa33ad43be70a5e002465e0ab8d6d6926cbe522340783",
+        "f2": "2208aca89a7b68d89b59a2110095321995e12aa096c042e55d3db6c986d5a963",
+        "h1": "0352e58e2037fff65dbcf548a1831423045dedab92b2226d7a92235f00bedc27",
+        "h2": "5bec78e74fdd5a430857957f17ec61b607536ac17ca524f1ffce4112110f615e",
+        "h3": "ca27cd19a7dd634c77f32c469b808e6fb8ba592a875f1c0a1da0248e2acf1c4e"
+      },
+      "remaining": {
+        "s1": 0,
+        "i1": 3,
+        "i2": 0,
+        "f1": 0,
+        "f2": 0,
+        "h1": 0,
+        "h2": 0,
+        "h3": 0
+      },
+      "model": "deepseek-flash",
+      "build": "exp30-full-20261209T164624Z",
+      "lean": "4.24.0",
+      "prompt_sha": "e49c2efb644434f0340f3e94ec31cea7045f17ad0306ab56f0be58ae82151f58",
+      "seed": null,
+      "id": "da93dea82d99f4f50071c4a71c663c18272028352c57255ea24997c1dfaa5234"
+    },
+    "branches": [
+      {
+        "receiver": "i1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp30-full-20261209T164624Z",
+        "lean": "4.24.0",
+        "prompt_sha": "e49c2efb644434f0340f3e94ec31cea7045f17ad0306ab56f0be58ae82151f58",
+        "seed": null,
+        "state_sha": "da93dea82d99f4f50071c4a71c663c18272028352c57255ea24997c1dfaa5234",
+        "id": "A",
+        "delay": 0,
+        "materials": "immediate"
+      },
+      {
+        "receiver": "i1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp30-full-20261209T164624Z",
+        "lean": "4.24.0",
+        "prompt_sha": "e49c2efb644434f0340f3e94ec31cea7045f17ad0306ab56f0be58ae82151f58",
+        "seed": null,
+        "state_sha": "da93dea82d99f4f50071c4a71c663c18272028352c57255ea24997c1dfaa5234",
+        "id": "B",
+        "delay": 2,
+        "materials": "delayed"
+      },
+      {
+        "receiver": "i1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp30-full-20261209T164624Z",
+        "lean": "4.24.0",
+        "prompt_sha": "e49c2efb644434f0340f3e94ec31cea7045f17ad0306ab56f0be58ae82151f58",
+        "seed": null,
+        "state_sha": "da93dea82d99f4f50071c4a71c663c18272028352c57255ea24997c1dfaa5234",
+        "id": "C",
+        "delay": null,
+        "materials": "never"
+      }
+    ]
+  },
+  "fork_results": [
+    {
+      "branch": "A",
+      "solved": true,
+      "localClaims": [
+        "A:2:1",
+        "A:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "B",
+      "solved": false,
+      "localClaims": [
+        "B:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "C",
+      "solved": false,
+      "localClaims": [],
+      "hFormed": false,
+      "turns": 1,
+      "checks": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    }
+  ],
+  "fork_comparison": {
+    "fork": "fork-da93dea82d99",
+    "A_minus_C": {
+      "solved": 1,
+      "turns": 2,
+      "checks": 2,
+      "tokens": null
+    },
+    "A_minus_B": {
+      "solved": 1,
+      "turns": 0,
+      "checks": 0,
+      "tokens": null
+    },
+    "scope": "single-case descriptive",
+    "non_v4_delta": true
+  },
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/30/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/30/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": {
+    "path": "02-run/selected/s1-000004.lean",
+    "sha256": "82268e7a3e4f7351aed0c8191e3d8e4f1dcdf459202eb208510f154223a54bf2",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "errors": [
+    {
+      "at": "2026-12-09T16:47:19.515Z",
+      "seat": "h1",
+      "turn": 1,
+      "error": "parse_error"
+    },
+    {
+      "at": "2026-12-09T17:07:40.310Z",
+      "seat": "h2",
+      "turn": 2,
+      "error": "swarm: poll timeout, resume the same key"
+    },
+    {
+      "at": "2026-12-09T17:40:51.417Z",
+      "seat": "forkC",
+      "turn": 2,
+      "error": "swarm: poll timeout, resume the same key"
+    }
+  ]
+}

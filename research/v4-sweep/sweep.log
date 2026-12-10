@@ -1,0 +1,27 @@
+[2026-12-09T14:44:03Z] sweep start: image=math-exp:v4-sweep model=deepseek-flash cases=28 29 30 31 32 33 34 35 36 37
+[2026-12-09T14:44:03Z] scope: archived public cases; V4.2+V4.3 technical sweep; not V4.4 acceptance
+[2026-12-09T14:44:03Z] output: research/<NN>; case 28: research/28/v4-sweep
+[2026-12-09T14:44:03Z] case 28 start: container=math-exp-28-v4 volume=math-exp-home-28 out=/research/28/v4-sweep
+[2026-12-09T15:47:31Z] case 28 done rc=0
+[2026-12-09T15:47:31Z] case 29 start: container=math-exp-29-v4 volume=math-exp-home-29 out=/research/29
+[2026-12-09T16:46:23Z] case 29 done rc=0
+[2026-12-09T16:46:23Z] case 30 start: container=math-exp-30-v4 volume=math-exp-home-30 out=/research/30
+[2026-12-09T17:43:27Z] case 30 done rc=0
+[2026-12-09T17:43:27Z] case 31 start: container=math-exp-31-v4 volume=math-exp-home-31 out=/research/31
+[2026-12-09T18:25:46Z] case 31 done rc=0
+[2026-12-09T18:25:46Z] case 32 start: container=math-exp-32-v4 volume=math-exp-home-32 out=/research/32
+[2026-12-09T19:08:56Z] case 32 done rc=0
+[2026-12-09T19:08:56Z] case 33 start: container=math-exp-33-v4 volume=math-exp-home-33 out=/research/33
+[2026-12-09T19:53:04Z] case 33 done rc=0
+[2026-12-09T19:53:04Z] case 34 start: container=math-exp-34-v4 volume=math-exp-home-34 out=/research/34
+[2026-12-09T20:39:08Z] case 34 done rc=0
+[2026-12-09T20:39:08Z] case 35 start: container=math-exp-35-v4 volume=math-exp-home-35 out=/research/35
+[2026-12-09T21:41:01Z] case 35 done rc=0
+[2026-12-09T21:41:01Z] case 36 start: container=math-exp-36-v4 volume=math-exp-home-36 out=/research/36
+[2026-12-09T22:16:50Z] case 36 done rc=0
+[2026-12-09T22:16:50Z] case 37 start: container=math-exp-37-v4 volume=math-exp-home-37 out=/research/37
+[2026-12-09T23:21:09Z] case 37 done rc=0
+[2026-12-09T23:21:09Z] sweep loop finished; statuses: 28:ok 29:ok 30:ok 31:ok 32:ok 33:ok 34:ok 35:ok 36:ok 37:ok
+[2026-12-09T23:21:09Z] generating HTML report -> research/v4-sweep/REPORT.html
+{"out":"/Users/konghayao/code/math/research/v4-sweep/REPORT.html","fixture":false,"root":"/Users/konghayao/code/math/research","generated":"2026-12-09T23:21:10.132Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+[2026-12-09T23:21:10Z] sweep end

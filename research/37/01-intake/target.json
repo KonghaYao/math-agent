@@ -1,0 +1,73 @@
+{
+  "dir": "/research/37/02-run/case",
+  "publicProblem": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "frozenProblem": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "info": {
+    "caseId": 37,
+    "target": null,
+    "targetDeclaration": null,
+    "targetSource": null,
+    "declarations": [
+      {
+        "name": "Edge",
+        "kind": "abbrev",
+        "line": 1
+      },
+      {
+        "name": "Vertex",
+        "kind": "abbrev",
+        "line": 2
+      },
+      {
+        "name": "Path",
+        "kind": "inductive",
+        "line": 4
+      },
+      {
+        "name": "Joins",
+        "kind": "def",
+        "line": 8
+      },
+      {
+        "name": "Valid",
+        "kind": "def",
+        "line": 11
+      },
+      {
+        "name": "Choices",
+        "kind": "def",
+        "line": 14
+      },
+      {
+        "name": "Linked",
+        "kind": "def",
+        "line": 18
+      },
+      {
+        "name": "Count",
+        "kind": "def",
+        "line": 24
+      },
+      {
+        "name": "Claim",
+        "kind": "def",
+        "line": 30
+      },
+      {
+        "name": "Counterexample",
+        "kind": "def",
+        "line": 34
+      }
+    ],
+    "claim": "Claim",
+    "counterexample": "Counterexample",
+    "processOnly": true,
+    "source": "public Problem.lean",
+    "sha256": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2"
+  },
+  "target": null,
+  "receipt": null,
+  "root": "Submission/solution",
+  "kind": "process-only",
+  "reason": "no Target declaration; public Claim / Counterexample are decision propositions, process-only"
+}

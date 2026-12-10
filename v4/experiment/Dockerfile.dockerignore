@@ -1,0 +1,15 @@
+# Build context for v4/experiment/Dockerfile. Keep host node_modules, caches,
+# archives and research output out of the image build.
+.git
+.peri
+.archive
+research
+standard
+docs
+platform
+v4/node_modules
+v4/mcp-filesystem/node_modules
+v4/.exp
+v4/tests
+v4/infra
+v4/docs

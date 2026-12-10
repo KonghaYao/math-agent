@@ -1,0 +1,364 @@
+{
+  "mechanism": {
+    "pass": false,
+    "rows": [
+      {
+        "capability": "independent_inputs",
+        "pass": false,
+        "evidence": [
+          "manifest:h1=0352e58e2037fff65dbcf548a1831423045dedab92b2226d7a92235f00bedc27",
+          "manifest:h2=5bec78e74fdd5a430857957f17ec61b607536ac17ca524f1ffce4112110f615e",
+          "plan:h1=undefined",
+          "plan:h2=plan-h2"
+        ],
+        "detail": "ownDisjoint=true distinctPlan=false distinctSummary=false"
+      },
+      {
+        "capability": "demand_channel",
+        "pass": false,
+        "evidence": [
+          "demands=0",
+          "supplies=0",
+          "suggestions=0"
+        ],
+        "detail": "no demand"
+      },
+      {
+        "capability": "local_discovery",
+        "pass": false,
+        "evidence": [
+          "index=4",
+          "failed=",
+          "read_hits=artifact-h1-1,artifact-i1-2"
+        ],
+        "detail": "no discoverable/read failed artifact"
+      },
+      {
+        "capability": "cross_representation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no checked bridge linked to H"
+      },
+      {
+        "capability": "H_cocreation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no H record"
+      },
+      {
+        "capability": "evidence_dependency",
+        "pass": false,
+        "evidence": [
+          "retractions=0",
+          "downstream=",
+          "alternatives=0",
+          "chain=true"
+        ],
+        "detail": " stale="
+      },
+      {
+        "capability": "collaboration_cost",
+        "pass": true,
+        "evidence": [
+          "ledger=14",
+          "budget={\"S\":4,\"I\":4,\"F\":4,\"H\":9}",
+          "unknown_tokens=6",
+          "scope=technical-sweep: unequal budgets declared"
+        ],
+        "detail": "technical sweep: unequal budgets declared; decline/exit or accepted handoff recorded; token source explicit"
+      },
+      {
+        "capability": "counterfactual",
+        "pass": true,
+        "evidence": [
+          "fork=fork-da93dea82d99",
+          "branches=A:3,B:3,C:3",
+          "results=A,B,C"
+        ],
+        "detail": "{\"solved\":1,\"turns\":2,\"checks\":2,\"tokens\":null}"
+      },
+      {
+        "capability": "delta",
+        "pass": true,
+        "evidence": [
+          "delta_case=0",
+          "N_team_only=0",
+          "N_solo_only=0"
+        ],
+        "detail": "descriptive Δ_case with non-V4 statement"
+      }
+    ]
+  },
+  "mathematics": {
+    "pass": false,
+    "selected": "02-run/selected/s1-000004.lean",
+    "reason": "original target is not closed"
+  },
+  "incomplete": true,
+  "delta": {
+    "N_team_only": 0,
+    "N_solo_only": 0,
+    "delta_case": 0,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  },
+  "costs": [
+    {
+      "seat": "s1",
+      "group": "S",
+      "turns": 4,
+      "checks": 3,
+      "wall_clock_ms": 970187,
+      "tokens": {
+        "in": 84804,
+        "out": 230021,
+        "total": 615625,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "h1",
+          "claim": "claim-artifact-h1-1",
+          "accepted": true
+        },
+        {
+          "to": "i1",
+          "claim": "claim-artifact-i1-2",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "i1",
+      "group": "I",
+      "turns": 2,
+      "checks": 1,
+      "wall_clock_ms": 396410,
+      "tokens": {
+        "in": 13035,
+        "out": 88637,
+        "total": 226984,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "h1",
+          "claim": "claim-artifact-h1-1",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "f2",
+      "group": "F",
+      "turns": 2,
+      "checks": 1,
+      "wall_clock_ms": 406620,
+      "tokens": {
+        "in": 13158,
+        "out": 91825,
+        "total": 230295,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "h1",
+          "claim": "claim-artifact-h1-1",
+          "accepted": true
+        },
+        {
+          "to": "i1",
+          "claim": "claim-artifact-i1-2",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "h1",
+      "group": "H",
+      "turns": 3,
+      "checks": 2,
+      "wall_clock_ms": 658794,
+      "tokens": {
+        "in": 32195,
+        "out": 141126,
+        "total": 2063625,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "i1",
+          "claim": "claim-artifact-i1-2",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "i2",
+      "group": "I",
+      "turns": 2,
+      "checks": 1,
+      "wall_clock_ms": 445499,
+      "tokens": {
+        "in": 13012,
+        "out": 101288,
+        "total": 239612,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "h1",
+          "claim": "claim-artifact-h1-1",
+          "accepted": true
+        },
+        {
+          "to": "i1",
+          "claim": "claim-artifact-i1-2",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "f1",
+      "group": "F",
+      "turns": 2,
+      "checks": 1,
+      "wall_clock_ms": 332587,
+      "tokens": {
+        "in": 69931,
+        "out": 81512,
+        "total": 219923,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h3",
+      "group": "H",
+      "turns": 3,
+      "checks": 2,
+      "wall_clock_ms": 809204,
+      "tokens": {
+        "in": 43245,
+        "out": 181926,
+        "total": 943507,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h2",
+      "group": "H",
+      "turns": 3,
+      "checks": 1,
+      "wall_clock_ms": 1424146,
+      "tokens": {
+        "in": 19600,
+        "out": 112007,
+        "total": 642199,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "v1",
+      "group": "V",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r1",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r2",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkA",
+      "group": "FORK",
+      "turns": 3,
+      "checks": 2,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkB",
+      "group": "FORK",
+      "turns": 3,
+      "checks": 2,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkC",
+      "group": "FORK",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    }
+  ]
+}

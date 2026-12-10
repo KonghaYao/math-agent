@@ -1,0 +1,13 @@
+{
+  "action": "WITHDRAW",
+  "plan": {
+    "statement": "h3: independent audit route C",
+    "representation": {
+      "name": "route-c",
+      "definitions": [
+        "def route-c"
+      ]
+    }
+  },
+  "notes": "withdrawing from this round; recording the independent route"
+}

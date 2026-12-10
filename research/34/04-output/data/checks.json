@@ -1,0 +1,151 @@
+[
+  {
+    "seat": "f2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T19:58:49.158Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:22:14: error: unsolved goals\nb : Bool\nx y t : Word\nht : y = x ++ t\n⊢ b :: (x ++ t) = b :: x ++ t\nWork.lean:47:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Mass ?n []\nin the target expression\n  0 = Mass n (shift false []) + Mass n (shift true [])\n\ncase nil\nn : Nat\na✝ : ∀ (w : Word), w ∈ [] → w ≠ []\n⊢ 0 = Mass n (shift false []) + Mass n (shift true [])\nWork.lean:93:32: error: Application type mismatch: The argument\n  (begins_cons_iff b t y).mpr hb\nhas type\n  Begins (b :: t) (b :: y)\nbut is expected to hav",
+    "work": "02-run/work/f2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T19:59:47.937Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:6:38: error: Function expected at\n  Begins x w\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  lemma\nWork.lean:8:28: error: unexpected token ':'; expected command\nWork.lean:32:0: error: unexpected identifier; expected command\nWork.lean:220:41: warning: Try `simp at h0` instead of `simpa using h0`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nWork.lean:222:15: error(lean.unknownIdentifier): Unknown identifier `eq_nil_or_sing`\nWork.lean:245:28",
+    "work": "02-run/work/h1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "s1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:00:03.872Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:39:13: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:44:14: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:229:9: error: unknown tactic\nWork.lean:227:37: error: unsolved goals\nn : Nat\nih :\n  ∀ (C : List Word),\n    PrefixCode C →\n      (∀ (w : Word), w ∈ C → List.length w ≤ n) →\n        Mass n C ≤ 2 ^ n ∧ (Mass n C = 2 ^ n ↔ ∀ (w : Word), List.length w = n → ∃ x, x ∈ C ∧ Begins x w)\nC : List W",
+    "work": "02-run/work/s1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "f1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:03:02.806Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:3:51: error: Function expected at\n  Begins v u\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  lemma\nWork.lean:5:22: error: unexpected token ':'; expected command\nWork.lean:50:13: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:55:14: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:67:0: error: unexpected identifier; expected command\n",
+    "work": "02-run/work/f1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "i2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:03:37.002Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:3:0: error: unexpected identifier; expected command\nWork.lean:38:13: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:43:14: warning: unused variable `s`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:46:0: error: unexpected identifier; expected command\nWork.lean:183:10: error(lean.unknownIdentifier): Unknown identifier `eq_nil_or_singleton_nil`\nWork.lean:183:4: error: Tactic `cases` failed: major premise type is not an ind",
+    "work": "02-run/work/i2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "i1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:03:42.841Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:107:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 1\n  f ≥ 0\n  f - g ≥ -1\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - c + d ≤ -1\n  a + b ≥ 0\nwhere\n a := ↑(Mass n (z l))\n b := ↑(Mass n (o l))\n c := ↑(Mass n (t :: z l))\n d := ↑2 ^ (n - t.length)\n f := ↑n\n g := ↑(false :: t).length\nWork.lean:114:8: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 1\n  f ≥ 0\n  f - g ≥ -1\n  c ≥ 0\n  b ≥ 0\n  b - c + d ≤ -1\n  a ≥ 0\n  a + b ≥ 0\nwhere\n a := ↑(Mass n (z l))\n b ",
+    "work": "02-run/work/i1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h3",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:08:27.928Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:9:21: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:10:21: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:23:14: error: unsolved goals\nb : Bool\nt₁ t₂ u : Word\nhu : t₂ = t₁ ++ u\n⊢ b :: (t₁ ++ u) = b :: t₁ ++ u\nWork.lean:43:28: error(lean.unknownIdentifier): Unknown identifier `u`\nWork.lean:43:31: error: unsolved goals\nt : Word\nxs : List Word\nih : t ∈ cut false xs → ∃ w, w ∈ xs ∧ w = false :: t",
+    "work": "02-run/work/h3/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:09:10.548Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:8:19: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:9:19: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:16:0: error: Not a definitional equality: the left-hand side\n  h2_step b []\nis not definitionally equal to the right-hand side\n  []\nWork.lean:16:54: error: Type mismatch\n  rfl\nhas type\n  ?m.5 = ?m.5\nbut is expected to have type\n  h2_step b [] = []\nWork.lean:151:44: error: Tactic `rewrite` ",
+    "work": "02-run/work/h2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h3",
+    "turn": 3,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "target": "Target",
+    "at": "2026-12-09T20:15:30.070Z",
+    "work": "02-run/work/h3/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "s1",
+    "turn": 3,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:18:07.111Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:39:13: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:44:14: warning: unused variable `t`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nWork.lean:311:54: error: Application type mismatch: The argument\n  ht\nhas type\n  t ∈ tailsF C\nbut is expected to have type\n  false :: t ∈ C\nin the application\n  (mem_tailsF C t).mpr ht\nWork.lean:314:53: error: Application type mismatch: The argument\n  ht\nhas type\n  t ∈ tailsT C\nbut is expected to ",
+    "work": "02-run/work/s1/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "h2",
+    "turn": 3,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T20:20:32.276Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:27:30: error: Application type mismatch: The argument\n  hy\nhas type\n  y ∈ x :: cs\nbut is expected to have type\n  y ∈ cs\nin the application\n  hhd y hy\nWork.lean:29:32: error: Application type mismatch: The argument\n  hx\nhas type\n  x ∈ y :: cs\nbut is expected to have type\n  x ∈ cs\nin the application\n  hhd x hx\nWork.lean:29:46: error: Application type mismatch: The argument\n  hx\nhas type\n  x ∈ y :: cs\nbut is expected to have type\n  x ∈ cs\nin the application\n  hhd x hx\nWork.lean:36:13: warning: unused variable `t`\n\nNote: This linter can be di",
+    "work": "02-run/work/h2/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "s1",
+    "turn": 4,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "target": "Target",
+    "at": "2026-12-09T20:25:35.805Z",
+    "work": "02-run/work/s1/turns/4/check-1/Work.lean"
+  }
+]

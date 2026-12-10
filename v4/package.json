@@ -1,0 +1,21 @@
+{
+  "name": "math-v4",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/lab tests/mini tests/verify tests/runtime tests/tools",
+    "check": "node src/tools/core-log.ts check",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openai": "7.71.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.10.1"
+  }
+}

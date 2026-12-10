@@ -1,0 +1,157 @@
+[
+  {
+    "seat": "s1",
+    "turn": 2,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:49:07.820Z",
+    "work": "02-run/work/s1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "i1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:49:49.277Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:84:25: error: Invalid `⟨...⟩` notation: The expected type `U₁ z` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+    "work": "02-run/work/i1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "f2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:49:54.938Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:13:25: error: unexpected token ':'; expected '}' or structInstFieldDecl\nWork.lean:54:6: error(lean.unknownIdentifier): Unknown identifier `chain`\nWork.lean:53:11: error: Tactic `rcases` failed: `x✝ : ?m.118` is not an inductive datatype\nWork.lean:64:4: error(lean.unknownIdentifier): Unknown identifier `chain`\nWork.lean:63:9: error: Tactic `rcases` failed: `x✝ : ?m.217` is not an inductive datatype",
+    "work": "02-run/work/f2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "f1",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:50:00.396Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:7:0: error: unexpected identifier; expected command\nWork.lean:35:49: error: Function expected at\n  V x\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  lemma\nWork.lean:37:67: error: unexpected token ':'; expected command\nWork.lean:53:62: error: Function expected at\n  U x\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  lemma\nWork.lean:55:73: error: unexpected token ':'; expected command\nWork.lean:137:8: error(lean.unkn",
+    "work": "02-run/work/f1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h1",
+    "turn": 2,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:50:40.030Z",
+    "work": "02-run/work/h1/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "i2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:51:31.035Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:57:30: error: Application type mismatch: The argument\n  U\nhas type\n  Region X\nof sort `Type` but is expected to have type\n  ?m.38 ∈ []\nof sort `Prop` in the application\n  List.not_mem_nil U",
+    "work": "02-run/work/i2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h3",
+    "turn": 2,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:55:51.627Z",
+    "work": "02-run/work/h3/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h2",
+    "turn": 2,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:56:15.093Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:3:0: error: unexpected identifier; expected command\nWork.lean:15:0: error: unexpected identifier; expected command\nWork.lean:94:8: error(lean.unknownIdentifier): Unknown identifier `compact_sep`",
+    "work": "02-run/work/h2/turns/2/check-1/Work.lean"
+  },
+  {
+    "seat": "h1",
+    "turn": 3,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [
+      "propext"
+    ],
+    "target": "Target",
+    "at": "2026-12-09T17:58:28.705Z",
+    "work": "02-run/work/h1/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "s1",
+    "turn": 3,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:58:37.770Z",
+    "work": "02-run/work/s1/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "h2",
+    "turn": 3,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T17:58:46.855Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:3:0: error: unexpected identifier; expected command\nWork.lean:15:0: error: unexpected identifier; expected command\nWork.lean:94:8: error(lean.unknownIdentifier): Unknown identifier `compact_sep`",
+    "work": "02-run/work/h2/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "h3",
+    "turn": 3,
+    "index": 1,
+    "pass": true,
+    "compiled": true,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "target": "Target",
+    "at": "2026-12-09T18:00:22.313Z",
+    "work": "02-run/work/h3/turns/3/check-1/Work.lean"
+  },
+  {
+    "seat": "s1",
+    "turn": 4,
+    "index": 1,
+    "pass": false,
+    "compiled": false,
+    "axioms": [],
+    "target": "Target",
+    "at": "2026-12-09T18:06:56.652Z",
+    "reason": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:17:0: error: unexpected identifier; expected command\nWork.lean:151:8: error(lean.unknownIdentifier): Unknown identifier `compact_compact_sep`",
+    "work": "02-run/work/s1/turns/4/check-1/Work.lean"
+  }
+]

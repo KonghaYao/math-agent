@@ -1,0 +1,392 @@
+{
+  "plans": {
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "Target := ∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q : Pairing n, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a)",
+      "statement_sha": "177d93c404d61090ff74d78d6459a25dee880ec8ed9ec8825f77815bcea194c2",
+      "representation": {
+        "name": "best-proposal parallel deferred acceptance with rank-sum termination and best-proposer fixed point",
+        "definitions": [
+          "Weak R x y := x = y ∨ R.better x y",
+          "exists_best : (S : Fin n → Prop) → (∃ x, S x) → ∃ m, S m ∧ ∀ y, S y → Weak R m y（对 n 归纳，用 Fin.last/castSucc 分情况、构造受限 Ranking）",
+          "topOf R d : Fin n := choose (exists_best R (fun _ => True) ⟨d, trivial⟩)",
+          "nextOf R w h : Fin n := choose (exists_best R (fun u => R.better w u) h)，满足 better w (nextOf) 且对任意 better w u 有 u = nextOf ∨ better nextOf u",
+          "Acc R f a := ∀ a', f a' = f a → a' = a ∨ (R (f a)).better a a'（a 是 f a 的最优求婚者）",
+          "step L R f a := if Acc R f a then f a else if h : ∃ u, (L a).better (f a) u then nextOf (L a) (f a) h else f a",
+          "it L R start t := Nat.rec start (fun _ f => step L R f) t，start a := topOf (L a) d",
+          "fstar := it L R start (n*n+1)，并证明 step L R fstar = fstar（meas 单调严格上升且 ≤ n*n）",
+          "rank R x := countTrue (fun i => toBool (R.better i x))，meas L f := sumFin (fun a => rank (L a) (f a))",
+          "P := Pairing with right a := fstar a, left b := bestProp R fstar b h_b，其中 h_b 由“所有男子被接受”得到",
+          "稳定性：visited_of_weak + women held-proposer monotonicity（bestProp_step_ge）",
+          "男方最优：A(t)/D(t) 对 t 的双重归纳"
+        ]
+      },
+      "created_at": "2026-12-09T21:53:03.558Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Target := ∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q : Pairing n, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a)",
+      "statement_sha": "177d93c404d61090ff74d78d6459a25dee880ec8ed9ec8825f77815bcea194c2",
+      "representation": {
+        "name": "提案制延迟接受 + 单步不变式（男方最优内嵌）",
+        "definitions": [
+          "def allFin : (n : Nat) → List (Fin n)（| 0 => [] | n+1 => (allFin n).map Fin.castSucc ++ [Fin.last n]）；引理 mem_allFin、length_allFin、nodup_allFin",
+          "结构 St n := (matchW : Fin n → Option (Fin n)) (prop : Fin n → List (Fin n)) (rej : Fin n → List (Fin n))",
+          "def rem (s : St n) (a : Fin n) : List (Fin n) := (allFin n).filter (fun b => decide (b ∉ s.prop a))",
+          "def bestOf (r : Ranking n) : List (Fin n) → Option (Fin n)（结构递归取 better 极大）；引理 bestOf_mem、bestOf_max、bestOf_none",
+          "def isFree s a := ∀ b, s.matchW b ≠ some a；def freeMan s : Option (Fin n) := if h : ∃ a, isFree s a then some (Classical.choose h) else none；引理 freeMan_spec、freeMan_none",
+          "def step : St n → St n（无自由男或 rem=[] 时恒等；否则 a0=freeMan，w=bestOf rem a0，按 w 的空闲/偏好决定接受并更新 prop、rej、matchW）",
+          "def run : Nat → St n → St n；总求婚数 totalProp s := (allFin n).foldr (fun a acc => (s.prop a).length + acc) 0",
+          "def Inv (s : St n) : Prop := NoDup(prop) ∧ HeldProp ∧ Link ∧ RejBetter ∧ InjM ∧ Order ∧ (∀ Q, Stable L R Q → ∀ a, Q.right a ∉ s.rej a)",
+          "关键引理：step_preserves_Inv、run_Inv、totalProp_step_succ（非终态且 reachable 时）、totalProp_le_nsq、terminal_of_fuel（run (n*n) s0 终态）、allMenMatched_terminal、pairingOf_terminal、stable_pairingOf_terminal、optimal_pairingOf_terminal、target"
+        ]
+      },
+      "created_at": "2026-12-09T22:03:49.637Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "对任意 n 与 L R : Fin n → Ranking n，存在 Pairing P 使 P 稳定（无阻断对）且对每个左侧 a，P.right a 与任意稳定 Q 的 Q.right a 相等或不劣。",
+      "statement_sha": "22d34882f503f8a34d8541d5a940b31aeec5aaf0bbc7670b1bcf98baf4dc824f",
+      "representation": {
+        "name": "男方提议延迟接受，状态 (prop, g)，派生拒绝 rej，六条不变量 A/B/E/G/H/Count；用 #freeL = #freeR 的计数不变量替代 Fin 鸽笼",
+        "definitions": [
+          "St n := (prop : Fin n → Fin n → Bool, g : Fin n → Option (Fin n))",
+          "rej s a b := s.prop a b = true ∧ s.g b ≠ some a",
+          "freeL s a := ¬∃ b, g b = some a（经 enum n 上的 any）；freeR s b := g b = none",
+          "Inv L R s := A ∧ B ∧ E ∧ G ∧ H ∧ Count（见 notes 中各条陈述）",
+          "step：取最左自由且有未提案右侧的 a，按 rank 取最佳未提案右侧 b，令 prop a b := true；若 g b = none 或 b 更爱 a 则 g b := some a",
+          "run := n*n 次 step 迭代，初态 prop 全假、g 全 none"
+        ]
+      },
+      "created_at": "2026-12-09T22:08:28.781Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "Target := ∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q : Pairing n, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a)",
+      "statement_sha": "177d93c404d61090ff74d78d6459a25dee880ec8ed9ec8825f77815bcea194c2",
+      "representation": {
+        "name": "rank-based men-proposing Gale–Shapley with fuel n*n",
+        "definitions": [
+          "sumFin f k := f 0 + ... + f (k-1)（自制 Nat 递归，避免依赖 Finset/Fintype）",
+          "rank r b := sumFin (fun i => if h : i < n then (if r.better ⟨i,h⟩ b then 1 else 0) else 0) n",
+          "rank_lt_n；rank_strict_mono : better c b → rank c < rank b；由此 rank 单射；再用鸽笼 P1（injective f : Fin n → Fin n → surjective）得到 nth a k（rank = k）",
+          "state := (off : Fin n → Option (Fin n), cnt : Fin n → Nat)；prop a b := rank (L a) b < cnt a",
+          "free a := ¬ ∃ b, off b = some a；eligible a := free a ∧ cnt a < n",
+          "step：取 eligible a（Classical.choose），b := nth a (cnt a)；off b := some (off b 与 a 中 R b 更优者)；cnt a := cnt a + 1",
+          "run：对 fuel n*n 做 Nat.rec 迭代；不变量：cnt ≤ n；off 在男性侧单射；off b = some a → rank a b < cnt a；女性持有最优报价；被求过婚的女性必持有某人",
+          "终态：无 eligible。若某男 free 则 cnt = n，故向所有女性求过婚（rank < n），于是每位女性各持有互异男性且都 ≠ a，与 P1 矛盾，故所有男性匹配；再由 P1 得所有女性匹配",
+          "Pairing：right a := off b = some a 的唯一 b；left b := off b = some a 的唯 a；两条 undo 律由单射性得到",
+          "Stable：若 (a,b) 阻塞，则 rank a b < rank a (P.right a) < cnt a，故 prop a b，与“女性持有最优报价”矛盾",
+          "men-optimality：rejection lemma（算法中 b 拒绝 a ⇒ 任何稳定 Q 都不满足 Q(a)=b），对最早的此类拒绝用 Nat.find 取最小步；best-first 给出 Q(m') 优于拒绝者，并产生更早的同类拒绝，矛盾"
+        ]
+      },
+      "created_at": "2026-12-09T21:51:07.177Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "Target : Prop := ∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q : Pairing n, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a)",
+      "statement_sha": "c2ba027c76564d67551e336ac193c617e49de80bf56be9768544a80cf7c1eec4",
+      "representation": {
+        "name": "fuel-bounded deferred acceptance with seven state invariants and a proposal-count termination bound",
+        "definitions": [
+          "St n := { held : Fin n → Option (Fin n) // right ↦ currently held left; proposed : Fin n → Fin n → Prop // left ↦ right proposal events }",
+          "free s a := ¬∃ b, s.held b = some a; done s := ¬∃ a, free s a ∧ ∃ b, ¬s.proposed a b",
+          "stepRaw s h (h : ¬done s): a := Classical.choose h; b := a's best unproposed right via exists_max; add proposal (a,b) and set held b := some a",
+          "run 0 := init; run (k+1) := if done (run k) then run k else stepRaw (run k) _",
+          "propCount s := Σ_a #{b | s.proposed a b}; each non-done step raises propCount by exactly 1 and propCount ≤ n*n",
+          "invariants: (0) held ⊆ proposed; (H1) held injective in its left value; (1) proposed set is a strict initial segment of each left's preference order (tail invariant); (2) rejection: proposed a b and b does not hold a ⇒ no stable Q matches a to b; (6) proposed a b ⇒ b currently holds someone; (7) held b = some a ⇒ a proposed every right strictly better than b; (8) proposed a b ⇒ b holds a or b holds some x strictly better than a",
+          "final: s* := run L (n*n+1) is done; card_le_of_injective forces all lefts and rights held; rightOf/leftOf read off from held; stability from (7)+(8), left-optimality from (2)"
+        ]
+      },
+      "created_at": "2026-12-09T21:57:52.489Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "Target := ∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q : Pairing n, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a)",
+      "statement_sha": "177d93c404d61090ff74d78d6459a25dee880ec8ed9ec8825f77815bcea194c2",
+      "representation": {
+        "name": "可达成伴侣逐人取优（pointwise-best achievable partners）+ 归约到单次稳定性存在",
+        "definitions": [
+          "W : Fin n → Fin n → Prop := fun a b => ∃ Q : Pairing n, Stable L R Q ∧ Q.right a = b",
+          "best : Fin n → Fin n := fun a => Classical.choose (exists_best (L a) (W a) (可达成集非空))，其中可达成集非空由任一稳定配对给出。",
+          "最优性：Q.right a ∈ W a，故 Q.right a = best a ∨ (L a).better (best a) (Q.right a)，即 Target 第二合取项定义即得，无需 GS。",
+          "单射：若 best a1 = best a2 且 a1≠a2，用两个稳定配对 Q1,Q2 的稳定性互换得到 (R b) 双向严格偏好，矛盾（Fin 线性序传递+irrefl）。",
+          "满射与 Pairing：Fin n 上单射自映射必满射（Fin 鸽笼），取 leftOf b := choose (满射 b)，undoRight/undoLeft 由单射与 choose_spec 得。",
+          "P 稳定：对阻断对 (a,b)，令 a_b := P.left b 并取见证 (a_b,b) 的稳定 Qb；best 的定义+传递得 a 严格偏好 b 于其任意稳定伴侣，Qb 稳定性得 b 严格偏好 a_b 于 a，与阻断矛盾。",
+          "剩余缺口：∃ S : Pairing n, Stable L R S（GS/TTC 任一路线），与本路线合成即得 Target（target_of_stable_exists）。"
+        ]
+      },
+      "created_at": "2026-12-09T22:06:58.041Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "Target := 对任意 n 与严格偏好 L R，存在配对 P，使 P 稳定（无阻断对：∀ a b, L a 更喜欢 b 于 P.right a → ¬ R b 更喜欢 a 于 P.left b），且 P.right 对每个男人弱优于任意其他稳定配对的伴侣（P.right a = Q.right a ∨ L a 更喜欢 P.right a 于 Q.right a）。",
+      "statement_sha": "ad613bec7400b511e41f3fdf98f26e97a41b0d30da3a7ad135f8def06f2d71b6",
+      "representation": {
+        "name": "男方提议的轮式延迟接受（Gale–Shapley）：Fin 索引偏好 + 手写有限计数（无 Mathlib）+ Nat.rec 轮次序列；最优性用「最早被稳定伴侣拒绝」的最小轮次论证",
+        "definitions": [
+          "WeakPref (L : Ranking n) (x y : Fin n) : Prop := x = y ∨ L.better x y（弱偏好；由 irrefl+trans+total 得前序与全性）",
+          "card {n : Nat} (f : Fin n → Bool) : Nat := 按 n 结构递归：card 0 _ = 0；card (n+1) f = card (fun i : Fin n => f i.castSucc) + (if f (Fin.last n) then 1 else 0)，用于 rank 与终止性计数",
+          "sumFin {n : Nat} (g : Fin n → Nat) : Nat（同样按 n 结构递归），sumFin (fun _ => 1) = n；用于「总提议数 ≤ n*n」",
+          "rank (L : Ranking n) (b : Fin n) : Nat := card (fun c => decide (L.better c b))，满足 rank L b < n、better x y ↔ rank x < rank y（后者用「优于 x 者皆优于 y，且 x 优于 y」⇒ rank y ≥ rank x + 1）",
+          "nth (L : Ranking n) (k : Fin n) : Fin n := rank L 的第 k 位原像（rank 单射 + 鸽笼满射后用 Classical.choose），a 的第 k 次提议对象",
+          "State (n) := { k : Fin n → Fin n, hold : Fin n → Option (Fin n) }，k a 为 a 已提议次数（n 表示已耗尽），hold b 为女人 b 当前保留者",
+          "step : State n → State n：每轮，凡 hold 中无自己且 k a < n 的男人 a 向 nth (L a) (k a) 提议并 k a 自增；每个女人在「原保留者 ∪ 本轮提议者」中取 (R b) 的最优者保留",
+          "run : Nat → State n，run 0 = 初始态（k 全 0，hold 全 none），run (t+1) = step (run t)；n 轮后到达终态",
+          "rejectedAt a b t : Prop := a 在 t 轮向 b 提议且 b 在 t 轮后不持有 a；用 Nat.find 取「被某个稳定配对伴侣拒绝」的最小轮次",
+          "构造 P : Pairing n 时，right a := 唯一持有 a 的女人（run n 时存在，hold 单射保证唯一），left b := hold n b 的男人；undoRight/undoLeft 由二者互逆直接给出"
+        ]
+      },
+      "created_at": "2026-12-09T21:49:32.661Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "∀ (n : Nat) (L R : Fin n → Ranking n), ∃ P : Pairing n, Stable L R P ∧ ∀ Q, Stable L R Q → ∀ a, P.right a = Q.right a ∨ (L a).better (P.right a) (Q.right a), proved via prefix-proposal deferred acceptance plus the two invariants above; n = 0 handled by the empty pairing.",
+      "statement_sha": "d59f823360fdbd95236ca158113c91172ed444178edffae16fd38c228cf05fda",
+      "representation": {
+        "name": "prefix-proposal Gale-Shapley with rank-sum fuel",
+        "definitions": [
+          "pref p a b := b = p a ∨ (L a).better b (p a)",
+          "proposers p b := (List.finRange n).filter (fun a => pref p a b)",
+          "hold p b := bestOpt (R b) (proposers p b)",
+          "AtHold p a := hold p (p a) = some a",
+          "stepA p a := if AtHold p a then p a else (nextOpt (L a) (p a)).getD (p a)",
+          "run 0 p := p; run (k+1) p := run k (stepAll p)",
+          "rank r b := ((List.finRange n).filter (fun c => r.better c b)).length",
+          "score p := ((List.finRange n).map (fun a => rank (L a) (p a))).sum",
+          "INV-A: ∀ b c, hold p b = some c → p c = b",
+          "INV-B: ∀ a b, pref p a b → ∀ Q, Stable L R Q → b = Q.right a ∨ (L a).better b (Q.right a)"
+        ]
+      },
+      "created_at": "2026-12-09T21:53:25.612Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-i2-1",
+        "author": "i2",
+        "arm": "I",
+        "kind": "lemma",
+        "statement": "Gale–Shapley（男性求婚）+ rank 计数提议序。本轮未完成，未证伪。四个形式化障碍：(1) Fin 鸽笼：injective f : Fin n → Fin n 必 surjective，拟用“转置使 f(last)=last，再用 castSucc 限制并归纳”的证明；(2) rank 计数：自制 sumFin 证明 rank_lt_n 与 rank_strict_mono（需要“逐点 ≤ 且一处严格 ⇒ 和严格小”的引理）；(3) 步进不变量与 fuel n*n 终止：若末态仍有 eligible 则每步非恒等，sum cnt = n*n，配合 cnt ≤ n 得所有 cnt = n；(4) men-optimality：rejection lemma 需按最早拒绝步做 Nat.find 最小性论证，并与 best-first 提议序结合。完整核心 Lean 开发约1000+行，超出本回复输出预算；checks 中仅提交了可独立编译的辅助引理。",
+        "lean_name": "artifact-i2-1",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T21:51:07.177Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "verifier",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-i1-2",
+        "author": "i1",
+        "arm": "I",
+        "kind": "lemma",
+        "statement": "给出 Gale–Shapley（男方提议的并行延迟接受）形式化路线：有限最优存在、rank 和终止、最优求婚者不动点、单射⇒满射、稳定性与 A/D 归纳得男方最优；未提交完整可编译形式化。",
+        "lean_name": "artifact-i1-2",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T21:53:03.558Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-3",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "已验证基座（import Problem，纯核心库）：严格偏好的反对称/全序补全（better_asymm, better_ne, better_of_ne_of_not）；Fin 的 castSucc/last 分解（castSucc_inj, castSucc_ne_last, val_lt_of_ne_last, eq_castSucc_of_ne_last, fin_succ_cases）；以及各路线通用的有限严格全序非空子集最大元引理 exists_best。配套给出新归约路线：Target 只需「存在一个稳定配对」，最优性合取项由 best 的定义直接得到；单射性由两个稳定配对的交换论证，满射性由 Fin 鸽笼，稳定性由 best 定义+见证稳定配对。",
+        "lean_name": "artifact-h3-3",
+        "artifact_sha": "6b08943dbc3f56dbff7ac271463a72cd76011b3b68c3246c37ef9940e55f0f11",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:06:58.041Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-4",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "DPDA 证明 Target 的完整架构：状态 (prop,g) + 派生拒绝 rej + 六条不变量 A/B/E/G/H/Count。已核对的关键推导：(a) 由 A+B+E 得最终配对稳定；(b) 由 A+B+E+G 得男方最优（稳定 Q 中 a 若偏好 Q.right a，则 E 产生 rej，G 给 better (Q.left b') a 且 Q.left b' = a，违反 irrefl）；(c) 用 #freeL = #freeR 计数不变量替代 Fin n 鸽笼完成「全持有」终局：无工作项时或有自由左则由 B 得全右侧被持有，或全左侧被占用则由 Count 得全右侧被持有，再由 Count 得全左侧被持有；(d) 终止用 numTrue（pairs n 上的 Bool 计数）每步 +1、≤ n²，k = n² 时无工作项。尚未写出 step/rank/bestOf 的可编译实现与六条不变量的逐步保持证明。",
+        "lean_name": "artifact-h1-4",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:08:28.781Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-5",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "提交两条可独立编译的核心基础引理：(1) exists_best：任意 Ranking 下有限非空子集存在 better-最优元（由 Fin 的 castSucc/last 分解与 restrictRanking 归纳证明）；(2) 鸽笼基础：自定义 erase（去点下移）及其在补集上的单射性 erase_inj，由此证明 no_inj（无单射 Fin (k+1)→Fin k）与 inj_surj（Fin n 上单射必满射）。这两条是延迟接受路线中“最佳未求婚女性”与“终态完全匹配”步骤的通用基座；Target 尚未闭合，剩余义务见 notes。",
+        "lean_name": "artifact-s1-5",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T22:16:26.090Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T21:51:23.323Z",
+        "action": "add",
+        "claim": "claim-artifact-i2-1",
+        "detail": "lemma:draft",
+        "prior": "",
+        "hash": "d08745951b6b242707c1f424338b09d7d2254dff1dbe0f89cb466dbe0aa63ac5"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T21:53:03.574Z",
+        "action": "add",
+        "claim": "claim-artifact-i1-2",
+        "detail": "lemma:draft",
+        "prior": "d08745951b6b242707c1f424338b09d7d2254dff1dbe0f89cb466dbe0aa63ac5",
+        "hash": "cd449b261e3a3951486c3fe5b2d317190bfded05b000896bcdccaeafcebfe9c6"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T22:07:02.580Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-3",
+        "detail": "lemma:draft",
+        "prior": "cd449b261e3a3951486c3fe5b2d317190bfded05b000896bcdccaeafcebfe9c6",
+        "hash": "6fd4db98c57d1993af3ddba0568d903b845dd80d47b1b0cdd82d64fbe06197d5"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T22:08:28.785Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-4",
+        "detail": "lemma:draft",
+        "prior": "6fd4db98c57d1993af3ddba0568d903b845dd80d47b1b0cdd82d64fbe06197d5",
+        "hash": "add868ada1ccab5b481dd5db58d5408294162f51579ca3f58d445e0e02c70df3"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T22:16:37.648Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-5",
+        "detail": "lemma:draft",
+        "prior": "add868ada1ccab5b481dd5db58d5408294162f51579ca3f58d445e0e02c70df3",
+        "hash": "17b8e5b47043960a5d608153cd290351acb80feb31d654acca7ee725f2316e31"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [],
+  "fork": null,
+  "fork_results": [],
+  "fork_comparison": null,
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/36/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/36/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": null,
+  "errors": [
+    {
+      "at": "2026-12-09T21:53:03.558Z",
+      "seat": "i1",
+      "turn": 2,
+      "error": "unknown demand "
+    }
+  ]
+}

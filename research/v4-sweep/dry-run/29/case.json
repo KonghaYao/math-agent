@@ -1,0 +1,83 @@
+{
+  "case": 29,
+  "archived": true,
+  "not_a_new_sample": true,
+  "source": ".archive/29/public",
+  "scope": "V4.2+V4.3 technical sweep; not V4.4",
+  "title": "Suppose the converse of a relation R is well founded. Whenever two single steps start at the same point, their endpoints can each reach a common point. Prove the same conclusion for two arbitrary finite paths starting at the same point. A path may have length zero.",
+  "target": {
+    "declared": "Target",
+    "source": "root Target",
+    "process_only": false,
+    "reason": "public root Target used unchanged",
+    "claim": null,
+    "counterexample": null,
+    "archive_target": "sealed/unknown",
+    "prior_counterexample": null
+  },
+  "seats": {
+    "research": [
+      "s1",
+      "i1",
+      "i2",
+      "f1",
+      "f2",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "verifier": [
+      "v1"
+    ],
+    "reviewers": [
+      "r1",
+      "r2"
+    ],
+    "fork": [
+      "forkA",
+      "forkB",
+      "forkC"
+    ]
+  },
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-flash",
+  "model_actual": "unknown",
+  "model_source": "unknown",
+  "started_at": "2026-12-09T14:43:00.928Z",
+  "ended_at": "2026-12-09T14:43:01.010Z",
+  "result": "incomplete",
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 0,
+    "turns": 8,
+    "research_turns": 8,
+    "fork_turns": 0,
+    "checks": 1,
+    "research_checks": 1,
+    "fork_checks": 0,
+    "peak_observed": 1,
+    "peak_configured": 6,
+    "turn_failures": 0,
+    "parse_errors": 0,
+    "time_cap": false
+  },
+  "incomplete": true,
+  "gate": null,
+  "target_evidence": null,
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": false,
+    "localLemmaRejected": false,
+    "detail": "dry-run: negative gate skipped",
+    "lean": {}
+  }
+}

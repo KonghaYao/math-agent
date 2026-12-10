@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "-o",
+    "Problem.olean",
+    "Problem.lean"
+  ],
+  "start": "2026-12-09T19:24:43.314Z",
+  "elapsedMs": 2026,
+  "exit": 1,
+  "signal": null,
+  "stdout": "Problem.lean:44:4: error: `Case28.Target` has already been declared\n",
+  "stderr": ""
+}

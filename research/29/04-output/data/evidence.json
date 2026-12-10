@@ -1,0 +1,542 @@
+{
+  "plans": {
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "若 R 的逆关系良基，且对任意 a b c，R a b → R a c → 存在 d 使 R b d 与 R c d 的可达关系成立，则对任意起点 x 与任意两条有限 R 路径 x →* y、x →* z（长度为 0 允许），存在 w 使 y →* w 且 z →* w。",
+      "statement_sha": "3231e75695e0209023374a1eacd7902b94f1178cf38e34aba5be0b0e1c235773",
+      "representation": {
+        "name": "良基递归 / 路径长度归纳的合流（Church–Rosser）",
+        "definitions": [
+          "R : α → α → Prop；WellFounded (flip R) 或等价方向由 Problem.lean 决定",
+          "路径表示为 List 或自定义归纳类型 Path，长度 0 即单点路径",
+          "可达关系 ReflTransGen R 或 R∗ 由 Problem 定义提供",
+          "局部合流假设：∀ a b c, R a b → R a c → ∃ d, R∗ b d ∧ R∗ c d",
+          "结论：∀ x y z, R∗ x y → R∗ x z → ∃ w, R∗ y w ∧ R∗ z w"
+        ]
+      },
+      "created_at": "2026-12-09T15:48:01.347Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "若 R.flip 良基且 ∀ a b c, R a b → R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d，则 ∀ a b c, ReflTransGen R a b → ReflTransGen R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d。",
+      "statement_sha": "52012216c0c0e0bb1f855ef54dffcbab43d6e8dfad9414b71e7ec892a6aba0d6",
+      "representation": {
+        "name": "良基局部合流的路径汇合（Newman 风格，ReflTransGen 表述）",
+        "definitions": [
+          "R : α → α → Prop 为任意二元关系，路径取 ReflTransGen R（自反传递闭包，含长度 0 的空路径）",
+          "假设 hwf : WellFounded R.flip（等价于不存在无限 R-前向链）",
+          "假设 hlocal : ∀ a b c, R a b → R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d",
+          "目标 solution : Target，即 ∀ a b c, ReflTransGen R a b → ReflTransGen R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d",
+          "证明骨架：用 hwf.induction 或对 ReflTransGen 的步数做良基/长度归纳；当两条路径均非零步时，令首步为 a→b′、a→c′，由 hlocal 得汇合点 e，再对尾路径 b′→b、c′→c 应用归纳假设并传递拼接"
+        ]
+      },
+      "created_at": "2026-12-09T15:48:07.350Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "For every relation R, if `WellFounded (fun x y => R y x)` and every one-step peak `R a b`, `R a c` has a common forward descendant, then every pair of finite R-paths (possibly of length zero) starting at the same point has a common forward descendant, proving `Target`.",
+      "statement_sha": "83e5a695b7a8e89ce3357e2126b3951aefa013b0d1e7bf97d1301a46ff76447f",
+      "representation": {
+        "name": "FinitePath / Joinable",
+        "definitions": [
+          "Define an inductive `Path (R : α → α → Prop) : α → α → Prop` with `Path.nil : Path R a a` and `Path.cons : R a b → Path R b c → Path R a c`.",
+          "Define `Joinable R x y := ∃ z, Path R x z ∧ Path R y z`.",
+          "Prove `Path.trans : Path R a b → Path R b c → Path R a c` by recursion on the first path, for concatenating finite paths.",
+          "Use `hwf : WellFounded (fun x y => R y x)` with `hwf.induction` and motive `fun a => ∀ b c, Path R a b → Path R a c → Joinable R b c`; the induction step provides the hypothesis for every one-step successor `a1` with `R a a1`.",
+          "Use the local diamond hypothesis `hlocal : ∀ a b c, R a b → R a c → Joinable R b c`: in the cons/cons case obtain `d` with `Path a1 d` and `Path a2 d`, apply the induction hypothesis at `a1` to join `b` with `d` (giving `e`) and at `a2` to join `c` with `d` (giving `f`), then apply the induction hypothesis at `a1` once more to join `e` and `f`, and concatenate paths to conclude `Joinable b c`."
+        ]
+      },
+      "created_at": "2026-12-09T15:48:49.407Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "若 WellFounded (flip R) 且 ∀ a b c, R a b → R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d，则 ∀ a b c, ReflTransGen R a b → ReflTransGen R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d（局部合流 + 终止 ⇒ 合流，即 Newman 引理）。",
+      "statement_sha": "afb12f82e6f6ef7c65b9575597baedebfe907f6c1b9be10c7f15cd75b540bc30",
+      "representation": {
+        "name": "Newman 引理：良基可及性归纳（Acc-recursion on flip R）下的路径汇合",
+        "definitions": [
+          "R : α → α → Prop 为单步关系；终止性假设 hwf : WellFounded (flip R)，其中 flip R b a := R a b",
+          "路径 Path a b := Relation.ReflTransGen R a b；若 core 无此归纳则自定义 inductive Path : α → α → Prop，构造子 refl : Path a a 与 step : Path a b → R b c → Path a c，并补证 Path.single（从单步）与 Path.trans（传递）",
+          "汇合 Join a b := ∃ d, Path a d ∧ Path b d（方向按 Target 的实际约定对齐）",
+          "局部菱形 hloc : ∀ a b c, R a b → R a c → Join b c",
+          "可及性下降：acc_inv : Acc (flip R) x → R x y → Acc (flip R) y（用 Acc.inv）；acc_path : Acc (flip R) x → Path x y → Acc (flip R) y（对 Path 归纳）",
+          "主引理以强化动机 C x := Acc (flip R) x → ∀ b c, Path x b → Path x c → Join b c 做 Acc.rec/WellFounded.fix 归纳：把两路径写成 a→b'→*b 与 a→c'→*c（长度 0 时直接取另一终点），hloc 给出 e 使 b'→*e、c'→*e，对 b'、c' 用 IH 得 b→*f、e→*f 与 c→*g、e→*g，再由 acc_path 得 Acc e 并对 e 用 IH 汇合 f、g，最后 Path.trans 拼接"
+        ]
+      },
+      "created_at": "2026-12-09T15:48:53.417Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Prove Target: for every X and R, if R is terminating (WellFounded of fun y x => R x y) and locally confluent (all one-step successors of a common point are joinable), then Steps R is confluent: any two Steps-descendants of a common point have a common Steps-descendant.",
+      "statement_sha": "1f9d787d859f890cd26a656470ead419dbb37a8a2f63ef5a7ea9e572579ce696",
+      "representation": {
+        "name": "well_founded_induction_on_source_with_one_step_decomposition",
+        "definitions": [
+          "Flip R := fun y x => R x y (the well-founded relation used for induction; R x y means y is a predecessor of x under Flip R)",
+          "C x := forall y z, Steps R x y -> Steps R x z -> Join R y z",
+          "steps_cases : Steps R x y -> (x = y or exists b, R x b and Steps R b y)",
+          "steps_trans : Steps R x y -> Steps R y z -> Steps R x z",
+          "Join R x y := exists z, Steps R x z and Steps R y z"
+        ]
+      },
+      "created_at": "2026-12-09T15:56:26.358Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "若 R 终止（WellFounded (fun y x => R x y)）且局部合流（∀ x y z, R x y → R x z → Join R y z），则 ∀ x y z, Steps R x y → Steps R x z → Join R y z。",
+      "statement_sha": "3415e93d9ddf5c054ddd843cbe7b86b4d135cdbe8823bf593eed7cada66a0213",
+      "representation": {
+        "name": "Acc(flip R) 良基递归 + 等式固定起点的手写 Steps.rec",
+        "definitions": "rel := fun y x => R x y；Main x := ∀ a b, Steps R x a → Steps R x b → Join R a b；strip_x := ∀ y, R x y → ∀ z, Steps R x z → Join R y z；hwf.fix step 得 ∀ x, Main x；step x ih 先用 ih 证 strip_x（Steps.rec motive 形如 (a = x) → ...，next 分支经 rw [ha] 把 R a b 转为 R x b，并用 hlc 与 ih b r'），再用 strip_x 与 ih 证 Main x；steps_trans : Steps R a b → Steps R b c → Steps R a c 由 Steps.rec 直接证。"
+      },
+      "created_at": "2026-12-09T16:12:40.206Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "对任意关系 R：若 WellFounded (fun x y => R y x) 且局部合流 ∀ a b c, R a b → R a c → ∃ d, R∗ b d ∧ R∗ c d，则 ∀ a b c, R∗ a b → R∗ a c → ∃ d, R∗ b d ∧ R∗ c d，其中 R∗ 为反射传递闭包，长度可为 0（即允许 refl）。",
+      "statement_sha": "25399d71a0bade1344b27436e7e7b0714b27b242fe434db687b9c2b95d8928ed",
+      "representation": {
+        "name": "ReflTransGen 双路径菱形 + Acc 前向良基归纳",
+        "definitions": [
+          "Path R a b 取 R 的反射传递闭包：优先复用 Problem 提供的 Path/Reach/ReflTransGen 定义；若 Problem 只给关系，则用 Lean core 的 Relation.ReflTransGen 并自证 refl、single、trans、head/tail 等引理",
+          "P a := ∀ b c, Path R a b → Path R a c → ∃ d, Path R b d ∧ Path R c d",
+          "hwf : WellFounded (fun x y => R y x)：由 Acc 消去得到前向归纳原理，只需证 ∀ a, (∀ x, R a x → P x) → P a 即可得 ∀ a, P a，全程构造性、不用 Classical.choice",
+          "hloc : ∀ a b c, R a b → R a c → ∃ d, Path R b d ∧ Path R c d（题设的局部合流）",
+          "mono : P a → Path R a a' → P a'：把从 a' 出发的两条路径用 Path.trans 前接 Path R a a' 后调用 P a",
+          "归纳步：对 Path R a b 与 Path R a c 分情况；某条为空（refl）时取另一端点；两条均非空时拆成首步 R a a1、R a a2 加尾路径，用 hloc 得共同后代 e，用 IH(a1)、IH(a2) 得 d1、d2 及 Path e d1、Path e d2，用 mono 由 P a1 与 Path a1 e 推出 P e，再用 P e 把 d1、d2 汇合为 d，最后由 Path.trans 组合出 Path b d 与 Path c d"
+        ]
+      },
+      "created_at": "2026-12-09T15:49:17.482Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "若 R 局部可汇合（∀ a b c, R a b → R a c → Joinable b c）且 flip R 良基，则 ∀ a b c, ReflTransGen R a b → ReflTransGen R a c → ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d。",
+      "statement_sha": "a87d7009b6ae54b11f1ce3610e09e74dc2250e9b9d689073c0638f132ec807d3",
+      "representation": {
+        "name": "Newman-local-joinability-via-Acc",
+        "definitions": [
+          "Joinable R b c := ∃ d, ReflTransGen R b d ∧ ReflTransGen R c d；路径统一用 ReflTransGen R，零长度即 refl",
+          "假设：hloc : ∀ a b c, R a b → R a c → Joinable R b c；hwf : WellFounded (flip R)，展开为 ∀ a, Acc (flip R) a 且 Acc (flip R) a ↔ ∀ y, R a y → Acc (flip R) y",
+          "传播引理 acc_reach : Acc (flip R) a → ReflTransGen R a b → Acc (flip R) b，对路径归纳，cons 步用 Acc 展开",
+          "归纳谓词 P a := ∀ b c, ReflTransGen R a b → ReflTransGen R a c → Joinable R b c，用 hwf a 做 Acc 递归：cons-cons 时由 hloc 得中间点 m（a₁→*m、a₂→*m），再用 P a₁、P a₂ 分别把 b、c 与 m 汇合到 e、e′，随后由 acc_reach 得 Acc (flip R) m 并用 P m 把 e、e′ 汇合；某一路径为 refl 时直接在另一端点汇合",
+          "拆装工具：ReflTransGen.refl/.single/.head/.tail/.trans；全程 Lean core，无新公理、占位符或元编程"
+        ]
+      },
+      "created_at": "2026-12-09T15:49:17.488Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-s1-1",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "Lean 4 proof of Target (Newman's lemma): termination plus local confluence imply confluence of the reflexive-transitive closure Steps. The proof decomposes Steps with steps_cases, applies local confluence at the fork, uses the well-founded induction hypothesis at the two immediate successors, and closes with transitivity of Steps. Three check fragments differ only in the well-founded induction entry point.",
+        "lean_name": "artifact-s1-1",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T15:56:26.358Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-2",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Complete machine-checkable proof of Target: by Acc(flip R)-induction, define ConfAt x := all two Steps-paths from x are joinable. Inside the Acc case, prove the strip lemma Q x := R x y → Steps x z → Join y z using local confluence and the IH ConfAt of the first successor; then prove ConfAt x by cases on the first Steps-path: the next case uses Q x for the first step and the IH at that successor extended by downward closure along Steps (transitivity lemma) to join the tail. No sorry, axioms or extra imports.",
+        "lean_name": "artifact-h2-2",
+        "artifact_sha": "b5bd14a4ae92584c72e1fe906757d64b561a56f1d02a9733f53ec08e1bb5929f",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T15:59:39.146Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-3",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Newman 引理（Target）的完整 Lean 4 证明：对逆关系做 Acc 良基归纳，Steps 首步分解（stay/next）配局部合流与三次归纳假设，得两条路径汇合；无 sorry/axiom。",
+        "lean_name": "artifact-h3-3",
+        "artifact_sha": "d72c792230a4b7bf096b9eadcd04d8c6dbbeea1af90eaabc9ebb3fe6a8c4141f",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T16:02:04.815Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-4",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "Newman 引理（Target）的完整 Lean 4 证明：对逆关系用 WellFounded.fix 归纳强化命题 C x = (∀ w, Steps x w → ConfAt w)；Steps 首步分解为 stay/next；双 next 情形用局部合流得菱形顶点 w0，由 C a 得 y 与 w0 合流、由 C b 得 z 与 w0 合流，再由 C w0 合流两端点，最后用 Steps 传递性合成 y、z 的公共后代。无 sorry/axiom/unsafe/partial/meta。",
+        "lean_name": "artifact-s1-4",
+        "artifact_sha": "f09d6bbd2f7f97b7bc128ba3927fa889a32301efbad7d5844c0969433b4b81c0",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T16:09:47.038Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-5",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Newman 引理（Target）的完整 Lean 4 证明：以显式 motive 的 Acc.rec 对逆关系做良基归纳，Steps 首步分解 + 局部合流 + 三次归纳假设，得任意两条 Steps 路径汇合；无 sorry/axiom；主定理 solution。",
+        "lean_name": "artifact-h3-5",
+        "artifact_sha": "f2105eff8a44fcb716a7a17487264afe425d2ed09e394c8306273d34c3ba4c87",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T16:13:00.448Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T15:56:42.178Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-1",
+        "detail": "lemma:local",
+        "prior": "",
+        "hash": "85d63cc5b392271ceca11f712e0808e0042693800e54051887e9fd61baea6368"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T15:59:42.440Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-2",
+        "detail": "lemma:draft",
+        "prior": "85d63cc5b392271ceca11f712e0808e0042693800e54051887e9fd61baea6368",
+        "hash": "4e5ebd09a6e1b6070a690a1ce20d51563831ddedc0c593cfc65c507cdee415de"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T16:02:08.063Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-3",
+        "detail": "lemma:draft",
+        "prior": "4e5ebd09a6e1b6070a690a1ce20d51563831ddedc0c593cfc65c507cdee415de",
+        "hash": "3d778f295cdc0c0b955695d7d1ce3aba492ffc97858af80e710bb667138903fb"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T16:09:53.564Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-4",
+        "detail": "lemma:local",
+        "prior": "3d778f295cdc0c0b955695d7d1ce3aba492ffc97858af80e710bb667138903fb",
+        "hash": "001ae5f17d9c6159cae560feceec5cbb3c9dd672f4ee45098b11910bdfa1de42"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T16:13:03.644Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-5",
+        "detail": "lemma:draft",
+        "prior": "001ae5f17d9c6159cae560feceec5cbb3c9dd672f4ee45098b11910bdfa1de42",
+        "hash": "8fde2bde07c897da2bd6282f189ca6dd9d198f75b487bd2020fc63a73e32cfb3"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [
+    {
+      "at": "2026-12-09T16:10:07.615Z",
+      "from": "s1",
+      "to": "h1",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T16:10:07.615Z",
+      "from": "s1",
+      "to": "h1",
+      "claim": "claim-artifact-s1-4",
+      "artifact_sha": "f09d6bbd2f7f97b7bc128ba3927fa889a32301efbad7d5844c0969433b4b81c0",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-4"
+    },
+    {
+      "at": "2026-12-09T16:12:40.206Z",
+      "from": "s1",
+      "to": "h2",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T16:12:40.206Z",
+      "from": "s1",
+      "to": "h2",
+      "claim": "claim-artifact-s1-4",
+      "artifact_sha": "f09d6bbd2f7f97b7bc128ba3927fa889a32301efbad7d5844c0969433b4b81c0",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-4"
+    }
+  ],
+  "fork": {
+    "version": 1,
+    "id": "fork-bf6dd50e6664",
+    "frozen": {
+      "at": "2026-12-09T16:29:08.280Z",
+      "handoff": {
+        "from": "s1",
+        "to": "h1",
+        "claim": "claim-artifact-s1-1",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "used_in_check": true
+      },
+      "pool_manifest": "9916e5d9b7774289b313e30fa156091300cd255639d751d3618c4425575bd1f4",
+      "workspaces": {
+        "s1": "2580056cc6df537e62eb591b5a81d04cf96a973e007d8e65a0faa8b6767117c9",
+        "i1": "759f6e30c851be3b5bde6584a8c4a82100f338bc99ac5dfea013b97db1b2e7bb",
+        "i2": "db1ecfa2d31056c3a65041fc17d37cb12f0aeb0597e65a319371eb89cf60a88f",
+        "f1": "ad073d5c29fb8bea5999c938668297c2719a3704d22d2d397947b287a805d622",
+        "f2": "64b00b3a995b0ccd12f500d481dc6950786b4da9fa15c7a39cbcda6e84cab5ca",
+        "h1": "964651e7a96c88e703f0fdc61c235c44f266a86ad50e19e2a8448ed36a062778",
+        "h2": "6852822fa89ffa9e1a128e46a2786b8d9426a4291c037974bfb9e816b8b1ef79",
+        "h3": "1cb998bb84e2b9ec205f0206e7a47ef43b877a6837878b4a117062cf0ea5e9de"
+      },
+      "remaining": {
+        "s1": 0,
+        "i1": 0,
+        "i2": 0,
+        "f1": 0,
+        "f2": 0,
+        "h1": 3,
+        "h2": 0,
+        "h3": 0
+      },
+      "model": "deepseek-flash",
+      "build": "exp29-full-20261209T154731Z",
+      "lean": "4.24.0",
+      "prompt_sha": "5dd25274e5840a435171fcfc008e3df38ded087761476031d0a07dbc1194d7db",
+      "seed": null,
+      "id": "bf6dd50e6664e096e03289f8fef5c37ca30a75105832026f00fc9a039f6140ef"
+    },
+    "branches": [
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp29-full-20261209T154731Z",
+        "lean": "4.24.0",
+        "prompt_sha": "5dd25274e5840a435171fcfc008e3df38ded087761476031d0a07dbc1194d7db",
+        "seed": null,
+        "state_sha": "bf6dd50e6664e096e03289f8fef5c37ca30a75105832026f00fc9a039f6140ef",
+        "id": "A",
+        "delay": 0,
+        "materials": "immediate"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp29-full-20261209T154731Z",
+        "lean": "4.24.0",
+        "prompt_sha": "5dd25274e5840a435171fcfc008e3df38ded087761476031d0a07dbc1194d7db",
+        "seed": null,
+        "state_sha": "bf6dd50e6664e096e03289f8fef5c37ca30a75105832026f00fc9a039f6140ef",
+        "id": "B",
+        "delay": 2,
+        "materials": "delayed"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp29-full-20261209T154731Z",
+        "lean": "4.24.0",
+        "prompt_sha": "5dd25274e5840a435171fcfc008e3df38ded087761476031d0a07dbc1194d7db",
+        "seed": null,
+        "state_sha": "bf6dd50e6664e096e03289f8fef5c37ca30a75105832026f00fc9a039f6140ef",
+        "id": "C",
+        "delay": null,
+        "materials": "never"
+      }
+    ]
+  },
+  "fork_results": [
+    {
+      "branch": "A",
+      "solved": false,
+      "localClaims": [
+        "A:2:1",
+        "A:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "B",
+      "solved": false,
+      "localClaims": [
+        "B:2:1",
+        "B:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "C",
+      "solved": false,
+      "localClaims": [],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    }
+  ],
+  "fork_comparison": {
+    "fork": "fork-bf6dd50e6664",
+    "A_minus_C": {
+      "solved": 0,
+      "turns": 0,
+      "checks": 0,
+      "tokens": null
+    },
+    "A_minus_B": {
+      "solved": 0,
+      "turns": 0,
+      "checks": 0,
+      "tokens": null
+    },
+    "scope": "single-case descriptive",
+    "non_v4_delta": true
+  },
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/29/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/29/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": {
+    "path": "02-run/selected/s1-000004.lean",
+    "sha256": "8270f2824111e04d9278c01a92b388147d9d02e0b50d946d25d00db375ff1282",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "errors": []
+}

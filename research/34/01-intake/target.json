@@ -1,0 +1,52 @@
+{
+  "dir": "/research/34/02-run/case",
+  "publicProblem": "5042c2c95cf326f19ba56f1071987558116d3fee2a7c03b7c84bbbdcecb3e4d1",
+  "frozenProblem": "5042c2c95cf326f19ba56f1071987558116d3fee2a7c03b7c84bbbdcecb3e4d1",
+  "info": {
+    "caseId": 34,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 12
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Word",
+        "kind": "abbrev",
+        "line": 1
+      },
+      {
+        "name": "Begins",
+        "kind": "def",
+        "line": 3
+      },
+      {
+        "name": "PrefixCode",
+        "kind": "def",
+        "line": 6
+      },
+      {
+        "name": "Mass",
+        "kind": "def",
+        "line": 9
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 12
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "5042c2c95cf326f19ba56f1071987558116d3fee2a7c03b7c84bbbdcecb3e4d1"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

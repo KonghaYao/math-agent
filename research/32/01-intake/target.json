@@ -1,0 +1,37 @@
+{
+  "dir": "/research/32/02-run/case",
+  "publicProblem": "66dafc33fbad6295957356a3d1ce49be78655f4c937c4674faf52ba03262b582",
+  "frozenProblem": "66dafc33fbad6295957356a3d1ce49be78655f4c937c4674faf52ba03262b582",
+  "info": {
+    "caseId": 32,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 4
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Period",
+        "kind": "def",
+        "line": 1
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 4
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "66dafc33fbad6295957356a3d1ce49be78655f4c937c4674faf52ba03262b582"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

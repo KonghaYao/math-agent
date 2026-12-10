@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "at": "2026-12-08T03:20:55.835Z",
+  "method": "GET",
+  "gets": 5,
+  "scope": "Archived sessions only. All turns and stored item projections, including exact user and assistant text. Thought payloads excluded. Restart independently documented by operator.",
+  "sessionCount": 1,
+  "turnCount": 1,
+  "itemCount": 2,
+  "messageCount": 2,
+  "sessions": [
+    {
+      "packet": "echo",
+      "session": "math-b4a51b3a-019a-49f9-be16-97d10b718ee2",
+      "turns": [
+        "turn_input_8418a083-ca4c-404a-82eb-d6080f43ffa5"
+      ],
+      "items": 2,
+      "messages": 2
+    }
+  ]
+}

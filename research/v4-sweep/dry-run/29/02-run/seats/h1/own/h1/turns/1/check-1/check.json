@@ -1,0 +1,13 @@
+{
+  "pass": false,
+  "compiled": false,
+  "hasSolution": false,
+  "solutionTypeOk": false,
+  "axioms": [],
+  "axiomsOk": false,
+  "timeout": false,
+  "diagnostics": "dry-run: Lean check skipped",
+  "root": "solution",
+  "type": "Target",
+  "kernel": false
+}

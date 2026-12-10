@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-08T03:21:41.430Z",
+  "code": 201,
+  "contract": "1",
+  "value": {
+    "id": "math-0b24b4d6-83fb-4f3f-9f90-aad0c4bee297",
+    "logicalId": "math-0b24b4d6-83fb-4f3f-9f90-aad0c4bee297",
+    "object": "agent.session",
+    "rootSessionId": "01a253ab-db26-79d2-8a05-e1e2ae64a681",
+    "status": "idle",
+    "lastItemSeq": 0,
+    "agent": {
+      "id": "root",
+      "model": "codex-host",
+      "toolCount": 0
+    },
+    "environment": {
+      "type": "none"
+    },
+    "sandboxAbsent": true,
+    "noVaults": true,
+    "created": true
+  }
+}

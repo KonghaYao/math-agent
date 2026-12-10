@@ -1,0 +1,10 @@
+*.olean
+node_modules/
+scratch-*/
+handoff-package/math-agents.bundle
+*.bundle
+*.zip
+.DS_Store
+# local experiment workspaces (never tracked)
+.exp/
+.archive/

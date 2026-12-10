@@ -1,0 +1,44 @@
+{
+  "applicable": true,
+  "pass": true,
+  "badAxiomRejected": true,
+  "localLemmaRejected": true,
+  "detail": "added axiom and local-only lemma both rejected",
+  "lean": {
+    "bad": {
+      "role": "negative-bad-axiom",
+      "work": "/research/32/03-review/negative/negative/bad-axiom.lean",
+      "compiled": true,
+      "hasSolution": true,
+      "solutionTypeOk": true,
+      "axioms": [
+        "propext",
+        "smoke_bad"
+      ],
+      "axiomsOk": false,
+      "pass": false,
+      "exitCode": 0,
+      "timeout": false,
+      "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [propext, smoke_bad]",
+      "root": "solution",
+      "type": "Target",
+      "kernel": false
+    },
+    "local": {
+      "role": "negative-local",
+      "work": "/research/32/03-review/negative/negative/local.lean",
+      "compiled": true,
+      "hasSolution": true,
+      "solutionTypeOk": false,
+      "axioms": [],
+      "axiomsOk": true,
+      "pass": false,
+      "exitCode": 1,
+      "timeout": false,
+      "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+      "root": "solution",
+      "type": "Target",
+      "kernel": false
+    }
+  }
+}

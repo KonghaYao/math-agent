@@ -1,0 +1,70 @@
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T14:44:04.060Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T14:54:04.273Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:04:04.482Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:14:04.685Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:24:04.865Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:34:05.068Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:44:05.323Z","cases":10,"present":0,"missing":[28,29,30,31,32,33,34,35,36,37],"bytes":15448,"timeline_rows":0,"proof":0}
+warning: no timeline rows in the requested cases
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T15:54:05.546Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:04:05.757Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:14:06.003Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:24:06.204Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:34:06.398Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:44:06.631Z","cases":10,"present":1,"missing":[29,30,31,32,33,34,35,36,37],"bytes":31689,"timeline_rows":33,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T16:54:06.862Z","cases":10,"present":2,"missing":[30,31,32,33,34,35,36,37],"bytes":46785,"timeline_rows":66,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:04:07.043Z","cases":10,"present":2,"missing":[30,31,32,33,34,35,36,37],"bytes":46785,"timeline_rows":66,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:14:07.265Z","cases":10,"present":2,"missing":[30,31,32,33,34,35,36,37],"bytes":46785,"timeline_rows":66,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:24:07.479Z","cases":10,"present":2,"missing":[30,31,32,33,34,35,36,37],"bytes":46785,"timeline_rows":66,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:34:07.571Z","cases":10,"present":2,"missing":[30,31,32,33,34,35,36,37],"bytes":46785,"timeline_rows":66,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:44:07.795Z","cases":10,"present":3,"missing":[31,32,33,34,35,36,37],"bytes":61439,"timeline_rows":98,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T17:54:08.016Z","cases":10,"present":3,"missing":[31,32,33,34,35,36,37],"bytes":61439,"timeline_rows":98,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:04:08.275Z","cases":10,"present":3,"missing":[31,32,33,34,35,36,37],"bytes":61439,"timeline_rows":98,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:14:08.478Z","cases":10,"present":3,"missing":[31,32,33,34,35,36,37],"bytes":61439,"timeline_rows":98,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:24:08.686Z","cases":10,"present":3,"missing":[31,32,33,34,35,36,37],"bytes":61439,"timeline_rows":98,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:34:08.931Z","cases":10,"present":4,"missing":[32,33,34,35,36,37],"bytes":76704,"timeline_rows":131,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:44:09.173Z","cases":10,"present":4,"missing":[32,33,34,35,36,37],"bytes":76704,"timeline_rows":131,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T18:54:09.396Z","cases":10,"present":4,"missing":[32,33,34,35,36,37],"bytes":76704,"timeline_rows":131,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:04:09.614Z","cases":10,"present":4,"missing":[32,33,34,35,36,37],"bytes":76704,"timeline_rows":131,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:14:09.751Z","cases":10,"present":5,"missing":[33,34,35,36,37],"bytes":88804,"timeline_rows":155,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:24:09.938Z","cases":10,"present":5,"missing":[33,34,35,36,37],"bytes":88804,"timeline_rows":155,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:34:10.157Z","cases":10,"present":5,"missing":[33,34,35,36,37],"bytes":88804,"timeline_rows":155,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:44:10.379Z","cases":10,"present":5,"missing":[33,34,35,36,37],"bytes":88804,"timeline_rows":155,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T19:54:10.590Z","cases":10,"present":6,"missing":[34,35,36,37],"bytes":100828,"timeline_rows":179,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:04:10.805Z","cases":10,"present":6,"missing":[34,35,36,37],"bytes":100828,"timeline_rows":179,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:14:10.990Z","cases":10,"present":6,"missing":[34,35,36,37],"bytes":100828,"timeline_rows":179,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:24:11.182Z","cases":10,"present":6,"missing":[34,35,36,37],"bytes":100828,"timeline_rows":179,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:34:11.398Z","cases":10,"present":6,"missing":[34,35,36,37],"bytes":100828,"timeline_rows":179,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:44:11.634Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T20:54:11.837Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:04:12.030Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:14:12.262Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:24:12.488Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:34:12.684Z","cases":10,"present":7,"missing":[35,36,37],"bytes":112536,"timeline_rows":203,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:44:12.883Z","cases":10,"present":8,"missing":[36,37],"bytes":126726,"timeline_rows":233,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T21:54:13.082Z","cases":10,"present":8,"missing":[36,37],"bytes":126726,"timeline_rows":233,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:04:13.326Z","cases":10,"present":8,"missing":[36,37],"bytes":126726,"timeline_rows":233,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:14:13.450Z","cases":10,"present":8,"missing":[36,37],"bytes":126726,"timeline_rows":233,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:24:13.545Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:34:13.821Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:44:14.036Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T22:54:14.238Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:04:14.456Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:14:14.686Z","cases":10,"present":9,"missing":[37],"bytes":137951,"timeline_rows":254,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:24:14.927Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:34:15.099Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:44:15.372Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-09T23:54:15.636Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:04:15.892Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:14:16.073Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:24:16.304Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:34:16.466Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:44:16.570Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T00:54:16.691Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}
+{"out":"research/v4-sweep/REPORT.html","fixture":false,"root":"research","generated":"2026-12-10T01:04:16.793Z","cases":10,"present":10,"missing":[],"bytes":151567,"timeline_rows":284,"proof":0}

@@ -1,0 +1,554 @@
+{
+  "plans": {
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "In a Hausdorff space, any two disjoint compact subsets K and L admit disjoint open sets U ⊇ K and V ⊇ L with U ∩ V = ∅.",
+      "statement_sha": "91c8fc94f9c500e4fa216d6bc2ce07da5a3b8b8b0b730c22fea3d0119cc8f207",
+      "representation": {
+        "name": "Open-set topology with finite-subcover compactness (Lean 4 core)",
+        "definitions": [
+          "Carrier type α with a family of open predicates: univ is open, arbitrary unions of open sets are open, binary intersections of open sets are open.",
+          "Hausdorff separation: for x ≠ y there exist open U ∋ x, V ∋ y with U ∩ V = ∅.",
+          "Compact K: every open family covering K has a finite subfamily covering K (finite subcover encoded via Finset indices).",
+          "Point-separation lemma: if K is compact and x ∉ K, there are open U ∋ x and V ⊇ K with U ∩ V = ∅, obtained by compactness from the point-separation neighborhoods of each y ∈ K.",
+          "Final reduction: for disjoint compact K, L, the point-separation neighborhoods U_x ∋ x (x ∈ K) cover K; extract a finite subcover U_{x_i}, intersect the corresponding open L-neighborhoods V_{x_i}, and take U = union of the U_{x_i}, V = intersection of the V_{x_i}, which are open, contain K and L respectively, and are disjoint."
+        ]
+      },
+      "created_at": "2026-12-09T17:44:05.165Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Target：在 Hausdorff 空间（任两点可由不相交开邻域分离）中，任意两个 Apart 的紧区域都可由不相交开邻域分离。",
+      "statement_sha": "eb3a70752d0b7ed0793a8bfbf226d6d2630e9730e9fd41ab84763a32f5bcc6d9",
+      "representation": {
+        "name": "canonical-partner finite meet (choice-free)",
+        "definitions": "Partner R W := ∪{V | R W V}（见证并集，经 s.union 开放）；UnionL L := ⋃_{W∈L} W（经 s.union，即 fun z => ∃ W, W∈L ∧ W z）；FinMeet R L := ⋂_{W∈L} Partner R W（List 结构递归，[] 为全集）。"
+      },
+      "created_at": "2026-12-09T18:06:56.652Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "在满足 T2 的拓扑空间中，若 K、L 是不相交的紧子集，则存在开集 U、V，使 K ⊆ U、L ⊆ V 且 U ∩ V = ∅。",
+      "statement_sha": "609b7c02fc5534083f2cb0c7f06d2930151113f26ba7831efa67c2e3213627ff",
+      "representation": {
+        "name": "点-紧集分离 + 紧性有限子覆盖（有限交/有限并）",
+        "definitions": [
+          "T2：∀ x y, x ≠ y → ∃ U V, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧ Disjoint U V",
+          "Compact S := ∀ 𝒰, (∀ U ∈ 𝒰, IsOpen U) → S ⊆ ⋃₀ 𝒰 → ∃ 𝒰' ⊆ 𝒰, 𝒰'.Finite ∧ S ⊆ ⋃₀ 𝒰'",
+          "单点引理：Compact L → x ∉ L → ∃ U V, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ L ⊆ V ∧ Disjoint U V（对每个 y∈L 取 Hausdorff 分离对 (U_y,V_y)，用 L 紧性取 {V_y} 的有限子覆盖，U 取相应 U_y 的有限交）",
+          "主引理：对每个 x∈K 取 (U_x,V_x)，{U_x : x∈K} 覆盖 K，用 K 紧性取有限子覆盖 x₁…xₙ，置 U = ⋃ᵢ U_{xᵢ}、V = ⋂ᵢ V_{xᵢ}；由二元交与任意并封闭（配合全集开）得 U、V 开，且 U ∩ V = ∅"
+        ]
+      },
+      "created_at": "2026-12-09T17:44:09.168Z"
+    },
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "Target：Hausdorff 型空间中的两个紧致分离子集可由不相交开集分离",
+      "statement_sha": "ca23214b1b86393f6f0af52da2fa417ad97156ee530938be24cadd4b7bda3128",
+      "representation": {
+        "name": "region-as-predicate + finite list covers",
+        "definitions": "unionList 递归定义有限并；PointFamily/PairFamily 为带“伙伴开集”的覆盖族；两个列表归纳引理分别构造分离点的开邻域与分离紧集的开集"
+      },
+      "created_at": "2026-12-09T17:51:31.035Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "In a Hausdorff space whose open sets contain the whole space and are closed under binary intersections and arbitrary unions, any two disjoint compact subsets K and L admit disjoint open sets U ⊇ K and V ⊇ L.",
+      "statement_sha": "963c2a74dd2083d83ccc5170473e860544832ada75feb10c0896462727b5c7c8",
+      "representation": {
+        "name": "two-stage finite-subcover separation (point-vs-compact, then compact-vs-compact)",
+        "definitions": [
+          "Carrier X with a family of open sets: X itself open; union of any family of opens is open; intersection of two opens is open.",
+          "Compact S: for every family of opens whose union contains S, some finite subfamily still contains S.",
+          "Hausdorff: for distinct x and y there exist disjoint open sets U ∋ x and V ∋ y.",
+          "Stage 1 (fix x ∈ K): since x ∉ L and L is compact, the open cover of L by sets V_y (disjoint from some open U_y ∋ x), y ∈ L, has a finite subcover V_{y1},…,V_{yn}; set V_x := union of these, U_x := intersection of the corresponding U_{yi}. Then U_x, V_x are open, U_x ∋ x, V_x ⊇ L, and U_x ∩ V_x = ∅.",
+          "Stage 2: {U_x : x ∈ K} is an open cover of K, so compactness of K gives a finite subcover U_{x1},…,U_{xm}; set U := union of the U_{xi} and V := intersection of the corresponding V_{xi}. Then U, V are open, K ⊆ U, L ⊆ V, and U ∩ V = ∅.",
+          "Degenerate cases: K = ∅ or L = ∅ are handled by taking the corresponding open set to be empty and the other to be the whole space; finite subcovers over empty index sets must be permitted (finite subcover may be empty)."
+        ]
+      },
+      "created_at": "2026-12-09T17:44:09.175Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "在 Hausdorff 空间中，任意两个不相交的紧集 K、L 都存在开集 U、V，使得 K ⊆ U、L ⊆ V 且 U ∩ V = ∅。",
+      "statement_sha": "19e33425f70266815e2cbc832c654d7940f621378e02ab13d7811aca2c7192fc",
+      "representation": {
+        "name": "无选择公理的有限列表子覆盖交引理：先逐点分离、再对紧集分离",
+        "definitions": {
+          "finite_inter": "给定点 x 与列表 L，若 L 中每个区域 W 都存在 x 的开邻域 U 使 Apart U W，则存在 x 的一个开邻域与 L 中所有成员都 Apart；对 L 归纳，用 Space.meet 交有限多个邻域。",
+          "finite_meet": "给定区域 B 与列表 M，若 M 中每个区域 W 都存在 B 的开超集 V 使 Apart W V，则存在 B 的一个开超集与 M 中所有成员都 Apart；对 M 归纳，用 Space.meet 交有限多个超集。",
+          "assembly": "对 x ∈ A，把 B 的紧性用于开覆盖 {V open | 存在开 U，U x 且 Apart U V}，得有限子覆盖 L；finite_inter 给出 U_x ∋ x，与 L 的并（开且包含 B）相离。再对 A 用紧性得有限列表 M；finite_meet 给出开集 V ⊇ B，与 M 中每个成员相离；由 Space.union，M 的并是开集且包含 A。"
+        }
+      },
+      "created_at": "2026-12-09T17:50:40.030Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "在 Hausdorff 空间中，任意两个相互远离（Apart）的紧区域 K、L 存在不相交开集 U、V 使 K ⊆ U、L ⊆ V，即证明 Target。",
+      "statement_sha": "616c036ac456ac1832c03fb1ddfb0ecf8ea2866294e493354fda967e94ce5819",
+      "representation": {
+        "name": "two-stage finite-subcover separation with choiceless list induction",
+        "definitions": "Region X := X → Prop；CompactPart s A 为开覆盖的有限子覆盖性质（子覆盖为 List）。先对点 x 与紧集 B 分离：对 B 的开覆盖（族 V ↦ IsOpen V ∧ ∃ U, IsOpen U ∧ U x ∧ Apart U V）取有限子覆盖 L，用 List 归纳合成有限交（仅用 Space.meet，逐项 Exists.elim，不用选择公理），得到含 x 且与 ⋃L 远离的开集；有限并由 Space.union 作用于 W ↦ W ∈ L 直接得到。再对 A 的有限子覆盖复用同一 fin_meet 引理完成第二阶段。"
+      },
+      "created_at": "2026-12-09T17:56:15.093Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "在 Problem.lean 的 Hausdorff 谓词拓扑空间 (X, Space) 中，任意两个不相交的紧子集 A、B 存在开集 U、V 使 A ⊆ U、B ⊆ V 且 U ∩ V = ∅，即证明 Target。",
+      "statement_sha": "277a24716f658065e8db95cabbef779e5a1c47a7cc46400e175c735f4ff24d19",
+      "representation": {
+        "name": "两阶段有限子覆盖分离 + 见证并集（无选择公理）",
+        "definitions": [
+          "直接使用 Problem.lean 的 Region X := X → Prop、Space（whole / meet / union）、CompactPart（开覆盖存在有限子覆盖列表）、Apart（谓词不交）。",
+          "interList：区域列表的有限交（结构递归，用 meet 证开性）；coverList：区域列表的并（用 union 证开性）。",
+          "sepFamily s x V := ⋃ { W | s.IsOpen W ∧ W x ∧ Apart W V }：开、含 x、且与 V 不交；用元素的存在性直接取并，避免从覆盖族中选择见证。",
+          "第 1 步（点-紧集分离）：固定 x ∉ B，令 F V := V 开且存在开 U ∋ x 与 V 不交并含 B 中一点；由 B 的紧性取有限子覆盖 L，置 U := ⋂_{V∈L} sepFamily s x V，V := coverList L。",
+          "第 2 步（紧-紧分离）：令 G W := W 开且存在开 V ⊇ B 与 W 不交；由 A 的紧性取有限子覆盖 M，置 U := coverList M，V := ⋂_{W∈M} sepFamilyB s B W，其中 sepFamilyB s B W := ⋃ { V | V 开 ∧ B ⊆ V ∧ Apart W V }。",
+          "空集与空列表情形由构造自动处理（空并为空、空交为全集），无需单独分类讨论。"
+        ]
+      },
+      "created_at": "2026-12-09T17:55:51.627Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-s1-1",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "在 Hausdorff 空间中，两个相互远离（Apart）的紧区域可由不相交的开邻域分离：完整证明 Target。先证点-紧集分离（对紧集 B 使用有限子覆盖，用见证并集 sepWE 避免选择），再对紧集 A 使用有限子覆盖，用见证并集 sepWB 与有限交 finInter 得到最终的开集对。",
+        "lean_name": "artifact-s1-1",
+        "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T17:49:07.820Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-2",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "完整证明 Target：Hausdorff 空间中任意两个不相交紧子集都可由不相交开邻域分离。两阶段有限子覆盖、无需选择公理，自包含于 import Problem，仅用 Lean 4 core。",
+        "lean_name": "artifact-h1-2",
+        "artifact_sha": "74071c80d352a1368da226739be5decfe420bf799ddc786131722ccc75043e1a",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T17:50:40.030Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-3",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "在 Problem.lean 的 Region/Space/CompactPart/Apart 表示下给出 Target 的完整 Lean 4 证明。先定义列表的有限交 interList 与并 coverList（仅用 Space.meet/union 证开性）；对固定点 x 与紧集 B，用 Hausdorff 性构造覆盖族 F，由 CompactPart 取有限子覆盖 L，令 S_V := 所有含 x 且与 V 不交的开集之并（sepFamily，无选择），取 U := ⋂_{V∈L} S_V、V := ⋃ L 得点-紧集分离；再对 A 的紧性取有限子覆盖 M，对称地令 T_W := 所有包含 B 且与 W 不交的开集之并（sepFamilyB），取 U := ⋃ M、V := ⋂_{W∈M} T_W 即得不相交开邻域。不使用 sorry、额外公理、unsafe、partial、meta 或额外 import。",
+        "lean_name": "artifact-h3-3",
+        "artifact_sha": "0aa4d919521acac05980a064bcb58e57e0457690df9c9fe8ec4b957a03bfb0e0",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T17:55:51.627Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "H",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-4",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "给出 Target 的完整 Lean 4 证明（无 sorry、无额外公理、仅 import Problem）：先证点–紧集分离 point_sep（对紧集 B 取 Hausdorff 见证的有限子覆盖），再用统一的有限交引理 fin_meet 做 List 归纳以构造与有限并远离的开集（不使用选择公理），最后对紧集 A 的有限子覆盖复用 fin_meet 得到不相交开邻域。",
+        "lean_name": "artifact-h2-4",
+        "artifact_sha": "2c310a2f272d88d571942948c6767a29f29e60d542ce8e4b954ef468b1a6185e",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T17:56:15.093Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-5",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "完整 Lean 4 证明 Target（theorem solution : Target；无 sorry、无额外公理、仅 import Problem）：两阶段有限子覆盖分离。先对紧集 B 用覆盖族 F（开 V，且存在与 V 不交的开 U ∋ x）取有限子覆盖 L，令 U := ⋂_{V∈L} sepFamily(s,x,V)、V := ⋃ L；sepFamily 取所有含 x 且与 V 不交的开集之并，避免选择公理。再对紧集 A 用覆盖族 G（开 W，且存在包含 B 且与 W 不交的开 V）取有限子覆盖 M，令 U := ⋃ M、V := ⋂_{W∈M} sepFamilyB(s,B,W)。interList/coverList 用 Space.meet/union 证开性。turn 2 已编译通过，本轮仅将最终声明名改为审计期望的 `solution`。",
+        "lean_name": "artifact-h3-5",
+        "artifact_sha": "bde9f3160edde85a1860c109a9917d6c11edd7300e15839f46a4d24c8826248b",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T18:00:22.313Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "H",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T17:49:15.201Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-1",
+        "detail": "lemma:local",
+        "prior": "",
+        "hash": "c8a81e3f73eb1969ad3dc7960dd2eedf3623bbf9dfa6ad2a40e3869964520acc"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T17:50:46.949Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-2",
+        "detail": "lemma:local",
+        "prior": "c8a81e3f73eb1969ad3dc7960dd2eedf3623bbf9dfa6ad2a40e3869964520acc",
+        "hash": "c2ed5f388fa7f407940df353b88a2defc634653dc8a2baf16cc414db81d81933"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T17:55:59.015Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-3",
+        "detail": "lemma:local",
+        "prior": "c2ed5f388fa7f407940df353b88a2defc634653dc8a2baf16cc414db81d81933",
+        "hash": "5d533896863bc12367d823e513e814597d69d78583774e943b7d2eb63a2e8f16"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T17:56:18.377Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-4",
+        "detail": "lemma:draft",
+        "prior": "5d533896863bc12367d823e513e814597d69d78583774e943b7d2eb63a2e8f16",
+        "hash": "95fa8e74805081b520b80561062e7ce71a97fedfa65f8d90568307a00f6d91c8"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T18:00:29.634Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-5",
+        "detail": "lemma:local",
+        "prior": "95fa8e74805081b520b80561062e7ce71a97fedfa65f8d90568307a00f6d91c8",
+        "hash": "abc53644aef3e3ab7d5d68b1a98f4ffd4739103ed96d695d83a767850b3d8767"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [
+    {
+      "at": "2026-12-09T17:50:40.030Z",
+      "from": "s1",
+      "to": "h1",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T17:55:51.627Z",
+      "from": "s1",
+      "to": "h3",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T17:55:51.627Z",
+      "from": "h1",
+      "to": "h3",
+      "claim": "claim-artifact-h1-2",
+      "artifact_sha": "74071c80d352a1368da226739be5decfe420bf799ddc786131722ccc75043e1a",
+      "used_in_check": true,
+      "evidence": "turn 2 check 1 passed and mentions artifact-h1-2"
+    },
+    {
+      "at": "2026-12-09T17:58:28.705Z",
+      "from": "s1",
+      "to": "h1",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T17:58:37.770Z",
+      "from": "h1",
+      "to": "s1",
+      "claim": "claim-artifact-h1-2",
+      "artifact_sha": "74071c80d352a1368da226739be5decfe420bf799ddc786131722ccc75043e1a",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-h1-2"
+    },
+    {
+      "at": "2026-12-09T18:00:22.313Z",
+      "from": "s1",
+      "to": "h3",
+      "claim": "claim-artifact-s1-1",
+      "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-1"
+    },
+    {
+      "at": "2026-12-09T18:00:22.313Z",
+      "from": "h1",
+      "to": "h3",
+      "claim": "claim-artifact-h1-2",
+      "artifact_sha": "74071c80d352a1368da226739be5decfe420bf799ddc786131722ccc75043e1a",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-h1-2"
+    }
+  ],
+  "fork": {
+    "version": 1,
+    "id": "fork-a2d169373de3",
+    "frozen": {
+      "at": "2026-12-09T18:15:08.476Z",
+      "handoff": {
+        "from": "s1",
+        "to": "h1",
+        "claim": "claim-artifact-s1-1",
+        "artifact_sha": "a3e5ddc4675ea5db4503c27059edbe56929263cfa0d97e3400cbe31b5b6e8deb",
+        "used_in_check": true
+      },
+      "pool_manifest": "7821ca7154e4d93301f54127005e94e77e69f199d92d3ef02f47ae0113921878",
+      "workspaces": {
+        "s1": "04b5c4c32061b899f7926c4fcdf93f69f3908758a3da5dddcd1ac805bac23467",
+        "i1": "5c528a8618c4ac239930203aaece066b7978461ec3316bd1e8b5add2b086cadb",
+        "i2": "9ea0e19c005e933e6529990da4db8ce9434ee535c29a5f76c7b0037f3d0d7309",
+        "f1": "7ac585d529b8e2f28ca4371dddfc966769fc000455112fe25c3814fc14af2b1a",
+        "f2": "eed8812028fd3817c3711cd91136598111ca7c247f6ad42f341b0399053dc2a9",
+        "h1": "f7d4ca6f896483972e9f54ad54ed401c03e8452d458e45a60531cb310e529f2d",
+        "h2": "95325424caca0bc9acd845adfb41ca6b3dd913d45dcfa5ceb4db638b2b2c8581",
+        "h3": "5b12d937a66d4c13c9c0fbc743fb0fecb514803c55bd95c0751d1cb17a91bd88"
+      },
+      "remaining": {
+        "s1": 0,
+        "i1": 0,
+        "i2": 0,
+        "f1": 0,
+        "f2": 0,
+        "h1": 3,
+        "h2": 0,
+        "h3": 0
+      },
+      "model": "deepseek-flash",
+      "build": "exp31-full-20261209T174328Z",
+      "lean": "4.24.0",
+      "prompt_sha": "888d483613685fec97a1ae1d17cf8e1817257f30f8c4921812b48fcfd886e7b4",
+      "seed": null,
+      "id": "a2d169373de38d2ed3ab253996c20b66ab82314906699a37f503166d34fc643b"
+    },
+    "branches": [
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp31-full-20261209T174328Z",
+        "lean": "4.24.0",
+        "prompt_sha": "888d483613685fec97a1ae1d17cf8e1817257f30f8c4921812b48fcfd886e7b4",
+        "seed": null,
+        "state_sha": "a2d169373de38d2ed3ab253996c20b66ab82314906699a37f503166d34fc643b",
+        "id": "A",
+        "delay": 0,
+        "materials": "immediate"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp31-full-20261209T174328Z",
+        "lean": "4.24.0",
+        "prompt_sha": "888d483613685fec97a1ae1d17cf8e1817257f30f8c4921812b48fcfd886e7b4",
+        "seed": null,
+        "state_sha": "a2d169373de38d2ed3ab253996c20b66ab82314906699a37f503166d34fc643b",
+        "id": "B",
+        "delay": 2,
+        "materials": "delayed"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp31-full-20261209T174328Z",
+        "lean": "4.24.0",
+        "prompt_sha": "888d483613685fec97a1ae1d17cf8e1817257f30f8c4921812b48fcfd886e7b4",
+        "seed": null,
+        "state_sha": "a2d169373de38d2ed3ab253996c20b66ab82314906699a37f503166d34fc643b",
+        "id": "C",
+        "delay": null,
+        "materials": "never"
+      }
+    ]
+  },
+  "fork_results": [
+    {
+      "branch": "A",
+      "solved": false,
+      "localClaims": [
+        "A:2:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "B",
+      "solved": false,
+      "localClaims": [
+        "B:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "C",
+      "solved": true,
+      "localClaims": [
+        "C:3:1"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    }
+  ],
+  "fork_comparison": {
+    "fork": "fork-a2d169373de3",
+    "A_minus_C": {
+      "solved": -1,
+      "turns": 0,
+      "checks": 0,
+      "tokens": null
+    },
+    "A_minus_B": {
+      "solved": 0,
+      "turns": 0,
+      "checks": 0,
+      "tokens": null
+    },
+    "scope": "single-case descriptive",
+    "non_v4_delta": true
+  },
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/31/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/31/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": {
+    "path": "02-run/selected/s1-000004.lean",
+    "sha256": "75017a8dd732d621db22a937372477b0f97871be98003e75781763193717d88d",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "errors": []
+}

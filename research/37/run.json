@@ -1,0 +1,59 @@
+{
+  "case": 37,
+  "mode": "full",
+  "out": "/research/37",
+  "started_at": "2026-12-09T22:17:04.954Z",
+  "ended_at": "2026-12-09T23:21:05.687Z",
+  "seats": [
+    "s1",
+    "i1",
+    "i2",
+    "f1",
+    "f2",
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "model_source": "gateway_projection",
+  "target": null,
+  "process_only": true,
+  "mechanism": false,
+  "mathematics": false,
+  "incomplete": true,
+  "delta": {
+    "N_team_only": 0,
+    "N_solo_only": 0,
+    "delta_case": 0,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  },
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 30,
+    "turns": 30,
+    "research_turns": 21,
+    "fork_turns": 9,
+    "checks": 25,
+    "research_checks": 18,
+    "fork_checks": 7,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 0,
+    "parse_errors": 0,
+    "time_cap": false
+  },
+  "result": "process-only"
+}

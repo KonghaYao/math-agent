@@ -1,0 +1,124 @@
+{
+  "rows": [
+    {
+      "capability": "independent_inputs",
+      "pass": true,
+      "evidence": [
+        "manifest:h1=14b18f45869db3b617238e910e607ec5e11c621128948173e181f5e985b110eb",
+        "manifest:h2=724361e7829422ddb34d7314c89e4265627794ec3e28f5e1a7ef487dc05ed80b",
+        "plan:h1=plan-h1",
+        "plan:h2=plan-h2"
+      ],
+      "detail": "disjoint own-space, distinct plan and representation"
+    },
+    {
+      "capability": "demand_channel",
+      "pass": false,
+      "evidence": [
+        "demands=1",
+        "supplies=1",
+        "suggestions=0"
+      ],
+      "detail": "no voluntary supply response"
+    },
+    {
+      "capability": "local_discovery",
+      "pass": false,
+      "evidence": [
+        "index=1",
+        "failed=",
+        "read_hits="
+      ],
+      "detail": "no discoverable/read failed artifact"
+    },
+    {
+      "capability": "cross_representation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no checked bridge linked to H"
+    },
+    {
+      "capability": "H_cocreation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no H record"
+    },
+    {
+      "capability": "evidence_dependency",
+      "pass": false,
+      "evidence": [
+        "retractions=0",
+        "downstream=",
+        "alternatives=0",
+        "chain=true"
+      ],
+      "detail": " stale="
+    },
+    {
+      "capability": "collaboration_cost",
+      "pass": true,
+      "evidence": [
+        "ledger=11",
+        "budget={\"S\":4,\"I\":4,\"F\":4,\"H\":9}",
+        "unknown_tokens=11",
+        "scope=technical-sweep: unequal budgets declared"
+      ],
+      "detail": "technical sweep: unequal budgets declared; decline/exit or accepted handoff recorded; token source explicit"
+    },
+    {
+      "capability": "counterfactual",
+      "pass": false,
+      "evidence": [],
+      "detail": "no fork"
+    },
+    {
+      "capability": "delta",
+      "pass": true,
+      "evidence": [
+        "delta_case=0",
+        "N_team_only=0",
+        "N_solo_only=0"
+      ],
+      "detail": "descriptive Δ_case with non-V4 statement"
+    }
+  ],
+  "negatives": [
+    {
+      "name": "private_path",
+      "pass": true,
+      "detail": "private path rejected"
+    },
+    {
+      "name": "traversal",
+      "pass": true,
+      "detail": "parent traversal rejected"
+    },
+    {
+      "name": "cross_arm",
+      "pass": true,
+      "detail": "H material invisible to an F seat"
+    },
+    {
+      "name": "prompt_leak",
+      "pass": true,
+      "detail": "fixed route/candidate prompt flagged"
+    },
+    {
+      "name": "local_as_target",
+      "pass": true,
+      "detail": "local lemma does not pass the target check"
+    },
+    {
+      "name": "fork_mismatch",
+      "pass": true,
+      "detail": "unequal fork budget/model/state rejected"
+    },
+    {
+      "name": "retraction_stale",
+      "pass": true,
+      "detail": "downstream local status after retraction is stale"
+    }
+  ],
+  "pass": false,
+  "scope": "V4.2/V4.3 technical sweep; not V4.4"
+}

@@ -1,0 +1,52 @@
+{
+  "dir": "/research/35/02-run/case",
+  "publicProblem": "22d7374cf8df8055309676990e529aee66a1f1ddf5b52da065b71d04dd8fa03b",
+  "frozenProblem": "22d7374cf8df8055309676990e529aee66a1f1ddf5b52da065b71d04dd8fa03b",
+  "info": {
+    "caseId": 35,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 16
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Graph",
+        "kind": "structure",
+        "line": 1
+      },
+      {
+        "name": "Allowed",
+        "kind": "def",
+        "line": 6
+      },
+      {
+        "name": "Score",
+        "kind": "def",
+        "line": 9
+      },
+      {
+        "name": "Size",
+        "kind": "def",
+        "line": 13
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 16
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "22d7374cf8df8055309676990e529aee66a1f1ddf5b52da065b71d04dd8fa03b"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

@@ -1,0 +1,53 @@
+{
+  "dir": "/Users/konghayao/code/math/research/v4-sweep/dry-run/28/02-run/case",
+  "publicProblem": "f0a26a213878e56487fd517ff14225a41aceecfa9d8725f44ed45df27d19545e",
+  "frozenProblem": "f0a26a213878e56487fd517ff14225a41aceecfa9d8725f44ed45df27d19545e",
+  "info": {
+    "caseId": 28,
+    "target": null,
+    "targetDeclaration": null,
+    "targetSource": null,
+    "declarations": [
+      {
+        "name": "Case28.Point",
+        "kind": "structure",
+        "line": 3
+      },
+      {
+        "name": "Case28.weight",
+        "kind": "def",
+        "line": 10
+      },
+      {
+        "name": "Case28.link",
+        "kind": "def",
+        "line": 13
+      },
+      {
+        "name": "Case28.Domain",
+        "kind": "def",
+        "line": 19
+      },
+      {
+        "name": "Case28.A",
+        "kind": "def",
+        "line": 22
+      },
+      {
+        "name": "Case28.B",
+        "kind": "def",
+        "line": 26
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": true,
+    "source": "public Problem.lean",
+    "sha256": "f0a26a213878e56487fd517ff14225a41aceecfa9d8725f44ed45df27d19545e"
+  },
+  "target": null,
+  "receipt": null,
+  "root": "Submission/solution",
+  "kind": "process-only",
+  "reason": "no Target declaration in public Problem.lean; process-only"
+}

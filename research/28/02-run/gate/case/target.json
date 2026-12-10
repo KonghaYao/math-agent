@@ -1,0 +1,7 @@
+{
+  "dir": "/research/28/02-run/gate/case",
+  "publicProblem": "c1fe29b00f12e8874865ffcdbd8d10ff7b7d0bef6649522c66d121df9bfa2ad5",
+  "frozenProblem": "829ac1fe56dfddc356f1090c2418b79c317b6402ef5079e8968738ffa283c140",
+  "target": "Case28.Target",
+  "targetSourceSha": "3ea49032993d62a926814932383b22ae0b4662e9ace91f4377afb852b13664c1"
+}

@@ -1,0 +1,50 @@
+{
+  "seat": "h2",
+  "group": "H",
+  "root": "/Users/konghayao/code/math/research/v4-sweep/dry-run/30/02-run/seats/h2",
+  "entries": [
+    {
+      "path": "case/lean-toolchain",
+      "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "case/Problem.lean",
+      "sha256": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "demand/demand.json",
+      "sha256": "85a689bda161fb4d67233c93e987bd1e9921df76de0078402b854ec355b9632c",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "h/h.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "materials/artifact-h1-1.lean",
+      "sha256": "a3d5b657dbb4c24a4e4f19f98be2c27e2fe8461da463d8355a77f243fbe5e61f",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "own/h2/plan.json",
+      "sha256": "e45eb44c9ec89a55ac3a4706c30264851c597457d17d661b16ea8bb765694fd8",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/h2/turns/1/reply.json",
+      "sha256": "e8b5a68439e5f98a5d574c0d962fcd3900e29fa95a456756ec35086cabfeb21f",
+      "visibility": "public",
+      "arm": "public"
+    }
+  ],
+  "sha256": "82dd41ac976ded95acb1fdeeaf611d39bd51a6ea54c95a38ce5d5b5c2864086e"
+}

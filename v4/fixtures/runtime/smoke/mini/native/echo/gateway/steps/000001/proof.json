@@ -1,0 +1,110 @@
+{
+  "terminal": {
+    "at": "2026-12-08T03:20:55.812Z",
+    "contract": "1",
+    "code": 200,
+    "value": {
+      "id": "turn_input_8418a083-ca4c-404a-82eb-d6080f43ffa5",
+      "object": "agent.session.turn",
+      "agent_id": "root",
+      "session_id": "math-b4a51b3a-019a-49f9-be16-97d10b718ee2",
+      "status": "completed",
+      "created_at": 1796700049,
+      "started_at": 1796700049,
+      "completed_at": 1796700055,
+      "subagent_id": null,
+      "error": null,
+      "usage": {
+        "model": "codex-host",
+        "request_id": "chatcmpl-98f7b261-0a6e-4a54-96a0-18561658a6f9",
+        "model_calls": 1,
+        "request_ids": [
+          "chatcmpl-98f7b261-0a6e-4a54-96a0-18561658a6f9"
+        ],
+        "coverage": "none"
+      }
+    }
+  },
+  "final": {
+    "at": "2026-12-08T03:20:55.815Z",
+    "code": 200,
+    "contract": "1",
+    "value": {
+      "id": "math-b4a51b3a-019a-49f9-be16-97d10b718ee2",
+      "logicalId": "math-b4a51b3a-019a-49f9-be16-97d10b718ee2",
+      "object": "agent.session",
+      "rootSessionId": "01a253ab-0eec-71a0-93cc-f269c839d2c3",
+      "status": "idle",
+      "lastItemSeq": 2,
+      "agent": {
+        "id": "root",
+        "model": "codex-host",
+        "toolCount": 0
+      },
+      "environment": {
+        "type": "none"
+      },
+      "sandboxAbsent": true,
+      "noVaults": true
+    }
+  },
+  "pages": [
+    {
+      "at": "2026-12-08T03:20:55.818Z",
+      "code": 200,
+      "contract": "1",
+      "logicalId": "math-b4a51b3a-019a-49f9-be16-97d10b718ee2",
+      "order": "asc",
+      "last": 2,
+      "more": false,
+      "next": null,
+      "rows": [
+        {
+          "seq": 1,
+          "id": "itim_input_8418a083-ca4c-404a-82eb-d6080f43ffa5",
+          "kind": "message",
+          "role": "user",
+          "text": "{\"opaque\":\"ec8fde1e-0520-467d-aca3-0fa365f664ef\",\"payload\":\"Echo smoke 1\\n\"}",
+          "inputId": "8418a083-ca4c-404a-82eb-d6080f43ffa5"
+        },
+        {
+          "seq": 2,
+          "id": "itim_01a253ab-27f7-7de0-a8ed-b99b8b382b7d",
+          "kind": "message",
+          "role": "assistant",
+          "text": "{\"answer\":\"Echo smoke 1\\n\"}",
+          "complete": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "itim_input_8418a083-ca4c-404a-82eb-d6080f43ffa5",
+          "role": "user",
+          "turn_id": "turn_input_8418a083-ca4c-404a-82eb-d6080f43ffa5",
+          "status": "completed",
+          "phase": null,
+          "content": [
+            {
+              "type": "input_text",
+              "text": "{\"opaque\":\"ec8fde1e-0520-467d-aca3-0fa365f664ef\",\"payload\":\"Echo smoke 1\\n\"}"
+            }
+          ]
+        },
+        {
+          "id": "itim_01a253ab-27f7-7de0-a8ed-b99b8b382b7d",
+          "role": "assistant",
+          "turn_id": "turn_input_8418a083-ca4c-404a-82eb-d6080f43ffa5",
+          "status": "completed",
+          "phase": "final_answer",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "{\"answer\":\"Echo smoke 1\\n\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digest": "c1da556443309f5826ab3d1e718897e1c19b28841f6e0030d0214196b6c918c5"
+}

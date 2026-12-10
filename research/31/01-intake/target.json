@@ -1,0 +1,52 @@
+{
+  "dir": "/research/31/02-run/case",
+  "publicProblem": "db6c2d207c3ad4f70726e628f55407402bdf9caa3108f145b63c2e5a7c4953b3",
+  "frozenProblem": "db6c2d207c3ad4f70726e628f55407402bdf9caa3108f145b63c2e5a7c4953b3",
+  "info": {
+    "caseId": 31,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 19
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Region",
+        "kind": "abbrev",
+        "line": 1
+      },
+      {
+        "name": "Space",
+        "kind": "structure",
+        "line": 3
+      },
+      {
+        "name": "Apart",
+        "kind": "def",
+        "line": 10
+      },
+      {
+        "name": "CompactPart",
+        "kind": "def",
+        "line": 13
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 19
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "db6c2d207c3ad4f70726e628f55407402bdf9caa3108f145b63c2e5a7c4953b3"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

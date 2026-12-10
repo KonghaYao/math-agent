@@ -1,0 +1,8 @@
+{
+  "seat": "r2",
+  "decision": "REJECT",
+  "reasons": "所选提交 /workspace/selected/Solution.lean 中读取到的内容仅为单个标识符 target_proof：没有 import Problem，也没有 theorem/lemma 声明、证明项或 tactic，因此无法构成对 Target 的 Lean 证明。同一目录下的 grade.json 记录 kind=formal-check-only、pass=false、reason=Error: begin with import Problem，steps 为空，说明该提交在入口检查阶段就已失败，没有进入任何形式化验证。",
+  "at": "2026-12-09T18:15:08.473Z",
+  "prompt_sha": "35fe3d513389d48de5fac57ef0ff70a56790e5941f6d7690a06cf6ee6d1bd816",
+  "text": "{\"action\":\"REVIEW\",\"decision\":\"REJECT\",\"reasons\":\"所选提交 /workspace/selected/Solution.lean 中读取到的内容仅为单个标识符 target_proof：没有 import Problem，也没有 theorem/lemma 声明、证明项或 tactic，因此无法构成对 Target 的 Lean 证明。同一目录下的 grade.json 记录 kind=formal-check-only、pass=false、reason=Error: begin with import Problem，steps 为空，说明该提交在入口检查阶段就已失败，没有进入任何形式化验证。\",\"notes\":\"已检查 /workspace/selected/Solution.lean、/workspace/selected/grade.json、/workspace/MANIFEST.json 以及公开的 /workspace/case（仅含 lean-toolchain）。未读取其他 arm 的文件，也未尝试解题。visible pool 中其他 artifact 的摘要不属于本次 selected 提交，不能作为接受本提交的依据。\"}"
+}

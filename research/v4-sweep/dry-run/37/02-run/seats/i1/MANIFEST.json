@@ -1,0 +1,26 @@
+{
+  "seat": "i1",
+  "group": "I",
+  "root": "/Users/konghayao/code/math/research/v4-sweep/dry-run/37/02-run/seats/i1",
+  "entries": [
+    {
+      "path": "case/lean-toolchain",
+      "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "case/Problem.lean",
+      "sha256": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/i1/turns/1/reply.json",
+      "sha256": "0a22cb58427f92de66729cbfc34e5737428b0a4244e55d597ec50f48c3374b30",
+      "visibility": "public",
+      "arm": "public"
+    }
+  ],
+  "sha256": "0a536870348c27537075faabe3032786cec179bd911cca364bbc2ca7bbc50bbb"
+}

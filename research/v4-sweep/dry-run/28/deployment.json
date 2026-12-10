@@ -1,0 +1,15 @@
+{
+  "case": 28,
+  "mode": "dry-run",
+  "build": "v4-sweep",
+  "model_requested": "deepseek-flash",
+  "model_actual": "unknown",
+  "lean": "4.24.0",
+  "target": null,
+  "target_receipt": null,
+  "archive_target": "sealed/unknown",
+  "public_problem_sha256": "f0a26a213878e56487fd517ff14225a41aceecfa9d8725f44ed45df27d19545e",
+  "frozen_problem_sha256": "f0a26a213878e56487fd517ff14225a41aceecfa9d8725f44ed45df27d19545e",
+  "scope": "V4.2+V4.3 technical sweep; not V4.1/V4.4",
+  "image": "unknown"
+}

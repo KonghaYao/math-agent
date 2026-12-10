@@ -1,0 +1,127 @@
+{
+  "rows": [
+    {
+      "capability": "independent_inputs",
+      "pass": false,
+      "evidence": [
+        "manifest:h1=c34eba211455a6ec7cb6c82ff2692ce7eb0ea4b4b6046219584f5b9ff6b3a8e5",
+        "manifest:h2=0cee7349651a8103ff3081944034bae3548c5b5614062422a462867e9f51eca6",
+        "plan:h1=plan-h1",
+        "plan:h2=undefined"
+      ],
+      "detail": "ownDisjoint=true distinctPlan=false distinctSummary=false"
+    },
+    {
+      "capability": "demand_channel",
+      "pass": false,
+      "evidence": [
+        "demands=0",
+        "supplies=0",
+        "suggestions=0"
+      ],
+      "detail": "no demand"
+    },
+    {
+      "capability": "local_discovery",
+      "pass": true,
+      "evidence": [
+        "index=36",
+        "failed=artifact-s1-1,artifact-s1-2,artifact-s1-3,artifact-s1-4,artifact-i1-6,artifact-i1-7,artifact-i1-8,artifact-i2-9,artifact-i2-10,artifact-i2-11,artifact-i2-12,artifact-i2-13,artifact-f1-14,artifact-f1-15,artifact-f1-17,artifact-f1-18,artifact-f1-19,artifact-f2-20,artifact-f2-21,artifact-f2-24,artifact-f2-25,artifact-h1-27,artifact-h2-30,artifact-h2-31,artifact-h3-32,artifact-h3-33,artifact-h3-34",
+        "read_hits=artifact-s1-2,artifact-s1-4,artifact-s1-5,artifact-i1-7,artifact-i2-9,artifact-i2-10,artifact-i2-12,artifact-i2-13,artifact-f1-14,artifact-f1-17,artifact-f1-19,artifact-h1-26,artifact-h1-27"
+      ],
+      "detail": "pool index and read logs include a failed artifact"
+    },
+    {
+      "capability": "cross_representation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no checked bridge linked to H"
+    },
+    {
+      "capability": "H_cocreation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no H record"
+    },
+    {
+      "capability": "evidence_dependency",
+      "pass": false,
+      "evidence": [
+        "retractions=0",
+        "downstream=",
+        "alternatives=0",
+        "chain=true"
+      ],
+      "detail": " stale="
+    },
+    {
+      "capability": "collaboration_cost",
+      "pass": false,
+      "evidence": [
+        "ledger=8",
+        "budget={\"S\":18,\"I\":18,\"F\":18,\"H\":18}",
+        "unknown_tokens=8"
+      ],
+      "detail": "equal=true events=false"
+    },
+    {
+      "capability": "counterfactual",
+      "pass": false,
+      "evidence": [
+        "fork=fork-27c72f874ee9",
+        "branches=A:2,B:2,C:2",
+        "results="
+      ],
+      "detail": "missing branch results"
+    },
+    {
+      "capability": "delta",
+      "pass": true,
+      "evidence": [
+        "delta_case=0",
+        "N_team_only=0",
+        "N_solo_only=0"
+      ],
+      "detail": "descriptive Δ_case with non-V4 statement"
+    }
+  ],
+  "negatives": [
+    {
+      "name": "private_path",
+      "pass": true,
+      "detail": "private path rejected"
+    },
+    {
+      "name": "traversal",
+      "pass": true,
+      "detail": "parent traversal rejected"
+    },
+    {
+      "name": "cross_arm",
+      "pass": true,
+      "detail": "H material invisible to an F seat"
+    },
+    {
+      "name": "prompt_leak",
+      "pass": true,
+      "detail": "fixed route/candidate prompt flagged"
+    },
+    {
+      "name": "local_as_target",
+      "pass": true,
+      "detail": "local lemma does not pass the target check"
+    },
+    {
+      "name": "fork_mismatch",
+      "pass": true,
+      "detail": "unequal fork budget/model/state rejected"
+    },
+    {
+      "name": "retraction_stale",
+      "pass": true,
+      "detail": "downstream local status after retraction is stale"
+    }
+  ],
+  "pass": false,
+  "scope": "V4.2/V4.3 technical rerun; not V4.1/V4.4"
+}

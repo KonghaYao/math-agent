@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-08T03:21:41.513Z",
+  "contract": "1",
+  "code": 202,
+  "value": {
+    "inputId": "43cabda0-45e2-4d1e-ae15-46170a633694",
+    "accepted": true,
+    "disposition": "inserted",
+    "mode": "turn",
+    "lastItemSeq": 1
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "seat": "h1",
+  "group": "H",
+  "root": "/Users/konghayao/code/math/research/v4-sweep/dry-run/29/02-run/seats/h1",
+  "entries": [
+    {
+      "path": "case/lean-toolchain",
+      "sha256": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "case/Problem.lean",
+      "sha256": "98b9a9bcb6efa3cfa751a04781152baec0d017c1a2b3f5f2357f0ac9b1d7c72a",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "demand/demand.json",
+      "sha256": "1865494d392b395c8348eddbf5a525f493a788a88a1c3320661fc843862de2b7",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "h/h.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "materials/artifact-h1-1.lean",
+      "sha256": "a3d5b657dbb4c24a4e4f19f98be2c27e2fe8461da463d8355a77f243fbe5e61f",
+      "visibility": "H",
+      "arm": "H"
+    },
+    {
+      "path": "own/h1/plan.json",
+      "sha256": "a89c4958fd6de1dd3df5e3c6dde726944fd082fd104a87b564d23739639e89b5",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/h1/publish/artifact-h1-1.lean",
+      "sha256": "a3d5b657dbb4c24a4e4f19f98be2c27e2fe8461da463d8355a77f243fbe5e61f",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/h1/turns/1/check-1/check.json",
+      "sha256": "267378e44c5f617a3fcb9c4793374702a6467d7bf1a06b24a68531e481fde6f2",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/h1/turns/1/check-1/Work.lean",
+      "sha256": "a3d5b657dbb4c24a4e4f19f98be2c27e2fe8461da463d8355a77f243fbe5e61f",
+      "visibility": "public",
+      "arm": "public"
+    },
+    {
+      "path": "own/h1/turns/1/reply.json",
+      "sha256": "07fb797f7d5876b497d2b6a75b22d782f951d74f5bbfa7d8b8c3bdf2f7638c74",
+      "visibility": "public",
+      "arm": "public"
+    }
+  ],
+  "sha256": "fdb8bdefbb0a48785b73ada77357232a8ed15a81011828532df61d4940e55258"
+}

@@ -1,0 +1,110 @@
+{
+  "terminal": {
+    "at": "2026-12-08T03:21:42.497Z",
+    "contract": "1",
+    "code": 200,
+    "value": {
+      "id": "turn_input_808dfd47-dc34-4821-8d04-5e4463bae52e",
+      "object": "agent.session.turn",
+      "agent_id": "root",
+      "session_id": "math-c0727f0d-7826-444c-9b39-87ddae829cb6",
+      "status": "completed",
+      "created_at": 1796700101,
+      "started_at": 1796700101,
+      "completed_at": 1796700102,
+      "subagent_id": null,
+      "error": null,
+      "usage": {
+        "model": "codex-host",
+        "request_id": "chatcmpl-aad0e483-567d-4cea-b7c6-9847ef891921",
+        "model_calls": 1,
+        "request_ids": [
+          "chatcmpl-aad0e483-567d-4cea-b7c6-9847ef891921"
+        ],
+        "coverage": "none"
+      }
+    }
+  },
+  "final": {
+    "at": "2026-12-08T03:21:42.499Z",
+    "code": 200,
+    "contract": "1",
+    "value": {
+      "id": "math-c0727f0d-7826-444c-9b39-87ddae829cb6",
+      "logicalId": "math-c0727f0d-7826-444c-9b39-87ddae829cb6",
+      "object": "agent.session",
+      "rootSessionId": "01a253ab-db7e-7410-a2d7-dab649cab1b4",
+      "status": "idle",
+      "lastItemSeq": 2,
+      "agent": {
+        "id": "root",
+        "model": "codex-host",
+        "toolCount": 0
+      },
+      "environment": {
+        "type": "none"
+      },
+      "sandboxAbsent": true,
+      "noVaults": true
+    }
+  },
+  "pages": [
+    {
+      "at": "2026-12-08T03:21:42.502Z",
+      "code": 200,
+      "contract": "1",
+      "logicalId": "math-c0727f0d-7826-444c-9b39-87ddae829cb6",
+      "order": "asc",
+      "last": 2,
+      "more": false,
+      "next": null,
+      "rows": [
+        {
+          "seq": 1,
+          "id": "itim_input_808dfd47-dc34-4821-8d04-5e4463bae52e",
+          "kind": "message",
+          "role": "user",
+          "text": "{\"opaque\":\"6292fe4b-cfca-41d1-94fe-5fc782712f42\",\"payload\":\"shared smoke packet\\n测试\\n\"}",
+          "inputId": "808dfd47-dc34-4821-8d04-5e4463bae52e"
+        },
+        {
+          "seq": 2,
+          "id": "itim_01a253ab-df3d-7710-976f-67558b28d26d",
+          "kind": "message",
+          "role": "assistant",
+          "text": "{\"answer\":\"shared smoke packet\\n测试\\n\"}",
+          "complete": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "itim_input_808dfd47-dc34-4821-8d04-5e4463bae52e",
+          "role": "user",
+          "turn_id": "turn_input_808dfd47-dc34-4821-8d04-5e4463bae52e",
+          "status": "completed",
+          "phase": null,
+          "content": [
+            {
+              "type": "input_text",
+              "text": "{\"opaque\":\"6292fe4b-cfca-41d1-94fe-5fc782712f42\",\"payload\":\"shared smoke packet\\n测试\\n\"}"
+            }
+          ]
+        },
+        {
+          "id": "itim_01a253ab-df3d-7710-976f-67558b28d26d",
+          "role": "assistant",
+          "turn_id": "turn_input_808dfd47-dc34-4821-8d04-5e4463bae52e",
+          "status": "completed",
+          "phase": "final_answer",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "{\"answer\":\"shared smoke packet\\n测试\\n\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "digest": "c5695019eb6348c61cd88b14b07a5ba31fff9ca4eb659d7e27030e710e820ce2"
+}

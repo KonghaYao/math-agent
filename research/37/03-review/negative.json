@@ -1,0 +1,8 @@
+{
+  "applicable": false,
+  "pass": true,
+  "badAxiomRejected": false,
+  "localLemmaRejected": false,
+  "detail": "process-only; no positive target gate",
+  "lean": {}
+}

@@ -1,0 +1,45 @@
+{
+  "pass": false,
+  "kind": "formal-check-only",
+  "at": "2026-12-09T19:24:42.115Z",
+  "hashes": {
+    "Solution.lean": "04345837ef9d6833cee284620857144e9be6a11a8607121d17df56d646cb49f3",
+    "Problem.lean": "829ac1fe56dfddc356f1090c2418b79c317b6402ef5079e8968738ffa283c140",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "Audit28.lean": "910b43922a78560d1a5a1e11f3f141a3f0623140f36b912fbcde6a7b2a8cd4a2",
+    "common.ts": "cdfd11254686e9b3a1a66ab87d84fe84de11dd8a4dacfcd66e5f817d4e1a53fb",
+    "lean": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+  },
+  "steps": [
+    {
+      "args": [
+        "--version"
+      ],
+      "start": "2026-12-09T19:24:42.124Z",
+      "elapsedMs": 1189,
+      "exit": 0,
+      "signal": null,
+      "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Problem.olean",
+        "Problem.lean"
+      ],
+      "start": "2026-12-09T19:24:43.314Z",
+      "elapsedMs": 2026,
+      "exit": 1,
+      "signal": null,
+      "stdout": "Problem.lean:44:4: error: `Case28.Target` has already been declared\n",
+      "stderr": ""
+    }
+  ],
+  "pin": null,
+  "reason": "Error: -j1 -t0 -o Problem.olean Problem.lean failed ",
+  "ended": "2026-12-09T19:24:45.341Z",
+  "elapsedMs": 3226
+}

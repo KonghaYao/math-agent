@@ -1,0 +1,18 @@
+{
+  "image": "math-exp:v4-sweep",
+  "model": "deepseek-flash",
+  "finished_at": "2026-12-09T23:21:09Z",
+  "scope": "V4.2+V4.3 technical sweep; not V4.4 acceptance",
+  "cases": [
+    {"case": 28, "status": "ok"},
+    {"case": 29, "status": "ok"},
+    {"case": 30, "status": "ok"},
+    {"case": 31, "status": "ok"},
+    {"case": 32, "status": "ok"},
+    {"case": 33, "status": "ok"},
+    {"case": 34, "status": "ok"},
+    {"case": 35, "status": "ok"},
+    {"case": 36, "status": "ok"},
+    {"case": 37, "status": "ok"}
+  ]
+}

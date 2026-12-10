@@ -1,0 +1,325 @@
+{
+  "mechanism": {
+    "pass": false,
+    "rows": [
+      {
+        "capability": "independent_inputs",
+        "pass": true,
+        "evidence": [
+          "manifest:h1=dfbd2d89ae499d14a006fa6a79116131a98639a42641e0be48bf605b571094be",
+          "manifest:h2=0d5d0411b6ed2ebaec1c5494f1797f845086c28ad1886278e02ab16a412215cd",
+          "plan:h1=plan-h1",
+          "plan:h2=plan-h2"
+        ],
+        "detail": "disjoint own-space, distinct plan and representation"
+      },
+      {
+        "capability": "demand_channel",
+        "pass": false,
+        "evidence": [
+          "demands=0",
+          "supplies=0",
+          "suggestions=0"
+        ],
+        "detail": "no demand"
+      },
+      {
+        "capability": "local_discovery",
+        "pass": true,
+        "evidence": [
+          "index=9",
+          "failed=artifact-i1-1",
+          "read_hits=artifact-i1-1,artifact-f1-2,artifact-h3-4"
+        ],
+        "detail": "pool index and read logs include a failed artifact"
+      },
+      {
+        "capability": "cross_representation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no checked bridge linked to H"
+      },
+      {
+        "capability": "H_cocreation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no H record"
+      },
+      {
+        "capability": "evidence_dependency",
+        "pass": false,
+        "evidence": [
+          "retractions=0",
+          "downstream=",
+          "alternatives=0",
+          "chain=true"
+        ],
+        "detail": " stale="
+      },
+      {
+        "capability": "collaboration_cost",
+        "pass": true,
+        "evidence": [
+          "ledger=14",
+          "budget={\"S\":4,\"I\":4,\"F\":4,\"H\":9}",
+          "unknown_tokens=6",
+          "scope=technical-sweep: unequal budgets declared"
+        ],
+        "detail": "technical sweep: unequal budgets declared; decline/exit or accepted handoff recorded; token source explicit"
+      },
+      {
+        "capability": "counterfactual",
+        "pass": true,
+        "evidence": [
+          "fork=fork-5ce158cf2b22",
+          "branches=A:3,B:3,C:3",
+          "results=A,B,C"
+        ],
+        "detail": "{\"solved\":0,\"turns\":-1,\"checks\":-4,\"tokens\":null}"
+      },
+      {
+        "capability": "delta",
+        "pass": true,
+        "evidence": [
+          "delta_case=0",
+          "N_team_only=0",
+          "N_solo_only=0"
+        ],
+        "detail": "descriptive Δ_case with non-V4 statement"
+      }
+    ]
+  },
+  "mathematics": {
+    "pass": false,
+    "selected": null,
+    "reason": "original target is not closed"
+  },
+  "incomplete": true,
+  "delta": {
+    "N_team_only": 0,
+    "N_solo_only": 0,
+    "delta_case": 0,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  },
+  "costs": [
+    {
+      "seat": "i2",
+      "group": "I",
+      "turns": 2,
+      "checks": 0,
+      "wall_clock_ms": 298609,
+      "tokens": {
+        "in": 26925,
+        "out": 67984,
+        "total": 206781,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "s1",
+      "group": "S",
+      "turns": 4,
+      "checks": 10,
+      "wall_clock_ms": 1343728,
+      "tokens": {
+        "in": 55743,
+        "out": 297360,
+        "total": 2372431,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h2",
+      "group": "H",
+      "turns": 3,
+      "checks": 7,
+      "wall_clock_ms": 851845,
+      "tokens": {
+        "in": 34099,
+        "out": 176129,
+        "total": 1292980,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "f1",
+      "group": "F",
+      "turns": 2,
+      "checks": 2,
+      "wall_clock_ms": 513570,
+      "tokens": {
+        "in": 16514,
+        "out": 111554,
+        "total": 481988,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "i1",
+      "group": "I",
+      "turns": 2,
+      "checks": 4,
+      "wall_clock_ms": 518617,
+      "tokens": {
+        "in": 60821,
+        "out": 119968,
+        "total": 258741,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "f2",
+      "group": "F",
+      "turns": 2,
+      "checks": 0,
+      "wall_clock_ms": 591433,
+      "tokens": {
+        "in": 16839,
+        "out": 125577,
+        "total": 545616,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h3",
+      "group": "H",
+      "turns": 3,
+      "checks": 1,
+      "wall_clock_ms": 1022001,
+      "tokens": {
+        "in": 31273,
+        "out": 224770,
+        "total": 963755,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h1",
+      "group": "H",
+      "turns": 3,
+      "checks": 4,
+      "wall_clock_ms": 1140806,
+      "tokens": {
+        "in": 46238,
+        "out": 154118,
+        "total": 677156,
+        "source": "mini_summary"
+      },
+      "handoffs": [
+        {
+          "to": "s1",
+          "claim": "claim-artifact-s1-7",
+          "accepted": true
+        }
+      ],
+      "events": []
+    },
+    {
+      "seat": "v1",
+      "group": "V",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r1",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r2",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkA",
+      "group": "FORK",
+      "turns": 2,
+      "checks": 2,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkB",
+      "group": "FORK",
+      "turns": 3,
+      "checks": 7,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "forkC",
+      "group": "FORK",
+      "turns": 3,
+      "checks": 6,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      },
+      "handoffs": [],
+      "events": []
+    }
+  ]
+}

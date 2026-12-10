@@ -1,0 +1,16 @@
+{
+  "pass": false,
+  "kind": "formal-check-only",
+  "at": "2026-12-09T16:15:38.664Z",
+  "hashes": {
+    "Solution.lean": "8270f2824111e04d9278c01a92b388147d9d02e0b50d946d25d00db375ff1282",
+    "Problem.lean": "98b9a9bcb6efa3cfa751a04781152baec0d017c1a2b3f5f2357f0ac9b1d7c72a",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "AuditCase.lean": "40005f188de9b9d6eae5d9336da856dbe8a5090254905a2e17309ce2b6f2b9f3"
+  },
+  "steps": [],
+  "pin": null,
+  "reason": "Error: begin with import Problem",
+  "ended": "2026-12-09T16:15:38.666Z",
+  "elapsedMs": 2
+}

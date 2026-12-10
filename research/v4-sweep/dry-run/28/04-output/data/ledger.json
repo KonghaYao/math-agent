@@ -1,0 +1,169 @@
+[
+  {
+    "seat": "s1",
+    "group": "S",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "i1",
+    "group": "I",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "i2",
+    "group": "I",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "f1",
+    "group": "F",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "f2",
+    "group": "F",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "h1",
+    "group": "H",
+    "turns": 1,
+    "checks": 1,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "h2",
+    "group": "H",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "h3",
+    "group": "H",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": [
+      "WITHDRAW"
+    ]
+  },
+  {
+    "seat": "v1",
+    "group": "V",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "r1",
+    "group": "R",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  },
+  {
+    "seat": "r2",
+    "group": "R",
+    "turns": 1,
+    "checks": 0,
+    "wall_clock_ms": 0,
+    "tokens": {
+      "in": 0,
+      "out": 0,
+      "total": 0,
+      "source": "unknown"
+    },
+    "handoffs": [],
+    "events": []
+  }
+]

@@ -1,0 +1,661 @@
+{
+  "plans": {
+    "i2": {
+      "seat": "i2",
+      "plan_id": "plan-i2",
+      "statement": "Target：对 n r : Nat，0<r，G : Graph n，G 在 Allowed r 图中 Score 极大 ⇔ 存在 c : Fin n → Fin r 使 G.adj x y = true ↔ c x ≠ c y 且各部大小两两相差 ≤1（平衡完全 r 部图 / Turán 图）。",
+      "statement_sha": "4b39f49a67105116358d63db910ceb862cf912404bab3837b9a36af3c01e5802",
+      "representation": {
+        "name": "balanced complete multipartite (partition) representation",
+        "definitions": {
+          "part": "part c i := {x : Fin n | c x = i}",
+          "complete_multipartite": "G.adj x y = true ↔ c x ≠ c y",
+          "balanced": "∀ i j : Fin r, Size c i ≤ Size c j + 1",
+          "score_identity": "若 G 由 c 实现，则 Score G = n*n - Σ_i (Size c i)^2（对 c 的双重计数）",
+          "clique_bound": "团在每个 part 中至多取一点，故 Allowed r G ⇔ 团长 ≤ r 的计数引理"
+        }
+      },
+      "created_at": "2026-12-09T20:47:59.468Z"
+    },
+    "s1": {
+      "seat": "s1",
+      "plan_id": "plan-s1",
+      "statement": "Target: ∀ n r, 0 < r → ∀ G : Graph n, (Allowed r G ∧ ∀ H : Graph n, Allowed r H → Score H ≤ Score G) ↔ ∃ c : Fin n → Fin r, (∀ x y, G.adj x y = true ↔ c x ≠ c y) ∧ (∀ i j, Size c i ≤ Size c j + 1)",
+      "statement_sha": "0d8acae7d45f4bc660e9668f10a82c295e492980413029a221c817bba21a0e77",
+      "representation": {
+        "name": "pullback clone + list-degree sum",
+        "definitions": [
+          "Clique L := L.Pairwise (fun x y => G.adj x y = true)；Allowed r G 即所有 Clique 长度 ≤ r",
+          "deg G x := ((List.finRange n).filter (fun y => G.adj x y)).length，且 Score G = Σ_x deg G x（rfl）",
+          "clone G u v := 沿 f 的拉回（f v = u，其余 f x = x），adj' x y := G.adj (f x) (f y)；对称性与 loopless 定义即得",
+          "colorAdj c x y := if c x = c y then false else true；colorGraph c 为其 Graph 包装",
+          "平衡性：∀ i j, Size c i ≤ Size c j + 1"
+        ]
+      },
+      "created_at": "2026-12-09T21:03:29.440Z"
+    },
+    "h2": {
+      "seat": "h2",
+      "plan_id": "plan-h2",
+      "statement": "对任意 n r : Nat，0<r，G : Graph n：G 在 Allowed r 图中 Score 极大 ⇔ 存在 c : Fin n → Fin r，使 G.adj x y = true ↔ c x ≠ c y 且 ∀ i j, Size c i ≤ Size c j + 1。",
+      "statement_sha": "9a8526c52364ab7c0fe5c41318fc98e4a392b80e267649d183eefaeff897e46d",
+      "representation": {
+        "name": "balanced complete r-partite labeling + min-degree induction",
+        "definitions": [
+          "Allowed r G := 任意 Pairwise 相邻列表长度 ≤ r（团数 ≤ r）",
+          "Score G := Σ_v deg G v（有序相邻点对）",
+          "deg G v := ((List.finRange n).filter (G.adj v)).length",
+          "delete G v : Graph n 经 skip v : Fin n → Fin (n+1) 拉回；skipInv 为其逆",
+          "B(n): 任意平衡完全 r 部 K 与 allowed H，Score H ≤ Score K",
+          "P(n): allowed 且 Score 极大的 G 满足 ∃ c 平衡完全标号"
+        ]
+      },
+      "created_at": "2026-12-09T20:54:22.574Z"
+    },
+    "f1": {
+      "seat": "f1",
+      "plan_id": "plan-f1",
+      "statement": "对 0 < r 与 G : SimpleGraph (Fin n)，G 在无 (r+1)-clique（每个 Finset clique 大小 ≤ r）的图中使有序相邻对数 score = 2|E| 最大，当且仅当存在标签 f : Fin n → Fin r，使得 ∀ u v, G.Adj u v ↔ f u ≠ f v，且所有纤维 |f⁻¹ i|（i ∈ Fin r）两两相差至多 1（空纤维计入）。",
+      "statement_sha": "37ffe42db937daf4731ea8d1d55a72363940ee451cfb028cec5ef5b56bc089e3",
+      "representation": {
+        "name": "balanced complete r-partite via label function f : Fin n → Fin r (Turan graph representation)",
+        "definitions": [
+          "V := Fin n; G : SimpleGraph V; r : ℕ with hr : 0 < r",
+          "Allowed G := ∀ s : Finset V, G.IsClique s → s.card ≤ r  (no (r+1)-clique)",
+          "score G := 2 * G.edgeFinset.card = #{(u,v) : V × V | G.Adj u v}  (ordered adjacent pairs)",
+          "MaxScore G := Allowed G ∧ ∀ H : SimpleGraph V, Allowed H → score H ≤ score G",
+          "Lab f := ∀ u v : V, G.Adj u v ↔ f u ≠ f v  (complete multipartite with parts f⁻¹ i)",
+          "Balanced f := ∀ i j : Fin r, (Finset.univ.filter (fun v => f v = i)).card ≤ (Finset.univ.filter (fun v => f v = j)).card + 1",
+          "Target := MaxScore G ↔ ∃ f : V → Fin r, Lab f ∧ Balanced f",
+          "symmetrize/clone G u v (with u ≁ v): replace N(u) by N(v); result stays K_{r+1}-free and score changes by deg v − deg u",
+          "part sizes a_i := |f⁻¹ i|; then score = Σ_{i<j} a_i a_j = (n² − Σ a_i²)/2, and Balanced f ⇔ max a_i − min a_i ≤ 1"
+        ]
+      },
+      "created_at": "2026-12-09T20:41:18.573Z"
+    },
+    "i1": {
+      "seat": "i1",
+      "plan_id": "plan-i1",
+      "statement": "目标：对每个 n 和 r（0 < r）以及 G : Graph n，G 在 Allowed r 图中最大化 Score，当且仅当 G 是完全 r 部图，其部大小为 q=floor(n/r) 或 q+1；等价地，存在 c : Fin n → Fin r，使得 adj x y ↔ c x ≠ c y，且所有纤维的大小相差不超过 1。",
+      "statement_sha": "b777283f21f3b6827a3572733e4c9c0e669c59f1ab3737ad2a5ed7818a921468",
+      "representation": {
+        "name": "平衡完全 r 部 / Turán 染色，通过顶点数归纳、边计数和克隆移动证明",
+        "definitions": "d(x)=|N(x)|，Score G = 2|E(G)|；Allowed r G 表示 G 没有大小为 r+1 的团（即 Pairwise 相邻的列表）；q=m/r，s=m%r，P(m)=s*(q+1)^2+(r-s)*q^2，T(m)=(m^2-P(m))/2（平衡完全 r 部图在 m 个顶点上的边数）；c 的各部为纤维 c^{-1}(i)，大小由 Size c i 给出。证明概要：(1) 平衡引理：sum a_i^2 >= P(m)，等号成立当且仅当所有 a_i 在 {q,q+1} 中；(2) 数值关键引理：对 1<=k<=r<m，有 C(k,2)+(m-k)(k-1)+T(m-k) <= T(m)，等号成立当且仅当 k=r，方法是取 m-k 的平衡元组，对最小的 k 个分量加 1，得到 P(m) <= P(m-k)+2*(k 个最小分量之和)+k <= P(m-k)+2m-k；(3) 克隆引理：用非邻点 v 的邻域替换 u 的邻域，保持无 K_{r+1}，并使 Score 改变 2(d(v)-d(u))，因此在极值图中，非相邻顶点具有相等度数；(4) 对 m 做强归纳：取贪心极大团 K（因此 k<=r），A=V\\K，每个 a 在 A 中在 K 内至多有 k-1 个邻点，对 H[A] 用归纳假设并用 (2)；在等号情形下 k=r，每个 a 在 A 中恰好错过一个 k_i，A_i 是独立集，且由 d(a)=d(k_i)（克隆引理）以及 d(a)=(r-1)+d_A(a)、d(k_i)=(r-1)+|A\\A_i|，可得 A_i 中每个 a 与 A\\A_i 中所有点相邻，因此 G 是完全 r 部图，部为 A_i∪{k_i}，由对 A 的归纳假设可得平衡性；(5) 由于 2T(n) 是最大 Score，目标的两个方向都成立。"
+      },
+      "created_at": "2026-12-09T20:49:19.205Z"
+    },
+    "f2": {
+      "seat": "f2",
+      "plan_id": "plan-f2",
+      "statement": "∀ n r : Nat, 0 < r → ∀ G : Graph n, (Allowed r G ∧ ∀ H : Graph n, Allowed r H → Score H ≤ Score G) ↔ ∃ c : Fin n → Fin r, (∀ x y, G.adj x y = true ↔ c x ≠ c y) ∧ (∀ i j, Size c i ≤ Size c j + 1)",
+      "statement_sha": "9d783e0d7de9d356a828ef112416e8c1decaaed2da121f84ccc92754ae84f228",
+      "representation": {
+        "name": "core-Lean 4.24 下的 Turán–Zykov 路线：补图极大独立集给出最小度上界，置换对齐后对 n 强归纳，同时证明 Score 上界 U(n) 与极值图刻画 E(n)（balanced 完全 r 部图）",
+        "definitions": [
+          "基本计数：对 H : Graph n 记 d_H(x) = ((List.finRange n).filter (fun y => H.adj x y)).length，则 Score H = Σ_x d_H(x) = 2×(无向边数)；删点恒等式 Score H = Score (H−v) + 2·d_H(v)（在置换/重标号意义下，Score 置换不变）。",
+          "着色图：给定 c : Fin n → Fin r，定义 G_c.adj x y := decide (c x ≠ c y)（或 if c x = c y then false else true）；G_c 自动满足 symm/loopless；且 Score G_c = n² − Σ_i (Size c i)²。",
+          "鸽笼引理：若 c : Fin n → Fin r、L : List (Fin n) 且 L.Pairwise (fun x y => c x ≠ c y)，则 L.length ≤ r（对 r 归纳：取值 r−1 的元素在 Nodup 表中至多一个，删去后化归 r−1；用 List.filter / List.map 实现）。推论：若 ∀ x y, G.adj x y = true ↔ c x ≠ c y，则 Allowed r G。",
+          "最小度引理：r ≥ 1、n ≥ 1、Allowed r H ⇒ ∃ v, d_H(v) ≤ n − ⌈n/r⌉。证：补图 Ḡ（x ≠ y 时 Ḡ.adj x y = !H.adj x y）满足 α(Ḡ) = ω(H) ≤ r；取 Ḡ 的极大独立集 I，则 V ⊆ I ∪ N(I)，n ≤ |I|·(Δ(Ḡ)+1) ≤ r·(Δ(Ḡ)+1)，即 Δ(Ḡ) ≥ ⌈n/r⌉−1；于是 δ(H) = n−1−Δ(Ḡ) ≤ n−⌈n/r⌉。",
+          "平衡删点恒等式：若 c 在 n 点上平衡（∀ i j, Size c i ≤ Size c j + 1），取 Size = ⌈n/r⌉ 的类删去其中一点得 c′（在 n−1 点上仍平衡），则 Score G_c = Score G_{c′} + 2(n − ⌈n/r⌉)。",
+          "置换对齐：对任意双射 π : Fin n → Fin n，Score (H∘π) = Score H、Allowed r (H∘π) ↔ Allowed r H、c∘π 与 c 同为平衡；用它把 H 的最小度点与 c 中要删的色点对齐到同一下标，从而只剩 Fin (n−1) 上的归纳（实现上可用 Fin.succAbove 型嵌入，或把顶点集改写成 List (Fin n) 以规避重编号）。",
+          "同时强归纳命题：U(n) := ∀ r ≥ 1, ∀ 平衡 c : Fin n → Fin r, ∀ H : Graph n, Allowed r H → Score H ≤ Score G_c；E(n) := ∀ r ≥ 1, ∀ G : Graph n, Allowed r G → (∀ H, Allowed r H → Score H ≤ Score G) → ∃ c : Fin n → Fin r, (∀ x y, G.adj x y = true ↔ c x ≠ c y) ∧ (∀ i j, Size c i ≤ Size c j + 1)。U(n) 与 E(n) 一起对 n 强归纳，n = 0 平凡。",
+          "U(n) 归纳步：取 H 的最小度点 v（引理 4），用 U(n−1) 与引理 5：Score H = Score(H−v) + 2·d_H(v) ≤ Score G_{c′} + 2(n−⌈n/r⌉) = Score G_c。",
+          "E(n) 归纳步：记 M(k) 为 k 点最大 Score/2。极值性 + e(G) = e(G−v) + d(v) ≤ M(n−1) + (n−⌈n/r⌉) = M(n) 迫使 e(G−v) = M(n−1) 且 d(v) = n−⌈n/r⌉；由 E(n−1) 得平衡 c。v 的非邻域 S 满足 |S| = ⌈n/r⌉−1 = ⌊(n−1)/r⌋。若 S 不含任何完整色类，则每类取一个在 N(v) 的点构成 r-团 ⊆ N(v)，与 v 合成 K_{r+1}，矛盾；故 S 含完整色类 P，且 |P| ≥ ⌊(n−1)/r⌋ = |S|，从而 S = P。令 c(v) = P 的色，则类大小 ∈ {m, m+1}（m = ⌊(n−1)/r⌋），仍平衡且邻接 ↔ 异色。空类情形（n−1 < r）时 |S| = 0、G 为完全图，改用空色类，论证一致。",
+          "收尾与边界：RHS ⇒ LHS 由鸽笼（引理 3）给 Allowed、U(n) 给 Score 上界；LHS ⇒ RHS 由 E(n)。r = 1 时 ⌈n/1⌉ = n 且 δ ≤ 0；r ≥ n 时 ⌈n/r⌉ = 1；n = 0 平凡；全部 n、r 由强归纳覆盖。",
+          "形式化缺口（必须如实标注）：Problem.lean 无 import，环境是 leanprover/lean4:v4.24.0（core，无 Mathlib）。需要自建：补图结构、极大独立集贪心界、List 鸽笼（List.Pairwise/List.filter）、Fin (n−1) 删点重编号、置换不变性、Score 的 filter/sum 变换；估计 1500 行以上。本轮（2/2）无法运行 Lean，故本 plan 不含任何经验证的 Lean 声明，也未提交 Lean 片段。"
+        ]
+      },
+      "created_at": "2026-12-09T20:50:15.984Z"
+    },
+    "h3": {
+      "seat": "h3",
+      "plan_id": "plan-h3",
+      "statement": "对 r ≥ 1 与 n ≥ 0：n 个带标号顶点的图是 K_{r+1}-free（allowed）且 score（=2|E|）最大，当且仅当它是完全 r 部图，各类大小为 q=⌊n/r⌋ 或 q+1（其中 s=n−qr 个类取 q+1，r−s 个类取 q，允许空类）。",
+      "statement_sha": "4cda95a4f047a1638ce5fdbd6af01e3c40cb4602f4f4f437dcc51a00383cf602",
+      "representation": {
+        "name": "最大度顶点处的 Zykov 对称化 + 对 r 归纳 + 类大小整数均衡化（Turan 极值结构）",
+        "definitions": [
+          "allowed 即 K_{r+1}-free：不存在 r+1 个两两相邻的顶点；score(G)=2·e(G)=有序相邻对 (u,v)（u≠v 且 u~v）的个数，故最大化 score 等价于最大化边数。",
+          "极值图 G* 存在：Fin n 上的简单图只有有限多个；取 allowed 且 score 最大的 G*。G* 也是边极大的，即加任何缺失边都会产生 (r+1)-团。",
+          "对称化：取最大度顶点 v，令 A=V∖(N(v)∪{v})，把每个 a∈A 变成 v 的 twin（a 恰与 N(v) 相邻，A 内部无边）。该操作保持 K_{r+1}-free，边数变化为 Σ_{a∈A}(d(v)−d(a)) ≥ 0。",
+          "若 G* 极值，对称化必须取等，故每个 a∈A 有 d(a)=|N(v)|，即 A 是独立集且 A 与 N(v) 完全相连；于是 G* 是独立集 {v}∪A 与 G*[N(v)] 的完全 join。",
+          "G*[N(v)] 是 K_r-free 且对参数 r−1 极值：若存在边数更多的 K_r-free 图，把它嫁接在完全 join 中会得到顶点数相同、边数更多且仍 K_{r+1}-free 的图，矛盾。由对 r 的归纳，G*[N(v)] 是完全 (r−1) 部图。",
+          "因此 G* 是完全 k 部图（k ≤ r）。若 k<r 且某类至少 2 个顶点，把它拆成两个非空类会严格增加边数（仍 allowed），矛盾；若两类大小为 a ≥ b+2，从 a 类移一个顶点到 b 类，边数变化为 b−(a−1) < 0（score 严格减少 2(a−b−1)），矛盾。故 k=r，或 n=k<r 且各类为单点；所有类大小只能是 q 或 q+1。",
+          "反向：任意满足条件的 r 标号给出完全 r 部图，团最多每类取一点，故 allowed；平衡类大小多重集（s 个 q+1 与 r−s 个 q）由 n,r 唯一确定，因此该图与极值图的 score 相同，从而也最大。",
+          "Lean 形式化：按 Problem.lean 的实际编码定义图、团、allowed、score；由邻接关系的有限性取出极值图（Fintype/Finset sup 或有限枚举）；形式化 twin 对称化与边数/有序对数计数；对 r 做归纳并处理 n=0、r=1、n<r（空类）等边界；最后用 Nat.div/Nat.mod 算术验证类大小条件。"
+        ]
+      },
+      "created_at": "2026-12-09T20:42:46.742Z"
+    },
+    "h1": {
+      "seat": "h1",
+      "plan_id": "plan-h1",
+      "statement": "对任意 n : ℕ、r ≥ 1 与 n 顶点简单无向图 G：(G 的每个 clique 至多 r 个顶点，且对任意 allowed H 有 score H ≤ score G) ↔ 存在 f : Fin n → Fin r 使 (∀ u v, G.Adj u v ↔ f u ≠ f v) 且 (∀ i j : Fin r, |f⁻¹ i| ≤ |f⁻¹ j| + 1)，其中 score 为有序相邻对数目。",
+      "statement_sha": "1812e1e08b40433e73bf2a8fda3e993bc8647608505b525e0fd0d75979f808f4",
+      "representation": {
+        "name": "Turán 图 T_r(n) 的轮转标号（i ↦ i mod r）加最小度强归纳",
+        "definitions": [
+          "顶点集取 Fin n（n 可为 0）；图采用 Problem.lean 给出的简单无向图结构（对称、无自环），计划中的引理只依赖邻接关系与有限计数。",
+          "Allowed G := 任意顶点子集若两两相邻则大小 ≤ r；等价于不存在 (r+1)-clique，即 G 为 K_{r+1}-free。",
+          "score G := 有序相邻对的个数 #{(u,v) : G.Adj u v} = 2·#edges = ∑_v deg v；比较只用自然数。",
+          "Extremal G := Allowed G ∧ ∀ H : Graph n, Allowed H → score H ≤ score G。",
+          "规范轮转图 T_r(n)：标号 c i := i.val % r，T.Adj u v := c u ≠ c v；模 r 各类大小为 ⌊n/r⌋ 或 ⌈n/r⌉，记 S(n,r) := score T_r(n)（闭式 S(n,r) = n² − ∑_i |类_i|²）。",
+          "平衡标号：f : Fin n → Fin r 满足 (∀ u v, G.Adj u v ↔ f u ≠ f v) 且 ∀ i j, |f⁻¹ i| ≤ |f⁻¹ j| + 1；空类参与比较，故该条件等价于所有类大小只取 q 或 q+1 两种值。",
+          "下降恒等式：T_r(n) 在 Fin (n−1) 上的诱导子图恰为 T_r(n−1)，且顶点 n−1 所在类大小为 ⌈n/r⌉，故 S(n,r) − S(n−1,r) = 2(n − ⌈n/r⌉)。",
+          "最小度引理（对 r 归纳）：K_{r+1}-free 的 n 顶点图有顶点 v 使 deg v ≤ n − ⌈n/r⌉；反设所有度 ≥ n − ⌈n/r⌉ + 1，取 v、A = N(v)、m = |A|，则 G[A] 为 K_r-free，且每个 x ∈ A 有 d_A(x) ≥ m − ⌈n/r⌉ + 1，而参数 r−1 的归纳假设给出某个 x 满足 d_A(x) ≤ m − ⌈m/(r−1)⌉；由 m ≥ n − ⌈n/r⌉ + 1 按 n = qr + s 分情况可得 ⌈m/(r−1)⌉ ≥ ⌈n/r⌉，矛盾。",
+          "上界（对 n 强归纳）：对 allowed H 取最小度 v，score H = score(H−v) + 2·deg v ≤ S(n−1,r) + 2(n − ⌈n/r⌉) = S(n,r)。",
+          "反向（标号 ⇒ 极值）：clique 中相邻顶点标号必不同，故 clique 大小 ≤ r；又该图 score = n² − ∑ 类大小² = S(n,r)，由第 9 条达到上界，故 Extremal。",
+          "正向（极值 ⇒ 标号）：设 Extremal G；T_r(n) 带轮转标号故 score G = S(n,r)，由第 9 条取最小度 v 得 score(G−v) = S(n−1,r) 且 deg v = n − ⌈n/r⌉，用 IH 得 G−v 的平衡标号；若 v 在每个类都有邻居则每类取一点与 v 组成 (r+1)-clique，故存在 v 无邻居的类 P；非邻居数为 (n−1) − deg v = ⌊(n−1)/r⌋，等于最小类大小，故 P 恰为全部非邻居；令 f(v) 取 P 的标号、其余顶点保留原标号，则邻接关系仍为标号不同，且加入 v 后类大小仍只差 ≤ 1。",
+          "边界情形：n = 0 取唯一空标号（所有类大小为 0，满足平衡）；n ≥ 1 时归纳步统一处理，含 n ≤ r 的完全图情形（v 的度 = n−1，其无邻居的类必为空类，补标号后仍平衡）。"
+        ]
+      },
+      "created_at": "2026-12-09T20:43:14.815Z"
+    }
+  },
+  "demand": {
+    "version": 1,
+    "demands": [],
+    "supplies": [],
+    "suggestions": []
+  },
+  "claims": {
+    "version": 1,
+    "claims": [
+      {
+        "id": "claim-artifact-i1-1",
+        "author": "i1",
+        "arm": "I",
+        "kind": "lemma",
+        "statement": "通过 Turán 归纳法证明目标的完整路线：平衡引理、数值关键引理 C(k,2)+(m-k)(k-1)+T(m-k)<=T(m)（等号当且仅当 k=r）、Zykov-Vizing 克隆度数引理，以及对顶点数的归纳，给出严格的极值刻画；完整的 Lean 形式化未能在本席位完成（没有编译器）；只提交了四个手工核对的小引理。",
+        "lean_name": "artifact-i1-1",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:49:19.205Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-f1-2",
+        "author": "f1",
+        "arm": "F",
+        "kind": "lemma",
+        "statement": "部分结果，非 Target 的完整 Lean 证明。数学上 Target=Turan 定理等号唯一性：n 顶点、clique 数 ≤ r 的图边数 ≤ t(n,r)，等号 iff 平衡完全 r 部图（n=qr+t，部大小∈{q,q+1}；n<r 时即 K_n 加 r−n 个空部）。路线：1) r=1：Allowed 1↔无边（本轮已提交引理），t(n,1)=0，常值标签给出 RHS。2) 对 n 强归纳（r≥2）：G 完全则 n≤r、边数=C(n,2)=t(n,r)；否则取最大度 v，Δ=deg v，A=N(v)，B=V∖A，则 G[A] 为 K_r-free 且 |A|=Δ<n，归纳得 e(A)≤t(Δ,r−1)；计数 e(G)=e(A)+Σ_{b∈B}deg(b)−e(B)≤e(A)+Δ(n−Δ)≤t(Δ,r−1)+Δ(n−Δ)≤t(n,r)。3) 算术恒等式：Δ=q'(r−1)+t' 时 2(t(Δ,r−1)+Δ(n−Δ)−t(n,r))=t(r−t)/r−(r/(r−1))(Δ−n(r−1)/r)^2−t'(r−1−t')/(r−1)≤0，等号 iff 得到的 r 个部大小全为 q 或 q+1（等价地 Δ=n−q 或 t≥1 时 Δ=n−q−1）。4) 等号结构：e(G)=t(n,r) 强制 e(A)=t(Δ,r−1)（归纳得 A 平衡完全 (r−1) 部）、e(B)=0、每个 b∈B 与 A 全相邻；故 G 是「A 的 r−1 部 + B」为部的完全 r 部图，且部大小平衡，取部到 Fin r 的单射即得 RHS。5) 反方向：平衡完全 r 部图 clique 每部至多一点故 Allowed，边数=t(n,r)，结合上界得 Score H≤Score G。6) Score=2×边数，故比较一致。缺口：2)–4) 的 Lean 形式化（子图枚举、度数计数、严格凸性磨光、标签搬运）是从零大工程，单轮无法完成，未提交 sorry 或假设。",
+        "lean_name": "artifact-f1-2",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:50:04.238Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-f2-3",
+        "author": "f2",
+        "arm": "F",
+        "kind": "lemma",
+        "statement": "Turán–Zykov 数学路线（未经 Lean 验证，本 run 未产出可编译开发）：补图极大独立集 ⇒ 最小度引理 δ ≤ n−⌈n/r⌉；平衡 c 删去最大类一点得 Score 恒等式；置换对齐后在 Fin (n−1) 上强归纳，同时证 U(n)（Allowed H 的 Score 上界）与 E(n)（极值图 ⟺ balanced 完全 r 部图）；鸽笼给 Allowed。边界 r=1、r≥n、n=0 已覆盖。形式化缺口：core Lean 4.24 无 Mathlib，需自建补图/贪心界/List 鸽笼/删点重编号/置换不变性，估计 1500+ 行。",
+        "lean_name": "artifact-f2-3",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:50:15.984Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-4",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "以四个独立核心 Lean 检查发布 r=1 基线处的可验证片段：(1) Allowed 对 r 单调；(2) Fin 1 单点性；(3) Allowed 1 蕴含图中处处无边（用列表 [x,y] 直接触发 2≤1 矛盾）；(4) r=1 时 Target 的正向蕴含（极大性左件 ⇒ 存在常数标号 c:Fin n→Fin 1 实现“邻接⇔异色”且类大小平衡）。这些是后续 r 归纳的基线与可复用引理；完整 Turán 结构、克隆对称化与平衡化仍在进行中。",
+        "lean_name": "artifact-h3-4",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T20:55:33.766Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h3-5",
+        "author": "h3",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "r=1 实例完整双向：∀ n (G : Graph n)，(Allowed 1 G ∧ 在 Allowed 1 中 Score 极大) ↔ ∃ c : Fin n → Fin 1，(∀ x y, G.adj x y = true ↔ c x ≠ c y) ∧ (∀ i j, Size c i ≤ Size c j + 1)。附：Allowed 1 ↔ 处处无边（allowed_one_iff）、Score 由逐点邻接函数决定（score_congr）、Allowed 对 r 单调（allowed_mono）。一般 r 的 Turán 唯一性仍未证。",
+        "lean_name": "artifact-h3-5",
+        "artifact_sha": "3125e4fd39c45d4b1985cf251b0b14e20ca5b3bc2df08112ddd31dfb1a0968e2",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T21:02:36.808Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h2-6",
+        "author": "h2",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "Turán 等号唯一性形式化推进：提交四条独立 Lean 检查——基础度/Size 引理、Allowed 1 ⇔ 无边的两个方向、以及 r=1 时 Target 的完整实例 target_one（含无边的 Score=0、Fin 1 单点性与平衡标号）。完整 Target 仍有缺口：n 归纳所需的最小度引理（团 C 与团外非邻边双重计数 δ≤n−⌈n/r⌉）、Fin r 上鸽巢（Nodup 长≤r）以及平衡化的形式化。",
+        "lean_name": "artifact-h2-6",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T21:03:06.582Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-7",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "4 个核心 Lean 片段（编译结果以 controller 为准）：(1) Allowed 对 r 单调 + pairwise 相邻列表必 Nodup；(2) colorAdj/colorGraph 接口与 adj = true ↔ 颜色不等；(3) pullback clone 及 clone_allowed（团经 f 映射为等长团）；(4) deg 定义、Score = Σ deg（rfl）与 clique 扩展上界 C.length + 1 ≤ r。它们是 clone-symmetrisation 路线的基础设施；完整 Target 仍未证明。",
+        "lean_name": "artifact-s1-7",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T21:03:29.440Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-h1-8",
+        "author": "h1",
+        "arm": "H",
+        "kind": "lemma",
+        "statement": "完整数学路线 + r=1 与边界的 Lean 验证片段（本席位无编译器，手推，以控制器编译结果为准）。路线：极小度引理 deg v ≤ n−⌈n/r⌉（极大 clique 计数）；S(n,r)=S(n−1,r)+2(n−⌈n/r⌉)；对 n 强归纳得 Turán 上界并同时做等号分析：最小度点并入最小部（非邻居数 = ⌈n/r⌉−1 = ⌊(n−1)/r⌋ = 最小部大小），得平衡完全 r 部刻画；n≤r 时化为 K_n 的互异标号；n=0 平凡。提交 4 个独立检查：Allowed 单调、Allowed 1 ↔ 无边、无边图 Score=0、r=1 的 Target（全 n）、Allowed 0 ↔ n=0。缺口：r≥2 的最小度引理与强归纳尚未 Lean 化。",
+        "lean_name": "artifact-h1-8",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": false,
+          "at": "2026-12-09T21:04:22.922Z"
+        },
+        "checked": "draft",
+        "status": "draft",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      },
+      {
+        "id": "claim-artifact-s1-9",
+        "author": "s1",
+        "arm": "S",
+        "kind": "lemma",
+        "statement": "目标 Target = Turán 定理及其等号唯一性（Score 函数版）。完整数学路线（独立推导）：\n(0) 记 d(n,r) := (n-1)/r，则 n - ⌈n/r⌉ = n-1-d(n,r)。定义 S(0,r)=0，S(n+1,r)=S(n,r)+2(n-d(n,r))。\n(1) 极小度引理：若 G 是 Allowed r（即 K_{r+1}-free），则 ∃v, deg v ≤ n-1-d(n,r)。证明：用折叠构造极大团 C（v 处理时若与当前团全相邻则加入，否则拒绝；被拒点保留一个非邻点，故最终 C 极大），k=|C|≤r；反设所有度 ≥ n-d，则每个 c∈C 的非邻点总数 ≤ d-1，而每个 C 外点至少有一个 C 中非邻点；二重计数得 n-k ≤ k(d-1)，即 n ≤ kd ≤ r·d = r·((n-1)/r) ≤ n-1，矛盾。\n(2) 上界归纳：对 n 强归纳，Score G = Score(G-v) + 2 deg v ≤ S(n-1,r) + 2(n-1-d(n-1,r)) = S(n,r)，其中 d(n-1,r) 与 n-1-d 对应；G-v 仍 Allowed r。\n(3) 等号分析（本轮核心新论证）：若 G 极值、v 为极小度点（deg v = n-1-d(n-1,r)），由归纳 G-v 是平衡完全 r 部图（着色 c'，部 P_0..P_{r-1}，大小 q=(n-1)/r 或 q+1），且 v 的非邻点数 = q。证明 v 的非邻域恰为某一个部 P_i：先取非邻点 x∈P_i；对同部 y≠x，若 v~y，则由 G 极值性，G+vx 非 Allowed，故存在 r-1 个点 C 与 v,x 全相邻且 C∪{x} 是 G' 中的 r-团，从而 C 每部恰一点；于是 C∪{v,y} 是 G 中 (r+1)-团，矛盾。再对异部 z∈P_j（j≠i），若 v≁z，则 G+vz 产生 r-1 点 C' 与 v,z 全相邻，C'∪{z} 是 r-团，必含 P_i 中一点 w，但 v≁w 与 v~C' 矛盾。故 N(v)=V∖P_i，把 v 并入 P_i，大小 q 变 q+1，恰为 n 的平衡部大小；c' 扩充为 c 即得 RHS。\n(4) 反向：若 G=colorGraph c 且 c 平衡，则 Allowed r（团在 c 下颜色互异 → 鸽笼长度≤r），且 Score G = n² - Σ_i (Size c i)² 达到 S(n,r)，由 (2) 知对所有 Allowed H 有 Score H ≤ Score G。\n(5) 边界：n=0 平凡；n≤r 时 Allowed 自动，极值 ⇔ 完全图，平衡 c 必单射，RHS ⇔ 完全图；r=1 已由其他席位/本人基线覆盖。\nLean 状态：本轮已验证极大团构造（exists_max_clique）、colorGraph 条件化砖块、r-团不可扩充、skip 垫入映射；尚未形式化：鸽笼原理本身、删点 Score 分解与二重计数的 Nat 计数基础设施、平衡部算术。",
+        "lean_name": "artifact-s1-9",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "checker": {
+          "kind": "local",
+          "pass": true,
+          "at": "2026-12-09T21:13:44.099Z"
+        },
+        "checked": "local",
+        "status": "local",
+        "deps": [],
+        "visibility": "public",
+        "supersedes": null,
+        "retracted_by": null,
+        "supported_by": []
+      }
+    ],
+    "events": [
+      {
+        "seq": 1,
+        "at": "2026-12-09T20:49:44.168Z",
+        "action": "add",
+        "claim": "claim-artifact-i1-1",
+        "detail": "lemma:draft",
+        "prior": "",
+        "hash": "f40684f413461ba42a9ba6d6cd348c4ce5c33608494916feac61ff94a9ce5e0b"
+      },
+      {
+        "seq": 2,
+        "at": "2026-12-09T20:50:13.977Z",
+        "action": "add",
+        "claim": "claim-artifact-f1-2",
+        "detail": "lemma:draft",
+        "prior": "f40684f413461ba42a9ba6d6cd348c4ce5c33608494916feac61ff94a9ce5e0b",
+        "hash": "e115766dbbc7c3054c59e8a8ec1cdaf9ca41cce14c0f623af6c4e184b77c6181"
+      },
+      {
+        "seq": 3,
+        "at": "2026-12-09T20:50:15.992Z",
+        "action": "add",
+        "claim": "claim-artifact-f2-3",
+        "detail": "lemma:draft",
+        "prior": "e115766dbbc7c3054c59e8a8ec1cdaf9ca41cce14c0f623af6c4e184b77c6181",
+        "hash": "e38ce3fe697a37bbea68028ad7c98613067c3b88c77a37a22ef11f5a83e7f93e"
+      },
+      {
+        "seq": 4,
+        "at": "2026-12-09T20:55:33.776Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-4",
+        "detail": "lemma:draft",
+        "prior": "e38ce3fe697a37bbea68028ad7c98613067c3b88c77a37a22ef11f5a83e7f93e",
+        "hash": "2f4eb63c88895431021f88e4ed863ed107057f67b59022f5cb5185b2abedc374"
+      },
+      {
+        "seq": 5,
+        "at": "2026-12-09T21:02:40.501Z",
+        "action": "add",
+        "claim": "claim-artifact-h3-5",
+        "detail": "lemma:draft",
+        "prior": "2f4eb63c88895431021f88e4ed863ed107057f67b59022f5cb5185b2abedc374",
+        "hash": "cfbf16d7abb6659f3f990835aa8b999e1488cb054114c2cc2593818168363b5d"
+      },
+      {
+        "seq": 6,
+        "at": "2026-12-09T21:03:27.429Z",
+        "action": "add",
+        "claim": "claim-artifact-h2-6",
+        "detail": "lemma:draft",
+        "prior": "cfbf16d7abb6659f3f990835aa8b999e1488cb054114c2cc2593818168363b5d",
+        "hash": "310a6fecc3058b49b55cc80c9cce0eca5286c7bd22dd35b208baf337eac70eb3"
+      },
+      {
+        "seq": 7,
+        "at": "2026-12-09T21:03:56.867Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-7",
+        "detail": "lemma:local",
+        "prior": "310a6fecc3058b49b55cc80c9cce0eca5286c7bd22dd35b208baf337eac70eb3",
+        "hash": "e432eab114ca4fca410a7d1eb8e16c5a43e06a4edb01a1eae55126263be379f7"
+      },
+      {
+        "seq": 8,
+        "at": "2026-12-09T21:04:40.559Z",
+        "action": "add",
+        "claim": "claim-artifact-h1-8",
+        "detail": "lemma:draft",
+        "prior": "e432eab114ca4fca410a7d1eb8e16c5a43e06a4edb01a1eae55126263be379f7",
+        "hash": "c0998e46e455d841f9847ee344759e0852829ea32cb700078ef2a871694ed5d6"
+      },
+      {
+        "seq": 9,
+        "at": "2026-12-09T21:14:03.132Z",
+        "action": "add",
+        "claim": "claim-artifact-s1-9",
+        "detail": "lemma:local",
+        "prior": "c0998e46e455d841f9847ee344759e0852829ea32cb700078ef2a871694ed5d6",
+        "hash": "a51631ed7932310f11e79c4d277b6ef2e7a313bba47647691531ebf10e031b2b"
+      }
+    ]
+  },
+  "hs": [],
+  "handoffs": [
+    {
+      "at": "2026-12-09T21:04:22.922Z",
+      "from": "s1",
+      "to": "h1",
+      "claim": "claim-artifact-s1-7",
+      "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+      "used_in_check": true,
+      "evidence": "turn 3 check 1 passed and mentions artifact-s1-7"
+    }
+  ],
+  "fork": {
+    "version": 1,
+    "id": "fork-5ce158cf2b22",
+    "frozen": {
+      "at": "2026-12-09T21:14:03.205Z",
+      "handoff": {
+        "from": "s1",
+        "to": "h1",
+        "claim": "claim-artifact-s1-7",
+        "artifact_sha": "162623f4f70ff98c79b489a14afc3b5dd902fbbf80645410b61e7a3e796f50eb",
+        "used_in_check": true
+      },
+      "pool_manifest": "bcafa58919c3a3956a2f8d6ef7996b7a450ddd2690ed5b0f90ff5c2a5b881c51",
+      "workspaces": {
+        "s1": "9209e6e6c4ebbfa2271e3eda252b7792c428abf3ef1c92b2f5d9e17ac9db4bb7",
+        "i1": "b8569fd5e32b6a2b05b228872ce8ca5541b9f20c87f8769194871fadf718f7f9",
+        "i2": "b15099640dcae277192b115fb50323e1207e4d82f041ec8f738ef639afe99e3f",
+        "f1": "7d6db559f47f0f69f64a8ef1e8bd346f7f275879b52a8257fa541a6d67f58bea",
+        "f2": "75b92ab57a540d3394358d81d03c84a80b41a32aeb13c0667448194b15c6a385",
+        "h1": "dfbd2d89ae499d14a006fa6a79116131a98639a42641e0be48bf605b571094be",
+        "h2": "0d5d0411b6ed2ebaec1c5494f1797f845086c28ad1886278e02ab16a412215cd",
+        "h3": "69390c1e1c833c6e94f00f1624278906c62fc3632c9d9429bc159ace2e9e4692"
+      },
+      "remaining": {
+        "s1": 0,
+        "i1": 0,
+        "i2": 0,
+        "f1": 0,
+        "f2": 0,
+        "h1": 3,
+        "h2": 0,
+        "h3": 0
+      },
+      "model": "deepseek-flash",
+      "build": "exp35-full-20261209T203910Z",
+      "lean": "4.24.0",
+      "prompt_sha": "f55bac94314313697bb9532b8a137f003cb4e58f04ad33c7708d6bc220d3664b",
+      "seed": null,
+      "id": "5ce158cf2b22d2b8e2e072d97a5521917094dfaabe525dc6a7ba5070c3e38a03"
+    },
+    "branches": [
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp35-full-20261209T203910Z",
+        "lean": "4.24.0",
+        "prompt_sha": "f55bac94314313697bb9532b8a137f003cb4e58f04ad33c7708d6bc220d3664b",
+        "seed": null,
+        "state_sha": "5ce158cf2b22d2b8e2e072d97a5521917094dfaabe525dc6a7ba5070c3e38a03",
+        "id": "A",
+        "delay": 0,
+        "materials": "immediate"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp35-full-20261209T203910Z",
+        "lean": "4.24.0",
+        "prompt_sha": "f55bac94314313697bb9532b8a137f003cb4e58f04ad33c7708d6bc220d3664b",
+        "seed": null,
+        "state_sha": "5ce158cf2b22d2b8e2e072d97a5521917094dfaabe525dc6a7ba5070c3e38a03",
+        "id": "B",
+        "delay": 2,
+        "materials": "delayed"
+      },
+      {
+        "receiver": "h1",
+        "budget": 3,
+        "model": "deepseek-flash",
+        "build": "exp35-full-20261209T203910Z",
+        "lean": "4.24.0",
+        "prompt_sha": "f55bac94314313697bb9532b8a137f003cb4e58f04ad33c7708d6bc220d3664b",
+        "seed": null,
+        "state_sha": "5ce158cf2b22d2b8e2e072d97a5521917094dfaabe525dc6a7ba5070c3e38a03",
+        "id": "C",
+        "delay": null,
+        "materials": "never"
+      }
+    ]
+  },
+  "fork_results": [
+    {
+      "branch": "A",
+      "solved": false,
+      "localClaims": [],
+      "hFormed": false,
+      "turns": 2,
+      "checks": 2,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "B",
+      "solved": false,
+      "localClaims": [
+        "B:2:1",
+        "B:2:2",
+        "B:2:3",
+        "B:3:4"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 7,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    },
+    {
+      "branch": "C",
+      "solved": false,
+      "localClaims": [
+        "C:2:1",
+        "C:3:1",
+        "C:3:2",
+        "C:3:3"
+      ],
+      "hFormed": false,
+      "turns": 3,
+      "checks": 6,
+      "tokens": {
+        "in": 0,
+        "out": 0,
+        "total": 0,
+        "source": "unknown"
+      }
+    }
+  ],
+  "fork_comparison": {
+    "fork": "fork-5ce158cf2b22",
+    "A_minus_C": {
+      "solved": 0,
+      "turns": -1,
+      "checks": -4,
+      "tokens": null
+    },
+    "A_minus_B": {
+      "solved": 0,
+      "turns": -1,
+      "checks": -5,
+      "tokens": null
+    },
+    "scope": "single-case descriptive",
+    "non_v4_delta": true
+  },
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/35/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/35/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  },
+  "target": null,
+  "errors": [
+    {
+      "at": "2026-12-09T20:49:46.175Z",
+      "seat": "h1",
+      "turn": 2,
+      "error": "swarm: expected one user and one final_answer assistant; got user=1 assistant=0 final=0"
+    },
+    {
+      "at": "2026-12-09T21:38:54.731Z",
+      "seat": "forkA",
+      "turn": 3,
+      "error": "swarm: poll timeout, resume the same key"
+    }
+  ]
+}

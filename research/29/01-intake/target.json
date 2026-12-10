@@ -1,0 +1,42 @@
+{
+  "dir": "/research/29/02-run/case",
+  "publicProblem": "98b9a9bcb6efa3cfa751a04781152baec0d017c1a2b3f5f2357f0ac9b1d7c72a",
+  "frozenProblem": "98b9a9bcb6efa3cfa751a04781152baec0d017c1a2b3f5f2357f0ac9b1d7c72a",
+  "info": {
+    "caseId": 29,
+    "target": "Target",
+    "targetDeclaration": {
+      "name": "Target",
+      "kind": "def",
+      "line": 8
+    },
+    "targetSource": "root Target",
+    "declarations": [
+      {
+        "name": "Steps",
+        "kind": "inductive",
+        "line": 1
+      },
+      {
+        "name": "Join",
+        "kind": "def",
+        "line": 5
+      },
+      {
+        "name": "Target",
+        "kind": "def",
+        "line": 8
+      }
+    ],
+    "claim": null,
+    "counterexample": null,
+    "processOnly": false,
+    "source": "public Problem.lean",
+    "sha256": "98b9a9bcb6efa3cfa751a04781152baec0d017c1a2b3f5f2357f0ac9b1d7c72a"
+  },
+  "target": "Target",
+  "receipt": "Problem/Target",
+  "root": "Submission/solution",
+  "kind": "positive",
+  "reason": "public root Target used unchanged"
+}

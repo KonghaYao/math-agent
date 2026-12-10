@@ -1,0 +1,20 @@
+# V4 sweep patch layer.
+#
+# Base: math-exp:case28-v4 (the pinned Mini + Lean + Node + PostgreSQL image
+# used by the Stage 1 V4 rerun). This layer replaces only the V4 source,
+# scripts and entrypoint; it does not rebuild the upstream Mini image or the
+# PostgreSQL prewarm. A clean Dockerfile build is a separate, recorded step.
+#
+# Build from the math repository root:
+#   docker build --platform linux/amd64 -f v4/experiment/Dockerfile.sweep -t math-exp:v4-sweep .
+
+FROM math-exp:case28-v4
+
+USER root
+WORKDIR /app/v4
+COPY v4/src ./src
+COPY v4/scripts ./scripts
+COPY v4/experiment/entrypoint.sh /usr/local/bin/math-exp-entrypoint.sh
+COPY v4/experiment/smoke.ts ./experiment/smoke.ts
+RUN chmod 0755 /usr/local/bin/math-exp-entrypoint.sh
+USER 10001:10001
