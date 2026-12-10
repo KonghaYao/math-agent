@@ -1,6 +1,0 @@
-{
-  "seat": "h3",
-  "turn": 1,
-  "at": "2026-12-09T14:43:01.151Z",
-  "text": "{\"action\":\"WITHDRAW\",\"plan\":{\"statement\":\"h3: independent audit route C\",\"representation\":{\"name\":\"route-c\",\"definitions\":[\"def route-c\"]}},\"notes\":\"withdrawing from this round; recording the independent route\"}"
-}

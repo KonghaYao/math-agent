@@ -1,0 +1,127 @@
+{
+  "case": 28,
+  "archived": true,
+  "not_a_new_sample": true,
+  "source": ".archive/28/public",
+  "scope": "V4.2+V4.3 technical sweep; not V4.4",
+  "title": "A point has four integer coordinates. Its weight is the sum of their squares. For points x and y, write L(x,y) when m divides all four expressions in `Case28.link` in Problem.lean.",
+  "target": {
+    "declared": null,
+    "source": null,
+    "process_only": true,
+    "reason": "no Target declaration in public Problem.lean; process-only",
+    "claim": null,
+    "counterexample": null,
+    "archive_target": "sealed/unknown",
+    "prior_counterexample": {
+      "found": true,
+      "source": "smoke-h1/exp28-h1-flash-seq-20261209T112545Z/work/h1/turns/1/counterexample",
+      "files": [
+        "Work.lean",
+        "result.json",
+        "check.log"
+      ]
+    }
+  },
+  "seats": {
+    "research": [
+      "s1",
+      "i1",
+      "i2",
+      "f1",
+      "f2",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "verifier": [
+      "v1"
+    ],
+    "reviewers": [
+      "r1",
+      "r2"
+    ],
+    "fork": [
+      "forkA",
+      "forkB",
+      "forkC"
+    ]
+  },
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "model_source": "gateway_projection",
+  "started_at": "2026-12-09T14:44:17.209Z",
+  "ended_at": "2026-12-09T15:47:26.927Z",
+  "result": "process-only",
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 29,
+    "turns": 33,
+    "research_turns": 21,
+    "fork_turns": 9,
+    "checks": 42,
+    "research_checks": 28,
+    "fork_checks": 14,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 1,
+    "parse_errors": 0,
+    "time_cap": false
+  },
+  "incomplete": true,
+  "gate": {
+    "pass": false,
+    "kind": "process-only",
+    "target": null,
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false,
+    "reason": "no public Target; compile-only: ## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:1:0: error: unexpected identifier; expected command",
+    "out": "/research/28/v4-sweep/03-review/gate/check",
+    "audit": {
+      "role": "process-only",
+      "work": "/research/28/v4-sweep/02-run/selected/i1-000002.lean",
+      "compiled": false,
+      "hasSolution": false,
+      "solutionTypeOk": false,
+      "axioms": [],
+      "axiomsOk": false,
+      "pass": false,
+      "exitCode": 1,
+      "timeout": false,
+      "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=1\nWork.lean:1:0: error: unexpected identifier; expected command",
+      "root": "solution",
+      "type": "True",
+      "kernel": false
+    }
+  },
+  "target_evidence": {
+    "path": "02-run/selected/i1-000002.lean",
+    "sha256": "cd757da59a6b619ce432e0c607bb3b47817697b864d45f921af16c0fcb6c33ca",
+    "kind": "local",
+    "pass": false,
+    "target": "none",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "negative": {
+    "applicable": false,
+    "pass": true,
+    "badAxiomRejected": false,
+    "localLemmaRejected": false,
+    "detail": "process-only; no positive target gate",
+    "lean": {}
+  }
+}

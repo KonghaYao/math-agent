@@ -8,3 +8,17 @@ handoff-package/math-agents.bundle
 # local experiment workspaces (never tracked)
 .exp/
 .archive/
+smoke/
+smoke-*/
+# raw experiment logs and local session artifacts
+.peri/
+research/26/
+research/27/
+research/**/02-run/*
+!research/28/02-run/settlement.json
+research/**/tmp/
+research/**/turns.json
+research/v4-sweep/dry-run/
+research/v4-sweep/REPORT.fixture.html
+research/v4-sweep/report-loop.log
+research/v4-sweep/case-*.log

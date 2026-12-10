@@ -34,7 +34,9 @@ flowchart LR
 | close | 停 Mini/pgboxdb，删容器 | 无监听、无残留进程；`meta.json` 标记 closed | `.exp/<id>/` |
 | migrate | 按 layout v2 迁移证据层、契约层与报告 | 迁移记录、人工核对与链接检查通过；v2 审计自动化待适配 | `research/<NN>/`（layout v2） |
 
-执行完成 ≠ 数学成功；只有完整原题通过 Lean 与终审才算解题成功。
+run 阶段必须在派发前冻结臂配置（席位、回合/检查/墙钟预算、选择者、检查执行位置、材料拓扑与 tie-break），写入 `meta.json`/`PLAN.md`；派发后不得改动，需变更时停止本轮并重新登记。
+
+执行完成 ≠ 数学成功；只有完整原命题通过 Lean、机械 gate 与每臂两票语义审查才算解题成功。
 
 ## 本地目录
 

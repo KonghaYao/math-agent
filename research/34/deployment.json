@@ -1,0 +1,15 @@
+{
+  "case": 34,
+  "mode": "full",
+  "build": "exp34-full-20261209T195305Z",
+  "model_requested": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "lean": "4.24.0",
+  "target": "Target",
+  "target_receipt": "Problem/Target",
+  "archive_target": "sealed/unknown",
+  "public_problem_sha256": "5042c2c95cf326f19ba56f1071987558116d3fee2a7c03b7c84bbbdcecb3e4d1",
+  "frozen_problem_sha256": "5042c2c95cf326f19ba56f1071987558116d3fee2a7c03b7c84bbbdcecb3e4d1",
+  "scope": "V4.2+V4.3 technical sweep; not V4.1/V4.4",
+  "image": "math-exp:v4-sweep"
+}

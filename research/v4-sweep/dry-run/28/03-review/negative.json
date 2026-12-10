@@ -1,8 +1,0 @@
-{
-  "applicable": false,
-  "pass": true,
-  "badAxiomRejected": false,
-  "localLemmaRejected": false,
-  "detail": "dry-run: negative gate skipped",
-  "lean": {}
-}

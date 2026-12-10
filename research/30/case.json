@@ -1,0 +1,138 @@
+{
+  "case": 30,
+  "archived": true,
+  "not_a_new_sample": true,
+  "source": ".archive/30/public",
+  "scope": "V4.2+V4.3 technical sweep; not V4.4",
+  "title": "Given injections f from A into B and g from B into A, prove that there is a bijection h from A onto B such that for every a, either h(a) = f(a) or g(h(a)) = a. The types may be empty.",
+  "target": {
+    "declared": "Target",
+    "source": "root Target",
+    "process_only": false,
+    "reason": "public root Target used unchanged",
+    "claim": null,
+    "counterexample": null,
+    "archive_target": "sealed/unknown",
+    "prior_counterexample": null
+  },
+  "seats": {
+    "research": [
+      "s1",
+      "i1",
+      "i2",
+      "f1",
+      "f2",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "verifier": [
+      "v1"
+    ],
+    "reviewers": [
+      "r1",
+      "r2"
+    ],
+    "fork": [
+      "forkA",
+      "forkB",
+      "forkC"
+    ]
+  },
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "model_source": "gateway_projection",
+  "started_at": "2026-12-09T16:46:35.903Z",
+  "ended_at": "2026-12-09T17:43:26.254Z",
+  "result": "incomplete",
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 27,
+    "turns": 32,
+    "research_turns": 21,
+    "fork_turns": 7,
+    "checks": 16,
+    "research_checks": 12,
+    "fork_checks": 4,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 2,
+    "parse_errors": 1,
+    "time_cap": false
+  },
+  "incomplete": true,
+  "gate": {
+    "pass": false,
+    "kind": "kernel",
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false,
+    "reason": "Error: begin with import Problem",
+    "out": "/research/30/03-review/gate/check"
+  },
+  "target_evidence": {
+    "path": "02-run/selected/s1-000004.lean",
+    "sha256": "82268e7a3e4f7351aed0c8191e3d8e4f1dcdf459202eb208510f154223a54bf2",
+    "kind": "kernel",
+    "pass": false,
+    "target": "Target",
+    "root": "solution",
+    "axioms": [],
+    "reviews": [],
+    "replay": false
+  },
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "added axiom and local-only lemma both rejected",
+    "lean": {
+      "bad": {
+        "role": "negative-bad-axiom",
+        "work": "/research/30/03-review/negative/negative/bad-axiom.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": true,
+        "axioms": [
+          "smoke_bad"
+        ],
+        "axiomsOk": false,
+        "pass": false,
+        "exitCode": 0,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [smoke_bad]",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      },
+      "local": {
+        "role": "negative-local",
+        "work": "/research/30/03-review/negative/negative/local.lean",
+        "compiled": true,
+        "hasSolution": true,
+        "solutionTypeOk": false,
+        "axioms": [],
+        "axiomsOk": true,
+        "pass": false,
+        "exitCode": 1,
+        "timeout": false,
+        "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=1\nAudit.lean:3:7: error: Type mismatch\n  solution\nhas type\n  True\nbut is expected to have type\n  Target\n'solution' does not depend on any axioms",
+        "root": "solution",
+        "type": "Target",
+        "kernel": false
+      }
+    }
+  }
+}

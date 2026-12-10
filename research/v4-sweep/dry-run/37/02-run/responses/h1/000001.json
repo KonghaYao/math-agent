@@ -1,6 +1,0 @@
-{
-  "seat": "h1",
-  "turn": 1,
-  "at": "2026-12-09T14:43:01.295Z",
-  "text": "{\"action\":\"PUBLISH\",\"plan\":{\"statement\":\"h1: public-definition route A\",\"representation\":{\"name\":\"route-a\",\"definitions\":[\"def route-a\"]}},\"lean\":\"import Problem\\n\\ntheorem h1_probe : True := trivial\\n\",\"publish\":{\"kind\":\"lemma\",\"summary\":\"route A survives a trivial probe\",\"visibility\":\"H\"},\"demand\":{\"statement\":\"need a route-B bridge\",\"purpose\":\"connect the two representations\",\"acceptable_weakening\":\"a conditional bridge is enough\"}}"
-}
