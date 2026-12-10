@@ -1,10 +1,11 @@
 # Math Agents 实验架构版本路线图
 
 - 状态：参考
+- 读者：项目维护者、审查者和实现者
 - 性质：实验架构路线图，不是实际 Git 历史，也不是发布记录。
-- 关联：[multi-agent-roles.md](multi-agent-roles.md)（V4 设计源，只读）、[architecture.md](architecture.md)、[experiment-lifecycle.md](experiment-lifecycle.md)、[docs/VERSION.md](../docs/VERSION.md)。
+- 关联：[multi-agent-roles.md](multi-agent-roles.md)（V4 设计源）、[architecture.md](architecture.md)、[experiment-lifecycle.md](experiment-lifecycle.md)、[docs/VERSION.md](../docs/VERSION.md)。
 
-> 本文件中的 `gitGraph` 只用版本标签表示研究阶段、分支与进度，不依赖实际 Git，不使用真实 commit、tag 或 hash，也不表示代码已合并或发布。图中的 `NOW` 是时间/阶段快照，不是 commit；图中的分支先后是叙事示意；实际证据以 `research/`、`docs/VERSION.md` 与 `docs/core-log/` 为准。正文中的 `v3-research-complete` 只作为 D019 的收官口径引用，不作为图节点。
+本文件按代际和子版本说明 V4 的设计与证据状态。当前 V3 已正式收官，V4 仍是设计评议稿，V4.1 和 V4.4 未开始。图中的阶段与分支只表示研究进度。
 
 ## 1. 代际与子版本示意
 
@@ -38,7 +39,7 @@ gitGraph
     commit id: "V4-open"
 ```
 
-图 1：V1→V2→V3→V4 与 V4.1–V4.4 的阶段示意。`V4.2-sweep` 与 `V4.3-slice` 表示同一轮技术 sweep 中的两段工作，不代表两次独立验收；`NOW` 标在 V4 分支的 `V4-pre-acceptance` 之后、`V4.4-planned` 之前，表示 V4 archived 数学候选条件成立但被对抗验证削弱、验收未完成（待 E1），是时间/阶段快照，不是 commit、tag 或 hash；`V4.1-planned` 与 `V4.4-planned` 表示尚未启动的设计位，不是已完成提交。
+图 1：V1→V2→V3→V4 和 V4.1–V4.4 的阶段示意。`V4.2-sweep` 和 `V4.3-slice` 表示同一轮技术 sweep 中的两段工作，不代表两次独立验收。`NOW` 标在 V4 分支的 `V4-pre-acceptance` 之后、`V4.4-planned` 之前，表示 V4 archived 数学候选条件成立但被对抗验证削弱、验收未完成（待 E1），是时间或阶段快照，不是 commit、tag 或 hash。`V4.1-planned` 和 `V4.4-planned` 表示尚未启动的设计位，不是已完成提交。
 
 ### 状态口径
 
@@ -65,34 +66,34 @@ gitGraph
 
 ### 当前位置（NOW）
 
-> 快照口径：截至 2026-12-10，V4 archived 数学候选在对抗验证后为“条件成立但被削弱、未验收完毕”；V4 缺陷审计 Round 2（Exp2/verifier 2/conclusion/adversarial）已完成。`NOW` 是时间/阶段快照，不是 commit、tag 或 hash，也不表示 V4.4 正式验收完成。
+> 快照口径：截至 2026-12-10，V4 archived 数学候选在对抗验证后为“条件成立但被削弱、未验收完毕”，V4 缺陷审计 Round 2（Exp2/verifier 2/conclusion/adversarial）已完成。`NOW` 是时间或阶段快照，不是 commit、tag 或 hash，也不表示 V4.4 正式验收完成。
 
-- **代际**：V3 是最后正式代际（Research Complete，D019）；V4 仍是设计评议稿，未进入 V4.1 或 V4.4。
-- **阶段**：V4.2/V4.3 技术 sweep 28–37 已完成（10 case/258 sessions/284 turns/223 checks；harness 0 strict proof/H）。V4 archived 数学候选（016/017）为 10 个 case 中 6 个至少有一份 kernel-complete 候选（post-hoc best-of；单次 selected 0/10）；29–34 6/6、positive 29–36 为 6/8、整体 6/10；0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测；28 full 为 derived-target counterexample（V4 sweep 的 28 是 process-only）；35/36 无 SUBMIT、37 process-only。
-- **验收口径**：V4 archived 数学候选条件成立但被对抗验证削弱，未验收完毕；证据为 [03_math_acceptance.md](../docs/experiment-v4-defects/03_math_acceptance.md)、[016-v4-acceptance.md](../docs/core-log/entries/016-v4-acceptance.md)、[017-v4-acceptance-correction.md](../docs/core-log/entries/017-v4-acceptance-correction.md) 与 [adversarial_review.md](../docs/experiment-v4-defects/adversarial_review.md)。6/10 是 post-hoc best-of，不是单次运行完成率；单次 selected 0/10；0 strict proof 未测；target 是 public；35/36 无 SUBMIT；V4.4 新密封题与正式验收另列。
-- **与涌现验收的区分**：V4.2/V4.3 sweep 的 H/demand/bridge/证据依赖未触发，涌现仍 `not_proven`（015 与缺陷审计）；数学候选条件成立但被削弱不等于 V4.4 涌现验收，也不证明 V4 架构增益。
+- **代际**：V3 是最后正式代际（Research Complete，D019），V4 仍是设计评议稿，未进入 V4.1 或 V4.4。
+- **阶段**：V4.2/V4.3 技术 sweep 28–37 已完成（10 case/258 sessions/284 turns/223 checks，harness 0 strict proof/H）。V4 archived 数学候选（016/017）为 10 个 case 中 6 个至少有一份 kernel-complete 候选（post-hoc best-of，单次 selected 0/10），29–34 6/6、positive 29–36 为 6/8、整体 6/10，0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测，28 full 为 derived-target counterexample（V4 sweep 的 28 是 process-only），35/36 无 SUBMIT、37 process-only。
+- **验收口径**：V4 archived 数学候选条件成立但被对抗验证削弱，未验收完毕，证据为 [03_math_acceptance.md](../docs/experiment-v4-defects/03_math_acceptance.md)、[016-v4-acceptance.md](../docs/core-log/entries/016-v4-acceptance.md)、[017-v4-acceptance-correction.md](../docs/core-log/entries/017-v4-acceptance-correction.md) 和 [adversarial_review.md](../docs/experiment-v4-defects/adversarial_review.md)。6/10 是 post-hoc best-of，不是单次运行完成率，单次 selected 0/10，0 strict proof 未测，target 是 public，35/36 无 SUBMIT，V4.4 新密封题与正式验收另列。
+- **与涌现验收的区分**：V4.2/V4.3 sweep 的 H/demand/bridge/证据依赖未触发，涌现仍 `not_proven`（015 和缺陷审计），数学候选条件成立但被削弱不等于 V4.4 涌现验收，也不证明 V4 架构增益。
 - **未开始**：V4.1 强单人基线、V4.4 S/I/F/H 正式验收。archived 28–37 是技术复验，不能冒充 V4.1 基线或 V4.4 正式样本。
-- **下一步**：先做 E1（selection/protocol：修 SUBMIT、顶层 `lean`、last-draft 覆盖，至少 2 个 case，双审加 clean replay）；再按 E2（显式 H/demand）、E4（bridge/撤回）、E5（V4.4 密封新题 S/I/F/H）推进；archived 28–37 不能冒充 V4.4。
-- **证据指针**：[00_plan.md](../docs/experiment-v4-defects/00_plan.md)、[01_experiment_report.md](../docs/experiment-v4-defects/01_experiment_report.md)、[01_verification.md](../docs/experiment-v4-defects/01_verification.md)、[02_experiment_report.md](../docs/experiment-v4-defects/02_experiment_report.md)、[02_verification.md](../docs/experiment-v4-defects/02_verification.md)、[conclusion.md](../docs/experiment-v4-defects/conclusion.md)、[03_math_acceptance.md](../docs/experiment-v4-defects/03_math_acceptance.md)、[adversarial_review.md](../docs/experiment-v4-defects/adversarial_review.md)；[REPORT.html](../research/v4-sweep/REPORT.html)；[015-v4-sweep.md](../docs/core-log/entries/015-v4-sweep.md)、[016-v4-acceptance.md](../docs/core-log/entries/016-v4-acceptance.md)、[017-v4-acceptance-correction.md](../docs/core-log/entries/017-v4-acceptance-correction.md)。
-- **待修正**：015 的 `not_proven` 数学依据已由 016 显式纠正，016 的 headline 又由 017 削弱；`REPORT.html` 的 `partial` 是 per-case 聚合，不作为整体 verdict；016 的 `VERDICT: PASS` 是误引，02_verification 的 433 应为 437；“6 complete submit”是文件大小/根名统计。上述修正不改变“归档中存在 kernel-complete 候选”的事实。
+- **下一步**：先做 E1（selection/protocol：修 SUBMIT、顶层 `lean`、last-draft 覆盖，至少 2 个 case，双审加 clean replay），再按 E2（显式 H/demand）、E4（bridge/撤回）、E5（V4.4 密封新题 S/I/F/H）推进，archived 28–37 不能冒充 V4.4。
+- **证据指针**：[00_plan.md](../docs/experiment-v4-defects/00_plan.md)、[01_experiment_report.md](../docs/experiment-v4-defects/01_experiment_report.md)、[01_verification.md](../docs/experiment-v4-defects/01_verification.md)、[02_experiment_report.md](../docs/experiment-v4-defects/02_experiment_report.md)、[02_verification.md](../docs/experiment-v4-defects/02_verification.md)、[conclusion.md](../docs/experiment-v4-defects/conclusion.md)、[03_math_acceptance.md](../docs/experiment-v4-defects/03_math_acceptance.md)、[adversarial_review.md](../docs/experiment-v4-defects/adversarial_review.md)，[REPORT.html](../research/v4-sweep/REPORT.html)，[015-v4-sweep.md](../docs/core-log/entries/015-v4-sweep.md)、[016-v4-acceptance.md](../docs/core-log/entries/016-v4-acceptance.md)、[017-v4-acceptance-correction.md](../docs/core-log/entries/017-v4-acceptance-correction.md)。
+- **待修正**：015 的 `not_proven` 数学依据已由 016 显式纠正，016 的 headline 又由 017 削弱，`REPORT.html` 的 `partial` 是 per-case 聚合，不作为整体 verdict，016 的 `VERDICT: PASS` 是误引，02_verification 的 433 应为 437，“6 complete submit”是文件大小或根名统计。上述修正不改变“归档中存在 kernel-complete 候选”的事实。
 
 ## 3. 代际段落
 
 ### V1：共同完成
 
-V1 确立了研究对象：多个 Agent 能否一起完成一道数学课题。它把宿主推理、Mini 执行与数学验证分开记录，避免把一次运行成功直接当成数学成功。V1 的贡献是建立可运行的多智能体研究流程，不包含对研究判断可信度的检验。
+V1 确立了研究对象：多个 Agent 能否一起完成一道数学课题。它把宿主推理、Mini 执行和数学验证分开记录，避免把一次运行成功直接当成数学成功。V1 的贡献是建立可运行的多智能体研究流程，不包含对研究判断可信度的检验。
 
 ### V2：可信判断
 
-V2 把“完成”推进到“判断是否可信”。失败稿不再只被丢弃，而是可以贡献可复用证明；团队需要看实际依赖，保留独立对照；信心状态要能支持、质疑、撤销和恢复。V2.3 还要求研究者自己设计接口并交代如何合成，V2.4 则把低估正确成果和高估错误成果都列为需要对抗的偏差。V2 留下了“可靠性是否真的提高”这一未决问题，没有把它登记为已证。
+V2 把“完成”推进到“判断是否可信”。失败稿可以贡献可复用证明，不再直接丢弃，团队需要看实际依赖，保留独立对照，信心状态要能支持、质疑、撤销和恢复。V2.3 要求研究者自己设计接口并交代如何合成，V2.4 把低估正确成果和高估错误成果都列为需要对抗的偏差。V2 留下了“可靠性是否真的提高”这一未决问题，没有把它登记为已证。
 
 ### V3：自主组织与纠错
 
-V3 是最后一个正式收官代际。9 道题、191 个累计实验 Agent、282 次研究与审查回合，由 D019 冻结为 Research Complete。Case 37 是最后 V3 实现：自由组一名研究者公布 52 点候选，另一名据此调整工作；主持复算发现异号但未反馈；原作者撤回并替换为 130 点，同伴公开回应并保留通用工作；最终反例通过 Lean 与双审。这里能支持的是“研究者犯错、传播错误、自行纠正并继续利用已有成果”确实在同题发生过；不能据此推断团队必要、最优规模、冷启动发现或成功率优势。
+V3 是最后一个正式收官代际。9 道题、191 个累计实验 Agent、282 次研究与审查回合，由 D019 冻结为 Research Complete。Case 37 是最后的 V3 实现：自由组一名研究者公布 52 点候选，另一名据此调整工作，主持复算发现异号但没有反馈，原作者撤回并替换为 130 点，同伴公开回应并保留通用工作，最终反例通过 Lean 与双审。这里能支持的是“研究者犯错、传播错误、自行纠正并继续利用已有成果”确实在同题发生过，不能据此推断团队必要、最优规模、冷启动发现或成功率优势。
 
 ### V4：共同创造
 
-V4 的主题不是“更多人做更多题”，而是集体能否通过改变彼此的问题理解，扩大可解范围。设计源是 [multi-agent-roles.md](multi-agent-roles.md)，方向由 D020 确认；它仍是设计评议稿，尚未 V4.4 正式验收。
+V4 的主题是集体能否通过改变彼此的问题理解，扩大可解范围。设计源是 [multi-agent-roles.md](multi-agent-roles.md)，方向由 D020 确认。V4 仍是设计评议稿，尚未完成 V4.4 正式验收。
 
 #### 8 项能力
 
@@ -107,19 +108,19 @@ V4 的主题不是“更多人做更多题”，而是集体能否通过改变�
 | 协作成本控制 | 允许拒绝合作、主动退出和继续独研 |
 | 反事实验证 | 检查一次交接究竟有没有改变研究结果 |
 
-这些是设计承诺，不是已经验收的能力清单。V4.2/V4.3 技术 sweep 与 archived 数学验收提供了过程记录和 kernel-complete 候选，但没有验证 H/demand/bridge 或架构增益，不能把“设计完整”读成“能力已证”。
+这些是设计承诺，还没有验收。V4.2/V4.3 技术 sweep 和 archived 数学验收提供了过程记录和 kernel-complete 候选，但没有验证 H/demand/bridge 或架构增益，不能把“设计完整”读成“能力已证”。
 
 #### 独立表示、需求与 H
 
-V4 不要求所有人过早接收同一份总结。不同研究者可以保留不同的问题理解、表示与先验；过早共享总结容易让所有人收敛到相同前提、相同表示和相同错误。
+V4 不要求所有人过早接收同一份总结。不同研究者可以保留不同的问题理解、表示和先验，过早共享总结容易让所有人收敛到相同前提、相同表示和相同错误。
 
-研究者需要能表达 demand：我真正需要的结果是什么、我能提供什么、我是否拒绝合作。需求表达不等于强制配对；研究者也可以保留私有探索、主动退出或继续独研。
+研究者需要能表达 demand：真正需要的结果、能提供的结果、是否拒绝合作。需求表达不等于强制配对，研究者也可以保留私有探索、主动退出或继续独研。
 
-H 共创是 V4 最重要的设计假设：A 发现自己不需要完整的 P，可以放宽要求；B 发现自己的 Q 在某些条件下可以加强；双方共同创造一个新的中间命题 H。H 可能从未出现在任何研究者原有的研究计划中。要让 H 成为可用的数学成果，必须有明确作用域、独立核验、从 H 回到原目标的 bridge，并最终进入 Lean 完整证明；核验失败则回到研究材料，而不是把 H 当成已证。
+H 共创是 V4 最重要的设计假设：A 发现自己不需要完整的 P，可以放宽要求，B 发现自己的 Q 在某些条件下可以加强，双方共同创造一个新的中间命题 H。H 可能从未出现在任何研究者原有的研究计划中。要让 H 成为可用的数学成果，必须有明确作用域、独立核验、从 H 回到原目标的 bridge，并最终进入 Lean 完整证明，核验失败就回到研究材料，不能把 H 当成已证。
 
 #### 失败转能力
 
-V4 把失败当作研究材料，而不是只当作负结果：一条路线的反例可以成为另一条路线的必要条件；一个失败的证明可以暴露此前没人意识到的数学结构；一项无法完成的研究可以改变其他研究者对问题的定义；两个分别失败的方向也可能合成一个成功方向。首稿、失败与撤回都要保留，不能覆盖；对照结果不得回流到其他实验臂或活跃盲组。
+V4 把失败当作研究材料，不只当作负结果：一条路线的反例可以成为另一条路线的必要条件，一个失败的证明可以暴露此前没人意识到的数学结构，一项无法完成的研究可以改变其他研究者对问题的定义，两个分别失败的方向也可能合成一个成功方向。首稿、失败和撤回都要保留，不能覆盖，对照结果不得回到其他实验臂或活跃盲组。
 
 #### Δ 与 S/I/F/H
 
@@ -129,34 +130,34 @@ $$
 \Delta = \frac{N_{\text{仅团队解决}} - N_{\text{仅单人解决}}}{N_{\text{全部题目}}}
 $$
 
-团队额外解决的题要减去团队因错误传播、资源浪费或组织失败而丢失的题。单题可以给描述性 Δ，但不能把多个单题描述直接当成跨题结论；只有在足够多的独立题族上稳定成立，才有资格说协作扩大了可解范围。
+团队额外解决的题要减去团队因错误传播、资源浪费或组织失败而丢失的题。单题可以给描述性 Δ，但不能把多个单题描述直接当成跨题结论，只有在足够多的独立题族上稳定成立，才有资格说协作扩大了可解范围。
 
-V4.4 设计四组同题对照：S 为 1 名强单人，I 为 7 名完全独立研究者，F 为 7 名 V3 自由协作研究者，H 为 7 名 V4 新架构研究者；每题 22 名研究者另加 8 名独立审查席，共 30 个名义席位，四组采用相同总资源上限。三个比较分别验收：H 超过 S 支持集体能力超过登记的单人策略；H 超过 I 支持协作带来额外价值；H 超过 F 支持 V4 架构相对 V3 的增益。三项不能合并成一个“V4 成功”结论。V4.4 未开始，且必须使用密封新题。
+V4.4 设计四组同题对照：S 为 1 名强单人，I 为 7 名完全独立研究者，F 为 7 名 V3 自由协作研究者，H 为 7 名 V4 新架构研究者。每题 22 名研究者另加 8 名独立审查席，共 30 个名义席位，四组采用相同总资源上限。三个比较分别验收：H 超过 S 支持集体能力超过登记的单人策略，H 超过 I 支持协作带来额外价值，H 超过 F 支持 V4 架构相对 V3 的增益。三项不能合并成一个“V4 成功”结论。V4.4 未开始，且必须使用密封新题。
 
 #### V4.2/V4.3 技术 sweep 与 archived 数学验收的实际状态
 
 截至 2026-12-10 的归档状态，V4.2/V4.3 的技术 sweep 与数学候选登记为：
 
-> 10 case/258 sessions/284 turns/223 checks；harness 0 strict proof/H；archived 数学候选 6/10 best-of（单次 selected 0/10），positive 29–36 为 6/8；0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测；28 full 为 derived-target counterexample（V4 sweep 的 28 是 process-only）、35/36 无 SUBMIT、37 process-only；Round 1 缺陷审计 = PARTIAL；Round 2（Exp2/verifier 2/conclusion/adversarial）已完成并裁定 CONCLUSION_WEAKENED。
+> 10 case/258 sessions/284 turns/223 checks，harness 0 strict proof/H。archived 数学候选 6/10 best-of（单次 selected 0/10），positive 29–36 为 6/8。0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测，28 full 为 derived-target counterexample（V4 sweep 的 28 是 process-only），35/36 无 SUBMIT，37 process-only。Round 1 缺陷审计 = PARTIAL，Round 2（Exp2/verifier 2/conclusion/adversarial）已完成并裁定 CONCLUSION_WEAKENED。
 
-这组记录区分过程聚合、数学候选质量与架构裁定。6/10 是 post-hoc best-of，只到 kernel-complete，不是单次运行完成率、不是 strict proof，也未重跑双审/replay；不构成 H 共创、交接因果收益或 V4 架构增益的裁定。Round 1 审计报告自身标注 `DONE_WITH_CONCERNS`；独立 verifier 1 判定为 PARTIAL（7 项方法修正；关键问题 12 项）。Round 2（Exp2/verifier 2/conclusion/adversarial）已完成，对抗验证裁定 `CONCLUSION_WEAKENED`，属于工程诊断，不改变本次 kernel-complete 事实；V4.4 未开始。
+这组记录分清过程聚合、数学候选质量和架构裁定。6/10 是 post-hoc best-of，只到 kernel-complete，不是单次运行完成率，也不是 strict proof，未重跑双审/replay，不构成 H 共创、交接因果收益或 V4 架构增益的裁定。Round 1 审计报告自身标注 `DONE_WITH_CONCERNS`，独立 verifier 1 判定为 PARTIAL（7 项方法修正，关键问题 12 项）。Round 2（Exp2/verifier 2/conclusion/adversarial）已完成，对抗验证裁定 `CONCLUSION_WEAKENED`，属于工程诊断，不改变本次 kernel-complete 事实，V4.4 未开始。
 
 ### V4.1–V4.4 的进度
 
-- **V4.1 单人边界（planned）**：只有设计参数，没有运行样本。首轮设计为 4 个新题族、每题 21 个实验席位；强单人允许长时间持续、自主重启、使用相同证明工具、保存和检索全部成果、串行模拟不同研究角色。必须换新题，不能用 archived 28–37 补基线。
-- **V4.2 共同创造（技术 sweep 已跑）**：28–37 已跑，但属于 archived 技术复验，不是新数学样本；技术 sweep 与数学验收的实际状态见上。不能把 sweep 的机制记录当成共同创造已发生；后续若要继续 V4.2，应是 focused V4.2，而不是继续堆同口径 case。
+- **V4.1 单人边界（planned）**：只有设计参数，没有运行样本。首轮设计为 4 个新题族、每题 21 个实验席位，强单人允许长时间持续、自主重启、使用相同证明工具、保存和检索全部成果、串行模拟不同研究角色。必须换新题，不能用 archived 28–37 补基线。
+- **V4.2 共同创造（技术 sweep 已跑）**：28–37 已跑，但属于 archived 技术复验，不是新数学样本，技术 sweep 和数学验收的实际状态见上。不能把 sweep 的机制记录当成共同创造已发生，后续若要继续 V4.2，应是 focused V4.2，不要继续堆同口径 case。
 - **V4.3 受控分叉（技术切片）**：A/B/C 三支已在 sweep 内生成，但这只是分叉与记录链路的技术切片，不是“交接产生多少价值”的因果结论。需要冻结真实交接前状态、等剩余预算、预注册比较口径，并补齐材料与成本记录。
-- **V4.4 S/I/F/H 集体验收（planned）**：未开始。必须使用密封新题与新样本；archived 28–37 只能作技术复验，不能冒充 V4.4。V4.1 的强单人基线、V4.2 的 H 机制、V4.3 的交接收益与 V4.4 的整代验收必须分别成立，不能互相替代。
+- **V4.4 S/I/F/H 集体验收（planned）**：未开始。必须使用密封新题与新样本，archived 28–37 只能作技术复验，不能冒充 V4.4。V4.1 的强单人基线、V4.2 的 H 机制、V4.3 的交接收益和 V4.4 的整代验收必须分别成立，不能互相替代。
 
 ## 4. 边界与读法
 
-- V3 是最后一个正式收官代际；V4 仍是设计评议稿，archived 数学候选条件成立但被对抗验证削弱、未验收完毕。任何把 6/10 写成单次完成率、V4.4 已验收、V4 架构已证明或 strict proof 已完成的表述，都超出当前证据。
-- Case 28 是技术复验：public 无 `Target`；归档 h1 对派生 target 给出 Lean 反例，记为 counterexample to derived target。不能据此声称原题被否证，也不能把它与 29–36 的 positive `Target` 混写。
+- V3 是最后一个正式收官代际，V4 仍是设计评议稿，archived 数学候选条件成立但被对抗验证削弱，未验收完毕。任何把 6/10 写成单次完成率、V4.4 已验收、V4 架构已证明或 strict proof 已完成的表述，都超出当前证据。
+- Case 28 是技术复验：public 无 `Target`，归档 h1 对派生 target 给出 Lean 反例，记为 counterexample to derived target。不能据此声称原题被否证，也不能把它与 29–36 的 positive `Target` 混写。
 - V4.1 与 V4.4 必须使用新题族、密封新题或新样本。archived 28–37 只能作技术复验，不能补 V4.1 的单人基线，也不能冒充 V4.4 的正式验收。
-- V4.2/V4.3 的 H 未触发，不自动等于架构失败，也不自动等于架构胜利；它说明当前任务、预算、模型、实现与测量条件下没有观察到目标机制。harness 的 0 kernel proof 在 29–34 主要是 selection 假阴性；0 strict proof 未测（双审/replay 未跑），35–37 仍真实不完整；数学候选条件成立但被削弱不等于 H/涌现或交接因果收益已证。Round 1 缺陷审计 = PARTIAL，Round 2 已完成，对抗验证裁定 `CONCLUSION_WEAKENED`。
-- 成功谓词仍是完整原命题：Lean 内核检查、机械 gate、每臂双审与干净重放都通过才算解题成功；kernel-complete 候选或部分引理通过不等于 strict proof 或整题成功。
-- 本路线图不提供真实 Git 历史、commit、tag 或 hash；所有分支与进度均为研究阶段示意。实际版本状态以 [docs/VERSION.md](../docs/VERSION.md) 与核心日志为准。
-- 跨版本比较按相同口径：计划与实际、累计与峰值、求解与支持角色、原生会话与宿主上下文分开记录；缺测写未知，不补造数字。
+- V4.2/V4.3 的 H 未触发，不自动等于架构失败，也不自动等于架构胜利，它说明当前任务、预算、模型、实现和测量条件下没有观察到目标机制。harness 的 0 kernel proof 在 29–34 主要是 selection 假阴性，0 strict proof 未测（双审/replay 未跑），35–37 仍真实不完整，数学候选条件成立但被削弱不等于 H/涌现或交接因果收益已证。Round 1 缺陷审计 = PARTIAL，Round 2 已完成，对抗验证裁定 `CONCLUSION_WEAKENED`。
+- 成功谓词仍是完整原命题：Lean 内核检查、机械 gate、每臂双审和干净重放都通过才算解题成功，kernel-complete 候选或部分引理通过不等于 strict proof 或整题成功。
+- 本文件不提供真实 Git 历史、commit、tag 或 hash，所有分支和进度都是研究阶段示意。`gitGraph` 只用版本标签表示阶段、分支和进度，不表示代码已合并或发布。图中的 `NOW` 是时间或阶段快照，不是 commit，分支先后是叙事示意，实际证据以 `research/`、[docs/VERSION.md](../docs/VERSION.md) 和 `docs/core-log/` 为准。正文中的 `v3-research-complete` 只作为 D019 的收官口径引用，不作为图节点。
+- 跨版本比较按相同口径：计划与实际、累计与峰值、求解与支持角色、原生会话和宿主上下文分开记录，缺测写未知，不补造数字。
 
 ## 5. 证据索引
 

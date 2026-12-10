@@ -5,11 +5,13 @@
 - 日期：2026-12-09
 - 关联：[architecture.md](architecture.md)、[research/ 规范](project-layout/research.md)、[v4/experiment](../v4/experiment/README.md)
 
+本文写一轮实验从初始化干净环境到迁移证据的完整生命周期，供项目维护者和操作者使用。
+
 ## 定义
 
-**实验 = 初始化干净环境 + 执行 Exp 脚本 + Swarm agents 完成 + 关闭环境。**
+**一轮实验包括初始化干净环境、执行 Exp 脚本、Swarm agents 完成和关闭环境。** 一轮实验只对应一个 `.exp/<exp-id>/` 本地目录。
 
-原始产物只写本地 `.exp/<exp-id>/`（gitignored）；必要证据与报告按 layout v2 迁移到 `research/<NN>/` 的阶段目录，`REPORT.md` 留在 `research/<NN>/` 根级。
+原始产物只写本地 `.exp/<exp-id>/`（gitignored），必要证据和报告按 layout v2 迁移到 `research/<NN>/` 的阶段目录，`REPORT.md` 留在 `research/<NN>/` 根级。迁移只复制必要证据，原始产物留在本地。
 
 ```mermaid
 flowchart LR
@@ -34,9 +36,9 @@ flowchart LR
 | close | 停 Mini/pgboxdb，删容器 | 无监听、无残留进程；`meta.json` 标记 closed | `.exp/<id>/` |
 | migrate | 按 layout v2 迁移证据层、契约层与报告 | 迁移记录、人工核对与链接检查通过；v2 审计自动化待适配 | `research/<NN>/`（layout v2） |
 
-run 阶段必须在派发前冻结臂配置（席位、回合/检查/墙钟预算、选择者、检查执行位置、材料拓扑与 tie-break），写入 `meta.json`/`PLAN.md`；派发后不得改动，需变更时停止本轮并重新登记。
+run 阶段必须在派发前冻结臂配置（席位、回合/检查/墙钟预算、选择者、检查执行位置、材料拓扑与 tie-break），写入 `meta.json`/`PLAN.md`，派发后不得改动，需要变更时停止本轮并重新登记。
 
-执行完成 ≠ 数学成功；只有完整原命题通过 Lean、机械 gate 与每臂两票语义审查才算解题成功。
+执行完成不等于数学成功，只有完整原命题通过 Lean、机械 gate 和每臂两票语义审查才算解题成功。完整验收口径见 [architecture.md](architecture.md)。
 
 ## 本地目录
 
@@ -79,7 +81,7 @@ flowchart TB
   D -.->|不迁移| X
 ```
 
-`meta.json` 至少记录：commit、镜像 tag/digest、`run.sh` 哈希、开始/结束时间、case 编号、预算与实际用量、结束状态。`run.sh` 启动后不可改；密钥只经环境变量或本地 secret 注入，不写入 `.exp/` 与 `research/`。
+`meta.json` 至少记录：commit、镜像 tag/digest、`run.sh` 哈希、开始/结束时间、case 编号、预算和实际用量、结束状态。`run.sh` 启动后不可改，密钥只从环境变量或本地 secret 注入，不写入 `.exp/` 和 `research/`。
 
 ## 迁移规则
 
@@ -95,14 +97,14 @@ flowchart TB
 | `artifacts/` | `04-output/artifacts/` | 按需；展示产物是派生，不作为证据 |
 | `logs/`、`work/`、`postgres/`、缓存 | 不迁移 | 本地回放材料；需要时留在 `.exp` |
 
-迁移后按 [delivery-layout.md](project-layout/delivery-layout.md) 的人工核对清单检查根级白名单与阶段目录，并更新 `freeze.sha256` 与引用。当前 `audit-layout.ts` 只支持 v1 根级布局，v2 审计规则尚未实现；不要声称 v2 case 已通过 `--strict`，待 v2 审计适配后再补自动化。
+迁移后按 [delivery-layout.md](project-layout/delivery-layout.md) 的人工核对清单检查根级白名单和阶段目录，并更新 `freeze.sha256` 和引用。当前 `audit-layout.ts` 只支持 v1 根级布局，v2 审计规则尚未实现，不要声称 v2 case 已通过 `--strict`，待 v2 审计适配后再补自动化。
 
 ```sh
 node v4/src/tools/check-links.ts
 bash v4/src/tools/check-all.sh
 ```
 
-`check-all.sh` 覆盖核心日志检查、typecheck 与测试，不替代 v2 布局的人工核对。仓库级链接检查仍可能因归档材料失败，新增或更新的链接必须人工确认目标存在。`.exp/<id>/` 可删除；删除前确认迁移已完成并核对 `research/<NN>/` 的新增引用。
+`check-all.sh` 覆盖核心日志检查、typecheck 和测试，不替代 v2 布局的人工核对。仓库级链接检查仍可能因归档材料失败，新增或更新的链接必须人工确认目标存在。`.exp/<id>/` 可以删除，删除前确认迁移已完成，并核对 `research/<NN>/` 的新增引用。
 
 ## 顺序
 
