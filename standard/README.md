@@ -8,6 +8,7 @@
 |---|---|---|
 | [architecture.md](architecture.md) | 多智能体数学课题架构与 Docker 配合 | 参考 |
 | [multi-agent-roles.md](multi-agent-roles.md) | V3 三臂多智能体职责划分：角色、权限、盲边界、预算与记录口径 | 参考 |
+| [roadmap.md](roadmap.md) | Math Agents 实验架构版本路线图：V1→V4 与 V4.1–V4.4 的示意分支、状态与边界 | 参考 |
 | [project-layout/index.md](project-layout/index.md) | 目录标准入口：通用约定、分文件索引、当前状态 | 生效 |
 
 ## 草案
