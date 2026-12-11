@@ -91,7 +91,7 @@ bash src/tools/check-all.sh # v4 自检：仓库根 core-log check + typecheck +
 
 ## 测试结果
 
-`npm test`：74 项，70 通过，4 跳过，0 失败。缺少 Lean 4.24.0 时，`tests/tools/decision37.test.ts` 的 3 个 Lean 用例与 `tests/tools/v4case.test.ts` 的 1 个真实编译用例按 `skip` 处理；其余静态与 fake-transport 用例仍运行。安装 Lean 后这些跳过用例会执行。
+`npm test`：99 项，93 通过，6 跳过，0 失败。缺少 Lean 4.24.0 时，`tests/tools/decision37.test.ts` 的 3 个 Lean 用例与 `tests/tools/v4case.test.ts` 的 3 个真实编译用例按 `skip` 处理；其余静态与 fake-transport 用例仍运行。安装 Lean 后这些跳过用例会执行。
 
 `npm run typecheck`、`npm run check`、`bash src/tools/check-all.sh` 通过。测试目录保留 9 个测试文件；剪枝删除 11 个 legacy case/模块测试（case27/case28/check/verify/runtime/lab/mini），未伪造结果。
 

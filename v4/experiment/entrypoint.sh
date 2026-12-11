@@ -339,7 +339,7 @@ else
             fi
             V4_ARGS+=(--turns "$EXPERIMENT_V4_TURNS")
         fi
-        # Per-turn poll deadline. Unset keeps the controller default (15 min).
+        # Per-turn poll deadline. Unset keeps the controller default (30 min).
         # Accept 1 minute..2 hours; reject before the controller starts.
         if [ -n "${EXPERIMENT_V4_TURN_TIMEOUT_MS:-}" ]; then
             case "$EXPERIMENT_V4_TURN_TIMEOUT_MS" in

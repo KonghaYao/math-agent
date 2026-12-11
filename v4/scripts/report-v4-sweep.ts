@@ -411,7 +411,7 @@ function limitationsSection(cases: CaseData[]): string {
   return `<section class="panel"><h2>限制</h2><ul class="tight">
     <li><b>public only：</b>只挂载 \`.archive/<NN>/public\`；private/REPORT/FINDINGS/board/packets 未读、未进 prompt。</li>
     <li><b>archived：</b>Case 28–37 是既有题的技术复验，不是新数学样本；Case 28 的 public 派生目标/先验反例与 29–36 的 positive Target 分开记录。</li>
-    <li><b>model/budget：</b>deepseek-flash；S/I/F/H 预算缩减且不相等；每回合最多 4 次 Lean 检查；单回合 15 min；每 case 约 1.5 h 上限。不是等资源对照。</li>
+    <li><b>model/budget：</b>deepseek-flash；S/I/F/H 预算缩减且不相等；每回合最多 4 次 Lean 检查；单回合默认 30 min（旧归档为 15 min）；每 case 约 1.5 h 上限。不是等资源对照。</li>
     <li><b>correctness：</b>结果 correctness 不要求；只有完整 public Target + Lean + 双审 + 干净重放才记 proof。</li>
     <li><b>不是 V4.4：</b>本轮不构成 V4.4 正式验收，不产生跨题 V4 Δ 估计。</li>
     <li><b>镜像/build：</b>镜像为 patch layer（若不是 clean build，报告在 case.json/deployment.json 记录）；时间线来自控制器采样，缺测填 unknown。</li>

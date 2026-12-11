@@ -14,8 +14,8 @@ import type {HRecord, InitialPlan} from './cocreate.ts'
 import {hGate} from './cocreate.ts'
 import type {Fork, BranchResult} from './fork.ts'
 import {compareBranches, verifyFork} from './fork.ts'
-import type {CostRow, DeltaCase, ReviewCheck} from './settle.ts'
-import {declinedOrExited, independentReviewPass} from './settle.ts'
+import type {CostRow, DeltaCase, ReviewCheck, VerifierDecision} from './settle.ts'
+import {declinedOrExited, independentReviewPass, verifierGatePass} from './settle.ts'
 import type {ReadLogRow} from '../../../scripts/seat-mcp.ts'
 
 export interface TargetEvidence {
@@ -30,6 +30,10 @@ export interface TargetEvidence {
   // Per-seat deterministic rechecks of this exact artifact. A bare seat-id
   // list is not evidence; targetCheck requires distinct checks and grades.
   reviewChecks?: Record<string, ReviewCheck>
+  // The verifier decision paired with its own per-seat recheck. When present,
+  // ACCEPT text alone is not enough: reviewChecks[verifier.seat] must pass over
+  // the same selected bytes.
+  verifier?: VerifierDecision | null
   replay: boolean
   // Present for decision cases: Problem/Claim vs Problem/Counterexample.
   branch?: 'claim' | 'counterexample' | null
@@ -95,6 +99,14 @@ export function targetCheck(target: TargetEvidence | null, expectedTarget = 'Tar
   if (!target.axioms.every((a) => WHITELIST.includes(a)) || target.axioms.includes('sorryAx')) return {pass: false, detail: 'axiom whitelist violated'}
   if (target.reviews.length < 2) return {pass: false, detail: 'two reviewer ACCEPT decisions are required'}
   if (!independentReviewPass(target.reviewChecks, target.sha256)) return {pass: false, detail: 'two distinct per-seat checks are required'}
+  // Keep the audit check aligned with mathPass and settleRun: an ACCEPT reply
+  // whose verifier recheck failed does not demonstrate the target. V4 has one
+  // verifier (`v1`); if its recheck exists but the caller omitted the decision,
+  // fail closed rather than silently ignoring it.
+  const verifierSeat = target.verifier?.seat ?? (target.reviewChecks && 'v1' in target.reviewChecks ? 'v1' : null)
+  if (verifierSeat && !verifierGatePass(target.verifier, target.reviewChecks, target.sha256)) {
+    return {pass: false, detail: 'verifier ACCEPT and its own passing recheck of the selected artifact are required'}
+  }
   if (!target.replay) return {pass: false, detail: 'clean replay is required'}
   return {pass: true, detail: 'full target kernel check, whitelist, two distinct per-seat checks, replay'}
 }

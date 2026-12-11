@@ -24,7 +24,7 @@ import {emptyDemand, addDemand, offer, respond, suggest, type DemandIndex} from 
 import {addClaim, emptyClaims, evaluateClaims, retract as retractClaim, type Claim, type ClaimState} from '../src/lab/coop/claims.ts'
 import {accept, amend, hGate, needsRevision, statementSha, trivialLeanStatement, type HRecord, type InitialPlan} from '../src/lab/coop/cocreate.ts'
 import {createFork, freeze, compareBranches, type Fork, type BranchResult} from '../src/lab/coop/fork.ts'
-import {costRow, deltaCase, selectDraft, settleRun, track, firstEvent, supersededEvent, provedEvent, deliveredEvent, independentReviewPass, type CostRow, type DraftRecord, type DraftGateSummary, type PropositionTrack, type RunSettlement, type VerifierDecision, type ReviewCheck} from '../src/lab/coop/settle.ts'
+import {costRow, deltaCase, selectDraft, settleRun, track, firstEvent, supersededEvent, provedEvent, deliveredEvent, independentReviewPass, verifierGatePass, type CostRow, type DraftRecord, type DraftGateSummary, type PropositionTrack, type RunSettlement, type VerifierDecision, type ReviewCheck} from '../src/lab/coop/settle.ts'
 import {auditV4, auditSeatRoots, promptLeak, type AuditInput, type AuditReport, type TargetEvidence} from '../src/lab/coop/audit.ts'
 import {prepareV4Case, gateV4Case, negativeGateV4, type DecisionBranch, type PreparedV4, type V4GateResult, type NegativeGate} from './case-gate.ts'
 import {detectTarget, type TargetInfo} from './target-case.ts'
@@ -236,6 +236,9 @@ interface State {
   propositions: PropositionTrack[]
   stopped: Set<string>
   timeCap: boolean
+  // Count only final turn failures (turn-failure.json), never controller-side
+  // errors such as a grade write failure, prompt leak or thrown seat gate.
+  turnFailures: number
 }
 
 const now = () => new Date().toISOString()
@@ -1232,11 +1235,14 @@ interface ResumePolicy {
   maxAttempts: number
   classify: (error: unknown) => TurnFailureKind
   retryable: (kind: TurnFailureKind) => boolean
-  resumeBudgetMs: () => number
-  delayMs: (kind: TurnFailureKind) => number
+  remainingMs: () => number
+  resumeBudgetMs: (remaining: number) => number
+  // null means the requested wait plus the 1s minimum resume budget does not
+  // fit on the case clock; do not wait and do not resume.
+  delayMs: (kind: TurnFailureKind, remaining: number) => number | null
 }
 
-async function runWithTrace<T>(dir: string, run: (attempt: number) => Promise<T>, stats: TurnTraceStats, policy: ResumePolicy): Promise<T> {
+async function runWithTrace<T>(dir: string, run: (attempt: number) => Promise<T>, stats: TurnTraceStats, policy: ResumePolicy, onFailure?: () => void): Promise<T> {
   mkdir(dir)
   const trace = path.join(dir, 'progress.jsonl')
   const resumeFile = path.join(dir, 'resume.jsonl')
@@ -1273,17 +1279,20 @@ async function runWithTrace<T>(dir: string, run: (attempt: number) => Promise<T>
         const canRetry = attempt < policy.maxAttempts && policy.retryable(kind)
         // A no-final-answer turn may still be persisting its messages; give the
         // gateway three seconds before the single same-key resume. Poll
-        // timeouts resume immediately. The resume budget is measured after the
-        // wait so a near-expired case deadline is not overshot.
+        // timeouts resume immediately. Compute the wait against the case clock:
+        // never wait past the deadline, and never start a resume with less than
+        // one second left. The budget is measured after the wait.
         if (canRetry) {
-          const delay = policy.delayMs(kind)
-          if (delay > 0) await wait(delay)
-        }
-        const budget = canRetry ? policy.resumeBudgetMs() : 0
-        if (canRetry && budget >= 1000) {
-          const message = error instanceof Error ? error.message : String(error)
-          fs.appendFileSync(resumeFile, JSON.stringify({at: now(), attempt: attempt + 1, kind, error: message}) + '\n', {mode: 0o600})
-          continue
+          const delay = policy.delayMs(kind, policy.remainingMs())
+          if (delay !== null) {
+            if (delay > 0) await wait(delay)
+            const budget = policy.resumeBudgetMs(policy.remainingMs())
+            if (budget >= 1000) {
+              const message = error instanceof Error ? error.message : String(error)
+              fs.appendFileSync(resumeFile, JSON.stringify({at: now(), attempt: attempt + 1, kind, error: message}) + '\n', {mode: 0o600})
+              continue
+            }
+          }
         }
         writeJson(path.join(dir, 'timing.json'), timing())
         const failure = error instanceof Error ? error : new Error(String(error))
@@ -1291,6 +1300,7 @@ async function runWithTrace<T>(dir: string, run: (attempt: number) => Promise<T>
           at: now(), elapsed_ms: Date.now() - started, error: failure.message,
           kind, attempts: stats.attempts,
         })
+        onFailure?.()
         Object.assign(failure, {kind, attempts: stats.attempts})
         throw failure
       }
@@ -1366,7 +1376,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
     ledger: new Map(), prompts: {}, readLogs: {...(options.readLogs ?? {})}, manifests: {}, drafts: [], lastSubmits: {},
     timeline: [], checks: [], handoffs: [], errors: [], sessions: new Set(), active: 0, peak: 0,
     fork: null, forkSnapshot: null, forkResults: [], forkComparison: null, selected: null,
-    reviewChecks: {}, selectionAttempts: [], verifier: null, propositions: [], stopped: new Set(), timeCap: false,
+    reviewChecks: {}, selectionAttempts: [], verifier: null, propositions: [], stopped: new Set(), timeCap: false, turnFailures: 0,
   }
   const mcp: SeatMcp[] = []
   const startedAt = now()
@@ -1412,7 +1422,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       fork_checks: forkChecks,
       peak_observed: state.peak,
       peak_configured: concurrency,
-      turn_failures: state.errors.filter((e) => e.error !== 'parse_error' && !e.error.startsWith('snapshot:')).length,
+      turn_failures: state.turnFailures,
+      errors: state.errors.length,
       parse_errors: state.errors.filter((e) => e.error === 'parse_error').length,
       time_cap: state.timeCap,
     }
@@ -1478,10 +1489,11 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         const remaining = deadline - Date.now()
         // The first attempt gets the configured turn budget (capped by the
         // case deadline). A resume never gets a full new budget: it may only
-        // use the smaller of five minutes and what remains on the case clock.
+        // use the smallest of the configured turn timeout, five minutes and
+        // what remains on the case clock.
         const budget = attempt === 1
           ? Math.max(1000, Math.min(turnTimeout, remaining))
-          : Math.min(RESUME_BUDGET_MS, remaining)
+          : Math.min(turnTimeout, RESUME_BUDGET_MS, Math.max(0, remaining))
         return turnFn(dir, key, cfg.model, prompt, {filesUrl, deadlineMs: budget})
       },
       stats,
@@ -1489,9 +1501,17 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         maxAttempts: 2,
         classify: classifyTurnError,
         retryable: (kind) => kind === 'poll_timeout' || kind === 'no_final_answer',
-        resumeBudgetMs: () => Math.min(RESUME_BUDGET_MS, Math.max(0, deadline - Date.now())),
-        delayMs: (kind) => kind === 'no_final_answer' ? 3000 : 0,
+        remainingMs: () => Math.max(0, deadline - Date.now()),
+        resumeBudgetMs: (remaining) => Math.min(turnTimeout, RESUME_BUDGET_MS, remaining),
+        delayMs: (kind, remaining) => {
+          const desired = kind === 'no_final_answer' ? 3000 : 0
+          // A wait plus the 1s minimum resume budget must fit before the case
+          // deadline; otherwise fail now instead of sleeping past it.
+          if (remaining <= desired + 1000) return null
+          return Math.min(desired, remaining - 1000)
+        },
       },
+      () => { state.turnFailures++ },
     )
     return {...result, attempts: stats.attempts}
   }
@@ -1712,7 +1732,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         if (state.selected) {
           state.selected.target.reviews = reviews.filter((x) => x.decision === 'ACCEPT' && state.reviewChecks[x.seat]?.pass).map((x) => x.seat)
           state.selected.target.reviewChecks = state.reviewChecks
-          if (state.selected.target.reviews.length >= 2 && state.selected.target.pass) {
+          if (state.selected.target.reviews.length >= 2 && state.selected.target.pass
+            && verifierGatePass(state.verifier, state.reviewChecks, state.selected.sha256)) {
             let replay = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay'), state.errors)
             state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 1, pass: replay.pass, reason: replay.reason ?? '', check: replay.out, stage: 'replay'})
             if (!replay.pass) {
@@ -1927,10 +1948,14 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   }
   if (state.forkResults.length) state.peak = Math.max(state.peak, Math.min(3, state.forkResults.length))
   const target: TargetEvidence | null = state.selected?.target ?? null
+  // The audit target check uses the same verifier predicate as mathPass and
+  // settleRun. `undefined` stays legacy/no-verifier; V4 runs always set it.
+  if (target) target.verifier = state.verifier
   const targetKernelPass = Boolean(target?.pass && target.kind === 'kernel' && (prepared.kind !== 'decision' || target.branch !== null))
-  // A verifier REJECT (or a missing verifier decision) blocks `proof` even when
-  // the kernel gate, reviews and replay all passed.
-  const verifierAccepted = state.verifier?.decision === 'ACCEPT'
+  // A verifier REJECT (or a missing decision) blocks `proof` even when the
+  // kernel gate, reviews and replay all passed. ACCEPT text alone is not
+  // enough: v1's own per-seat gate must pass over the selected bytes.
+  const verifierAccepted = verifierGatePass(state.verifier, state.reviewChecks, state.selected?.sha256 ?? null)
   const reviewPass = independentReviewPass(state.reviewChecks, state.selected?.sha256 ?? null)
   const mathPass = Boolean(targetKernelPass && (target?.reviews.length ?? 0) >= 2 && reviewPass && target?.replay && verifierAccepted)
   const delta = deltaCase(false, mathPass)
@@ -2269,6 +2294,11 @@ export function cli(argv: string[]) {
     if (raw === undefined) return undefined
     const parsed = Number(raw)
     if (!Number.isInteger(parsed) || parsed <= 0) throw new Error(`--${name} must be a positive integer (got ${raw})`)
+    // The turn timeout has the same 1 min..2 h range as the entrypoint/env;
+    // a CLI flag must not bypass that guard.
+    if (name === 'turn-timeout-ms' && (parsed < 60000 || parsed > 7200000)) {
+      throw new Error(`--${name} must be an integer 60000..7200000 (got ${raw})`)
+    }
     return parsed
   }
   // Controller-visible precedence: --turn-timeout-ms > env > default. The

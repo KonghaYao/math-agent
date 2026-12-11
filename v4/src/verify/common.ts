@@ -103,6 +103,15 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
   const r:{pass:boolean,kind:string,at:string,ended?:string,elapsedMs?:number,hashes:Record<string,string>,steps:Step[],audit?:any,reason?:string,pin?:string|null,target?:string|null,axioms?:string[],branch?:string|null,root?:string|null,verdict?:string}={
     pass:false,kind:final?'formal-check-only':'draft-compilation-only',at:stamp(),hashes:{},steps:[]
   }
+  // A failed final check still writes a self-describing grade.json. These are
+  // declared receipt fields, not a verdict of success: pass stays false, and a
+  // branch is omitted when the audit never reported one. The success path
+  // below replaces these values with the merged kernel receipt.
+  if(final&&options.receipt){
+    r.verdict=options.receipt.kind
+    r.target=options.target??options.targets?.[0]??'Problem/Target'
+    r.root=options.root??'Submission/solution'
+  }
   let tmp=''
   try{
     const snapshot=(name:string,file:string)=>{

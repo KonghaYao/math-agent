@@ -5,13 +5,14 @@ import os from 'node:os'
 import path from 'node:path'
 import {spawnSync} from 'node:child_process'
 import {runV4Case, cli, DEFAULT_TURN_TIMEOUT_MS, type GateFn, type AuditFn, type TurnFn} from '../../scripts/run-v4-case.ts'
+import {prepareV4Case, gateV4Case} from '../../scripts/case-gate.ts'
 import {detectTarget} from '../../scripts/target-case.ts'
 import {mergeReceipt} from '../../src/verify/common.ts'
 import {independentReviewPass} from '../../src/lab/coop/settle.ts'
 import {sha256} from '../../src/lab/coop/materials.ts'
 import {SWEEP_CONFIG} from '../../src/lab/coop/seats.ts'
 import {statementSha} from '../../src/lab/coop/cocreate.ts'
-import {promptLeak} from '../../src/lab/coop/audit.ts'
+import {promptLeak, targetCheck} from '../../src/lab/coop/audit.ts'
 
 const repo = path.resolve(import.meta.dirname, '../../..')
 const publicCase = (n: number) => path.join(repo, '.archive', String(n), 'public')
@@ -19,8 +20,32 @@ const hasLean = spawnSync(process.env.LEAN ?? 'lean', ['--version'], {encoding: 
 
 function temp(t: {after: (fn: () => void) => void}, name: string) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), name))
-  t.after(() => fs.rmSync(dir, {recursive: true, force: true}))
+  t.after(() => {
+    // verifyRun seals check directories 0555; unlock before removing.
+    const unlock = (target: string) => {
+      if (!fs.existsSync(target)) return
+      try { fs.chmodSync(target, 0o755) } catch {}
+      let stat: fs.Stats
+      try { stat = fs.lstatSync(target) } catch { return }
+      if (!stat.isDirectory()) return
+      for (const entry of fs.readdirSync(target)) unlock(path.join(target, entry))
+    }
+    unlock(dir)
+    fs.rmSync(dir, {recursive: true, force: true})
+  })
   return dir
+}
+
+// A synthetic positive case whose Target is actually provable by `trivial`.
+// Real-Lean tests must not use archived cases whose Target is non-trivial.
+function positiveCase(t: {after: (fn: () => void) => void}, name: string, target = 'True') {
+  const root = temp(t, name)
+  const dir = path.join(root, 'public')
+  fs.mkdirSync(dir, {recursive: true})
+  fs.writeFileSync(path.join(dir, 'Problem.lean'), `def Target : Prop := ${target}\n`)
+  fs.writeFileSync(path.join(dir, 'TASK.md'), '# Synthetic positive case\n\nProve `Target`.\n')
+  fs.writeFileSync(path.join(dir, 'lean-toolchain'), 'leanprover/lean4:v4.24.0\n')
+  return {root, dir}
 }
 
 function walk(root: string, rel = ''): string[] {
@@ -469,6 +494,23 @@ test('CLI rejects non-integer timeouts before starting a run', (t) => {
   assert.equal(fs.existsSync(out), false)
 })
 
+test('CLI rejects turn timeouts outside the controller range', (t) => {
+  const out = path.join(temp(t, 'v4-timeout-range-'), 'out')
+  const previousFocus = process.env.EXPERIMENT_V4_FOCUS
+  delete process.env.EXPERIMENT_V4_FOCUS
+  t.after(() => {
+    if (previousFocus === undefined) delete process.env.EXPERIMENT_V4_FOCUS
+    else process.env.EXPERIMENT_V4_FOCUS = previousFocus
+  })
+  for (const bad of ['1', '59999', '7200001', 'abc']) {
+    assert.throws(
+      () => cli(['--mode', 'dry-run', '--case-id', '28', '--out', out, '--turn-timeout-ms', bad]),
+      (error: unknown) => error instanceof Error && error.message.includes('--turn-timeout-ms') && error.message.includes(bad),
+    )
+  }
+  assert.equal(fs.existsSync(out), false)
+})
+
 test('audit receipt merge records target/axioms/branch/root/verdict', () => {
   const positive = mergeReceipt({target: 'Problem/Target', root: 'Submission/solution', axioms: ['propext'], graph: [{name: 'solution'}]}, 'kernel')
   assert.equal(positive.target, 'Problem/Target')
@@ -514,20 +556,62 @@ test('recordGrade writes a verdict-bearing summary when no gate receipt exists',
   assert.deepEqual(grade.axioms, [])
 })
 
-test('kernel gate grade.json carries target/axioms/verdict', {skip: hasLean ? false : 'Lean 4.24.0 not installed'}, async (t) => {
-  const out = temp(t, 'v4-grade-lean-')
+test('grade write failures are errors and never pollute turn_failures', async (t) => {
+  const out = temp(t, 'v4-grade-error-count-')
+  const gate: GateFn = (_prepared, _work, dir) => {
+    fs.mkdirSync(dir, {recursive: true})
+    // A file where the gate wants a directory makes every grade write fail.
+    const blocked = path.join(dir, 'blocked')
+    fs.writeFileSync(blocked, 'not a directory\n')
+    return {pass: true, kind: 'kernel', target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: path.join(blocked, 'check'), reason: 'unwritable grade'}
+  }
   const r = await runV4Case({
     caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
-    startMcp: false, responses: decisionResponses('ACCEPT'),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
   })
-  const check = r.state.reviewChecks.v1?.check
-  assert.ok(check, 'the verifier seat ran a real gate')
-  const grade = JSON.parse(fs.readFileSync(path.join(check!, 'grade.json'), 'utf8'))
+  assert.equal(r.state.turnFailures, 0)
+  assert(r.state.errors.some((e) => e.error.startsWith('grade:')), 'grade failure is recorded as an error')
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.counts.turn_failures, 0)
+  assert.equal(run.counts.errors, r.state.errors.length)
+  assert(run.counts.errors > 0)
+})
+
+test('kernel gate grade.json carries target/axioms/verdict', {skip: hasLean ? false : 'Lean 4.24.0 not installed'}, (t) => {
+  // Use a genuinely provable synthetic Target. The archived Case 29 Target is
+  // non-trivial, so a `trivial` fixture would fail before writing a receipt.
+  const fixture = positiveCase(t, 'v4-grade-lean-', 'True')
+  const out = path.join(fixture.root, 'out')
+  const prepared = prepareV4Case(fixture.dir, path.join(out, 'case'), 29)
+  const work = path.join(out, 'good.lean')
+  fs.writeFileSync(work, 'import Problem\n\ntheorem solution : Target := by\n  trivial\n')
+  const result = gateV4Case(prepared, work, out)
+  assert.equal(result.pass, true, result.reason)
+  const grade = JSON.parse(fs.readFileSync(path.join(out, 'check', 'grade.json'), 'utf8'))
+  assert.equal(grade.pass, true)
   assert.equal(grade.verdict, 'kernel')
   assert.equal(grade.target, 'Problem/Target')
   assert.equal(grade.root, 'Submission/solution')
   assert.ok(Array.isArray(grade.axioms))
   assert.equal(grade.audit?.verdict, 'kernel')
+})
+
+test('failed kernel gate grade.json is self-describing and still fails closed', {skip: hasLean ? false : 'Lean 4.24.0 not installed'}, (t) => {
+  const fixture = positiveCase(t, 'v4-grade-fail-', 'False')
+  const out = path.join(fixture.root, 'out')
+  const prepared = prepareV4Case(fixture.dir, path.join(out, 'case'), 29)
+  const work = path.join(out, 'bad.lean')
+  fs.writeFileSync(work, 'import Problem\n\ntheorem solution : Target := by\n  trivial\n')
+  const result = gateV4Case(prepared, work, out)
+  assert.equal(result.pass, false)
+  const grade = JSON.parse(fs.readFileSync(path.join(out, 'check', 'grade.json'), 'utf8'))
+  assert.equal(grade.pass, false)
+  assert.equal(grade.kind, 'formal-check-only')
+  assert.equal(grade.verdict, 'kernel')
+  assert.equal(grade.target, 'Problem/Target')
+  assert.equal(grade.root, 'Submission/solution')
+  assert.equal('branch' in grade, false, 'an unknown branch is omitted, not invented')
+  assert.equal(fs.existsSync(path.join(out, 'check', 'audit.json')), false)
 })
 
 test('independentReviewPass requires distinct per-seat checks and grade digests', () => {
@@ -536,8 +620,16 @@ test('independentReviewPass requires distinct per-seat checks and grade digests'
   assert.equal(independentReviewPass({r1: seat(1), r2: seat(2)}, solution), true)
   assert.equal(independentReviewPass({r1: seat(1)}, solution), false, 'one seat is not enough')
   assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), check: '/checks/1'}}, solution), false, 'copied check dir fails')
+  assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), check: '/checks/1/'}}, solution), false, 'trailing slash is the same directory')
   assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), grade_sha256: seat(1).grade_sha256}}, solution), false, 'copied grade fails')
   assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), solution_sha256: 'b'.repeat(64)}}, solution), false, 'stale artifact fails')
+})
+
+test('independentReviewPass normalizes check paths before uniqueness', () => {
+  const solution = 'a'.repeat(64)
+  const review = (check: string, grade: string) => ({check, grade_sha256: grade.repeat(64), solution_sha256: solution, pass: true, target: 'Target'})
+  assert.equal(independentReviewPass({r1: review('/checks/1', '1'), r2: review('/checks/1/', '2')}, solution), false, 'trailing slash is the same directory')
+  assert.equal(independentReviewPass({r1: review('/checks/1', '1'), r2: review('/checks/2/', '2')}, solution), true, 'distinct directories pass')
 })
 
 test('each V/R seat rechecks the selected artifact in its own directory', async (t) => {
@@ -602,6 +694,50 @@ test('a failed per-seat gate blocks mathPass even when the reviewer reply says A
   assert.deepEqual(r.state.selected?.target.reviews, ['r1'])
   assert.equal(r.settlement.mathematics.pass, false)
   assert.equal(r.state.selectionAttempts.some((a) => a.stage === 'replay'), false, 'replay is skipped without two passing seats')
+})
+
+test('v1 ACCEPT text cannot bypass a failed v1 per-seat gate', async (t) => {
+  const out = temp(t, 'v4-v1-gate-fail-')
+  const gate: GateFn = (_prepared, _work, dir) => {
+    const pass = !dir.endsWith(path.join('verify', 'v1'))
+    fs.mkdirSync(dir, {recursive: true})
+    const result = {pass, kind: 'kernel' as const, target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: dir, reason: pass ? 'check passed' : 'v1 check failed'}
+    fs.writeFileSync(path.join(dir, 'grade.json'), JSON.stringify(result))
+    return result
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
+  })
+  assert.equal(r.state.verifier?.decision, 'ACCEPT', 'the verifier text still says ACCEPT')
+  assert.equal(r.state.reviewChecks.v1.pass, false)
+  assert.equal(r.state.reviewChecks.r1.pass, true)
+  assert.equal(r.state.reviewChecks.r2.pass, true)
+  assert.equal(r.settlement.mathematics.pass, false)
+  assert.equal(r.state.selected?.target.replay, false)
+  assert.equal(fs.existsSync(path.join(out, '03-review', 'replay')), false, 'no replay without a passing v1 gate')
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.result, 'incomplete')
+  assert.match(r.settlement.mathematics.reason, /verifier ACCEPT is not backed/)
+})
+
+test('targetCheck rejects an ACCEPT verifier whose per-seat recheck failed', () => {
+  const solution = 'a'.repeat(64)
+  const target = {
+    path: 'selected/Solution.lean', sha256: solution, kind: 'kernel' as const, pass: true,
+    target: 'Target', root: 'solution', axioms: [], reviews: ['r1', 'r2'], replay: true,
+    reviewChecks: {
+      v1: {check: '/checks/1', grade_sha256: '1'.repeat(64), solution_sha256: solution, pass: false, target: 'Target'},
+      r1: {check: '/checks/2', grade_sha256: '2'.repeat(64), solution_sha256: solution, pass: true, target: 'Target'},
+      r2: {check: '/checks/3', grade_sha256: '3'.repeat(64), solution_sha256: solution, pass: true, target: 'Target'},
+    },
+    verifier: {seat: 'v1', decision: 'ACCEPT' as const, reasons: 'text accept'},
+  }
+  assert.equal(targetCheck(target).pass, false)
+  assert.match(targetCheck(target).detail, /verifier ACCEPT/)
+  assert.equal(targetCheck({...target, verifier: undefined}).pass, false, 'a missing decision fails closed when v1 evidence exists')
+  target.reviewChecks.v1.pass = true
+  assert.equal(targetCheck(target).pass, true)
 })
 
 test('proved and delivered carry hashes and mark a different delivered artifact as reproved', async (t) => {
@@ -808,6 +944,47 @@ test('two poll timeouts write exactly one final turn-failure with kind and attem
   assert.equal(resume.length, 1, 'only the first failure is followed by a resume record')
   const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
   assert.equal(run.counts.turn_failures, 1, 'turn_failures counts final failures only')
+})
+
+test('resume budget is capped by the configured turn timeout', async (t) => {
+  const out = temp(t, 'v4-resume-cap-')
+  const deadlines: number[] = []
+  const turnImpl: TurnFn = async (_dir, _key, _model, _prompt, opts) => {
+    deadlines.push(opts.deadlineMs ?? -1)
+    if (deadlines.length === 1) throw new Error('swarm: poll timeout, resume the same key')
+    return {text: MORE}
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl, turnTimeoutMs: 60000,
+  })
+  assert.equal(deadlines.length, 2)
+  assert.ok(deadlines[1] <= 60000, `resume budget ${deadlines[1]} exceeds the configured 60000ms`)
+  assert.equal(r.state.turns[0].status, 'completed')
+  assert.equal(r.state.turns[0].attempts, 2)
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.turn_timeout_ms, 60000)
+})
+
+test('the no-final-answer wait never overruns a short case deadline', async (t) => {
+  const out = temp(t, 'v4-case-deadline-')
+  let calls = 0
+  const turnImpl: TurnFn = async () => {
+    calls++
+    throw new Error('swarm: expected one user and one final_answer assistant; got user=1 assistant=0 final=0')
+  }
+  const started = Date.now()
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl, caseTimeoutMs: 1200, turnTimeoutMs: 60000,
+  })
+  const elapsed = Date.now() - started
+  assert.equal(calls, 1, 'no resume without enough case-clock budget')
+  assert.ok(elapsed <= 1200 + 750, `run took ${elapsed}ms for a 1200ms case deadline`)
+  assert.equal(r.state.timeCap, false, 'skipping the resume is not a case-time cap')
+  assert.equal(r.state.turnFailures, 1)
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.counts.turn_failures, 1)
 })
 
 test('turn deadline defaults to 30 minutes and honours an explicit override', async (t) => {

@@ -2,6 +2,7 @@
 // first drafts preserved, cost rows with token source, and an explicitly
 // non-V4 Δ_case. This file never claims a V4 population estimate.
 import assert from 'node:assert/strict'
+import path from 'node:path'
 import type {ResearchGroup} from './seats.ts'
 
 export type PropositionKind = 'H' | 'bridge' | 'target' | 'lemma'
@@ -36,8 +37,24 @@ export function independentReviewPass(
     r.pass && r.solution_sha256 === solutionSha256 && r.check.trim().length > 0
     && /^[a-f0-9]{64}$/.test(r.grade_sha256))
   if (passing.length < minimum) return false
-  return new Set(passing.map((r) => r.check)).size === passing.length
+  // Normalize before comparing so `/checks/1` and `/checks/1/` are the same
+  // directory; a textual difference is not independent evidence.
+  return new Set(passing.map((r) => path.resolve(r.check))).size === passing.length
     && new Set(passing.map((r) => r.grade_sha256)).size === passing.length
+}
+
+// A verifier's ACCEPT text is not sufficient evidence: the verifier seat must
+// also have its own passing deterministic recheck over the exact selected
+// bytes. All three consumers (mathPass, settlement and the audit target check)
+// use this predicate so a failed v1 gate can never be reported as proof.
+export function verifierGatePass(
+  verifier: VerifierDecision | null | undefined,
+  reviews: Record<string, ReviewCheck> | null | undefined,
+  solutionSha256: string | null | undefined,
+): boolean {
+  if (!verifier || verifier.decision !== 'ACCEPT' || !solutionSha256) return false
+  const check = reviews?.[verifier.seat]
+  return Boolean(check && check.pass && check.solution_sha256 === solutionSha256)
 }
 
 export interface CostRow {
@@ -210,7 +227,11 @@ export function settleRun(input: {
   // An explicit null is a V4 decision run with no verifier decision and fails
   // closed, as does an explicit REJECT.
   const verifierRequired = input.verifier !== undefined
-  const verifierAccepted = Boolean(verifierRequired && input.verifier?.decision === 'ACCEPT')
+  // ACCEPT text alone is not enough: require the verifier seat's own passing
+  // recheck over the exact selected bytes. A missing verifier still fails
+  // closed when a verifier is required.
+  const verifierAccepted = !verifierRequired
+    || verifierGatePass(input.verifier, input.reviewChecks, input.selectedSha256)
   const reviewPass = independentReviewPass(input.reviewChecks, input.selectedSha256)
   // Both conditions are necessary: two reviewer ACCEPT decisions, and two
   // distinct per-seat rechecks over the selected bytes. Either one alone is
@@ -224,6 +245,9 @@ export function settleRun(input: {
     }
     if (input.targetMode === 'process-only') return 'no Target or decision pair; process-only'
     if (verifierRequired && input.targetKernelPass && !input.verifier) return 'independent verifier has no decision'
+    if (verifierRequired && input.targetKernelPass && input.verifier?.decision === 'ACCEPT' && !verifierAccepted) {
+      return 'independent verifier ACCEPT is not backed by its own passing recheck of the selected artifact'
+    }
     if (verifierRequired && input.targetKernelPass && !verifierAccepted) return 'independent verifier rejected: ' + (input.verifier?.reasons || 'no reason recorded')
     if (input.targetMode === 'decision') {
       if (input.targetKernelPass) return 'decision kernel check passed; verifier ACCEPT, two independent per-seat checks and clean replay not complete'
