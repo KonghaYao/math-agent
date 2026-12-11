@@ -78,6 +78,21 @@ export interface RunOptions {
   // Controller-generated negative probes must reach the audit module to test
   // its axiom/type checks. Normal submissions always use the source screen.
   skipScreen?: boolean
+  // V4 verdict merged into the audit receipt before the single grade write.
+  // The receipt is the primary record; recordGrade must never overwrite it.
+  receipt?: {kind: string}
+}
+// Keep the receipt self-describing: the kernel audit already reports target,
+// axioms, branch and root, and the V4 gate adds its verdict label here.
+export function mergeReceipt(a: Record<string, unknown>, kind: string) {
+  return {
+    ...a,
+    target: a.target ?? null,
+    axioms: Array.isArray(a.axioms) ? a.axioms : [],
+    branch: a.branch ?? null,
+    root: a.root ?? null,
+    verdict: kind,
+  }
 }
 export function run(pub:string,file:string,out:string,final:boolean,options:RunOptions={}){
   const target=options.target??'Problem/Target'
@@ -85,7 +100,7 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
   const auditModule=options.auditSource?.module??options.auditModule??'Audit'
   const rootName=root.split('/').at(-1)??''
   const started=performance.now()
-  const r:{pass:boolean,kind:string,at:string,ended?:string,elapsedMs?:number,hashes:Record<string,string>,steps:Step[],audit?:any,reason?:string,pin?:string|null}={
+  const r:{pass:boolean,kind:string,at:string,ended?:string,elapsedMs?:number,hashes:Record<string,string>,steps:Step[],audit?:any,reason?:string,pin?:string|null,target?:string|null,axioms?:string[],branch?:string|null,root?:string|null,verdict?:string}={
     pass:false,kind:final?'formal-check-only':'draft-compilation-only',at:stamp(),hashes:{},steps:[]
   }
   let tmp=''
@@ -146,7 +161,20 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
         ? (a.branch==='claim'&&a.target===options.targets[0])||(a.branch==='counterexample'&&a.target===options.targets[1])
         : a.branch===undefined
       if(!Array.isArray(a.graph)||a.graph.length===0||a.graph[0]?.name!==rootName||a.root!==root||!accepted.includes(a.target)||!branchOk||!Array.isArray(a.axioms)||a.axioms.some((x:string)=>!['propext','Classical.choice','Quot.sound'].includes(x)))throw Error('bad audit receipt')
-      save(out,'audit.json',bytes);r.hashes['audit.json']=sha(bytes);r.audit=a
+      // Merge after validation: a positive receipt has no branch, and adding
+      // `branch: null` before the branch check would fail it closed.
+      const receipt=options.receipt?mergeReceipt(a,options.receipt.kind):a
+      if(options.receipt){
+        // grade.json is the outer receipt saved in `finally`; mirror the V4
+        // fields there so the archived grade is self-describing on its own.
+        r.target=receipt.target as string|null
+        r.axioms=receipt.axioms as string[]
+        r.branch=receipt.branch as string|null
+        r.root=receipt.root as string|null
+        r.verdict=receipt.verdict as string
+      }
+      const bytesOut=options.receipt?Buffer.from(json(receipt)):bytes
+      save(out,'audit.json',bytesOut);r.hashes['audit.json']=sha(bytesOut);r.audit=receipt
     }
     r.pass=true
   }catch(e){r.reason=String(e)}

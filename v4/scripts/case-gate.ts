@@ -135,6 +135,7 @@ export function gateV4Case(prepared: PreparedV4, work: string, out: string, opti
       problemSha256: prepared.frozenProblem,
       auditSource: {text: decisionAuditSourceText(prepared.claim, prepared.counterexample), module: 'AuditDecision'},
       skipScreen: options.skipScreen,
+      receipt: {kind: 'decision'},
     })
     const audit = r.audit as {axioms?: string[], branch?: string, target?: string} | undefined
     const branch: DecisionBranch | null = audit?.branch === 'claim' || audit?.branch === 'counterexample' ? audit.branch : null
@@ -162,6 +163,14 @@ export function gateV4Case(prepared: PreparedV4, work: string, out: string, opti
       strict: false, target: 'True', root: 'solution', timeoutMs: 600_000,
       tmpRoot: path.join(out, 'tmp'),
     })
+    // Process-only has no kernel receipt from `run`; write the same
+    // self-describing shape into the check directory. recordGrade writes the
+    // matching grade.json once, because no earlier writer exists here.
+    const receipt = {
+      target: null, root: 'solution', axioms: a.axioms, branch: null,
+      verdict: 'process-only', compiled: a.compiled, pass: false, at: new Date().toISOString(),
+    }
+    fs.writeFileSync(path.join(checkDir, 'audit.json'), JSON.stringify(receipt, null, 2) + '\n', {mode: 0o444})
     return {
       pass: false, kind: 'process-only', target: null, branch: null, root: 'solution',
       axioms: a.axioms, reviews: [], replay: false,
@@ -176,6 +185,7 @@ export function gateV4Case(prepared: PreparedV4, work: string, out: string, opti
     problemSha256: prepared.frozenProblem,
     auditSource: {text: auditSourceText(prepared.target), module: 'AuditCase'},
     skipScreen: options.skipScreen,
+    receipt: {kind: 'kernel'},
   })
   const audit = r.audit as {axioms?: string[]} | undefined
   return {

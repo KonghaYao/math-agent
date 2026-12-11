@@ -11,8 +11,33 @@ export interface PropositionTrack {
   kind: PropositionKind
   first: {seat: string, turn: number, artifact_sha: string, at: string, statement: string} | null
   superseded: {by: string, evidence: string, scope: string, at: string} | null
-  proved: {check: string, target: string, root: string, axioms: string[], at: string} | null
-  delivered: {by: string, gate: string, reviews: string[], replay: string, at: string} | null
+  proved: {check: string, target: string, root: string, axioms: string[], path: string, sha256: string, at: string} | null
+  delivered: {by: string, gate: string, reviews: string[], replay: string, path: string, sha256: string, at: string, reproved?: boolean} | null
+}
+
+// Per-seat deterministic recheck of the same selected artifact. `check` and
+// `grade_sha256` must differ across seats: identical values mean one seat's
+// evidence was copied, not produced by that seat's own gate run.
+export interface ReviewCheck {
+  check: string
+  grade_sha256: string
+  solution_sha256: string
+  pass: boolean
+  target: string | null
+}
+
+export function independentReviewPass(
+  reviews: Record<string, ReviewCheck> | null | undefined,
+  solutionSha256: string | null | undefined,
+  minimum = 2,
+): boolean {
+  if (!solutionSha256) return false
+  const passing = Object.values(reviews ?? {}).filter((r) =>
+    r.pass && r.solution_sha256 === solutionSha256 && r.check.trim().length > 0
+    && /^[a-f0-9]{64}$/.test(r.grade_sha256))
+  if (passing.length < minimum) return false
+  return new Set(passing.map((r) => r.check)).size === passing.length
+    && new Set(passing.map((r) => r.grade_sha256)).size === passing.length
 }
 
 export interface CostRow {
@@ -81,6 +106,8 @@ export function supersededEvent(t: PropositionTrack, e: NonNullable<PropositionT
 export function provedEvent(t: PropositionTrack, e: NonNullable<PropositionTrack['proved']>): PropositionTrack {
   assert(t.first, 'a proposition must be proposed before being proved')
   assert(e.axioms.every((a) => ['propext', 'Classical.choice', 'Quot.sound'].includes(a)), 'forbidden axiom in proved event')
+  assert(e.check.trim() && e.path.trim(), 'proved event needs a check and artifact path')
+  assert(/^[a-f0-9]{64}$/.test(e.sha256), 'proved event needs a sha256 artifact digest')
   t.proved = {...e, axioms: [...e.axioms]}
   return t
 }
@@ -88,7 +115,12 @@ export function provedEvent(t: PropositionTrack, e: NonNullable<PropositionTrack
 export function deliveredEvent(t: PropositionTrack, e: NonNullable<PropositionTrack['delivered']>): PropositionTrack {
   assert(t.proved, 'only a proved proposition can be delivered')
   assert(e.reviews.length >= 2, 'delivery needs two independent reviews')
-  t.delivered = {...e, reviews: [...e.reviews]}
+  assert(e.path.trim(), 'delivered event needs an artifact path')
+  assert(/^[a-f0-9]{64}$/.test(e.sha256), 'delivered event needs a sha256 artifact digest')
+  // First proof is never overwritten. A different delivered artifact is
+  // recorded as a reproof of the same proposition.
+  const reproved = t.proved.sha256 !== e.sha256
+  t.delivered = {...e, reviews: [...e.reviews], ...(reproved ? {reproved: true} : {})}
   return t
 }
 
@@ -153,6 +185,11 @@ export function settleRun(input: {
   selected: string | null
   targetKernelPass: boolean
   reviewed: number
+  // Per-seat deterministic rechecks. `reviewed` alone is only a count; the
+  // shared predicate requires distinct check dirs and grade digests over the
+  // exact selected artifact.
+  reviewChecks?: Record<string, ReviewCheck>
+  selectedSha256?: string | null
   replayed: boolean
   // An independent verifier is part of the mathematical gate: a verifier REJECT
   // must never be reported as `proof`. A missing decision also fails closed.
@@ -174,18 +211,22 @@ export function settleRun(input: {
   // closed, as does an explicit REJECT.
   const verifierRequired = input.verifier !== undefined
   const verifierAccepted = Boolean(verifierRequired && input.verifier?.decision === 'ACCEPT')
-  const mathPass = input.targetKernelPass && input.reviewed >= 2 && input.replayed && (!verifierRequired || verifierAccepted)
+  const reviewPass = independentReviewPass(input.reviewChecks, input.selectedSha256)
+  // Both conditions are necessary: two reviewer ACCEPT decisions, and two
+  // distinct per-seat rechecks over the selected bytes. Either one alone is
+  // not delivery evidence.
+  const mathPass = input.targetKernelPass && input.reviewed >= 2 && reviewPass && input.replayed && (!verifierRequired || verifierAccepted)
   const reason = (() => {
     if (mathPass) {
       return input.targetMode === 'decision'
-        ? `full target kernel check (${input.targetBranch ?? 'decision branch'}), verifier ACCEPT, two reviews and clean replay`
-        : 'full target kernel check, verifier ACCEPT, two reviews and clean replay'
+        ? `full target kernel check (${input.targetBranch ?? 'decision branch'}), verifier ACCEPT, two independent per-seat checks and clean replay`
+        : 'full target kernel check, verifier ACCEPT, two independent per-seat checks and clean replay'
     }
     if (input.targetMode === 'process-only') return 'no Target or decision pair; process-only'
     if (verifierRequired && input.targetKernelPass && !input.verifier) return 'independent verifier has no decision'
     if (verifierRequired && input.targetKernelPass && !verifierAccepted) return 'independent verifier rejected: ' + (input.verifier?.reasons || 'no reason recorded')
     if (input.targetMode === 'decision') {
-      if (input.targetKernelPass) return 'decision kernel check passed; verifier ACCEPT, two reviews and clean replay not complete'
+      if (input.targetKernelPass) return 'decision kernel check passed; verifier ACCEPT, two independent per-seat checks and clean replay not complete'
       if (input.gateFailure) return 'decision gate failed: ' + input.gateFailure
       if (input.decisionAttempted) return 'decision attempted, no passing submission'
       return 'no decision attempt'

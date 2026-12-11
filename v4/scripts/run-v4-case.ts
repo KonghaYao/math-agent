@@ -24,7 +24,7 @@ import {emptyDemand, addDemand, offer, respond, suggest, type DemandIndex} from 
 import {addClaim, emptyClaims, evaluateClaims, retract as retractClaim, type Claim, type ClaimState} from '../src/lab/coop/claims.ts'
 import {accept, amend, hGate, needsRevision, statementSha, trivialLeanStatement, type HRecord, type InitialPlan} from '../src/lab/coop/cocreate.ts'
 import {createFork, freeze, compareBranches, type Fork, type BranchResult} from '../src/lab/coop/fork.ts'
-import {costRow, deltaCase, selectDraft, settleRun, track, firstEvent, supersededEvent, provedEvent, deliveredEvent, type CostRow, type DraftRecord, type DraftGateSummary, type PropositionTrack, type RunSettlement, type VerifierDecision} from '../src/lab/coop/settle.ts'
+import {costRow, deltaCase, selectDraft, settleRun, track, firstEvent, supersededEvent, provedEvent, deliveredEvent, independentReviewPass, type CostRow, type DraftRecord, type DraftGateSummary, type PropositionTrack, type RunSettlement, type VerifierDecision, type ReviewCheck} from '../src/lab/coop/settle.ts'
 import {auditV4, auditSeatRoots, promptLeak, type AuditInput, type AuditReport, type TargetEvidence} from '../src/lab/coop/audit.ts'
 import {prepareV4Case, gateV4Case, negativeGateV4, type DecisionBranch, type PreparedV4, type V4GateResult, type NegativeGate} from './case-gate.ts'
 import {detectTarget, type TargetInfo} from './target-case.ts'
@@ -32,10 +32,30 @@ import {screen, stripComments} from '../src/verify/common.ts'
 
 export type Mode = 'dry-run' | 'smoke' | 'full'
 
-export interface TurnLike { text: string, session?: string, turn?: string }
+export interface TurnLike { text: string, session?: string, turn?: string, attempts?: number }
 export type TurnFn = (dir: string, key: string, model: string, input: string, opts: {filesUrl?: string, deadlineMs?: number}) => Promise<TurnLike>
 export type AuditFn = (role: string, work: string, caseDir: string, opts: {target: string, strict: boolean, kernel: boolean, tmpRoot?: string}) => LeanAudit
 export type GateFn = (prepared: PreparedV4, work: string, out: string) => V4GateResult
+export type TurnTimeoutSource = 'cli' | 'env' | 'default'
+export type TurnFailureKind = 'poll_timeout' | 'no_final_answer' | 'terminal' | 'contract' | 'other'
+export const DEFAULT_TURN_TIMEOUT_MS = 30 * 60 * 1000
+export const RESUME_BUDGET_MS = 5 * 60 * 1000
+
+// Harness-level retry classification. The transport keeps its strict contract
+// checks; only poll timeouts and completed turns without a final answer are
+// resumed with the same dir/key/prompt.
+export function classifyTurnError(error: unknown): TurnFailureKind {
+  const message = error instanceof Error ? error.message : String(error)
+  if (/poll timeout, resume the same key/i.test(message)) return 'poll_timeout'
+  if (/expected one user and one final_answer assistant/i.test(message)) return 'no_final_answer'
+  if (/turn did not complete|terminal failure or approval required/i.test(message)) return 'terminal'
+  if (/^swarm: /.test(message)) return 'contract'
+  return 'other'
+}
+
+function attemptsOf(error: unknown): number {
+  return Number.isInteger((error as {attempts?: number}).attempts) ? (error as {attempts: number}).attempts : 1
+}
 
 export interface V4Options {
   caseId: number
@@ -50,6 +70,7 @@ export interface V4Options {
   enableFork?: boolean
   concurrency?: number
   turnTimeoutMs?: number
+  turnTimeoutSource?: TurnTimeoutSource
   caseTimeoutMs?: number
   turnImpl?: TurnFn
   auditImpl?: AuditFn
@@ -81,6 +102,8 @@ export interface TurnRecord {
   prompt_sha: string
   status: 'completed' | 'failed' | 'skipped'
   checks: number
+  attempts: number
+  near_deadline?: boolean
   error?: string
 }
 
@@ -99,6 +122,8 @@ export interface TimelineRow {
   session: string | null
   gateway_turn: string | null
   checks: number
+  attempts: number
+  near_deadline?: boolean
 }
 
 export type CheckStatus =
@@ -174,6 +199,10 @@ export interface SelectionAttempt {
   attempt: number
   pass: boolean
   reason: string
+  // Fresh gate directory and selection stage. This distinguishes the initial
+  // select from replay/fallback rows that reuse the same draft identity.
+  check?: string
+  stage?: 'select' | 'replay' | 'fallback' | 'final-select'
 }
 
 interface State {
@@ -201,6 +230,7 @@ interface State {
   forkResults: BranchResult[]
   forkComparison: unknown
   selected: {path: string, sha256: string, target: TargetEvidence, gate: V4GateResult} | null
+  reviewChecks: Record<string, ReviewCheck>
   selectionAttempts: SelectionAttempt[]
   verifier: VerifierDecision | null
   propositions: PropositionTrack[]
@@ -449,40 +479,54 @@ function summarizeGate(gate: V4GateResult): DraftGateSummary {
   return {pass: gate.pass, kind: gate.kind, target: gate.target, branch: gate.branch, axioms: gate.axioms, reason: gate.reason, out: gate.out}
 }
 
-function recordGrade(result: V4GateResult): void {
+// The gate owns grade.json. This helper only fills a missing record (legacy or
+// thrown gates); it never overwrites the sealed receipt written by `run`.
+function recordGrade(result: V4GateResult): 'present' | 'written' | 'failed' {
+  const file = path.join(result.out, 'grade.json')
   try {
+    if (fs.existsSync(file)) return 'present'
     mkdir(result.out)
-    fs.writeFileSync(path.join(result.out, 'grade.json'), json({
+    fs.writeFileSync(file, json({
       pass: result.pass, kind: result.kind, target: result.target, branch: result.branch,
       root: result.root, axioms: result.axioms, reason: result.reason, at: now(), out: result.out,
+      verdict: result.kind,
     }), {mode: 0o600})
-  } catch {}
+    return 'written'
+  } catch {
+    return 'failed'
+  }
 }
 
-function gateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string): V4GateResult {
+function noteGrade(result: V4GateResult, errors?: State['errors']): void {
+  if (recordGrade(result) === 'failed') {
+    errors?.push({at: now(), seat: 'controller', turn: 0, error: 'grade: could not write ' + path.join(result.out, 'grade.json')})
+  }
+}
+
+function gateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string, errors?: State['errors']): V4GateResult {
   const result = gate(prepared, work, out)
-  recordGrade(result)
+  noteGrade(result, errors)
   return result
 }
 
 // A thrown gate is a transient candidate failure, not a controller crash.
-function safeGateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string): V4GateResult {
+function safeGateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string, errors?: State['errors']): V4GateResult {
   try {
-    return gateAndRecord(gate, prepared, work, out)
+    return gateAndRecord(gate, prepared, work, out, errors)
   } catch (error) {
     const result: V4GateResult = {
       pass: false, kind: 'compile-only', target: null, branch: null, root: 'solution',
       axioms: [], reviews: [], replay: false,
       reason: 'gate threw: ' + (error instanceof Error ? error.message : String(error)), out,
     }
-    recordGrade(result)
+    noteGrade(result, errors)
     return result
   }
 }
 
-function runSubmitGate(gate: GateFn, prepared: PreparedV4, work: string, out: string): DraftGateSummary {
+function runSubmitGate(gate: GateFn, prepared: PreparedV4, work: string, out: string, errors?: State['errors']): DraftGateSummary {
   try {
-    return summarizeGate(gateAndRecord(gate, prepared, work, out))
+    return summarizeGate(gateAndRecord(gate, prepared, work, out, errors))
   } catch (error) {
     const summary: DraftGateSummary = {
       pass: false, kind: 'compile-only', target: null, branch: null, axioms: [],
@@ -490,8 +534,10 @@ function runSubmitGate(gate: GateFn, prepared: PreparedV4, work: string, out: st
     }
     try {
       mkdir(out)
-      fs.writeFileSync(path.join(out, 'grade.json'), json({...summary, at: now()}), {mode: 0o600})
-    } catch {}
+      fs.writeFileSync(path.join(out, 'grade.json'), json({...summary, at: now(), verdict: summary.kind}), {mode: 0o600})
+    } catch {
+      errors?.push({at: now(), seat: 'controller', turn: 0, error: 'grade: could not write ' + path.join(out, 'grade.json')})
+    }
     return summary
   }
 }
@@ -513,6 +559,8 @@ function selectDraftWithGate(
   gate: GateFn,
   out: string,
   base: string,
+  stage: NonNullable<SelectionAttempt['stage']>,
+  errors?: State['errors'],
   attemptsPerDraft = 2,
 ): GatedDraft | null {
   if (!drafts.length) return null
@@ -524,8 +572,8 @@ function selectDraftWithGate(
     let last: V4GateResult | null = null
     for (let i = 1; i <= attemptsPerDraft; i++) {
       const dir = path.join(out, base, `${draft.seat}-${draft.sha256.slice(0, 8)}-${i}`)
-      const result = safeGateAndRecord(gate, prepared, path.join(out, draft.path), dir)
-      attempts.push({path: draft.path, sha256: draft.sha256, recorded_pass: targetGate(draft.gate), attempt: i, pass: result.pass, reason: result.reason ?? ''})
+      const result = safeGateAndRecord(gate, prepared, path.join(out, draft.path), dir, errors)
+      attempts.push({path: draft.path, sha256: draft.sha256, recorded_pass: targetGate(draft.gate), attempt: i, pass: result.pass, reason: result.reason ?? '', check: result.out, stage})
       last = result
       if (result.pass) return {draft, gate: result, attempts}
     }
@@ -545,8 +593,42 @@ function draftEvidence(prepared: PreparedV4, draft: DraftRecord, gateResult: V4G
     root: 'solution',
     axioms: gateResult.axioms,
     reviews: [],
+    reviewChecks: {},
     replay: false,
     branch: gateResult.branch ?? null,
+  }
+}
+
+// Each V/R seat rechecks the same selected bytes in its own directory. The
+// check dir and grade digest are evidence per seat; copying the selection
+// gate's grade would leave both identical and fail closed.
+function seatGate(
+  gate: GateFn,
+  prepared: PreparedV4,
+  out: string,
+  selected: {path: string, sha256: string},
+  base: string,
+  seatId: string,
+  errors?: State['errors'],
+): ReviewCheck {
+  const dir = path.join(base, seatId)
+  const work = path.join(out, selected.path)
+  let solutionSha = ''
+  try {
+    solutionSha = fs.existsSync(work) ? sha256(fs.readFileSync(work)) : ''
+  } catch {}
+  try {
+    const result = gate(prepared, work, dir)
+    noteGrade(result, errors)
+    const gradeFile = path.join(result.out, 'grade.json')
+    const gradeSha = fs.existsSync(gradeFile) ? sha256(fs.readFileSync(gradeFile)) : ''
+    return {
+      check: result.out, grade_sha256: gradeSha, solution_sha256: solutionSha,
+      pass: Boolean(result.pass && gradeSha), target: result.target,
+    }
+  } catch (error) {
+    errors?.push({at: now(), seat: seatId, turn: 0, error: 'seat gate threw: ' + (error instanceof Error ? error.message : String(error))})
+    return {check: dir, grade_sha256: '', solution_sha256: solutionSha, pass: false, target: null}
   }
 }
 
@@ -746,7 +828,7 @@ function buildSeatRoot(out: string, seat: Seat, prepared: PreparedV4, state: Sta
         fs.copyFileSync(draft, path.join(root, 'selected', 'Solution.lean'))
         entries.push({path: 'selected/Solution.lean', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'Solution.lean'))), visibility: 'verifier', arm: 'H'})
       }
-      const grade = state.selected.gate.out
+      const grade = state.reviewChecks[seat.id]?.check
       if (grade && fs.existsSync(path.join(grade, 'grade.json'))) {
         fs.copyFileSync(path.join(grade, 'grade.json'), path.join(root, 'selected', 'grade.json'))
         entries.push({path: 'selected/grade.json', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'grade.json'))), visibility: 'verifier', arm: 'H'})
@@ -761,7 +843,7 @@ function buildSeatRoot(out: string, seat: Seat, prepared: PreparedV4, state: Sta
         fs.copyFileSync(src, path.join(root, 'selected', 'Solution.lean'))
         entries.push({path: 'selected/Solution.lean', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'Solution.lean'))), visibility: 'review', arm: 'R'})
       }
-      const grade = state.selected.gate.out
+      const grade = state.reviewChecks[seat.id]?.check
       if (grade && fs.existsSync(path.join(grade, 'grade.json'))) {
         fs.copyFileSync(path.join(grade, 'grade.json'), path.join(root, 'selected', 'grade.json'))
         entries.push({path: 'selected/grade.json', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'grade.json'))), visibility: 'review', arm: 'R'})
@@ -1114,7 +1196,7 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
         // Gate every submission immediately. A later failure keeps its own
         // record and never replaces an earlier passing candidate.
         const gateDir = path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'submit-gate')
-        const summary = runSubmitGate(gate, prepared, file, gateDir)
+        const summary = runSubmitGate(gate, prepared, file, gateDir, state.errors)
         const sha = sha256(s.solution)
         state.drafts = selectDraft(state.drafts, {seat: seat.id, at, path: rel, sha256: sha, gate: summary, branch: declaredBranch})
         state.lastSubmits[seat.id] = {
@@ -1128,7 +1210,7 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
           markProved(state, trackId, {
             check: summary.out || gateDir,
             target: summary.target ?? prepared.target ?? prepared.claim ?? prepared.counterexample ?? 'unknown',
-            root: 'solution', axioms: summary.axioms, at,
+            root: 'solution', axioms: summary.axioms, path: rel, sha256: sha, at,
           })
         }
       }
@@ -1141,9 +1223,23 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
   }
 }
 
-async function runWithTrace<T>(dir: string, run: () => Promise<T>): Promise<T> {
+interface TurnTraceStats {
+  attempts: number
+  first_attempt_ms: number
+}
+
+interface ResumePolicy {
+  maxAttempts: number
+  classify: (error: unknown) => TurnFailureKind
+  retryable: (kind: TurnFailureKind) => boolean
+  resumeBudgetMs: () => number
+  delayMs: (kind: TurnFailureKind) => number
+}
+
+async function runWithTrace<T>(dir: string, run: (attempt: number) => Promise<T>, stats: TurnTraceStats, policy: ResumePolicy): Promise<T> {
   mkdir(dir)
   const trace = path.join(dir, 'progress.jsonl')
+  const resumeFile = path.join(dir, 'resume.jsonl')
   const started = Date.now()
   let stopped = false
   const signal: {wake: (() => void) | null} = {wake: null}
@@ -1157,19 +1253,52 @@ async function runWithTrace<T>(dir: string, run: () => Promise<T>): Promise<T> {
       fs.appendFileSync(trace, JSON.stringify(row) + '\n', {mode: 0o600})
     }
   })()
+  const timing = () => ({
+    started_at: new Date(started).toISOString(), finished_at: now(), elapsed_ms: Date.now() - started,
+    attempts: stats.attempts, first_attempt_ms: stats.first_attempt_ms,
+  })
   try {
-    const result = await run()
+    for (;;) {
+      const attempt = stats.attempts + 1
+      stats.attempts = attempt
+      const attemptStarted = Date.now()
+      try {
+        const result = await run(attempt)
+        if (attempt === 1) stats.first_attempt_ms = Date.now() - attemptStarted
+        writeJson(path.join(dir, 'timing.json'), timing())
+        return result
+      } catch (error) {
+        if (attempt === 1) stats.first_attempt_ms = Date.now() - attemptStarted
+        const kind = policy.classify(error)
+        const canRetry = attempt < policy.maxAttempts && policy.retryable(kind)
+        // A no-final-answer turn may still be persisting its messages; give the
+        // gateway three seconds before the single same-key resume. Poll
+        // timeouts resume immediately. The resume budget is measured after the
+        // wait so a near-expired case deadline is not overshot.
+        if (canRetry) {
+          const delay = policy.delayMs(kind)
+          if (delay > 0) await wait(delay)
+        }
+        const budget = canRetry ? policy.resumeBudgetMs() : 0
+        if (canRetry && budget >= 1000) {
+          const message = error instanceof Error ? error.message : String(error)
+          fs.appendFileSync(resumeFile, JSON.stringify({at: now(), attempt: attempt + 1, kind, error: message}) + '\n', {mode: 0o600})
+          continue
+        }
+        writeJson(path.join(dir, 'timing.json'), timing())
+        const failure = error instanceof Error ? error : new Error(String(error))
+        writeJson(path.join(dir, 'turn-failure.json'), {
+          at: now(), elapsed_ms: Date.now() - started, error: failure.message,
+          kind, attempts: stats.attempts,
+        })
+        Object.assign(failure, {kind, attempts: stats.attempts})
+        throw failure
+      }
+    }
+  } finally {
     stopped = true
     signal.wake?.()
     await loop
-    writeJson(path.join(dir, 'timing.json'), {started_at: new Date(started).toISOString(), finished_at: now(), elapsed_ms: Date.now() - started})
-    return result
-  } catch (error) {
-    stopped = true
-    signal.wake?.()
-    await loop
-    writeJson(path.join(dir, 'turn-failure.json'), {at: now(), elapsed_ms: Date.now() - started, error: error instanceof Error ? error.message : String(error)})
-    throw error
   }
 }
 
@@ -1227,14 +1356,17 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   const auditFn: AuditFn = options.auditImpl ?? ((role, work, caseDir, opts) => auditWork(role, work, caseDir, opts))
   const gate: GateFn = options.gateImpl ?? gateV4Case
   const concurrency = Math.max(1, Math.min(6, options.concurrency ?? 6))
-  const turnTimeout = options.turnTimeoutMs ?? 15 * 60 * 1000
+  const turnTimeout = options.turnTimeoutMs ?? DEFAULT_TURN_TIMEOUT_MS
+  const turnTimeoutSource: TurnTimeoutSource = options.turnTimeoutMs === undefined
+    ? 'default'
+    : (options.turnTimeoutSource ?? 'cli')
   const deadline = Date.now() + (options.caseTimeoutMs ?? 90 * 60 * 1000)
   const state: State = {
     index: emptyIndex(), demand: emptyDemand(), claims: emptyClaims(), plans: {}, hs: [], turns: [],
     ledger: new Map(), prompts: {}, readLogs: {...(options.readLogs ?? {})}, manifests: {}, drafts: [], lastSubmits: {},
     timeline: [], checks: [], handoffs: [], errors: [], sessions: new Set(), active: 0, peak: 0,
     fork: null, forkSnapshot: null, forkResults: [], forkComparison: null, selected: null,
-    selectionAttempts: [], verifier: null, propositions: [], stopped: new Set(), timeCap: false,
+    reviewChecks: {}, selectionAttempts: [], verifier: null, propositions: [], stopped: new Set(), timeCap: false,
   }
   const mcp: SeatMcp[] = []
   const startedAt = now()
@@ -1298,6 +1430,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       writeJson(runFile, {
         case: options.caseId, mode: options.mode, out, status, result,
         started_at: startedAt, updated_at: now(), ...(status === 'running' ? {} : {ended_at: now()}),
+        turn_timeout_ms: turnTimeout, turn_timeout_source: turnTimeoutSource,
         seats: chosen.map((s) => s.id), budgets: researchBudget(cfg),
         model: cfg.model, model_requested: cfg.model,
         model_actual: modelActual.model, model_source: modelActual.source, model_seats: modelActual.seats,
@@ -1338,7 +1471,29 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
     if (scripted !== undefined) return {text: scripted}
     if (hermetic) return {text: syntheticText(seat, turn)}
     const key = String(turn).padStart(6, '0')
-    return runWithTrace(dir, () => turnFn(dir, key, cfg.model, prompt, {filesUrl, deadlineMs: Math.max(1000, Math.min(turnTimeout, deadline - Date.now()))}))
+    const stats: TurnTraceStats = {attempts: 0, first_attempt_ms: 0}
+    const result = await runWithTrace(
+      dir,
+      (attempt) => {
+        const remaining = deadline - Date.now()
+        // The first attempt gets the configured turn budget (capped by the
+        // case deadline). A resume never gets a full new budget: it may only
+        // use the smaller of five minutes and what remains on the case clock.
+        const budget = attempt === 1
+          ? Math.max(1000, Math.min(turnTimeout, remaining))
+          : Math.min(RESUME_BUDGET_MS, remaining)
+        return turnFn(dir, key, cfg.model, prompt, {filesUrl, deadlineMs: budget})
+      },
+      stats,
+      {
+        maxAttempts: 2,
+        classify: classifyTurnError,
+        retryable: (kind) => kind === 'poll_timeout' || kind === 'no_final_answer',
+        resumeBudgetMs: () => Math.min(RESUME_BUDGET_MS, Math.max(0, deadline - Date.now())),
+        delayMs: (kind) => kind === 'no_final_answer' ? 3000 : 0,
+      },
+    )
+    return {...result, attempts: stats.attempts}
   }
   // Capture the state at the handoff, not after research settles. Fork branches
   // copy this snapshot; C never receives the handoff artifact and no branch
@@ -1398,15 +1553,18 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       let gatewayTurn: string | null = null
       let status: TurnRecord['status'] = 'completed'
       let errorText: string | undefined
+      let attempts = 1
       try {
         const result = await turnText(seat, turn, nativeDir, prompt, server?.url)
         text = result.text
         session = result.session ?? null
         gatewayTurn = result.turn ?? null
+        attempts = result.attempts ?? 1
         if (session) state.sessions.add(session)
       } catch (error) {
         status = 'failed'
         errorText = error instanceof Error ? error.message : String(error)
+        attempts = attemptsOf(error)
         state.errors.push({at: now(), seat: seat.id, turn, error: errorText})
       } finally {
         if (server) state.readLogs[seat.id] = readSeatLog(server.readLog)
@@ -1414,6 +1572,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       }
       const ended = now()
       const duration = Date.now() - startedMs
+      const near = duration > 0.8 * turnTimeout ? {near_deadline: true} : {}
       if (status === 'completed') {
         writeJson(path.join(out, '02-run', 'responses', seat.id, String(turn).padStart(6, '0') + '.json'), {seat: seat.id, turn, at: ended, text})
         const decision = parse(text)
@@ -1431,8 +1590,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
           row.tokens = {in: row.tokens.in + tokens.in, out: row.tokens.out + tokens.out, total: row.tokens.total + tokens.total, source: 'mini_summary'}
         }
         state.ledger.set(seat.id, row)
-        state.turns.push({seat: seat.id, group: seat.group, turn, action: applied.action, at: ended, start: started, end: ended, duration_ms: duration, session, gatewayTurn, key: `${seat.id}:${turn}`, response: text, prompt_sha: sha256(prompt), status, checks: applied.checkCount})
-        state.timeline.push({case: options.caseId, phase: 'research', seat: seat.id, group: seat.group, turn, start: started, end: ended, duration_ms: duration, status, model: cfg.model, session, gateway_turn: gatewayTurn, checks: applied.checkCount})
+        state.turns.push({seat: seat.id, group: seat.group, turn, action: applied.action, at: ended, start: started, end: ended, duration_ms: duration, session, gatewayTurn, key: `${seat.id}:${turn}`, response: text, prompt_sha: sha256(prompt), status, checks: applied.checkCount, attempts, ...near})
+        state.timeline.push({case: options.caseId, phase: 'research', seat: seat.id, group: seat.group, turn, start: started, end: ended, duration_ms: duration, status, model: cfg.model, session, gateway_turn: gatewayTurn, checks: applied.checkCount, attempts, ...near})
         if (applied.action === 'STOP' || applied.action === 'WITHDRAW') state.stopped.add(seat.id)
         if (decision.parse_error) state.errors.push({at: ended, seat: seat.id, turn, error: 'parse_error'})
       } else {
@@ -1440,8 +1599,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         row.turns = Math.max(row.turns, turn)
         row.wall_clock_ms += duration
         state.ledger.set(seat.id, row)
-        state.turns.push({seat: seat.id, group: seat.group, turn, action: 'ERROR', at: ended, start: started, end: ended, duration_ms: duration, session, gatewayTurn, key: `${seat.id}:${turn}`, response: '', prompt_sha: sha256(prompt), status, checks: 0, error: errorText})
-        state.timeline.push({case: options.caseId, phase: 'research', seat: seat.id, group: seat.group, turn, start: started, end: ended, duration_ms: duration, status, model: cfg.model, session, gateway_turn: gatewayTurn, checks: 0})
+        state.turns.push({seat: seat.id, group: seat.group, turn, action: 'ERROR', at: ended, start: started, end: ended, duration_ms: duration, session, gatewayTurn, key: `${seat.id}:${turn}`, response: '', prompt_sha: sha256(prompt), status, checks: 0, error: errorText, attempts, ...near})
+        state.timeline.push({case: options.caseId, phase: 'research', seat: seat.id, group: seat.group, turn, start: started, end: ended, duration_ms: duration, status, model: cfg.model, session, gateway_turn: gatewayTurn, checks: 0, attempts, ...near})
       }
       provisional('running', 'running')
     }
@@ -1469,13 +1628,17 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         // Re-gate candidates with retry/fallback. A transient submit-time
         // failure cannot permanently exclude a good draft, and the newest bad
         // draft never replaces an earlier draft that still passes a fresh gate.
-        const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/select')
+        const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/select', 'select', state.errors)
         if (picked) {
           state.selectionAttempts.push(...picked.attempts)
           state.selected = {path: picked.draft.path, sha256: picked.draft.sha256, gate: picked.gate, target: draftEvidence(prepared, picked.draft, picked.gate)}
+          state.reviewChecks = {}
         }
         provisional('running', 'running')
         const v = seats.find((s) => s.role === 'verify')!
+        if (state.selected) {
+          state.reviewChecks[v.id] = seatGate(gate, prepared, out, state.selected, path.join(out, '03-review', 'verify'), v.id, state.errors)
+        }
         buildSeatRoot(out, v, prepared, state, 'none')
         if (useMcp) mcp.push(await startSeatMcp({slot: v.slot, root: path.join(out, '02-run', 'seats', v.id), session: `v4-${options.caseId}-${v.id}`}))
         const prompt = promptFor(v, prepared, state, 1, 1)
@@ -1497,7 +1660,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
               reasons: String(decision.reasons ?? decision.notes ?? (accept ? 'ACCEPT' : 'no verifier reason')),
             }
             writeJson(path.join(out, '03-review', 'verifier.json'), {seat: v.id, at: now(), prompt_sha: sha256(prompt), response: decision, text: result.text, decision: state.verifier})
-            state.timeline.push({case: options.caseId, phase: 'verify', seat: v.id, group: v.group, turn: 1, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
+            const vDuration = Date.now() - Date.parse(started)
+            state.timeline.push({case: options.caseId, phase: 'verify', seat: v.id, group: v.group, turn: 1, start: started, end: now(), duration_ms: vDuration, status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0, attempts: result.attempts ?? 1, ...(vDuration > 0.8 * turnTimeout ? {near_deadline: true} : {})})
             provisional('running', 'running')
           } catch (error) {
             const message = error instanceof Error ? error.message : String(error)
@@ -1511,6 +1675,9 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         state.ledger.set(v.id, vRow)
         const reviews: Array<{seat: string, decision: string, reasons: string}> = []
         for (const r of seats.filter((s) => s.role === 'review')) {
+          if (state.selected) {
+            state.reviewChecks[r.id] = seatGate(gate, prepared, out, state.selected, path.join(out, '03-review', 'reviews'), r.id, state.errors)
+          }
           buildSeatRoot(out, r, prepared, state, 'none')
           if (useMcp) mcp.push(await startSeatMcp({slot: r.slot, root: path.join(out, '02-run', 'seats', r.id), session: `v4-${options.caseId}-${r.id}`}))
           const rp = promptFor(r, prepared, state, 1, 1)
@@ -1528,7 +1695,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
               const row = {seat: r.id, decision: String(decision.decision ?? 'REJECT'), reasons: String(decision.reasons ?? decision.notes ?? '')}
               reviews.push(row)
               writeJson(path.join(out, '03-review', 'reviews', r.id + '.json'), {...row, at: now(), prompt_sha: sha256(rp), text: result.text})
-              state.timeline.push({case: options.caseId, phase: 'review', seat: r.id, group: r.group, turn: 1, start: rs, end: now(), duration_ms: Date.now() - Date.parse(rs), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
+              const rDuration = Date.now() - Date.parse(rs)
+              state.timeline.push({case: options.caseId, phase: 'review', seat: r.id, group: r.group, turn: 1, start: rs, end: now(), duration_ms: rDuration, status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0, attempts: result.attempts ?? 1, ...(rDuration > 0.8 * turnTimeout ? {near_deadline: true} : {})})
               provisional('running', 'running')
             } catch (error) {
               const message = error instanceof Error ? error.message : String(error)
@@ -1542,25 +1710,47 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
           state.ledger.set(r.id, rRow)
         }
         if (state.selected) {
-          state.selected.target.reviews = reviews.filter((x) => x.decision === 'ACCEPT').map((x) => x.seat)
+          state.selected.target.reviews = reviews.filter((x) => x.decision === 'ACCEPT' && state.reviewChecks[x.seat]?.pass).map((x) => x.seat)
+          state.selected.target.reviewChecks = state.reviewChecks
           if (state.selected.target.reviews.length >= 2 && state.selected.target.pass) {
-            let replay = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay'))
-            state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 1, pass: replay.pass, reason: replay.reason ?? ''})
+            let replay = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay'), state.errors)
+            state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 1, pass: replay.pass, reason: replay.reason ?? '', check: replay.out, stage: 'replay'})
             if (!replay.pass) {
-              const retry = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay-retry'))
-              state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 2, pass: retry.pass, reason: retry.reason ?? ''})
+              const retry = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay-retry'), state.errors)
+              state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 2, pass: retry.pass, reason: retry.reason ?? '', check: retry.out, stage: 'replay'})
               replay = retry
             }
             if (!replay.pass) {
               // The selected draft failed a fresh gate. Try another candidate
               // whose submit-time record looked good; its reviews are invalid
               // until independently repeated, so clear them.
-              const alt = selectDraftWithGate(prepared, state.drafts.filter((d) => d.path !== state.selected!.path), gate, out, '03-review/fallback')
+              const alt = selectDraftWithGate(prepared, state.drafts.filter((d) => d.path !== state.selected!.path), gate, out, '03-review/fallback', 'fallback', state.errors)
               if (alt) {
                 state.selectionAttempts.push(...alt.attempts)
                 if (alt.gate.pass) {
+                  const previous = state.selected
+                  const staleVerifier = state.verifier
                   state.selected = {path: alt.draft.path, sha256: alt.draft.sha256, gate: alt.gate, target: draftEvidence(prepared, alt.draft, alt.gate)}
                   state.selected.target.reviews = []
+                  // The verifier and both reviewers saw the previous artifact.
+                  // Their decisions cannot carry over; per-seat checks are
+                  // rebuilt for the new bytes and the verifier fails closed.
+                  state.verifier = {seat: v.id, decision: 'REJECT', reasons: 'selected submission changed after a failed replay; verifier decision is stale'}
+                  state.reviewChecks = {}
+                  state.reviewChecks[v.id] = seatGate(gate, prepared, out, state.selected, path.join(out, '03-review', 'verify'), v.id, state.errors)
+                  buildSeatRoot(out, v, prepared, state, 'none')
+                  for (const r of seats.filter((s) => s.role === 'review')) {
+                    state.reviewChecks[r.id] = seatGate(gate, prepared, out, state.selected, path.join(out, '03-review', 'reviews'), r.id, state.errors)
+                    buildSeatRoot(out, r, prepared, state, 'none')
+                  }
+                  state.selected.target.reviewChecks = state.reviewChecks
+                  writeJson(path.join(out, '03-review', 'stale-after-fallback.json'), {
+                    at: now(), reason: 'selected submission replaced after a failed replay',
+                    previous: previous && {path: previous.path, sha256: previous.sha256},
+                    selected: {path: state.selected.path, sha256: state.selected.sha256},
+                    verifier: staleVerifier, reviews,
+                  })
+                  state.errors.push({at: now(), seat: 'controller', turn: 0, error: 'replay fallback replaced the selected submission; verifier/review decisions invalidated'})
                 }
               }
             }
@@ -1679,13 +1869,16 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
                   fs.writeFileSync(rel, (decision.submit as {solution: string}).solution, {mode: 0o600})
                   // Gate every draft immediately; `solved` is any pass, so a
                   // later bad draft cannot erase an earlier good one.
-                  const g = runSubmitGate(gate, prepared, rel, path.join(branchDir, 'gate', `t${t}`))
+                  const g = runSubmitGate(gate, prepared, rel, path.join(branchDir, 'gate', `t${t}`), state.errors)
                   branchState.drafts.push({path: path.relative(out, rel), sha256: sha256((decision.submit as {solution: string}).solution), gate: g})
                 }
-                state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: checks.length})
+                const fDuration = Date.now() - Date.parse(started)
+                state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: fDuration, status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: checks.length, attempts: result.attempts ?? 1, ...(fDuration > 0.8 * turnTimeout ? {near_deadline: true} : {})})
                 provisional('running', 'running')
               } catch (error) {
-                state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'failed', model: cfg.model, session: null, gateway_turn: null, checks: 0})
+                const fAttempts = attemptsOf(error)
+                const fDuration = Date.now() - Date.parse(started)
+                state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: fDuration, status: 'failed', model: cfg.model, session: null, gateway_turn: null, checks: 0, attempts: fAttempts, ...(fDuration > 0.8 * turnTimeout ? {near_deadline: true} : {})})
                 state.errors.push({at: now(), seat: branchSeat.id, turn: t, error: error instanceof Error ? error.message : String(error)})
                 break
               }
@@ -1716,7 +1909,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   // still gates the last candidate for diagnosis; selection stays pass:false.
   let negative: NegativeGate
   if (!state.selected && state.drafts.length) {
-    const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/final-select')
+    const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/final-select', 'final-select', state.errors)
     if (picked) {
       state.selectionAttempts.push(...picked.attempts)
       state.selected = {path: picked.draft.path, sha256: picked.draft.sha256, gate: picked.gate, target: draftEvidence(prepared, picked.draft, picked.gate)}
@@ -1738,20 +1931,21 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   // A verifier REJECT (or a missing verifier decision) blocks `proof` even when
   // the kernel gate, reviews and replay all passed.
   const verifierAccepted = state.verifier?.decision === 'ACCEPT'
-  const mathPass = Boolean(targetKernelPass && (target?.reviews.length ?? 0) >= 2 && target?.replay && verifierAccepted)
+  const reviewPass = independentReviewPass(state.reviewChecks, state.selected?.sha256 ?? null)
+  const mathPass = Boolean(targetKernelPass && (target?.reviews.length ?? 0) >= 2 && reviewPass && target?.replay && verifierAccepted)
   const delta = deltaCase(false, mathPass)
   if (mathPass && state.selected) {
     const trackId = prepared.kind === 'decision' ? 'public-' + (target?.branch ?? 'claim') : 'public-target'
     markProved(state, trackId, {
       check: state.selected.gate.out,
       target: target?.target ?? prepared.target ?? prepared.claim ?? prepared.counterexample ?? 'unknown',
-      root: 'solution', axioms: target?.axioms ?? [], at: now(),
+      root: 'solution', axioms: target?.axioms ?? [], path: state.selected.path, sha256: state.selected.sha256, at: now(),
     })
     const t = state.propositions.find((p) => p.id === trackId)
     if (t && !t.delivered) {
       deliveredEvent(t, {
         by: 'controller', gate: state.selected.gate.out, reviews: target?.reviews ?? [],
-        replay: path.join(out, '03-review', 'replay'), at: now(),
+        replay: path.join(out, '03-review', 'replay'), path: state.selected.path, sha256: state.selected.sha256, at: now(),
       })
     }
   }
@@ -1768,7 +1962,8 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   const settlement = settleRun({
     capability: audit.rows, selected: state.selected?.path ?? null,
     targetKernelPass,
-    reviewed: target?.reviews.length ?? 0, replayed: target?.replay ?? false,
+    reviewed: target?.reviews.length ?? 0, reviewChecks: state.reviewChecks,
+    selectedSha256: state.selected?.sha256 ?? null, replayed: target?.replay ?? false,
     verifier: state.verifier,
     solvedS: false, solvedH: mathPass, costs: [...state.ledger.values()],
     propositions: state.propositions,
@@ -1794,6 +1989,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
     handoffs: state.handoffs, fork: state.fork, fork_snapshot: state.forkSnapshot,
     fork_results: state.forkResults, fork_comparison: state.forkComparison,
     negative, target, verifier: state.verifier, propositions: state.propositions,
+    review_checks: state.reviewChecks,
     selection_attempts: state.selectionAttempts, seat_roots: auditSeatRoots(auditInput),
     errors: state.errors, submissions, gate_failures: gateFailures,
     decision_attempted: prepared.kind === 'decision' && state.drafts.length > 0,
@@ -1825,6 +2021,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   writeJson(path.join(out, 'run.json'), {
     case: options.caseId, mode: options.mode, out, status: 'completed', result,
     started_at: startedAt, updated_at: endedAt, ended_at: endedAt,
+    turn_timeout_ms: turnTimeout, turn_timeout_source: turnTimeoutSource,
     seats: chosen.map((s) => s.id), budgets: researchBudget(cfg),
     model: cfg.model, model_requested: cfg.model,
     model_actual: modelActual.model, model_source: modelActual.source, model_seats: modelActual.seats,
@@ -2074,13 +2271,27 @@ export function cli(argv: string[]) {
     if (!Number.isInteger(parsed) || parsed <= 0) throw new Error(`--${name} must be a positive integer (got ${raw})`)
     return parsed
   }
+  // Controller-visible precedence: --turn-timeout-ms > env > default. The
+  // container entrypoint forwards its env value as the CLI flag, so a sweep
+  // records source=cli; source=env appears when the controller is invoked
+  // directly with the env set and no flag.
+  const cliTurnTimeout = timeoutMs('turn-timeout-ms')
+  const envTurnTimeoutRaw = cliTurnTimeout === undefined ? process.env.EXPERIMENT_V4_TURN_TIMEOUT_MS?.trim() : undefined
+  let envTurnTimeout: number | undefined
+  if (envTurnTimeoutRaw !== undefined && envTurnTimeoutRaw !== '') {
+    envTurnTimeout = Number(envTurnTimeoutRaw)
+    if (!Number.isInteger(envTurnTimeout) || envTurnTimeout < 60000 || envTurnTimeout > 7200000) {
+      throw new Error('EXPERIMENT_V4_TURN_TIMEOUT_MS must be an integer 60000..7200000 (got ' + envTurnTimeoutRaw + ')')
+    }
+  }
   return runV4Case({
     caseId, caseDir: value('case') ?? '/workspace/case', out, mode, config,
     seat: value('seat'), maxTurns,
     resume: argv.includes('--resume'),
     confirmFull: argv.includes('--confirm-full'), enableFork: argv.includes('--fork'),
     concurrency: value('concurrency') ? Number(value('concurrency')) : undefined,
-    turnTimeoutMs: timeoutMs('turn-timeout-ms'),
+    turnTimeoutMs: cliTurnTimeout ?? envTurnTimeout,
+    turnTimeoutSource: cliTurnTimeout !== undefined ? 'cli' : envTurnTimeout !== undefined ? 'env' : 'default',
     caseTimeoutMs: timeoutMs('case-timeout-ms') ?? (focus ? 12 * 60 * 60 * 1000 : undefined),
     // Dry-run is hermetic by default. MCP and network turns require an
     // explicit flag; `--no-mcp` still forces them off everywhere.

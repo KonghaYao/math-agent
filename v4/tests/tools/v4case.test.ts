@@ -4,8 +4,11 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import {spawnSync} from 'node:child_process'
-import {runV4Case, cli, type GateFn, type AuditFn, type TurnFn} from '../../scripts/run-v4-case.ts'
+import {runV4Case, cli, DEFAULT_TURN_TIMEOUT_MS, type GateFn, type AuditFn, type TurnFn} from '../../scripts/run-v4-case.ts'
 import {detectTarget} from '../../scripts/target-case.ts'
+import {mergeReceipt} from '../../src/verify/common.ts'
+import {independentReviewPass} from '../../src/lab/coop/settle.ts'
+import {sha256} from '../../src/lab/coop/materials.ts'
 import {SWEEP_CONFIG} from '../../src/lab/coop/seats.ts'
 import {statementSha} from '../../src/lab/coop/cocreate.ts'
 import {promptLeak} from '../../src/lab/coop/audit.ts'
@@ -464,4 +467,397 @@ test('CLI rejects non-integer timeouts before starting a run', (t) => {
     }
   }
   assert.equal(fs.existsSync(out), false)
+})
+
+test('audit receipt merge records target/axioms/branch/root/verdict', () => {
+  const positive = mergeReceipt({target: 'Problem/Target', root: 'Submission/solution', axioms: ['propext'], graph: [{name: 'solution'}]}, 'kernel')
+  assert.equal(positive.target, 'Problem/Target')
+  assert.deepEqual(positive.axioms, ['propext'])
+  assert.equal(positive.branch, null)
+  assert.equal(positive.root, 'Submission/solution')
+  assert.equal(positive.verdict, 'kernel')
+  const decision = mergeReceipt({target: 'Problem/Claim', root: 'Submission/solution', axioms: [], branch: 'claim'}, 'decision')
+  assert.equal(decision.branch, 'claim')
+  assert.equal(decision.verdict, 'decision')
+})
+
+test('recordGrade never overwrites a sealed gate receipt', async (t) => {
+  const out = temp(t, 'v4-grade-present-')
+  const sealed = JSON.stringify({marker: 'sealed', pass: true}) + '\n'
+  const gate: GateFn = (_prepared, _work, dir) => {
+    fs.mkdirSync(dir, {recursive: true})
+    fs.writeFileSync(path.join(dir, 'grade.json'), sealed, {mode: 0o444})
+    return {pass: true, kind: 'kernel', target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: dir, reason: 'sealed gate'}
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
+  })
+  const file = path.join(out, '02-run/work/s1/turns/1/submit-gate/grade.json')
+  assert.equal(fs.readFileSync(file, 'utf8'), sealed, 'the sealed receipt must survive recordGrade')
+  assert.equal(r.state.errors.some((e) => e.error.startsWith('grade:')), false)
+})
+
+test('recordGrade writes a verdict-bearing summary when no gate receipt exists', async (t) => {
+  const out = temp(t, 'v4-grade-written-')
+  const gate: GateFn = (_prepared, _work, dir) => {
+    fs.mkdirSync(dir, {recursive: true})
+    return {pass: true, kind: 'kernel', target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: dir, reason: 'no receipt'}
+  }
+  await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
+  })
+  const grade = JSON.parse(fs.readFileSync(path.join(out, '02-run/work/s1/turns/1/submit-gate/grade.json'), 'utf8'))
+  assert.equal(grade.verdict, 'kernel')
+  assert.equal(grade.target, 'Target')
+  assert.deepEqual(grade.axioms, [])
+})
+
+test('kernel gate grade.json carries target/axioms/verdict', {skip: hasLean ? false : 'Lean 4.24.0 not installed'}, async (t) => {
+  const out = temp(t, 'v4-grade-lean-')
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'),
+  })
+  const check = r.state.reviewChecks.v1?.check
+  assert.ok(check, 'the verifier seat ran a real gate')
+  const grade = JSON.parse(fs.readFileSync(path.join(check!, 'grade.json'), 'utf8'))
+  assert.equal(grade.verdict, 'kernel')
+  assert.equal(grade.target, 'Problem/Target')
+  assert.equal(grade.root, 'Submission/solution')
+  assert.ok(Array.isArray(grade.axioms))
+  assert.equal(grade.audit?.verdict, 'kernel')
+})
+
+test('independentReviewPass requires distinct per-seat checks and grade digests', () => {
+  const solution = 'a'.repeat(64)
+  const seat = (n: number) => ({check: '/checks/' + n, grade_sha256: String(n).repeat(64).slice(0, 64), solution_sha256: solution, pass: true, target: 'Target'})
+  assert.equal(independentReviewPass({r1: seat(1), r2: seat(2)}, solution), true)
+  assert.equal(independentReviewPass({r1: seat(1)}, solution), false, 'one seat is not enough')
+  assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), check: '/checks/1'}}, solution), false, 'copied check dir fails')
+  assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), grade_sha256: seat(1).grade_sha256}}, solution), false, 'copied grade fails')
+  assert.equal(independentReviewPass({r1: seat(1), r2: {...seat(2), solution_sha256: 'b'.repeat(64)}}, solution), false, 'stale artifact fails')
+})
+
+test('each V/R seat rechecks the selected artifact in its own directory', async (t) => {
+  const out = temp(t, 'v4-seat-checks-')
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: contentGate((s) => s.includes('solution')),
+  })
+  const ids = ['v1', 'r1', 'r2'] as const
+  const selectedSha = r.state.selected?.sha256
+  assert.ok(selectedSha)
+  for (const id of ids) {
+    const check = r.state.reviewChecks[id]
+    assert.equal(check.pass, true, id)
+    assert.equal(check.solution_sha256, selectedSha, id)
+    assert.match(check.grade_sha256, /^[a-f0-9]{64}$/, id)
+    const grade = r.state.manifests[id].entries.find((e) => e.path === 'selected/grade.json')
+    assert.equal(grade?.sha256, check.grade_sha256, id + ' copies its own grade')
+  }
+  assert.equal(new Set(ids.map((id) => r.state.reviewChecks[id].check)).size, ids.length)
+  assert.equal(new Set(ids.map((id) => r.state.reviewChecks[id].grade_sha256)).size, ids.length)
+  assert.equal(r.settlement.mathematics.pass, true)
+  const track = r.state.propositions.find((p) => p.id === 'public-target')
+  assert.equal(track?.delivered?.reproved, undefined, 'the same artifact is not a reproof')
+})
+
+test('a gate that returns one shared out for every seat fails mathPass', async (t) => {
+  const out = temp(t, 'v4-shared-grade-')
+  const shared = path.join(out, '02-run', 'legacy-shared-check')
+  const gate: GateFn = (_prepared, _work, _dir) => {
+    fs.mkdirSync(shared, {recursive: true})
+    const result = {pass: true, kind: 'kernel' as const, target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: shared, reason: 'legacy copy'}
+    fs.writeFileSync(path.join(shared, 'grade.json'), JSON.stringify(result))
+    return result
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
+  })
+  const checks = Object.values(r.state.reviewChecks)
+  assert.equal(new Set(checks.map((c) => c.check)).size, 1)
+  assert.equal(new Set(checks.map((c) => c.grade_sha256)).size, 1)
+  assert.equal(r.settlement.mathematics.pass, false)
+  assert.equal(r.settlement.mathematics.reason.includes('verifier'), false)
+})
+
+test('a failed per-seat gate blocks mathPass even when the reviewer reply says ACCEPT', async (t) => {
+  const out = temp(t, 'v4-r2-gate-fail-')
+  const gate: GateFn = (_prepared, _work, dir) => {
+    const pass = !dir.endsWith(path.join('reviews', 'r2'))
+    fs.mkdirSync(dir, {recursive: true})
+    const result = {pass, kind: 'kernel' as const, target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: dir, reason: pass ? 'check passed' : 'r2 check failed'}
+    fs.writeFileSync(path.join(dir, 'grade.json'), JSON.stringify(result))
+    return result
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses: decisionResponses('ACCEPT'), gateImpl: gate,
+  })
+  assert.equal(r.state.reviewChecks.r1.pass, true)
+  assert.equal(r.state.reviewChecks.r2.pass, false)
+  assert.deepEqual(r.state.selected?.target.reviews, ['r1'])
+  assert.equal(r.settlement.mathematics.pass, false)
+  assert.equal(r.state.selectionAttempts.some((a) => a.stage === 'replay'), false, 'replay is skipped without two passing seats')
+})
+
+test('proved and delivered carry hashes and mark a different delivered artifact as reproved', async (t) => {
+  const out = temp(t, 'v4-proved-hash-')
+  const first = 'import Problem\n\n-- i1 proof first\n\ntheorem solution : Target := by\n  trivial\n'
+  const selected = 'import Problem\n\n-- s1 proof selected later\n\ntheorem solution : Target := by\n  trivial\n'
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run',
+    config: tinyConfig(29, {turns: {S: 2, I: 1, F: 1, H: 1}}),
+    startMcp: false, gateImpl: contentGate((s) => s.includes('solution')),
+    responses: {
+      s1: [MORE, JSON.stringify({action: 'SUBMIT', submit: {solution: selected}})],
+      i1: [JSON.stringify({action: 'SUBMIT', submit: {solution: first}})],
+      f1: [MORE], h1: [MORE],
+      v1: [JSON.stringify({action: 'VERIFY', decision: 'ACCEPT', reasons: 'exact'})],
+      r1: [JSON.stringify({action: 'REVIEW', decision: 'ACCEPT', reasons: 'one'})],
+      r2: [JSON.stringify({action: 'REVIEW', decision: 'ACCEPT', reasons: 'two'})],
+    },
+  })
+  assert.equal(r.settlement.mathematics.pass, true)
+  const track = r.state.propositions.find((p) => p.id === 'public-target')
+  assert.equal(track?.proved?.sha256, sha256(first))
+  assert.equal(track?.delivered?.sha256, sha256(selected))
+  assert.notEqual(track?.proved?.sha256, track?.delivered?.sha256)
+  assert.match(track?.proved?.path ?? '', /i1-/)
+  assert.match(track?.proved?.check ?? '', /i1/)
+  assert.match(track?.delivered?.path ?? '', /s1-/)
+  assert.equal(track?.delivered?.reproved, true)
+  assert.equal(track?.first?.artifact_sha, r.prepared.publicProblem)
+})
+
+test('a passing per-seat check does not replace a reviewer REJECT decision', async (t) => {
+  const out = temp(t, 'v4-r2-review-reject-')
+  const responses = decisionResponses('ACCEPT', {
+    r2: [JSON.stringify({action: 'REVIEW', decision: 'REJECT', reasons: 'statement mismatch'})],
+  })
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: tinyConfig(),
+    startMcp: false, responses, gateImpl: contentGate((s) => s.includes('solution')),
+  })
+  assert.equal(r.state.reviewChecks.r2.pass, true, 'deterministic recheck still passed')
+  assert.deepEqual(r.state.selected?.target.reviews, ['r1'])
+  assert.equal(r.settlement.mathematics.pass, false)
+})
+
+test('replay fallback rebuilds V/R evidence for the replacement artifact and fails closed', async (t) => {
+  const out = temp(t, 'v4-fallback-evidence-')
+  const first = 'import Problem\n\n-- i1 alternate proof\n\ntheorem solution : Target := by\n  trivial\n'
+  const selected = 'import Problem\n\n-- s1 initially selected\n\ntheorem solution : Target := by\n  trivial\n'
+  const gate: GateFn = (_prepared, _work, dir) => {
+    const pass = !/(?:replay|replay-retry)$/.test(dir)
+    fs.mkdirSync(dir, {recursive: true})
+    const result = {pass, kind: 'kernel' as const, target: 'Target', branch: null, root: 'solution', axioms: [], reviews: [], replay: false, out: dir, reason: pass ? 'gate passed' : 'replay failed'}
+    fs.writeFileSync(path.join(dir, 'grade.json'), JSON.stringify(result))
+    return result
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run',
+    config: tinyConfig(29, {turns: {S: 2, I: 1, F: 1, H: 1}}),
+    startMcp: false, gateImpl: gate,
+    responses: {
+      s1: [MORE, JSON.stringify({action: 'SUBMIT', submit: {solution: selected}})],
+      i1: [JSON.stringify({action: 'SUBMIT', submit: {solution: first}})],
+      f1: [MORE], h1: [MORE],
+      v1: [JSON.stringify({action: 'VERIFY', decision: 'ACCEPT', reasons: 'exact'})],
+      r1: [JSON.stringify({action: 'REVIEW', decision: 'ACCEPT', reasons: 'one'})],
+      r2: [JSON.stringify({action: 'REVIEW', decision: 'ACCEPT', reasons: 'two'})],
+    },
+  })
+  assert.equal(r.state.selected?.path.endsWith('i1-000001.lean'), true, 'fallback selected the alternate artifact')
+  assert.equal(r.state.selected?.sha256, sha256(first))
+  assert.equal(r.state.selectionAttempts.some((a) => a.stage === 'fallback' && a.pass), true)
+  assert.match(r.state.verifier?.reasons ?? '', /stale/)
+  assert.equal(r.state.selected?.target.reviews.length, 0)
+  assert.equal(r.settlement.mathematics.pass, false)
+  for (const id of ['v1', 'r1', 'r2']) {
+    assert.equal(r.state.reviewChecks[id].solution_sha256, sha256(first), id + ' was rechecked on the replacement')
+  }
+  const stale = JSON.parse(fs.readFileSync(path.join(out, '03-review/stale-after-fallback.json'), 'utf8'))
+  assert.equal(stale.previous?.sha256, sha256(selected))
+  assert.equal(stale.selected?.sha256, sha256(first))
+  assert.equal(stale.verifier?.decision, 'ACCEPT')
+})
+
+// One research seat, one turn: retry tests exercise exactly one TurnFn call
+// site and never start MCP, Lean or a network turn.
+const soloConfig = (caseId = 29) => ({
+  ...SWEEP_CONFIG, caseId,
+  groups: {S: 1, I: 0, F: 0, H: 0},
+  turns: {S: 1, I: 1, F: 1, H: 1},
+  balanced: false,
+})
+
+const turnJson = (out: string, seat = 's1', turn = 1) =>
+  path.join(out, '02-run', 'native', seat, String(turn).padStart(6, '0'))
+
+test('poll timeout resumes once with the same dir/key/prompt and records attempts', async (t) => {
+  const out = temp(t, 'v4-resume-poll-')
+  const calls: Array<{dir: string, key: string, prompt: string}> = []
+  const turnImpl: TurnFn = async (dir, key, _model, prompt) => {
+    calls.push({dir, key, prompt})
+    if (calls.length === 1) throw new Error('swarm: poll timeout, resume the same key')
+    return {text: MORE}
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl,
+  })
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].key, calls[1].key, 'resume must reuse the same key')
+  assert.equal(calls[0].dir, calls[1].dir, 'resume must reuse the same turn directory')
+  assert.equal(calls[0].prompt, calls[1].prompt, 'resume must reuse the same prompt')
+  assert.equal(r.state.turns.length, 1)
+  assert.equal(r.state.turns[0].status, 'completed')
+  assert.equal(r.state.turns[0].attempts, 2)
+  const dir = turnJson(out)
+  assert.equal(fs.existsSync(path.join(dir, 'turn-failure.json')), false, 'a successful resume writes no turn-failure')
+  const resume = fs.readFileSync(path.join(dir, 'resume.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(resume.length, 1)
+  assert.equal(resume[0].attempt, 2)
+  assert.equal(resume[0].kind, 'poll_timeout')
+  const timing = JSON.parse(fs.readFileSync(path.join(dir, 'timing.json'), 'utf8'))
+  assert.equal(timing.attempts, 2)
+  assert.equal(typeof timing.first_attempt_ms, 'number')
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.counts.turn_failures, 0, 'a recovered turn is not a turn failure')
+})
+
+test('no-final-answer resumes once after a short wait and records the kind', async (t) => {
+  const out = temp(t, 'v4-resume-final-')
+  const calls: Array<{dir: string, key: string, prompt: string}> = []
+  const turnImpl: TurnFn = async (dir, key, _model, prompt) => {
+    calls.push({dir, key, prompt})
+    if (calls.length === 1) throw new Error('swarm: expected one user and one final_answer assistant; got user=1 assistant=0 final=0')
+    return {text: MORE}
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl,
+  })
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].key, calls[1].key)
+  assert.equal(calls[0].dir, calls[1].dir)
+  assert.equal(calls[0].prompt, calls[1].prompt)
+  assert.equal(r.state.turns[0].status, 'completed')
+  assert.equal(r.state.turns[0].attempts, 2)
+  const dir = turnJson(out)
+  assert.equal(fs.existsSync(path.join(dir, 'turn-failure.json')), false)
+  const resume = fs.readFileSync(path.join(dir, 'resume.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(resume.length, 1)
+  assert.equal(resume[0].attempt, 2)
+  assert.equal(resume[0].kind, 'no_final_answer')
+})
+
+test('two no-final-answer turns keep kind no_final_answer with attempts 2', async (t) => {
+  const out = temp(t, 'v4-resume-final-fail-')
+  const calls: Array<{dir: string, key: string, prompt: string}> = []
+  const turnImpl: TurnFn = async (dir, key, _model, prompt) => {
+    calls.push({dir, key, prompt})
+    throw new Error('swarm: expected one user and one final_answer assistant; got user=1 assistant=0 final=0')
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl,
+  })
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].key, calls[1].key)
+  assert.equal(r.state.turns.length, 1)
+  assert.equal(r.state.turns[0].status, 'failed')
+  assert.equal(r.state.turns[0].attempts, 2)
+  const dir = turnJson(out)
+  const failures = walk(out).filter((file) => file.endsWith('turn-failure.json'))
+  assert.deepEqual(failures, ['02-run/native/s1/000001/turn-failure.json'])
+  const failure = JSON.parse(fs.readFileSync(path.join(dir, 'turn-failure.json'), 'utf8'))
+  assert.equal(failure.kind, 'no_final_answer')
+  assert.equal(failure.attempts, 2)
+})
+
+test('two poll timeouts write exactly one final turn-failure with kind and attempts', async (t) => {
+  const out = temp(t, 'v4-resume-fail-')
+  const calls: Array<{dir: string, key: string, prompt: string}> = []
+  const turnImpl: TurnFn = async (dir, key, _model, prompt) => {
+    calls.push({dir, key, prompt})
+    throw new Error('swarm: poll timeout, resume the same key')
+  }
+  const r = await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl,
+  })
+  assert.equal(calls.length, 2, 'one initial attempt plus exactly one resume')
+  assert.equal(calls[0].key, calls[1].key)
+  assert.equal(calls[0].dir, calls[1].dir)
+  assert.equal(calls[0].prompt, calls[1].prompt)
+  assert.equal(r.state.turns.length, 1)
+  assert.equal(r.state.turns[0].status, 'failed')
+  assert.equal(r.state.turns[0].attempts, 2)
+  const dir = turnJson(out)
+  const failures = walk(out).filter((file) => file.endsWith('turn-failure.json'))
+  assert.deepEqual(failures, ['02-run/native/s1/000001/turn-failure.json'])
+  const failure = JSON.parse(fs.readFileSync(path.join(dir, 'turn-failure.json'), 'utf8'))
+  assert.equal(failure.kind, 'poll_timeout')
+  assert.equal(failure.attempts, 2)
+  const resume = fs.readFileSync(path.join(dir, 'resume.jsonl'), 'utf8').trim().split('\n').map((line) => JSON.parse(line))
+  assert.equal(resume.length, 1, 'only the first failure is followed by a resume record')
+  const run = JSON.parse(fs.readFileSync(path.join(out, 'run.json'), 'utf8'))
+  assert.equal(run.counts.turn_failures, 1, 'turn_failures counts final failures only')
+})
+
+test('turn deadline defaults to 30 minutes and honours an explicit override', async (t) => {
+  const deadlines: number[] = []
+  const turnImpl: TurnFn = async (_dir, _key, _model, _prompt, opts) => {
+    deadlines.push(opts.deadlineMs ?? -1)
+    return {text: MORE}
+  }
+  const def = temp(t, 'v4-deadline-default-')
+  await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out: def, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl,
+  })
+  assert.equal(deadlines[0], DEFAULT_TURN_TIMEOUT_MS)
+  const defRun = JSON.parse(fs.readFileSync(path.join(def, 'run.json'), 'utf8'))
+  assert.equal(defRun.turn_timeout_ms, DEFAULT_TURN_TIMEOUT_MS)
+  assert.equal(defRun.turn_timeout_source, 'default')
+
+  const over = temp(t, 'v4-deadline-override-')
+  await runV4Case({
+    caseId: 29, caseDir: publicCase(29), out: over, mode: 'dry-run', config: soloConfig(),
+    maxTurns: 1, startMcp: false, turnImpl, turnTimeoutMs: 60000,
+  })
+  assert.equal(deadlines[1], 60000)
+  const overRun = JSON.parse(fs.readFileSync(path.join(over, 'run.json'), 'utf8'))
+  assert.equal(overRun.turn_timeout_ms, 60000)
+  assert.equal(overRun.turn_timeout_source, 'cli')
+})
+
+test('CLI records turn_timeout_ms and source with CLI > env > default', async (t) => {
+  const names = ['EXPERIMENT_V4_TURN_TIMEOUT_MS', 'EXPERIMENT_V4_FOCUS', 'MINI_MODEL'] as const
+  const previous = new Map(names.map((name) => [name, process.env[name]]))
+  for (const name of names) delete process.env[name]
+  t.after(() => {
+    for (const name of names) {
+      const value = previous.get(name)
+      if (value === undefined) delete process.env[name]
+      else process.env[name] = value
+    }
+  })
+  const cliOut = temp(t, 'v4-cli-timeout-flag-')
+  await cli(['--mode', 'dry-run', '--case-id', '29', '--case', publicCase(29), '--seat', 's1', '--turns', '1', '--out', cliOut, '--turn-timeout-ms', '60000'])
+  const cliRun = JSON.parse(fs.readFileSync(path.join(cliOut, 'run.json'), 'utf8'))
+  assert.equal(cliRun.turn_timeout_ms, 60000)
+  assert.equal(cliRun.turn_timeout_source, 'cli')
+
+  const envOut = temp(t, 'v4-cli-timeout-env-')
+  process.env.EXPERIMENT_V4_TURN_TIMEOUT_MS = '120000'
+  await cli(['--mode', 'dry-run', '--case-id', '29', '--case', publicCase(29), '--seat', 's1', '--turns', '1', '--out', envOut])
+  const envRun = JSON.parse(fs.readFileSync(path.join(envOut, 'run.json'), 'utf8'))
+  assert.equal(envRun.turn_timeout_ms, 120000)
+  assert.equal(envRun.turn_timeout_source, 'env')
 })

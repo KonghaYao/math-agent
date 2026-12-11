@@ -14,8 +14,8 @@ import type {HRecord, InitialPlan} from './cocreate.ts'
 import {hGate} from './cocreate.ts'
 import type {Fork, BranchResult} from './fork.ts'
 import {compareBranches, verifyFork} from './fork.ts'
-import type {CostRow, DeltaCase} from './settle.ts'
-import {declinedOrExited} from './settle.ts'
+import type {CostRow, DeltaCase, ReviewCheck} from './settle.ts'
+import {declinedOrExited, independentReviewPass} from './settle.ts'
 import type {ReadLogRow} from '../../../scripts/seat-mcp.ts'
 
 export interface TargetEvidence {
@@ -27,6 +27,9 @@ export interface TargetEvidence {
   root: string
   axioms: string[]
   reviews: string[]
+  // Per-seat deterministic rechecks of this exact artifact. A bare seat-id
+  // list is not evidence; targetCheck requires distinct checks and grades.
+  reviewChecks?: Record<string, ReviewCheck>
   replay: boolean
   // Present for decision cases: Problem/Claim vs Problem/Counterexample.
   branch?: 'claim' | 'counterexample' | null
@@ -90,9 +93,10 @@ export function targetCheck(target: TargetEvidence | null, expectedTarget = 'Tar
   if (target.target !== expectedTarget) return {pass: false, detail: 'wrong target type: ' + target.target}
   if (target.root !== expectedRoot) return {pass: false, detail: 'wrong root: ' + target.root}
   if (!target.axioms.every((a) => WHITELIST.includes(a)) || target.axioms.includes('sorryAx')) return {pass: false, detail: 'axiom whitelist violated'}
-  if (target.reviews.length < 2) return {pass: false, detail: 'two independent reviews are required'}
+  if (target.reviews.length < 2) return {pass: false, detail: 'two reviewer ACCEPT decisions are required'}
+  if (!independentReviewPass(target.reviewChecks, target.sha256)) return {pass: false, detail: 'two distinct per-seat checks are required'}
   if (!target.replay) return {pass: false, detail: 'clean replay is required'}
-  return {pass: true, detail: 'full target kernel check, whitelist, two reviews, replay'}
+  return {pass: true, detail: 'full target kernel check, whitelist, two distinct per-seat checks, replay'}
 }
 
 function independentInputs(input: AuditInput): CapabilityRow {
