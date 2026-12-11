@@ -4,9 +4,9 @@
 
 本文是现行架构参考，写多智能体如何完成一道数学课题，以及运行环境与 Docker 的配合方式，供项目维护者和实现者使用。
 
-交付文件夹结构见 [delivery-layout.md](project-layout/delivery-layout.md)。
+交付文件夹结构见 [目录规范](project-layout/index.md)。
 
-行为规则以 [AGENTS.md](../AGENTS.md) 为准，交付目录的字段和冻结规则以 [research/ 规范](project-layout/research.md) 为准，本文不复制这些规则，也不替代实验协议和数学判据。版本状态见 [docs/VERSION.md](../docs/VERSION.md)。历史档案里的 Codex 宿主和宿主转接记录属于当时的运行方式，不代表当前运行架构。
+行为规则以 [AGENTS.md](../AGENTS.md) 为准，交付目录的字段和冻结规则以 [目录规范](project-layout/index.md) 为准，本文不复制这些规则，也不替代实验协议和数学判据。版本状态见 [docs/VERSION.md](../docs/VERSION.md)。历史档案里的 Codex 宿主和宿主转接记录属于当时的运行方式，不代表当前运行架构。
 
 ## 2. 多智能体解决数学课题
 
@@ -47,7 +47,9 @@ flowchart TB
   R -->|结论 / 交付档案| H
 ```
 
-读图边界：Human 检查者是唯一明确的外部节点，只给授权、方向或意见，最后阅读结论，不运行在容器内，也不参与盲组求解。Math 出题组、Peri Swarm Mini、答题组、语义审查、机械 gate、Standard Folder Logs、Lean 4.24.0 和结论交付都在本轮离线 Docker 内。出题组把冻结题面和判据经 Mini 派发，答题组和每臂两名语义审查在 Mini 内各自的工作区执行，审查只读本臂，机械 gate 在独立干净目录编译冻结题面和选交，不读取审查结论，语义审查不编译，两票结论和机械验收结论分别汇总为 `REPORT.md`、`case.json` 和交付档案，写入本轮挂载的 `research/<NN>/`。Standard Folder Logs 是按标准目录记录的逐席逐回合记录，不是另一个推理服务，观察端在容器内只读。历史档案里的 Codex 宿主和直跑属于旧的运行方式，不进入当前架构。
+读图边界：Human 检查者是唯一明确的外部节点，只给授权、方向或意见，最后阅读结论，不运行在容器内，也不参与盲组求解。
+
+Math 出题组、Peri Swarm Mini、答题组、语义审查、机械 gate、Standard Folder Logs、Lean 4.24.0 和结论交付都在本轮离线 Docker 内。出题组把冻结题面和判据经 Mini 派发，答题组和每臂两名语义审查在 Mini 内各自的工作区执行，审查只读本臂，机械 gate 在独立干净目录编译冻结题面和选交，不读取审查结论，语义审查不编译，两票结论和机械验收结论分别汇总为 `REPORT.md`、`case.json` 和交付档案，写入本轮挂载的 `research/<NN>/`。Standard Folder Logs 是按标准目录记录的逐席逐回合记录，不是另一个推理服务，观察端在容器内只读。历史档案里的 Codex 宿主和直跑属于旧的运行方式，不进入当前架构。
 
 ### 2.2 角色与权限
 

@@ -9,7 +9,7 @@
 | [architecture.md](architecture.md) | 多智能体数学课题架构与 Docker 配合 | 参考 |
 | [multi-agent-roles.md](multi-agent-roles.md) | V4 共同创造设计参考：设计问题、架构、子版本、指标与边界 | 参考 |
 | [roadmap.md](roadmap.md) | Math Agents 实验架构版本路线图：V1→V4 与 V4.1–V4.4 的示意分支、状态与边界 | 参考 |
-| [project-layout/index.md](project-layout/index.md) | 目录标准入口：通用约定、分文件索引、当前状态 | 生效 |
+| [project-layout/index.md](project-layout/index.md) | 完整目录树与文件夹用途 | 生效 |
 
 ## 草案
 
@@ -17,34 +17,17 @@
 |---|---|---|
 | [experiment-lifecycle.md](experiment-lifecycle.md) | 实验生命周期：干净环境 → 脚本 → swarm 完成 → 关闭 → 迁移到 `research/`；含 Docker 环境与 `.exp` 迁移 | 草案 |
 
-`architecture.md` 写多智能体数学课题架构与 Docker 的配合，不定义目录标准。交付文件夹结构见 [delivery-layout.md](project-layout/delivery-layout.md)，目录约束以 [project-layout/index.md](project-layout/index.md) 为准。
+`architecture.md` 写多智能体数学课题架构与 Docker 的配合，不定义目录标准。完整目录结构与交付位置以 [project-layout/index.md](project-layout/index.md) 为准。
 
-`project-layout/` 当前分文件：
-
-| 文件 | 覆盖范围 |
-|---|---|
-| [index.md](project-layout/index.md) | 入口与通用约定 |
-| [delivery-layout.md](project-layout/delivery-layout.md) | 新 case 交付文件夹结构（v2） |
-| [docs.md](project-layout/docs.md) | `docs/` |
-| [platform.md](project-layout/platform.md) | `platform/`（归档参考） |
-| [research.md](project-layout/research.md) | `research/` |
-| [v4.md](project-layout/v4.md) | `v4/` 标准单工程 |
-| [versions.md](project-layout/versions.md) | `versions/`（归档参考） |
-| [workspace.md](project-layout/workspace.md) | `workspace/` |
-
-根级当前没有 `platform/` 和 `versions/`，两者的原文在 `.archive/platform` 和 `.archive/versions`（本地，gitignored），对应分文件只描述旧布局，当前源码工程见 [v4.md](project-layout/v4.md)。需要旧布局时从这两处取原文。
-
-只有需要单独展开的顶层目录才建分文件，未列出的目录由入口的通用约定覆盖。
+`project-layout/` 只维护 `index.md`，仓库、源码、案例档案和本地工作区统一放在一棵目录树中，避免分文件重复定义。
 
 ## 维护规则
 
 - 修改标准前先读 [`AGENTS.md`](../AGENTS.md) 与相关实验记录，确认没有与交接基线冲突。
-- 标准变更要同步更新 `.claude/skills/clean-up-folder` 的引用和审计器规则，两边保持同一套规则。
-- 修改后至少运行：
+- 修改后运行：
 
   ```sh
-  node .claude/skills/clean-up-folder/scripts/audit-layout.ts --strict
-  node v4/src/tools/check-links.ts
+  bash v4/src/tools/check-all.sh
   ```
 
 - 标准描述目录与流程，不包含题目答案、私有参考、凭据或未脱敏系统消息。

@@ -1,0 +1,142 @@
+{
+  "rows": [
+    {
+      "capability": "independent_inputs",
+      "pass": true,
+      "evidence": [
+        "manifest:h1=8e98c7aae795f456b9e98785fa3dd1d2690a4ced5ce57bb58a4bad1055269eed",
+        "manifest:h2=9afcf59b12cc9a2a9a982dabbbb0ce2387beab8f3e05da2dbd5a5613b41eb325",
+        "plan:h1=plan-h1",
+        "plan:h2=plan-h2"
+      ],
+      "detail": "disjoint own-space, distinct plan and representation"
+    },
+    {
+      "capability": "demand_channel",
+      "pass": false,
+      "evidence": [
+        "demands=0",
+        "supplies=0",
+        "suggestions=0"
+      ],
+      "detail": "no demand"
+    },
+    {
+      "capability": "local_discovery",
+      "pass": false,
+      "evidence": [
+        "index=0",
+        "failed=",
+        "read_hits="
+      ],
+      "detail": "no discoverable/read failed artifact"
+    },
+    {
+      "capability": "cross_representation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no checked, artifact-bound bridge linked to H"
+    },
+    {
+      "capability": "H_cocreation",
+      "pass": false,
+      "evidence": [],
+      "detail": "no H record"
+    },
+    {
+      "capability": "evidence_dependency",
+      "pass": false,
+      "evidence": [
+        "retractions=0",
+        "downstream=",
+        "alternatives=0",
+        "chain=true"
+      ],
+      "detail": " stale="
+    },
+    {
+      "capability": "collaboration_cost",
+      "pass": false,
+      "evidence": [
+        "ledger=11",
+        "budget={\"S\":4,\"I\":4,\"F\":4,\"H\":9}",
+        "unknown_tokens=none",
+        "scope=technical-sweep: unequal budgets declared"
+      ],
+      "detail": "equal=false declaredUnequal=true worked=11 unknown=0 events=false"
+    },
+    {
+      "capability": "counterfactual",
+      "pass": false,
+      "evidence": [],
+      "detail": "no fork"
+    },
+    {
+      "capability": "delta",
+      "pass": true,
+      "evidence": [
+        "delta_case=1",
+        "N_team_only=1",
+        "N_solo_only=0"
+      ],
+      "detail": "descriptive Δ_case with non-V4 statement"
+    },
+    {
+      "capability": "seat_manifests",
+      "pass": false,
+      "evidence": [
+        "s1:2ad817156075:35",
+        "i1:6eb7b4e495ed:17",
+        "i2:55b964ae8e61:10",
+        "f1:6772bddefe3a:17",
+        "f2:90e4e4264031:13",
+        "h1:8e98c7aae795:28",
+        "h2:9afcf59b12cc:28",
+        "h3:6766eb0c181d:24",
+        "v1:34075635931c:7",
+        "r1:002fdfdf2322:6",
+        "r2:f045fafd142a:6"
+      ],
+      "detail": "manifest s1: AssertionError [ERR_ASSERTION]: private path is not allowed: own/s1/turns/3/submit-gate/check/audit.json; manifest i1: AssertionError [ERR_ASSERTION]: private path is not allowed: own/i1/turns/2/submit-gate/check/audit.json; manifest f1: AssertionError [ERR_ASSERTION]: private path is not allowed: own/f1/turns/2/submit-gate/check/audit.json; manifest h1: AssertionError [ERR_ASSERTION]: private path is not allowed: own/h1/turns/2/submit-gate/check/audit.json; manifest h2: AssertionError [ERR_ASSERTION]: private path is not allowed: own/h2/turns/2/submit-gate/check/audit.json"
+    }
+  ],
+  "negatives": [
+    {
+      "name": "private_path",
+      "pass": true,
+      "detail": "private path rejected"
+    },
+    {
+      "name": "traversal",
+      "pass": true,
+      "detail": "parent traversal rejected"
+    },
+    {
+      "name": "cross_arm",
+      "pass": true,
+      "detail": "H material invisible to an F seat"
+    },
+    {
+      "name": "prompt_leak",
+      "pass": true,
+      "detail": "fixed route/candidate prompt flagged"
+    },
+    {
+      "name": "local_as_target",
+      "pass": true,
+      "detail": "local lemma does not pass the target check"
+    },
+    {
+      "name": "fork_mismatch",
+      "pass": true,
+      "detail": "unequal fork budget/model/state rejected"
+    },
+    {
+      "name": "retraction_stale",
+      "pass": true,
+      "detail": "downstream local status after retraction is stale"
+    }
+  ],
+  "pass": false,
+  "scope": "V4.2/V4.3 technical sweep; not V4.4"
+}

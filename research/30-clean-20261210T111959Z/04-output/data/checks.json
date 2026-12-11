@@ -1,0 +1,42 @@
+[
+  {
+    "seat": "i1",
+    "turn": 2,
+    "index": 1,
+    "target": "Target",
+    "at": "2026-12-10T11:26:11.832Z",
+    "work": "02-run/work/i1/turns/2/check-1/Work.lean",
+    "pass": true,
+    "compiled": true,
+    "hasSolution": true,
+    "status": "target-checked",
+    "targetPass": true,
+    "branch": null,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "seat": "f1",
+    "turn": 2,
+    "index": 1,
+    "target": "Target",
+    "at": "2026-12-10T11:26:35.704Z",
+    "work": "02-run/work/f1/turns/2/check-1/Work.lean",
+    "pass": true,
+    "compiled": true,
+    "hasSolution": true,
+    "status": "target-checked",
+    "targetPass": true,
+    "branch": null,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "diagnostics": "## Problem.lean: exit=0\n\n## Work.lean: exit=0\n\n## Audit.lean: exit=0\nsolution : Target\n'solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+]

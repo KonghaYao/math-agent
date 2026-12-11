@@ -1,0 +1,60 @@
+{
+  "pass": false,
+  "kind": "formal-check-only",
+  "at": "2026-12-10T11:14:48.462Z",
+  "hashes": {
+    "Solution.lean": "cd4bbba72632b2baed07db094a7fc49e60c3abca20fbe1ef0867d192182184ad",
+    "Problem.lean": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "AuditDecision.lean": "3868440dd52ea7f5e9225a0736a81343e0ab690d6607d39b55350550c1f3920e",
+    "common.ts": "3a242c0f6768470684947bb11f35d9fb0c9fb5ec47be2b5836a5d6e7b903b117",
+    "lean": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+  },
+  "steps": [
+    {
+      "args": [
+        "--version"
+      ],
+      "start": "2026-12-10T11:14:48.464Z",
+      "elapsedMs": 1108,
+      "exit": 0,
+      "signal": null,
+      "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Problem.olean",
+        "Problem.lean"
+      ],
+      "start": "2026-12-10T11:14:49.573Z",
+      "elapsedMs": 1817,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Submission.olean",
+        "Submission.lean"
+      ],
+      "start": "2026-12-10T11:14:51.390Z",
+      "elapsedMs": 1441,
+      "exit": 1,
+      "signal": null,
+      "stdout": "Submission.lean:5:8: error: don't know how to synthesize placeholder\ncontext:\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\nSubmission.lean:3:28: error: unsolved goals\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\n",
+      "stderr": ""
+    }
+  ],
+  "pin": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:5:8: error: don't know how to synthesize placeholder\ncontext:\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\nSubmission.lean:3:28: error: unsolved goals\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\n",
+  "ended": "2026-12-10T11:14:52.831Z",
+  "elapsedMs": 4369
+}

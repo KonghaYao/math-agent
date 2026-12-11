@@ -13,11 +13,16 @@ const record = (over: Partial<HRecord> = {}): HRecord => ({
   source_goals: [{seat: 'h1', goal_id: 'g1', statement_sha: plans.h1.statement_sha}, {seat: 'h2', goal_id: 'g2', statement_sha: plans.h2.statement_sha}],
   incompatibility: {kind: 'missing_bridge', evidence: ['claim-1']},
   statement_lean: '∀ m x, Domain m x → (A m x ↔ B m x)', representation: {name: 'new-bridge', definitions: ['def H']},
-  hypotheses: ['m odd'], obligations: [{id: 'o1', statement: 'local bridge lemma', status: 'local', evidence: 'checks/1'}],
+  hypotheses: ['m odd'], obligations: [
+    {id: 'o1', statement: 'local bridge lemma', status: 'local', evidence: 'checks/1'},
+    {id: 'h-statement-elaborates', statement: 'H statement elaborates', status: 'local', evidence: 'checks/h-statement.lean'},
+  ],
   amendments: [{at: '2026-01-01T00:10:00Z', seat: 'h2', diff: 'weakened the hypothesis', reason: 'Q only gives the weak form'}],
   dependencies: [], bridge_claim: null,
-  verification: {local: null, kernel: null, verifier: null, at: null},
-  novelty: {initial_plan_match: false, archive_match: 'sealed', scope: 'run-local'}, controller_written: false,
+  verification: {local: 'checks/h-statement.lean', kernel: null, verifier: null, at: null},
+  novelty: {initial_plan_match: false, archive_match: 'sealed', scope: 'run-local'},
+  checks: [{kind: 'local', work: 'checks/h-statement.lean', sha256: 'a'.repeat(64), pass: true, at: '2026-01-01T00:00:00Z'}],
+  controller_written: false,
   ...over,
 })
 
@@ -38,11 +43,21 @@ test('one author, a shared plan, no amendment, controller writing and initial-pl
   assert.equal(hGate(record({novelty: {initial_plan_match: true, archive_match: 'sealed', scope: 'run-local'}}), ctx()).pass, false)
 })
 
-test('a bridge claim must exist and be checked', () => {
+test('a bridge claim must exist, be checked and bind the actual declaration', () => {
   const claims = emptyClaims()
-  addClaim(claims, {id: 'b1', author: 'h1', arm: 'H', kind: 'bridge', statement: 'bridge', lean_name: 'b1', artifact_sha: 'a'.repeat(64), checker: {kind: 'local', pass: true, at: '2026'}, checked: 'local', status: 'local', deps: [], visibility: 'H', supersedes: null, retracted_by: null})
+  addClaim(claims, {id: 'b1', author: 'h1', arm: 'H', kind: 'bridge', statement: 'bridge', lean_name: 'b1', artifact_sha: 'a'.repeat(64), checker: {kind: 'local', pass: true, at: '2026', work: 'checks/b1.lean', sha256: 'b'.repeat(64), decl: 'bridge_decl'}, checked: 'local', status: 'local', deps: [], visibility: 'H', supersedes: null, retracted_by: null})
   assert.equal(hGate(record({bridge_claim: 'b1'}), ctx(claims.claims)).pass, true)
   assert.equal(hGate(record({bridge_claim: 'missing'}), ctx(claims.claims)).pass, false)
+  const unbound = emptyClaims()
+  addClaim(unbound, {id: 'b2', author: 'h1', arm: 'H', kind: 'bridge', statement: 'bridge', lean_name: 'b2', artifact_sha: 'a'.repeat(64), checker: {kind: 'local', pass: true, at: '2026'}, checked: 'local', status: 'local', deps: [], visibility: 'H', supersedes: null, retracted_by: null})
+  assert.equal(hGate(record({bridge_claim: 'b2'}), ctx(unbound.claims)).pass, false)
+})
+
+test('H without a controller check or with a trivial statement fails closed', () => {
+  const noCheck = record({checks: [], verification: {local: null, kernel: null, verifier: null, at: null}})
+  assert.equal(hGate(noCheck, ctx()).pass, false)
+  const trivial = record({statement_lean: 'True', checks: [{kind: 'local', work: 'checks/h.lean', sha256: 'a'.repeat(64), pass: true, at: '2026'}]})
+  assert.equal(hGate(trivial, ctx()).pass, false)
 })
 
 test('needsRevision reopens kernel obligations and clears verification time', () => {

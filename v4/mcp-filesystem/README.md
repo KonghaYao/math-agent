@@ -13,7 +13,7 @@ JSON response 模式；`GET /healthz` 供容器健康检查。
 ## Mirage 挂载
 
 ```text
-宿主机 .archive/26/public  ->  容器 /workspace/case  (只读 bind mount)
+宿主机 .archive/37/public  ->  容器 /workspace/case  (只读 bind mount)
                                     |
 Mirage DiskVFS(root=/workspace) -> virtual mount /workspace (MountMode.READ)
                                     |
@@ -49,7 +49,7 @@ docker build -t math-mcp-files .
 ```sh
 docker run -d --name math-mcp-files \
   -p 127.0.0.1:18081:18081 \
-  -v "$PWD/../../.archive/26/public:/workspace/case:ro" \
+  -v "$PWD/../../.archive/37/public:/workspace/case:ro" \
   -e FILES_ROOT=/workspace \
   math-mcp-files
 ```
@@ -115,7 +115,7 @@ npm test
 
 `test.mjs` 会：
 
-- 用 `.archive/26/public` 构造 `/workspace/case` 夹具（临时目录，位于
+- 用 `.archive/37/public` 构造 `/workspace/case` 夹具（临时目录，位于
   `v4/.exp/`，测试后删除）；
 - 启动真实 `server.mjs`（随机端口）；
 - 通过官方 MCP client 调 `tools/list`、`read_text_file`（TASK.md 第一行、

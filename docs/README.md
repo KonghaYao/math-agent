@@ -8,7 +8,7 @@
 - [架构总览](../standard/architecture.md)
 - [目录标准](../standard/project-layout/index.md)
 - [V4 工程入口](../v4/README.md)
-- [V4 路线](../v4/docs/ROADMAP.md)
+- [V4 路线](../standard/roadmap.md)
 
 ## 当前状态
 

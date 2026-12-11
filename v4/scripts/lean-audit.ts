@@ -1,11 +1,11 @@
-// In-container Lean audit for Case 26/27 submissions.
+// In-container Lean audit for V4 submissions.
 //
 // The controller compiles an untouched Problem/Work pair with Lean 4.24.0 and
-// checks the original target: by default `solution : Case26.Target` must exist,
-// its axioms must be a subset of propext/Classical.choice/Quot.sound, and
-// `sorryAx` (or any extra axiom) is a failure. Case 27 passes
-// `target: 'Case27.Target'` through AuditOptions. Compilation alone is not a
-// solution: a Work.lean that compiles without a `solution` is rejected.
+// checks the original target: by default `solution : Target` must exist, its
+// axioms must be a subset of propext/Classical.choice/Quot.sound, and
+// `sorryAx` (or any extra axiom) is a failure. A caller can pass a case-specific
+// `target` through AuditOptions. Compilation alone is not a solution: a
+// Work.lean that compiles without a `solution` is rejected.
 //
 // `lean Work.lean` alone does not emit Work.olean, so the module cannot be
 // imported by Audit.lean. The audit therefore runs the requested
@@ -18,7 +18,7 @@ import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 
 export const AXIOM_WHITELIST = ['propext', 'Classical.choice', 'Quot.sound']
-export const DEFAULT_TARGET = 'Case26.Target'
+export const DEFAULT_TARGET = 'Target'
 export const DEFAULT_ROOT = 'solution'
 const DEFAULT_TIMEOUT_MS = 600000
 const MAX_DIAGNOSTICS = 8000
@@ -46,7 +46,7 @@ export interface AuditOptions {
   // current spelling; `target` is kept for existing callers.
   target?: string
   type?: string
-  // Declaration whose type and axioms are checked. Case 26/27 use `solution`.
+  // Declaration whose type and axioms are checked; defaults to `solution`.
   root?: string
   // false: compilation only (partial drafts). true: root, type and axioms.
   strict?: boolean
@@ -155,9 +155,9 @@ function failure(
 // Final gate: compile the untouched Problem and Work bytes as modules named
 // Problem/Submission, then run the independent kernel audit. Audit.lean checks
 // that `solution` is a theorem whose type is the frozen Target definition,
-// rejects extra axioms and records the reachable declaration graph. The Case
-// 26/27 Problem.lean names the target `CaseNN.Target`; a root alias is appended
-// to the Problem copy so the same Audit.lean serves every case.
+// rejects extra axioms and records the reachable declaration graph. When
+// Problem.lean has no root `Target`, a local alias is appended to the Problem
+// copy so the same Audit.lean serves every case.
 function auditKernel(
   role: string,
   workPath: string,
@@ -177,7 +177,7 @@ function auditKernel(
 
   const tmpRoot = opts.tmpRoot ? path.resolve(opts.tmpRoot) : os.tmpdir()
   fs.mkdirSync(tmpRoot, {recursive: true})
-  const dir = fs.mkdtempSync(path.join(tmpRoot, 'case27-kernel-'))
+  const dir = fs.mkdtempSync(path.join(tmpRoot, 'lean-kernel-'))
   let problemText = fs.readFileSync(problem, 'utf8')
   if (!/^\s*(?:theorem|def|abbrev|lemma)\s+Target\b/m.test(problemText)) {
     if (target === 'Target') return failure(role, work, 'kernel audit needs an explicit type when Problem has no root Target', null, false, opts)
@@ -213,6 +213,8 @@ function auditKernel(
   }
   const axioms = Array.isArray(receipt?.axioms) ? receipt.axioms : []
   const axiomsOk = Boolean(receipt) && axioms.every((name) => AXIOM_WHITELIST.includes(name)) && !axioms.includes('sorryAx')
+  // This kernel path is the legacy positive-target one only. Decision cases
+  // use AuditDecision through v4/src/verify/common.ts and never reach here.
   const shapesOk = receipt?.target === 'Problem/Target' && receipt?.root === 'Submission/solution'
   const pass = submissionRun.status === 0 && auditRun.status === 0 && shapesOk && axiomsOk
   if (!pass && receipt) diagnostics.push(JSON.stringify({target: receipt.target, root: receipt.root, axioms}))
@@ -252,7 +254,7 @@ export function auditWork(
   const strict = opts.strict !== false
   if (opts.kernel) return auditKernel(role, work, problemDir, opts)
   fs.mkdirSync(tmpRoot, {recursive: true})
-  const dir = fs.mkdtempSync(path.join(tmpRoot, 'case26-audit-'))
+  const dir = fs.mkdtempSync(path.join(tmpRoot, 'lean-audit-'))
   fs.copyFileSync(problem, path.join(dir, 'Problem.lean'))
   const toolchain = path.join(problemDir, 'lean-toolchain')
   if (fs.existsSync(toolchain)) fs.copyFileSync(toolchain, path.join(dir, 'lean-toolchain'))
@@ -358,7 +360,7 @@ export function auditRun(
 
 function selftest(x1Work: string, problemDir: string) {
   const target = process.env.LEAN_AUDIT_TARGET?.trim() || DEFAULT_TARGET
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'case26-selftest-'))
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'lean-selftest-'))
   const badDir = path.join(root, 'bad')
   fs.mkdirSync(badDir, {recursive: true})
   const badWork = path.join(badDir, 'Work.lean')

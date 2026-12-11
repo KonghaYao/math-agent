@@ -1,0 +1,90 @@
+{
+  "pass": true,
+  "kind": "formal-check-only",
+  "at": "2026-12-10T11:54:47.247Z",
+  "hashes": {
+    "Solution.lean": "1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5",
+    "Problem.lean": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "AuditCase.lean": "40005f188de9b9d6eae5d9336da856dbe8a5090254905a2e17309ce2b6f2b9f3",
+    "common.ts": "5820db6e1f4d458a4a4a3ce3adcd18067ee745262d07f1c6bdc4019ea8bfba75",
+    "lean": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c",
+    "audit.json": "1df40282ce011b7d7e86e5a1c46284128c8a5fbfbb5b7982d3d23815a0336f94"
+  },
+  "steps": [
+    {
+      "args": [
+        "--version"
+      ],
+      "start": "2026-12-10T11:54:47.250Z",
+      "elapsedMs": 1257,
+      "exit": 0,
+      "signal": null,
+      "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Problem.olean",
+        "Problem.lean"
+      ],
+      "start": "2026-12-10T11:54:48.507Z",
+      "elapsedMs": 1580,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Submission.olean",
+        "Submission.lean"
+      ],
+      "start": "2026-12-10T11:54:50.088Z",
+      "elapsedMs": 1672,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "AuditCase.lean"
+      ],
+      "start": "2026-12-10T11:54:51.763Z",
+      "elapsedMs": 2867,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "pin": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+  "audit": {
+    "axioms": [
+      "Classical.choice",
+      "propext",
+      "Quot.sound"
+    ],
+    "graph": [
+      {
+        "deps": [],
+        "first": 3,
+        "last": 97,
+        "name": "solution"
+      }
+    ],
+    "root": "Submission/solution",
+    "target": "Problem/Target"
+  },
+  "ended": "2026-12-10T11:54:54.634Z",
+  "elapsedMs": 7387
+}

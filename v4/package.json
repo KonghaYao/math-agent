@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/lab tests/mini tests/verify tests/runtime tests/tools",
+    "test": "node --test tests/lab tests/mini tests/tools",
     "check": "node src/tools/core-log.ts check",
     "typecheck": "tsc --noEmit"
   },

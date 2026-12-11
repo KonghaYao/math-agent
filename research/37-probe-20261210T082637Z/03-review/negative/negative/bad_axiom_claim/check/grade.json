@@ -1,0 +1,73 @@
+{
+  "pass": false,
+  "kind": "formal-check-only",
+  "at": "2026-12-10T08:27:13.227Z",
+  "hashes": {
+    "Solution.lean": "e496e0a1572c7af8069cf015f949ad3aa6de7934add4ba32fc06261283f6cee7",
+    "Problem.lean": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+    "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "AuditDecision.lean": "3868440dd52ea7f5e9225a0736a81343e0ab690d6607d39b55350550c1f3920e",
+    "common.ts": "3a242c0f6768470684947bb11f35d9fb0c9fb5ec47be2b5836a5d6e7b903b117",
+    "lean": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+  },
+  "steps": [
+    {
+      "args": [
+        "--version"
+      ],
+      "start": "2026-12-10T08:27:13.233Z",
+      "elapsedMs": 1166,
+      "exit": 0,
+      "signal": null,
+      "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Problem.olean",
+        "Problem.lean"
+      ],
+      "start": "2026-12-10T08:27:14.404Z",
+      "elapsedMs": 2020,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "-o",
+        "Submission.olean",
+        "Submission.lean"
+      ],
+      "start": "2026-12-10T08:27:16.424Z",
+      "elapsedMs": 1449,
+      "exit": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "-t0",
+        "AuditDecision.lean"
+      ],
+      "start": "2026-12-10T08:27:17.873Z",
+      "elapsedMs": 2908,
+      "exit": 1,
+      "signal": null,
+      "stdout": "AuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+      "stderr": ""
+    }
+  ],
+  "pin": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+  "ended": "2026-12-10T08:27:20.782Z",
+  "elapsedMs": 7556
+}

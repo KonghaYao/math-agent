@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "AuditDecision.lean"
+  ],
+  "start": "2026-12-10T08:27:25.235Z",
+  "elapsedMs": 2556,
+  "exit": 1,
+  "signal": null,
+  "stdout": "AuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+  "stderr": ""
+}

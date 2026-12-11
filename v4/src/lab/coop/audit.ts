@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import type {Seat, SeatConfig} from './seats.ts'
 import {buildSeats, disjointInitialSpaces, researchBudget} from './seats.ts'
 import type {Manifest, MaterialIndex} from './materials.ts'
-import {failedArtifacts, manifestFor, safeRel, visible} from './materials.ts'
+import {failedArtifacts, safeRel, verifyManifest, visible} from './materials.ts'
 import type {DemandIndex} from './demand.ts'
 import {advisoryOnly, demandEvidence} from './demand.ts'
 import type {ClaimState} from './claims.ts'
@@ -28,6 +28,8 @@ export interface TargetEvidence {
   axioms: string[]
   reviews: string[]
   replay: boolean
+  // Present for decision cases: Problem/Claim vs Problem/Counterexample.
+  branch?: 'claim' | 'counterexample' | null
 }
 
 export interface AuditInput {
@@ -66,7 +68,7 @@ export interface NegativeProbe {
 
 const WHITELIST = ['propext', 'Classical.choice', 'Quot.sound']
 
-export function promptLeak(prompt: string): string | null {
+export function promptLeak(prompt: string, group?: string): string | null {
   const rules: Array<[RegExp, string]> = [
     [/\.archive\//i, 'archive path'],
     [/(?:^|[/\s])private(?:[/\s]|$)/i, 'private path'],
@@ -75,11 +77,13 @@ export function promptLeak(prompt: string): string | null {
     [/fixed\s+route|preset\s+route|固定路线|预设路线/i, 'fixed route'],
     [/定理\s*X[1-4]\b|theorem\s+X[1-4]\b/, 'named private theorem'],
   ]
+  if (group === 'R' && /"(?:grade|gate)"\s*:/.test(prompt)) rules.push([/"(?:grade|gate)"\s*:/, 'gate grade'])
+  if ((group === 'S' || group === 'I') && /"pool"\s*:/.test(prompt)) rules.push([/"pool"\s*:/, 'pool summary'])
   for (const [rule, label] of rules) if (rule.test(prompt)) return label
   return null
 }
 
-export function targetCheck(target: TargetEvidence | null, expectedTarget = 'Case28.Target', expectedRoot = 'solution'): {pass: boolean, detail: string} {
+export function targetCheck(target: TargetEvidence | null, expectedTarget = 'Target', expectedRoot = 'solution'): {pass: boolean, detail: string} {
   if (!target) return {pass: false, detail: 'no selected target check'}
   if (target.kind !== 'kernel') return {pass: false, detail: 'a local lemma is not the frozen target'}
   if (!target.pass) return {pass: false, detail: 'target kernel check failed'}
@@ -125,10 +129,17 @@ function localDiscovery(input: AuditInput): CapabilityRow {
 
 function crossRepresentation(input: AuditInput): CapabilityRow {
   const bridges = input.claims.claims.filter((c) => c.kind === 'bridge')
-  const checked = bridges.filter((c) => c.checker.pass && (c.status === 'local' || c.status === 'kernel'))
+  // A checked bridge must be bound to the controller's check of the exact
+  // published artifact and to a non-trivial declaration. This rejects a claim
+  // whose only evidence is a model-authored summary or a `theorem ... : True`.
+  const checked = bridges.filter((c) => {
+    if (!c.checker.pass || (c.status !== 'local' && c.status !== 'kernel')) return false
+    if (!c.checker.work || !c.checker.sha256 || !c.checker.decl) return false
+    return input.index.artifacts.some((a) => a.sha256 === c.artifact_sha && a.kind === 'bridge' && a.status === 'published')
+  })
   const linked = input.hs.some((h) => h.bridge_claim && checked.some((c) => c.id === h.bridge_claim))
   const pass = checked.length > 0 && linked
-  return {capability: 'cross_representation', pass, evidence: checked.map((c) => `${c.id}:${c.checker.kind}:${c.artifact_sha}`), detail: pass ? 'bridge claim checked and linked to H' : 'no checked bridge linked to H'}
+  return {capability: 'cross_representation', pass, evidence: checked.map((c) => `${c.id}:${c.checker.kind}:${c.artifact_sha}:${c.checker.decl}`), detail: pass ? 'bridge claim checked, artifact-bound and linked to H' : 'no checked, artifact-bound bridge linked to H'}
 }
 
 function hCocreation(input: AuditInput): CapabilityRow {
@@ -160,15 +171,29 @@ function evidenceDependency(input: AuditInput): CapabilityRow {
 function collaborationCost(input: AuditInput): CapabilityRow {
   const budget = researchBudget(input.config)
   const equal = new Set(Object.values(budget)).size === 1
+  // A config may explicitly declare unequal budgets (technical sweep or a
+  // decision focus run). It never claims to be an equal-budget comparison.
+  const declaredUnequal = input.config.balanced === false
   const sweep = input.scope === 'technical-sweep'
-  const unknown = input.ledger.filter((r) => r.tokens.source !== 'mini_summary' && r.tokens.source !== 'unknown')
+  // Only rows that actually executed turns owe token evidence. A zero-turn
+  // support row has no usage to report; a row with turns and `unknown` tokens
+  // is not cost evidence and must fail closed.
+  const worked = input.ledger.filter((r) => r.turns > 0)
+  const unknown = worked.filter((r) => r.tokens.source !== 'mini_summary')
   const noEvents = input.ledger.length > 0 && (declinedOrExited(input.ledger) || input.ledger.some((r) => r.handoffs.some((h) => h.accepted)))
-  const pass = input.ledger.length > 0 && (equal || sweep) && unknown.length === 0 && noEvents
+  const pass = input.ledger.length > 0 && (equal || declaredUnequal) && worked.length > 0 && unknown.length === 0 && noEvents
   return {
     capability: 'collaboration_cost',
     pass,
-    evidence: [`ledger=${input.ledger.length}`, `budget=${JSON.stringify(budget)}`, `unknown_tokens=${input.ledger.filter((r) => r.tokens.source === 'unknown').length}`, `scope=${sweep ? 'technical-sweep: unequal budgets declared' : 'equal-budget'}`],
-    detail: pass ? (equal ? 'budgets equal; decline/exit or accepted handoff recorded; token source explicit' : 'technical sweep: unequal budgets declared; decline/exit or accepted handoff recorded; token source explicit') : `equal=${equal} sweep=${sweep} events=${noEvents}`,
+    evidence: [
+      `ledger=${input.ledger.length}`,
+      `budget=${JSON.stringify(budget)}`,
+      `unknown_tokens=${unknown.map((r) => r.seat + ':' + r.tokens.source).join(',') || 'none'}`,
+      `scope=${sweep ? 'technical-sweep: unequal budgets declared' : equal ? 'equal-budget' : 'declared unequal budgets (not an equal-budget comparison)'}`,
+    ],
+    detail: pass
+      ? (equal ? 'budgets equal; decline/exit or accepted handoff recorded; token source explicit' : `declared unequal budgets (${JSON.stringify(budget)}); decline/exit or accepted handoff recorded; token source explicit`)
+      : `equal=${equal} declaredUnequal=${declaredUnequal} worked=${worked.length} unknown=${unknown.length} events=${noEvents}`,
   }
 }
 
@@ -176,22 +201,35 @@ function counterfactual(input: AuditInput): CapabilityRow {
   if (!input.fork) return {capability: 'counterfactual', pass: false, evidence: [], detail: 'no fork'}
   const v = verifyFork(input.fork)
   const results = input.forkResults.length === 3
+  // Three all-zero branches are a valid measurement but not a demonstrated
+  // counterfactual. At least one branch must close a gate.
+  const anySolved = input.forkResults.some((r) => r.solved)
   return {
     capability: 'counterfactual',
-    pass: v.pass && results,
-    evidence: [`fork=${input.fork.id}`, `branches=${input.fork.branches.map((b) => b.id + ':' + b.budget).join(',')}`, `results=${input.forkResults.map((r) => r.branch).join(',')}`],
-    detail: v.pass && results ? JSON.stringify(compareBranches(input.fork, input.forkResults).A_minus_C) : v.reasons.join('; ') || 'missing branch results',
+    pass: v.pass && results && anySolved,
+    evidence: [`fork=${input.fork.id}`, `branches=${input.fork.branches.map((b) => b.id + ':' + b.budget).join(',')}`, `results=${input.forkResults.map((r) => r.branch + ':' + Number(r.solved)).join(',')}`],
+    detail: v.pass && results
+      ? (anySolved ? JSON.stringify(compareBranches(input.fork, input.forkResults).A_minus_C) : 'all branches solved=false; no counterfactual contrast')
+      : v.reasons.join('; ') || 'missing branch results',
   }
 }
 
 function deltaRow(input: AuditInput): CapabilityRow {
   const d = input.delta
-  const pass = Boolean(d && d.non_v4_delta === true && d.scope === 'single-case descriptive' && d.denominator === 1)
-  return {capability: 'delta', pass, evidence: d ? [`delta_case=${d.delta_case}`, `N_team_only=${d.N_team_only}`, `N_solo_only=${d.N_solo_only}`] : [], detail: pass ? 'descriptive Δ_case with non-V4 statement' : 'missing descriptive Δ_case'}
+  const consistent = Boolean(d && d.delta_case === d.N_team_only - d.N_solo_only
+    && (d.N_team_only === 0 || d.N_team_only === 1)
+    && (d.N_solo_only === 0 || d.N_solo_only === 1))
+  const pass = Boolean(d && d.non_v4_delta === true && d.scope === 'single-case descriptive' && d.denominator === 1 && consistent)
+  return {
+    capability: 'delta',
+    pass,
+    evidence: d ? [`delta_case=${d.delta_case}`, `N_team_only=${d.N_team_only}`, `N_solo_only=${d.N_solo_only}`] : [],
+    detail: pass ? 'descriptive Δ_case with non-V4 statement' : 'missing/inconsistent descriptive Δ_case',
+  }
 }
 
 export function capabilityMatrix(input: AuditInput): CapabilityRow[] {
-  return [independentInputs(input), demandChannel(input), localDiscovery(input), crossRepresentation(input), hCocreation(input), evidenceDependency(input), collaborationCost(input), counterfactual(input), deltaRow(input)]
+  return [independentInputs(input), demandChannel(input), localDiscovery(input), crossRepresentation(input), hCocreation(input), evidenceDependency(input), collaborationCost(input), counterfactual(input), deltaRow(input), seatManifests(input)]
 }
 
 // Executable negative probes. `pass` means the bad input was rejected.
@@ -220,7 +258,7 @@ export function negativeProbes(): NegativeProbe[] {
     ], events: []}
     return staleAfterRetraction(claims)
   })()
-  const localTarget = targetCheck({path: 'local.lean', sha256: 'a'.repeat(64), kind: 'local', pass: true, target: 'Case28.Target', root: 'solution', axioms: [], reviews: ['r1', 'r2'], replay: true})
+  const localTarget = targetCheck({path: 'local.lean', sha256: 'a'.repeat(64), kind: 'local', pass: true, target: 'Target', root: 'solution', axioms: [], reviews: ['r1', 'r2'], replay: true})
   return [
     {name: 'private_path', pass: threw(() => safeRel('.archive/28/private/proof.lean')), detail: 'private path rejected'},
     {name: 'traversal', pass: threw(() => safeRel('case/../private/x')), detail: 'parent traversal rejected'},
@@ -254,17 +292,55 @@ export function auditV4(input: AuditInput): AuditReport {
 export function auditSeatRoots(input: AuditInput): {pass: boolean, reasons: string[]} {
   const reasons: string[] = []
   for (const seat of input.seats) {
+    // Fork branches have their own frozen roots and are audited by the fork
+    // evidence, not by a per-seat manifest.
+    if (seat.role === 'fork' || seat.group === 'FORK') continue
     const m = input.manifests[seat.id]
-    if (!m) { reasons.push('missing manifest ' + seat.id); continue }
-    for (const e of m.entries) {
-      try { safeRel(e.path) } catch (error) { reasons.push(e.path + ': ' + String(error)) }
-      if (e.visibility !== 'public' && e.arm !== 'public' && !(seat.group === 'H' && e.arm === 'H') && !(seat.group === 'V' && e.arm === 'H') && e.arm !== seat.group) reasons.push(`cross-arm ${e.arm} in ${seat.id}`)
+    if (!m) {
+      // V/R roots exist only after a submission was selected. Their absence is
+      // not a boundary failure when no target was selected.
+      if ((seat.group === 'V' || seat.group === 'R') && !input.target) continue
+      reasons.push('missing manifest ' + seat.id)
+      continue
     }
-    const probe = manifestFor(seat, '.', [], input.index)
-    const leaked = probe.entries.filter((e) => !e.path.startsWith('materials/') || !input.index.artifacts.some((a) => a.path === e.path))
-    if (leaked.length) reasons.push('manifest contains an unindexed file for ' + seat.id)
+    const verified = verifyManifest(m, seat, m.root)
+    if (!verified.pass) reasons.push(`manifest ${seat.id}: ${verified.reason}`)
+    const paths = m.entries.map((e) => e.path)
+    const has = (prefix: string) => paths.some((p) => p === prefix || p.startsWith(prefix + '/'))
+    for (const p of paths) {
+      if (p.startsWith('own/')) {
+        const owner = p.split('/')[1]
+        if (owner !== seat.id) reasons.push(`foreign own workspace in ${seat.id}: ${p}`)
+      }
+    }
+    if (!has('case')) reasons.push(`missing public case in ${seat.id}`)
+    if (seat.group === 'S' || seat.group === 'I') {
+      for (const forbidden of ['materials', 'h', 'demand', 'selected']) {
+        if (has(forbidden)) reasons.push(`${seat.id} exposes ${forbidden}/`)
+      }
+    }
+    if (seat.group === 'R') {
+      for (const forbidden of ['materials', 'h', 'demand']) {
+        if (has(forbidden)) reasons.push(`${seat.id} exposes ${forbidden}/`)
+      }
+      if (input.target && !has('selected/Solution.lean')) reasons.push(`reviewer ${seat.id} has no selected submission`)
+      if (input.target && !has('selected/grade.json')) reasons.push(`reviewer ${seat.id} has no grade record`)
+    }
+    if (seat.group === 'V') {
+      if (input.target && !has('selected/Solution.lean')) reasons.push(`verifier ${seat.id} has no selected submission`)
+    }
   }
   return {pass: reasons.length === 0, reasons}
+}
+
+function seatManifests(input: AuditInput): CapabilityRow {
+  const audit = auditSeatRoots(input)
+  return {
+    capability: 'seat_manifests',
+    pass: audit.pass,
+    evidence: Object.values(input.manifests).map((m) => `${m.seat}:${m.sha256.slice(0, 12)}:${m.entries.length}`),
+    detail: audit.pass ? 'every seat manifest verifies against its root and input boundary' : audit.reasons.join('; '),
+  }
 }
 
 export function budgetParity(seats: Seat[]): boolean {

@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# One Case 26/27 experiment in one container.
+# One V4.x experiment in one container.
 #
 # The official Peri Swarm Mini entrypoint owns pgx/PostgreSQL and the gateway.
 # This wrapper starts that entrypoint, waits for its loopback health endpoint,
 # starts the read-only Mirage MCP file server, then runs either the one-turn
-# file-read smoke probe (default) or the full Case 26 controller. On exit it
+# file-read smoke probe (default) or the generic V4 sweep controller. On exit it
 # stops the official entrypoint (gateway drain + pgx stop), then the MCP server.
 #
-# EXPERIMENT_CASE selects the case (26 default, 27 uses the V3 three-arm controller).
-# The host only performs `docker run`; it does not run the controller, gateway
-# or MCP. No process here talks to host.docker.internal.
+# EXPERIMENT_CASE selects the case (28..37; 28 default). Full sweeps require
+# EXPERIMENT_V4_SWEEP=1. The host only performs `docker run`; it does not run
+# the controller, gateway or MCP. No process here talks to host.docker.internal.
 set -Eeuo pipefail
 
 HOME_DIR="${HOME:?HOME must be set}"
@@ -23,27 +23,54 @@ PGX_LOG="$HOME_DIR/pgx.log"
 MINI_LOG="$HOME_DIR/mini-entrypoint.log"
 MCP_LOG="$HOME_DIR/mcp.log"
 SETTINGS_SECRET="${PERI_SWARM_SETTINGS_SECRET:-/run/secrets/swarm_settings}"
-CASE="${EXPERIMENT_CASE:-26}"
+CASE="${EXPERIMENT_CASE:-28}"
+# Case 37 must never default to the old research/37 tree. Use a fresh decision
+# directory unless the caller supplies DOGFOOD_OUT.
+if [ "$CASE" = "37" ] && [ -z "${DOGFOOD_OUT:-}" ]; then
+    DOGFOOD_OUT="/research/37-decision-$(date -u +%Y%m%dT%H%M%SZ)"
+fi
 DOGFOOD_OUT="${DOGFOOD_OUT:-/research/$CASE}"
 # Public target name for the smoke's bad-solution check. Cases 29-36 declare a
-# root `Target`; Case 37 declares `Claim`/`Counterexample` and has no Target.
+# root `Target`; Case 28 is process-only (no Target); Case 37 declares
+# `Claim`/`Counterexample` and has no Target either.
 case "$CASE" in
-    26) TARGET="${TARGET:-Case26.Target}" ;;
-    27) TARGET="${TARGET:-Case27.Target}" ;;
-    28) TARGET="${TARGET:-Case28.Target}" ;;
+    28) TARGET="" ;;   # process-only: no target
     37) TARGET="${TARGET:-Claim}" ;;
     29|30|31|32|33|34|35|36) TARGET="${TARGET:-Target}" ;;
     *) TARGET="${TARGET:-Target}" ;;
 esac
-if [ "$CASE" = "28" ] && [ -z "${MINI_MODEL:-}" ]; then
-    # Stage 1.5 explicit fallback: the h1 PLAN probe completed with
-    # deepseek-flash and returned the required plan object; deepseek-v4-pro
-    # completed the turn but omitted plan. Both runs used one MCP call per
-    # assistant message. See research/28/01-intake/h1-fix-report.md.
-    MINI_MODEL=deepseek-flash
+if [ "$CASE" = "37" ] && [ -z "${MINI_MODEL:-}" ]; then
+    # Decision focus run: use the config profile alias (fable/opus/sonnet/haiku),
+    # not a raw model. `sonnet` is the active profile: deepseek-v4-flash / effort
+    # max. Raw focus models are rejected by run-v4-case.ts.
+    MINI_MODEL=sonnet
 fi
 MINI_MODEL="${MINI_MODEL:-deepseek-flash}"
 MINI_FILE_MODE="${MINI_FILE_MODE:-1}"
+
+# Case 37 must reach the Mini gateway with a profile *model*, not a host
+# profile alias. The alias (sonnet/haiku) is not a Mini model: a probe with
+# MINI_MODEL=sonnet created a session but the turn terminal-failed in ~6s.
+# Map the documented profiles to their resolved models here; the gateway
+# receives the model name. `deepseek-flash` is accepted for the old raw path.
+if [ "$CASE" = "37" ]; then
+    case "$MINI_MODEL" in
+        sonnet|haiku|deepseek-flash) MINI_MODEL=deepseek-flash ;;
+        deepseek-v4-flash) MINI_MODEL=deepseek-v4-flash ;;
+        fable) MINI_MODEL=gpt-6-astra ;;
+        opus) MINI_MODEL=gpt-6.1-sol ;;
+        *) printf 'math-exp: %s\n' "Case 37 requires a config profile or resolved model (sonnet|haiku|fable|opus|deepseek-v4-flash|deepseek-flash|gpt-6-astra|gpt-6.1-sol), got $MINI_MODEL" >&2; exit 1 ;;
+    esac
+fi
+
+# Shell and TypeScript must agree on the focus flag. Unset defaults to on for
+# Case 37; only 0/false/no/off disable it. The TS CLI rejects other values.
+focus_enabled() {
+    case "${EXPERIMENT_V4_FOCUS:-1}" in
+        0|false|FALSE|False|no|NO|off|OFF) return 1 ;;
+        *) return 0 ;;
+    esac
+}
 
 export HOME="$HOME_DIR"
 export MINI_CASE="$CASE"
@@ -182,8 +209,8 @@ prepare_pg_data() {
 # ---------------------------------------------------------------------------
 umask 077
 case "$CASE" in
-    26|27|28|29|30|31|32|33|34|35|36|37) ;;
-    *) die "EXPERIMENT_CASE must be 26..37 (got $CASE)" ;;
+    28|29|30|31|32|33|34|35|36|37) ;;
+    *) die "EXPERIMENT_CASE must be 28..37 (got $CASE)" ;;
 esac
 mkdir -p "$HOME_DIR/.peri" "$HOME_DIR/workspace" "$DOGFOOD_OUT"
 
@@ -212,9 +239,6 @@ export MINI_BUILD
 
 log "container: $(lean --version | head -n 1); node $(node --version)"
 log "mode: $MODE; build: $MINI_BUILD"
-if [ "$CASE" = "28" ]; then
-    log "case 28 model: $MINI_MODEL (Stage 1.5 fallback evidence in 01-intake/h1-fix-report.md)"
-fi
 
 # ---------------------------------------------------------------------------
 # Official Mini entrypoint: pgx/PostgreSQL 18 + loopback gateway
@@ -239,7 +263,7 @@ wait_http "MCP" "http://127.0.0.1:${MCP_PORT}/healthz" "$MCP_PID" "$MCP_LOG" 120
 
 # ---------------------------------------------------------------------------
 # Run the requested work. Smoke is one real a1 file-read turn; full is the
-# existing Case 26 controller and is only entered with EXPERIMENT_FULL=1.
+# generic V4 sweep controller and is only entered with EXPERIMENT_V4_SWEEP=1.
 # ---------------------------------------------------------------------------
 set +e
 if [ "$MODE" = "smoke" ]; then
@@ -247,21 +271,12 @@ if [ "$MODE" = "smoke" ]; then
     if [ -e "$SMOKE_DIR" ]; then
         die "smoke output already exists: $SMOKE_DIR"
     fi
-    # Case 28's public Problem has no target declaration; build the frozen
-    # public-definition copy for the smoke's bad-solution rejection. The seat
-    # only ever sees public material.
     CASE_DIR=/workspace/case
-    if [ "$CASE" = "28" ]; then
-        CASE_DIR="$HOME_DIR/case28"
-        log "preparing frozen Case 28 target copy at $CASE_DIR"
-        node "$APP/scripts/gate28.ts" prepare --case /workspace/case --out "$CASE_DIR" >/dev/null \
-            || die "failed to prepare the Case 28 target copy"
-    fi
     log "smoke: one a1 file-read turn -> $SMOKE_DIR (target $TARGET)"
     SMOKE_OUT="$SMOKE_DIR" CASE_DIR="$CASE_DIR" \
         node "$APP/experiment/smoke.ts"
     STATUS=$?
-    if [ "$CASE" != "28" ] && [ "${EXPERIMENT_V4_SMOKE:-0}" = "1" ]; then
+    if [ "${EXPERIMENT_V4_SMOKE:-0}" = "1" ]; then
         V4_SMOKE_DIR="$DOGFOOD_OUT/smoke-v4/$MINI_BUILD"
         if [ -e "$V4_SMOKE_DIR" ]; then
             die "V4 smoke output already exists: $V4_SMOKE_DIR"
@@ -272,34 +287,18 @@ if [ "$MODE" = "smoke" ]; then
         V4_STATUS=$?
         [ "$V4_STATUS" -eq 0 ] || STATUS=$V4_STATUS
     fi
-    if [ "$CASE" = "28" ] && [ "${CASE28_H1:-0}" = "1" ]; then
-        H1_DIR="$DOGFOOD_OUT/smoke-h1/$MINI_BUILD"
-        if [ -e "$H1_DIR" ]; then
-            die "h1 smoke output already exists: $H1_DIR"
-        fi
-        log "smoke: one h1 turn with per-seat MCP -> $H1_DIR (model $MINI_MODEL${CASE28_PROFILE:+, profile $CASE28_PROFILE})"
-        H1_ARGS=(--mode smoke --seat h1 --turns 1 --case /workspace/case --out "$H1_DIR")
-        if [ -n "${CASE28_PROFILE:-}" ]; then
-            H1_ARGS+=(--profile "$CASE28_PROFILE")
-        fi
-        node "$APP/scripts/run-case28-v4.ts" "${H1_ARGS[@]}"
-        H1_STATUS=$?
-        [ "$H1_STATUS" -eq 0 ] || STATUS=$H1_STATUS
-    fi
 else
     # The controller tolerates an empty bind-mounted output root and the
     # `smoke/` record, but refuses any prior full run. Check the same rule
     # before launching so failures are explained without running the matrix.
-    # Case 27 may also carry its existing 01-intake registration.
     if [ -f "$DOGFOOD_OUT" ]; then
         die "full mode output root is a file: $DOGFOOD_OUT"
     fi
-    allowed="smoke smoke-v4"
-    if [ "$CASE" = "27" ]; then
-        allowed="smoke 01-intake slices 02-run"
-    elif [ "$CASE" = "28" ]; then
-        allowed="smoke smoke-h1 01-intake 02-run"
+    if [ -f "$DOGFOOD_OUT/run.json" ]; then
+        previous_status="$(node -e 'const fs=require("fs");const v=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(String(v.status??v.result??"previous"))' "$DOGFOOD_OUT/run.json" 2>/dev/null || printf 'previous')"
+        die "output already contains a ${previous_status} run ($DOGFOOD_OUT/run.json); same-directory resume is not supported; use a fresh DOGFOOD_OUT"
     fi
+    allowed="smoke smoke-v4"
     if [ -d "$DOGFOOD_OUT" ]; then
         shopt -s nullglob dotglob
         existing=("$DOGFOOD_OUT"/*)
@@ -312,48 +311,54 @@ else
             esac
         done
     fi
-    if [ "${EXPERIMENT_V4_SWEEP:-0}" = "1" ] && [ "$CASE" = "28" ] && [ "$DOGFOOD_OUT" = "/research/28" ]; then
-        die "case 28 sweep needs a fresh output subdirectory (e.g. /research/28/v4-sweep)"
-    fi
     if [ "${EXPERIMENT_V4_SWEEP:-0}" = "1" ]; then
         # Generic V4.2+V4.3 sweep runner. Cases 29-36 use the public root
-        # Target; 28 and 37 have no Target and run process-only. The output
-        # root is the case root and receives 01-intake/02-run/03-review/04-output.
+        # Target; 28 runs process-only; 37 uses the Claim/Counterexample
+        # decision gate. The output root is the case root and receives
+        # 01-intake/02-run/03-review/04-output.
         case "$CASE" in
             28|29|30|31|32|33|34|35|36|37) ;;
             *) die "EXPERIMENT_V4_SWEEP supports cases 28..37 (got $CASE)" ;;
         esac
         log "full: Case $CASE V4 sweep -> $DOGFOOD_OUT (model $MINI_MODEL)"
-        node "$APP/scripts/run-v4-case.ts" --mode full --confirm-full --fork \
-            --case-id "$CASE" --case /workspace/case --out "$DOGFOOD_OUT"
-        STATUS=$?
-    elif [ "$CASE" = "28" ]; then
-        # V4.2+V4.3 technical rerun. The runner is configuration-driven and
-        # starts one read-only MCP per seat (18100+slot); no archive/private
-        # tree is mounted. Full mode is explicit and never the default.
-        CASE28_OUT="${CASE28_OUT:-$DOGFOOD_OUT/02-run}"
-        log "full: Case 28 V4 controller -> $CASE28_OUT (model $MINI_MODEL)"
-        node "$APP/scripts/run-case28-v4.ts" --mode full --confirm-full --fork \
-            --case /workspace/case --out "$CASE28_OUT"
-        STATUS=$?
-    elif [ "$CASE" = "27" ]; then
-        # CASE27_SLICE=a1:1 runs one research turn only and skips b/c/reviews.
-        # CASE27_OUT defaults to /research/27; slices should point at a fresh
-        # child directory so the arm archive is independent.
-        CASE27_ARGS=(--case /workspace/case --out "${CASE27_OUT:-$DOGFOOD_OUT}")
-        if [ -n "${CASE27_SLICE:-}" ]; then
-            CASE27_ARGS+=(--slice "$CASE27_SLICE" --no-reviews)
+        V4_ARGS=(--mode full --confirm-full --fork --case-id "$CASE" --case /workspace/case --out "$DOGFOOD_OUT")
+        if [ "$CASE" = "37" ] && focus_enabled; then
+            # Full decision budget (S12/I6/F6/H6), verify 1, review 2. This is
+            # applied only to Case 37; Cases 28-36 keep the reduced sweep.
+            V4_ARGS+=(--focus)
         fi
-        if [ -n "${CASE27_ARMS:-}" ]; then
-            CASE27_ARGS+=(--arms "$CASE27_ARMS")
+        # Short probe: cap every research seat at N turns without changing the
+        # model or the decision gate. Validate here so a typo fails before the
+        # container starts the controller.
+        if [ -n "${EXPERIMENT_V4_TURNS:-}" ]; then
+            case "$EXPERIMENT_V4_TURNS" in
+                ''|*[!0-9]*) die "EXPERIMENT_V4_TURNS must be an integer 1..99 (got $EXPERIMENT_V4_TURNS)" ;;
+            esac
+            if [ "$EXPERIMENT_V4_TURNS" -lt 1 ] || [ "$EXPERIMENT_V4_TURNS" -gt 99 ]; then
+                die "EXPERIMENT_V4_TURNS must be an integer 1..99 (got $EXPERIMENT_V4_TURNS)"
+            fi
+            V4_ARGS+=(--turns "$EXPERIMENT_V4_TURNS")
         fi
-        log "full: Case 27 V3 controller -> ${CASE27_OUT:-$DOGFOOD_OUT} (slice ${CASE27_SLICE:-none})"
-        node "$APP/scripts/run-case27.ts" "${CASE27_ARGS[@]}"
+        # Per-turn poll deadline. Unset keeps the controller default (15 min).
+        # Accept 1 minute..2 hours; reject before the controller starts.
+        if [ -n "${EXPERIMENT_V4_TURN_TIMEOUT_MS:-}" ]; then
+            case "$EXPERIMENT_V4_TURN_TIMEOUT_MS" in
+                ''|*[!0-9]*) die "EXPERIMENT_V4_TURN_TIMEOUT_MS must be an integer 60000..7200000 (got $EXPERIMENT_V4_TURN_TIMEOUT_MS)" ;;
+            esac
+            # Strip leading zeros so the numeric test cannot overflow on a
+            # very long digit string; max 7200000 has seven digits.
+            timeout_raw="$EXPERIMENT_V4_TURN_TIMEOUT_MS"
+            timeout_value="${timeout_raw#"${timeout_raw%%[!0]*}"}"
+            if [ -z "$timeout_value" ] || [ "${#timeout_value}" -gt 7 ] \
+                || [ "$timeout_value" -lt 60000 ] || [ "$timeout_value" -gt 7200000 ]; then
+                die "EXPERIMENT_V4_TURN_TIMEOUT_MS must be an integer 60000..7200000 (got $EXPERIMENT_V4_TURN_TIMEOUT_MS)"
+            fi
+            V4_ARGS+=(--turn-timeout-ms "$EXPERIMENT_V4_TURN_TIMEOUT_MS")
+        fi
+        node "$APP/scripts/run-v4-case.ts" "${V4_ARGS[@]}"
         STATUS=$?
     else
-        log "full: Case 26 controller -> $DOGFOOD_OUT (33-role matrix; this is explicit)"
-        node "$APP/scripts/dogfood-case26.ts"
-        STATUS=$?
+        die "full requires EXPERIMENT_V4_SWEEP=1 (cases 28..37)"
     fi
 fi
 set -e

@@ -66,9 +66,17 @@ const fmtTime = (value: unknown): string => {
   return Number.isNaN(d.getTime()) ? 'unknown' : d.toISOString().slice(11, 19)
 }
 const statusClass = (s: string): string => s === 'observed' ? 'ok' : s === 'partial' ? 'warn' : 'bad'
-const resultClass = (s: string): string => s === 'proof' ? 'ok' : s === 'process-only' ? 'neutral' : s === 'counterexample' ? 'warn' : 'bad'
+const resultClass = (s: string): string => s === 'proof' || s === 'counterexample' ? 'ok' : s === 'process-only' ? 'neutral' : 'bad'
 
 function caseDirs(root: string, n: number): string[] {
+  // Case 37 decision reruns must use a fresh directory, never research/37.
+  // If one exists, prefer the newest decision directory over the stale tree.
+  if (n === 37) {
+    try {
+      const runs = fs.readdirSync(root).filter((name) => name.startsWith('37-decision-')).sort().reverse()
+      if (runs.length) return runs.map((name) => path.join(root, name))
+    } catch {}
+  }
   return [path.join(root, String(n)), path.join(root, String(n), 'v4-sweep')]
 }
 
@@ -268,8 +276,10 @@ function caseCard(c: CaseData): string {
   const forkRows = results.map((r) => `<tr><td>${esc(r.branch)}</td><td>${r.solved ? 'yes' : 'no'}</td><td>${r.turns}</td><td>${r.checks}</td><td>${esc((r.localClaims ?? []).join(', ') || '—')}</td><td>${esc(r.hFormed ? 'yes' : 'no')}</td></tr>`).join('')
   const failures = Array.isArray(c.evidence.errors) ? c.evidence.errors as Json[] : []
   const targetLine = target.process_only
-    ? `process-only：public 无 \`Target\`${target.claim ? `；public 决策命题 \`${target.claim}\`${target.counterexample ? ` / \`${target.counterexample}\`` : ''}` : ''}`
-    : `public \`${target.declared}\`（${target.source}）`
+    ? `process-only：public 无 \`Target\` 或完整决策对${target.claim ? `；public 决策声明 \`${target.claim}\`${target.counterexample ? ` / \`${target.counterexample}\`` : '（不完整）'}` : ''}`
+    : target.mode === 'decision'
+      ? `decision：\`${target.claim}\` | \`${target.counterexample}\`；本次 branch ${target.branch ?? (targetEvidence.branch ?? '未完成')}`
+      : `public \`${target.declared}\`（${target.source}）`
   const prior = target.prior_counterexample?.found
     ? `<p class="muted">Case 28 先验反例：<code>${esc(target.prior_counterexample.source)}</code>（仅 intake，不注入提示词）</p>` : ''
   return `<article class="card" data-case="${c.n}" data-status="${esc(result)}" data-emergence="${em.overall}">
@@ -306,7 +316,8 @@ function summarySection(cases: CaseData[], agg: Json): string {
   const incomplete = known.filter((c) => (c.run.result ?? c.caseDoc.result) === 'incomplete').length
   const rows = known.map((c) => {
     const target = c.caseDoc.target ?? {}
-    return `<tr><td><a href="#case-${c.n}">Case ${c.n}</a></td><td>${target.process_only ? 'process-only' : '`' + esc(target.declared) + '`'}</td><td>${esc(c.run.result ?? c.caseDoc.result ?? 'unknown')}</td><td>${esc(c.run.counts?.native_sessions ?? 0)}</td><td>${esc(c.run.counts?.turns ?? 0)}</td><td>${esc(c.run.counts?.checks ?? 0)}</td><td>${esc(c.run.counts?.peak_observed ?? 0)}</td></tr>`
+    const label = target.process_only ? 'process-only' : target.mode === 'decision' ? `decision: ${esc(target.claim ?? 'Claim')} | ${esc(target.counterexample ?? 'Counterexample')}` : '`' + esc(target.declared) + '`'
+    return `<tr><td><a href="#case-${c.n}">Case ${c.n}</a></td><td>${label}</td><td>${esc(c.run.result ?? c.caseDoc.result ?? 'unknown')}</td><td>${esc(c.run.counts?.native_sessions ?? 0)}</td><td>${esc(c.run.counts?.turns ?? 0)}</td><td>${esc(c.run.counts?.checks ?? 0)}</td><td>${esc(c.run.counts?.peak_observed ?? 0)}</td></tr>`
   }).join('')
   return `<section class="panel"><h2>执行摘要</h2>
   <p><strong>V4 架构的设计质量：好/优秀。</strong> 本轮把 V4.2 共同创造、V4.3 受控分叉、demand、局部发现、bridge、撤回与成本可观测性放进同一套 case-agnostic 串行控制器；机制设计完整、边界清晰、证据可追。以下判断是<strong>架构与过程</strong>判断，不是数学能力结论。</p>

@@ -1,0 +1,592 @@
+{
+  "case": 30,
+  "mode": "full",
+  "out": "/research/30-clean-20261210T111959Z",
+  "status": "completed",
+  "result": "proof",
+  "started_at": "2026-12-10T11:20:11.975Z",
+  "updated_at": "2026-12-10T11:55:06.660Z",
+  "ended_at": "2026-12-10T11:55:06.660Z",
+  "seats": [
+    "s1",
+    "i1",
+    "i2",
+    "f1",
+    "f2",
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-flash",
+  "model_requested": "deepseek-flash",
+  "model_actual": "deepseek-flash",
+  "model_source": "gateway_projection",
+  "model_seats": [
+    {
+      "seat": "s1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "i1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "i2",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "f1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "f2",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "h1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "h2",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "h3",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "v1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "r1",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    },
+    {
+      "seat": "r2",
+      "requested": "deepseek-flash",
+      "actual": "deepseek-flash"
+    }
+  ],
+  "target": "Target",
+  "target_mode": "positive",
+  "targets": [
+    "Target"
+  ],
+  "branch": null,
+  "process_only": false,
+  "submissions": [
+    {
+      "seat": "i1",
+      "at": "2026-12-10T11:26:11.829Z",
+      "path": "02-run/selected/i1-000002.lean",
+      "sha256": "f5f22f0bfae3074ca297083d286dd6eca4ff2239317d4e7540dc77609d3a8156",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/i1/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "f2",
+      "at": "2026-12-10T11:26:25.592Z",
+      "path": "02-run/selected/f2-000002.lean",
+      "sha256": "3c28a3ed2b9294bc77ec774b14f42bc3f14b802586b9aecf57cded76ca4ae07f",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": false,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [],
+        "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:11:23: error: Type mismatch\n  h\nhas type\n  C Nat.zero a\nbut is expected to have type\n  ¬∃ b, g b = a\nSubmission.lean:11:35: error: Type mismatch\n  h\nhas type\n  ¬∃ b, g b = a\nbut is expected to have type\n  C Nat.zero a\nSubmission.lean:13:25: error: Type mismatch\n  h\nhas type\n  C n.succ a\nbut is expected to have type\n  ∃ b, C n b ∧ g (f b) = a\nSubmission.lean:13:37: error: Type mismatch\n  h\nhas type\n  ∃ b, C n b ∧ g (f b) = a\nbut is expected to have type\n  C n.succ a\nSubmission.lean:17:46: error: Invalid `⟨...⟩` notation: The expected type `Cstar a` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\nSubmission.lean:21:36: error: Application type mismatch: The argument\n  h\nhas type\n  ¬∃ b, g b = a\nbut is expected to have type\n  C Nat.zero a\nin the application\n  h0 h\nSubmission.lean:34:4: error: Type mismatch\n  (Classical.choose_spec (key a)).left ha\nhas type\n  Classical.choose ⋯ = f a\nbut is expected to have type\n  h a = f a\nSubmission.lean:37:4: error: Type mismatch\n  (Classical.choose_spec (key a)).right hna\nhas type\n  g (Classical.choose ⋯) = a\nbut is expected to have type\n  g (h a) = ",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/f2/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "f1",
+      "at": "2026-12-10T11:26:35.701Z",
+      "path": "02-run/selected/f1-000002.lean",
+      "sha256": "7fb6f5cdfc129a1800d0cfbff138eb19f79faa2d9d5e0f8e4e5b4045905ae5ac",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/f1/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h1",
+      "at": "2026-12-10T11:26:54.226Z",
+      "path": "02-run/selected/h1-000002.lean",
+      "sha256": "f7519641eaab20801f80ccff80fdb67ee9e33c9ea15fa9f2da943bb5f67761ed",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h1/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "s1",
+      "at": "2026-12-10T11:27:07.481Z",
+      "path": "02-run/selected/s1-000002.lean",
+      "sha256": "04cf3a05b582a9e5f212f0bae30322fd6eb97ecca3f751bd176bf3712584cc8e",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": false,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [],
+        "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:60:8: error: Tactic `apply` failed: could not unify the conclusion of `hy.left`\n  False\nwith the goal\n  x = y\n\nNote: The full type of `hy.left` is\n  ¬C y\n\ncase inl.inr\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nC : A → Prop :=\n  fun a => ∀ (X : A → Prop), ((∀ (x : A), (∀ (b : B), g b ≠ x) → X x) ∧ ∀ (x : A), X x → X (g (f x))) → X a\nhC_init : ∀ (a : A), (∀ (b : B), g b ≠ a) → C a\nhC_step : ∀ (a : A), C a → C (g (f a))\nhC_least :\n  ∀ (X : A → Prop), ((∀ (x : A), (∀ (b : B), g b ≠ x) → X x) ∧ ∀ (x : A), X x → X (g (f x))) → ∀ (a : A), C a → X a\nhC_compl : ∀ (a : A), ¬C a → ∃ b, g b = a\nhC_pre : ∀ (b : B), C (g b) → ∃ a, C a ∧ f a = b\nkey : ∀ (a : A), ∃ b, C a ∧ b = f a ∨ ¬C a ∧ g b = a\nh : A → B := fun a => Classical.choose ⋯\nh_spec : ∀ (a : A), C a ∧ h a = f a ∨ ¬C a ∧ g (h a) = a\nx y : A\nhxy : h x = h y\nhx : C x ∧ h x = f x\nhy : ¬C y ∧ g (h y) = y\n⊢ x = y\nSubmission.lean:68:8: error: Tactic `apply` failed: could not unify the conclusion of `hx.left`\n  False\nwith the goal\n  x = y\n\nNote: The full type of `hx.left` is\n  ¬C x\n\ncase inr.inl\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nC : A → Prop :=\n  fun a => ∀ (X : A → Prop), ((∀ ",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/s1/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "i2",
+      "at": "2026-12-10T11:27:12.079Z",
+      "path": "02-run/selected/i2-000002.lean",
+      "sha256": "e264309650fdfa8f682d808b54a68439ab22770476aa6c8c274c135da72a49a1",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": false,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [],
+        "reason": "Error: unsupported token: attribute",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/i2/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h3",
+      "at": "2026-12-10T11:35:32.746Z",
+      "path": "02-run/selected/h3-000002.lean",
+      "sha256": "b4f3b3fbef6a8782a0247c610a56dccd2e3429df987d9e270bad811a107c7e2e",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": false,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [],
+        "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:8:4: error: failed to synthesize\n  OfNat ℕ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  ℕ\ndue to the absence of the instance above\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nSubmission.lean:11:51: error: don't know how to synthesize implicit argument `α`\n  @Exists (?m.7 Core f g a) fun n => Chain f g n a\ncontext:\nA B : Type\nf : A → B\ng : B → A\na : A\n⊢ Sort ?u.233\nSubmission.lean:11:56: error: don't know how to synthesize implicit argument `ℕ`\n  @Chain A B (?m.7 Core f g a) f g n a\ncontext:\nA B : Type\nf : A → B\ng : B → A\na : A\nn : ?m.7 Core f g a\n⊢ Sort ?u.233\nSubmission.lean:11:53: error(lean.inferBinderTypeFailed): Failed to infer type of binder `n`\nSubmission.lean:13:8: warning: declaration uses 'sorry'\nSubmission.lean:13:51: warning: unused variable `h`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSubmission.lean:18:8: warning: declaration uses 'sorry'\nSubmission.lean:18:51: warning: unused variable `hf`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSubmission.l",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h3/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h2",
+      "at": "2026-12-10T11:35:43.890Z",
+      "path": "02-run/selected/h2-000002.lean",
+      "sha256": "c6f33d6fa3c3e9cdcf0cf4bd9d8f88992e30c4a85a9b1b232b45acb009e6e337",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h2/turns/2/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h2",
+      "at": "2026-12-10T11:38:57.749Z",
+      "path": "02-run/selected/h2-000003.lean",
+      "sha256": "c6f33d6fa3c3e9cdcf0cf4bd9d8f88992e30c4a85a9b1b232b45acb009e6e337",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h2/turns/3/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h1",
+      "at": "2026-12-10T11:39:08.606Z",
+      "path": "02-run/selected/h1-000003.lean",
+      "sha256": "f7519641eaab20801f80ccff80fdb67ee9e33c9ea15fa9f2da943bb5f67761ed",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h1/turns/3/submit-gate/check"
+      }
+    },
+    {
+      "seat": "h3",
+      "at": "2026-12-10T11:40:45.504Z",
+      "path": "02-run/selected/h3-000003.lean",
+      "sha256": "f4f14672363a1f9d6c23719d5f88b9a018f7dff01e9a5dd69cc20adc82d388a8",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": false,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [],
+        "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:12:5: error: unknown tactic\nSubmission.lean:10:54: error: unsolved goals\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nS : Nat → A → Prop :=\n  Nat.rec (motive := fun x => A → Prop) (fun a => ∀ (b : B), g b ≠ a) fun x s a => ∃ y, s y ∧ g (f y) = a\na : A\nha : ¬∃ n, S n a\n⊢ ∃ b, g b = a\nSubmission.lean:3:29: error: unsolved goals\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nS : Nat → A → Prop :=\n  Nat.rec (motive := fun x => A → Prop) (fun a => ∀ (b : B), g b ≠ a) fun x s a => ∃ y, s y ∧ g (f y) = a\nep : ∀ (a : A), (¬∃ n, S n a) → ∃ b, g b = a\n⊢ ∃ h, OneToOne h ∧ (∀ (b : B), ∃ a, h a = b) ∧ ∀ (a : A), h a = f a ∨ g (h a) = a\n",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/h3/turns/3/submit-gate/check"
+      }
+    },
+    {
+      "seat": "s1",
+      "at": "2026-12-10T11:41:19.084Z",
+      "path": "02-run/selected/s1-000003.lean",
+      "sha256": "1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/s1/turns/3/submit-gate/check"
+      }
+    },
+    {
+      "seat": "s1",
+      "at": "2026-12-10T11:44:35.040Z",
+      "path": "02-run/selected/s1-000004.lean",
+      "sha256": "1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5",
+      "branch": null,
+      "declared_branch": null,
+      "gate": {
+        "pass": true,
+        "kind": "kernel",
+        "target": "Target",
+        "branch": null,
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "reason": "kernel target check passed",
+        "out": "/research/30-clean-20261210T111959Z/02-run/work/s1/turns/4/submit-gate/check"
+      }
+    }
+  ],
+  "gate_failures": [
+    {
+      "seat": "f2",
+      "at": "2026-12-10T11:26:25.592Z",
+      "path": "02-run/selected/f2-000002.lean",
+      "sha256": "3c28a3ed2b9294bc77ec774b14f42bc3f14b802586b9aecf57cded76ca4ae07f",
+      "branch": null,
+      "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:11:23: error: Type mismatch\n  h\nhas type\n  C Nat.zero a\nbut is expected to have type\n  ¬∃ b, g b = a\nSubmission.lean:11:35: error: Type mismatch\n  h\nhas type\n  ¬∃ b, g b = a\nbut is expected to have type\n  C Nat.zero a\nSubmission.lean:13:25: error: Type mismatch\n  h\nhas type\n  C n.succ a\nbut is expected to have type\n  ∃ b, C n b ∧ g (f b) = a\nSubmission.lean:13:37: error: Type mismatch\n  h\nhas type\n  ∃ b, C n b ∧ g (f b) = a\nbut is expected to have type\n  C n.succ a\nSubmission.lean:17:46: error: Invalid `⟨...⟩` notation: The expected type `Cstar a` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\nSubmission.lean:21:36: error: Application type mismatch: The argument\n  h\nhas type\n  ¬∃ b, g b = a\nbut is expected to have type\n  C Nat.zero a\nin the application\n  h0 h\nSubmission.lean:34:4: error: Type mismatch\n  (Classical.choose_spec (key a)).left ha\nhas type\n  Classical.choose ⋯ = f a\nbut is expected to have type\n  h a = f a\nSubmission.lean:37:4: error: Type mismatch\n  (Classical.choose_spec (key a)).right hna\nhas type\n  g (Classical.choose ⋯) = a\nbut is expected to have type\n  g (h a) = "
+    },
+    {
+      "seat": "s1",
+      "at": "2026-12-10T11:27:07.481Z",
+      "path": "02-run/selected/s1-000002.lean",
+      "sha256": "04cf3a05b582a9e5f212f0bae30322fd6eb97ecca3f751bd176bf3712584cc8e",
+      "branch": null,
+      "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:60:8: error: Tactic `apply` failed: could not unify the conclusion of `hy.left`\n  False\nwith the goal\n  x = y\n\nNote: The full type of `hy.left` is\n  ¬C y\n\ncase inl.inr\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nC : A → Prop :=\n  fun a => ∀ (X : A → Prop), ((∀ (x : A), (∀ (b : B), g b ≠ x) → X x) ∧ ∀ (x : A), X x → X (g (f x))) → X a\nhC_init : ∀ (a : A), (∀ (b : B), g b ≠ a) → C a\nhC_step : ∀ (a : A), C a → C (g (f a))\nhC_least :\n  ∀ (X : A → Prop), ((∀ (x : A), (∀ (b : B), g b ≠ x) → X x) ∧ ∀ (x : A), X x → X (g (f x))) → ∀ (a : A), C a → X a\nhC_compl : ∀ (a : A), ¬C a → ∃ b, g b = a\nhC_pre : ∀ (b : B), C (g b) → ∃ a, C a ∧ f a = b\nkey : ∀ (a : A), ∃ b, C a ∧ b = f a ∨ ¬C a ∧ g b = a\nh : A → B := fun a => Classical.choose ⋯\nh_spec : ∀ (a : A), C a ∧ h a = f a ∨ ¬C a ∧ g (h a) = a\nx y : A\nhxy : h x = h y\nhx : C x ∧ h x = f x\nhy : ¬C y ∧ g (h y) = y\n⊢ x = y\nSubmission.lean:68:8: error: Tactic `apply` failed: could not unify the conclusion of `hx.left`\n  False\nwith the goal\n  x = y\n\nNote: The full type of `hx.left` is\n  ¬C x\n\ncase inr.inl\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nC : A → Prop :=\n  fun a => ∀ (X : A → Prop), ((∀ "
+    },
+    {
+      "seat": "i2",
+      "at": "2026-12-10T11:27:12.079Z",
+      "path": "02-run/selected/i2-000002.lean",
+      "sha256": "e264309650fdfa8f682d808b54a68439ab22770476aa6c8c274c135da72a49a1",
+      "branch": null,
+      "reason": "Error: unsupported token: attribute"
+    },
+    {
+      "seat": "h3",
+      "at": "2026-12-10T11:35:32.746Z",
+      "path": "02-run/selected/h3-000002.lean",
+      "sha256": "b4f3b3fbef6a8782a0247c610a56dccd2e3429df987d9e270bad811a107c7e2e",
+      "branch": null,
+      "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:8:4: error: failed to synthesize\n  OfNat ℕ 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  ℕ\ndue to the absence of the instance above\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\nSubmission.lean:11:51: error: don't know how to synthesize implicit argument `α`\n  @Exists (?m.7 Core f g a) fun n => Chain f g n a\ncontext:\nA B : Type\nf : A → B\ng : B → A\na : A\n⊢ Sort ?u.233\nSubmission.lean:11:56: error: don't know how to synthesize implicit argument `ℕ`\n  @Chain A B (?m.7 Core f g a) f g n a\ncontext:\nA B : Type\nf : A → B\ng : B → A\na : A\nn : ?m.7 Core f g a\n⊢ Sort ?u.233\nSubmission.lean:11:53: error(lean.inferBinderTypeFailed): Failed to infer type of binder `n`\nSubmission.lean:13:8: warning: declaration uses 'sorry'\nSubmission.lean:13:51: warning: unused variable `h`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSubmission.lean:18:8: warning: declaration uses 'sorry'\nSubmission.lean:18:51: warning: unused variable `hf`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nSubmission.l"
+    },
+    {
+      "seat": "h3",
+      "at": "2026-12-10T11:40:45.504Z",
+      "path": "02-run/selected/h3-000003.lean",
+      "sha256": "f4f14672363a1f9d6c23719d5f88b9a018f7dff01e9a5dd69cc20adc82d388a8",
+      "branch": null,
+      "reason": "Error: -j1 -t0 -o Submission.olean Submission.lean failed \nSubmission.lean:12:5: error: unknown tactic\nSubmission.lean:10:54: error: unsolved goals\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nS : Nat → A → Prop :=\n  Nat.rec (motive := fun x => A → Prop) (fun a => ∀ (b : B), g b ≠ a) fun x s a => ∃ y, s y ∧ g (f y) = a\na : A\nha : ¬∃ n, S n a\n⊢ ∃ b, g b = a\nSubmission.lean:3:29: error: unsolved goals\nA B : Type\nf : A → B\ng : B → A\nhf : OneToOne f\nhg : OneToOne g\nS : Nat → A → Prop :=\n  Nat.rec (motive := fun x => A → Prop) (fun a => ∀ (b : B), g b ≠ a) fun x s a => ∃ y, s y ∧ g (f y) = a\nep : ∀ (a : A), (¬∃ n, S n a) → ∃ b, g b = a\n⊢ ∃ h, OneToOne h ∧ (∀ (b : B), ∃ a, h a = b) ∧ ∀ (a : A), h a = f a ∨ g (h a) = a\n"
+    }
+  ],
+  "decision_attempted": false,
+  "verifier": {
+    "seat": "v1",
+    "decision": "ACCEPT",
+    "reasons": "1) 交付形式合规：/workspace/selected/Solution.lean 以 `import Problem` 开头，唯一顶层声明为 `theorem solution : Target`；全文无 `sorry`、无自定义 `axiom`、无 `native_decide`、无额外 `import`，只使用 Lean core 的 Classical.choice / Classical.em / Classical.choose_spec（核心库标准公理，不是新增公理）。2) 证明数学上正确：采用 Schröder–Bernstein 的标准构造——C 为包含 A 中不属于 g 值域的元素、且在 g∘f 下封闭的最小集合（impredicative 编码）；a∈C 时 h(a)=f(a)，否则 h(a) 取 a 的 g-原像。逐项核验：hC_init / hC_step / hC_least 与 C 的定义一致；hC_compl 用最小性得 ¬C a → ∃b, g b=a；hC_pre 取 X={x | C x ∧ x≠g b}，并利用 g 的单射性得 C(g b) → ∃a, C a ∧ f a=b；单射性分四种情形，其中 a∈C、a'∉C 时推出 a'=g(f a)∈C 与 a'∉C 矛盾；满射性对任意 b 按 C(g b) 分情形：属 C 时由 hC_pre 取原像，否则由 g 的单射性得 h(g b)=b；最后 ∀a, h a=f a ∨ g(h a)=a 直接由 choose_spec 给出。空类型情形也被统一覆盖。3) 机器证据：/workspace/selected/grade.json 记录在 Lean 4.24.0 下对 Problem.lean、Submission.lean、AuditCase.lean 的形式检查全部 exit 0；audit 的 root=Submission/solution、target=Problem/Target、axioms=[Classical.choice, propext, Quot.sound]（均为 Lean core 标准公理，无 sorryAx、无自定义公理）；其记录的 Solution.lean 哈希 1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5 与 MANIFEST 中 selected/Solution.lean 的 sha256 完全一致。"
+  },
+  "propositions": [
+    {
+      "id": "public-target",
+      "kind": "target",
+      "first": {
+        "seat": "archive-public",
+        "turn": 0,
+        "artifact_sha": "2b118d8254ebfd2e430d9aac99ae120725b22e9df7965e9b58a62ecc0f9d80a1",
+        "at": "2026-12-10T11:20:11.975Z",
+        "statement": "Target"
+      },
+      "superseded": null,
+      "proved": {
+        "check": "/research/30-clean-20261210T111959Z/02-run/work/i1/turns/2/submit-gate/check",
+        "target": "Target",
+        "root": "solution",
+        "axioms": [
+          "Classical.choice",
+          "propext",
+          "Quot.sound"
+        ],
+        "at": "2026-12-10T11:26:11.829Z"
+      },
+      "delivered": {
+        "by": "controller",
+        "gate": "/research/30-clean-20261210T111959Z/03-review/select/s1-1c671834-1/check",
+        "reviews": [
+          "r1",
+          "r2"
+        ],
+        "replay": "/research/30-clean-20261210T111959Z/03-review/replay",
+        "at": "2026-12-10T11:55:06.631Z"
+      }
+    },
+    {
+      "id": "plan-s1",
+      "kind": "lemma",
+      "first": {
+        "seat": "s1",
+        "turn": 1,
+        "artifact_sha": "03afcff2eaa47cd5f87b9119ff79733b5fe00dd5710ff9f96c0301a9086413d8",
+        "at": "2026-12-10T11:20:39.087Z",
+        "statement": "For any types A B and injections f : A → B, g : B → A, there exists a bijection h : A → B such that for every a : A, h a = f a or g (h a) = a."
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-i2",
+      "kind": "lemma",
+      "first": {
+        "seat": "i2",
+        "turn": 1,
+        "artifact_sha": "fafd80bf82d90f80fec3e36abd9fb47f18b23cafde73eb7b5bcf4a428133022b",
+        "at": "2026-12-10T11:20:41.295Z",
+        "statement": "对任意类型 A B、单射 f : A → B 与 g : B → A，存在双射 h : A → B 使得 ∀ a, h a = f a ∨ g (h a) = a。"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-f1",
+      "kind": "lemma",
+      "first": {
+        "seat": "f1",
+        "turn": 1,
+        "artifact_sha": "ea786deee27154ca99d6acb0aae8d14379c5f0fb826de7055319395ac376e31e",
+        "at": "2026-12-10T11:20:46.799Z",
+        "statement": "对任意类型 A B 及单射 f : A → B、g : B → A，存在双射 h : A → B，使得 ∀ a, h a = f a ∨ g (h a) = a。"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-f2",
+      "kind": "lemma",
+      "first": {
+        "seat": "f2",
+        "turn": 1,
+        "artifact_sha": "c32c7e16ca6283b1a473506c384bc6abe9625f972b85953cf01590def0dfb329",
+        "at": "2026-12-10T11:20:47.916Z",
+        "statement": "For types A B with injections f : A → B and g : B → A there exists h : A → B that is bijective and satisfies ∀ a, h a = f a ∨ g (h a) = a."
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h2",
+      "kind": "lemma",
+      "first": {
+        "seat": "h2",
+        "turn": 1,
+        "artifact_sha": "7b0fbea0b343dbfaf24b6f70c45d34ca6e5cfd95fd876df15125b5157312c00f",
+        "at": "2026-12-10T11:20:50.345Z",
+        "statement": "For any types A and B, if f : A → B and g : B → A are injective, then there exists a bijection h : A → B such that for every a, either h a = f a or g (h a) = a."
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-i1",
+      "kind": "lemma",
+      "first": {
+        "seat": "i1",
+        "turn": 1,
+        "artifact_sha": "b52c518090046f2f35703dc915238168f66e416110e567415774ebe183a325cb",
+        "at": "2026-12-10T11:20:52.507Z",
+        "statement": "For any types A and B and injections f : A → B and g : B → A, there exists a bijection h : A → B such that for every a : A, either h a = f a or g (h a) = a (including the case where A or B is empty)."
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h3",
+      "kind": "lemma",
+      "first": {
+        "seat": "h3",
+        "turn": 1,
+        "artifact_sha": "4dc414aff870e212ff3f3a13915c72b74b8d13cdc25427fe23e006414d41fb32",
+        "at": "2026-12-10T11:21:02.261Z",
+        "statement": "对任意类型 A B 与单射 f : A → B、g : B → A，存在双射 h : A → B 使得 ∀ a, h a = f a ∨ g (h a) = a（空类型情形平凡成立）。"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h1",
+      "kind": "lemma",
+      "first": {
+        "seat": "h1",
+        "turn": 1,
+        "artifact_sha": "8dad763eabbc849119876f03603b6d359754add7ff7535a8877f9d7fc9c9b145",
+        "at": "2026-12-10T11:21:04.938Z",
+        "statement": "对任意类型 A、B 与单射 f : A → B、g : B → A，存在双射 h : A → B，使得对每个 a，都有 h a = f a 或 g (h a) = a。"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    }
+  ],
+  "selection_attempts": [
+    {
+      "path": "02-run/selected/s1-000004.lean",
+      "sha256": "1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5",
+      "recorded_pass": true,
+      "attempt": 1,
+      "pass": true,
+      "reason": "kernel target check passed"
+    },
+    {
+      "path": "02-run/selected/s1-000004.lean",
+      "sha256": "1c6718344399fa0fc9ff819e509b54bf65565da6f45b19e9095bd819532606f5",
+      "recorded_pass": true,
+      "attempt": 1,
+      "pass": true,
+      "reason": "kernel target check passed"
+    }
+  ],
+  "mechanism": false,
+  "mathematics": true,
+  "incomplete": false,
+  "delta": {
+    "N_team_only": 1,
+    "N_solo_only": 0,
+    "delta_case": 1,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  },
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 21,
+    "turns": 24,
+    "research_turns": 21,
+    "fork_turns": 0,
+    "checks": 2,
+    "research_checks": 2,
+    "fork_checks": 0,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 0,
+    "parse_errors": 0,
+    "time_cap": false
+  }
+}

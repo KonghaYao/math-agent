@@ -14,6 +14,11 @@ export interface InitialPlan {
   statement_sha: string
   representation: {name: string, definitions: string[]}
   created_at: string
+  // Decision cases require a Lean-shaped target and an explicit relation to
+  // the public Claim/Counterexample. Text-only or total-sum plans remain
+  // `unknown`/`weaker`; they are never silently reported as the Claim.
+  statement_lean?: string
+  claim_relation?: 'exact' | 'weaker' | 'stronger' | 'unknown'
 }
 
 export interface Amendment {
@@ -28,6 +33,18 @@ export interface Obligation {
   statement: string
   status: 'open' | 'local' | 'kernel' | 'failed'
   evidence: string
+}
+
+// Controller-written elaboration checks. The model cannot populate this array:
+// the controller appends a record only after it actually ran Lean on the H
+// statement. hGate requires at least one passing entry, so a model-authored
+// obligation string is not evidence of compilation.
+export interface HCheck {
+  kind: 'local' | 'kernel'
+  work: string
+  sha256: string
+  pass: boolean
+  at: string
 }
 
 export interface HRecord {
@@ -48,6 +65,7 @@ export interface HRecord {
   bridge_claim: string | null
   verification: {local: string | null, kernel: string | null, verifier: string | null, at: string | null}
   novelty: {initial_plan_match: boolean, archive_match: 'sealed' | 'different' | 'reproduced' | 'unknown', scope: 'run-local'}
+  checks?: HCheck[]
   controller_written: boolean
 }
 
@@ -65,6 +83,19 @@ export interface HGate {
 
 export function statementSha(text: string): string {
   return sha256(text.replace(/\s+/g, ' ').trim())
+}
+
+// A statement that is definitionally `True` (or a trivial reflexive equality)
+// must not light up H/bridge/cross-representation capability rows. This is a
+// conservative syntactic filter; it is not a semantic triviality checker.
+export function trivialLeanStatement(text: string): boolean {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (!t) return true
+  if (/^(?:True|Prop|1\s*=\s*1|0\s*=\s*0)$/.test(t)) return true
+  if (/^(?:∀|∃)\s*[^,]+,\s*True$/.test(t)) return true
+  if (/^True\s*(?:∧|→|∨)\s*True$/.test(t)) return true
+  if (/^\(\s*True\s*\)$/.test(t)) return true
+  return false
 }
 
 export function hGate(h: HRecord, ctx: HContext): HGate {
@@ -85,11 +116,19 @@ export function hGate(h: HRecord, ctx: HContext): HGate {
   }
   if (!h.source_goals.length || new Set(h.source_goals.map((g) => g.seat)).size < 2) reasons.push('H needs source goals from at least two seats')
   if (!h.statement_lean.trim()) reasons.push('empty H statement')
+  else if (trivialLeanStatement(h.statement_lean)) reasons.push('H statement is trivial')
   if (!h.representation.name.trim() || !h.representation.definitions.length) reasons.push('H representation is not declared')
   if (h.novelty.scope !== 'run-local') reasons.push('novelty scope must be run-local')
   if (h.novelty.initial_plan_match) reasons.push('H matches an author initial plan')
   if (h.novelty.archive_match !== 'sealed') reasons.push('archive match must stay sealed')
   if (!h.incompatibility.evidence.length) reasons.push('H needs incompatibility evidence')
+
+  // Only a controller-run elaboration check counts. `verification.local` is
+  // written by the controller after Lean accepts the H statement; model
+  // obligation strings alone are not evidence.
+  const controlled = (h.checks ?? []).some((c) => c.pass && c.kind === 'local')
+    && Boolean(h.verification.local?.trim())
+  if (!controlled) reasons.push('H has no passing controller elaboration check')
 
   const text = h.statement_lean.replace(/\s+/g, ' ').trim()
   const sha = statementSha(text)
@@ -105,10 +144,15 @@ export function hGate(h: HRecord, ctx: HContext): HGate {
   const checked = h.obligations.filter((o) => (o.status === 'local' || o.status === 'kernel') && o.evidence.trim())
   if (!checked.length) reasons.push('H needs a checked obligation with evidence')
   if (h.obligations.some((o) => !o.id.trim() || !o.statement.trim())) reasons.push('malformed obligation')
+  const bound = Boolean(h.verification.local?.trim())
+    && h.obligations.some((o) => o.id === 'h-statement-elaborates' && o.evidence === h.verification.local)
+  if (!bound) reasons.push('H needs a controller-bound obligation')
   if (h.bridge_claim) {
     const bridge = ctx.claims.find((c) => c.id === h.bridge_claim)
     if (!bridge) reasons.push('bridge claim is missing')
-    else if (bridge.kind !== 'bridge' || !bridge.checker.pass) reasons.push('bridge claim is not checked')
+    else if (bridge.kind !== 'bridge') reasons.push('bridge claim has the wrong kind')
+    else if (!bridge.checker.pass) reasons.push('bridge claim is not checked')
+    else if (!bridge.checker.work || !bridge.checker.sha256 || !bridge.checker.decl) reasons.push('bridge claim is not bound to a controller check')
   }
   if (h.verification.verifier && !ctx.verifierSeats.includes(h.verification.verifier)) reasons.push('verification must name an independent verifier')
   if (h.status === 'proposed' && h.amendments.length) reasons.push('status proposed cannot already contain amendments')
@@ -119,6 +163,7 @@ export function hGate(h: HRecord, ctx: HContext): HGate {
   evidence.push('statement_sha:' + sha)
   evidence.push('amendments:' + h.amendments.length)
   evidence.push('obligations:' + checked.map((o) => o.id).join(','))
+  evidence.push('controller_checks:' + (h.checks ?? []).filter((c) => c.pass).map((c) => c.work).join(','))
   return {pass: reasons.length === 0, reasons, evidence}
 }
 
@@ -135,7 +180,13 @@ export function accept(h: HRecord, verifier: string | null, local: string | null
   assert(h.status !== 'retracted' && h.status !== 'refuted', 'cannot accept a closed H')
   assert(h.obligations.some((o) => (o.status === 'local' || o.status === 'kernel') && o.evidence.trim()), 'H has no checked obligation')
   h.status = kernel ? 'proved' : 'accepted'
-  h.verification = {local, kernel, verifier, at: new Date().toISOString()}
+  // Acceptance by another seat must not erase controller-written checks.
+  h.verification = {
+    local: local ?? h.verification.local,
+    kernel: kernel ?? h.verification.kernel,
+    verifier: verifier ?? h.verification.verifier,
+    at: new Date().toISOString(),
+  }
   return h
 }
 

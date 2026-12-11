@@ -3,7 +3,7 @@
 - 状态：草案
 - 版本：0.1
 - 日期：2026-12-09
-- 关联：[architecture.md](architecture.md)、[research/ 规范](project-layout/research.md)、[v4/experiment](../v4/experiment/README.md)
+- 关联：[architecture.md](architecture.md)、[目录规范](project-layout/index.md)、[v4/experiment](../v4/experiment/README.md)
 
 本文写一轮实验从初始化干净环境到迁移证据的完整生命周期，供项目维护者和操作者使用。
 
@@ -97,14 +97,13 @@ flowchart TB
 | `artifacts/` | `04-output/artifacts/` | 按需；展示产物是派生，不作为证据 |
 | `logs/`、`work/`、`postgres/`、缓存 | 不迁移 | 本地回放材料；需要时留在 `.exp` |
 
-迁移后按 [delivery-layout.md](project-layout/delivery-layout.md) 的人工核对清单检查根级白名单和阶段目录，并更新 `freeze.sha256` 和引用。当前 `audit-layout.ts` 只支持 v1 根级布局，v2 审计规则尚未实现，不要声称 v2 case 已通过 `--strict`，待 v2 审计适配后再补自动化。
+迁移后按 [目录规范](project-layout/index.md) 人工核对阶段目录，并更新 `freeze.sha256` 和引用。
 
 ```sh
-node v4/src/tools/check-links.ts
 bash v4/src/tools/check-all.sh
 ```
 
-`check-all.sh` 覆盖核心日志检查、typecheck 和测试，不替代 v2 布局的人工核对。仓库级链接检查仍可能因归档材料失败，新增或更新的链接必须人工确认目标存在。`.exp/<id>/` 可以删除，删除前确认迁移已完成，并核对 `research/<NN>/` 的新增引用。
+`check-all.sh` 覆盖核心日志检查、typecheck 和测试，不替代布局的人工核对。新增或更新的链接必须人工确认目标存在。`.exp/<id>/` 可以删除，删除前确认迁移已完成，并核对 `research/<NN>/` 的新增引用。
 
 ## 顺序
 

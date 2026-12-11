@@ -61,26 +61,50 @@ export const SWEEP_CONFIG: SeatConfig = {
   scope: 'technical-sweep',
 }
 
+// Case 37 decision focus run: full research budget for a proof/disproof search,
+// unequal S/I/F/H budgets (the sweep's balanced=false convention), one verifier
+// and two independent reviewers. It is separate from SWEEP_CONFIG so Cases
+// 28-36 keep their reduced technical-sweep budget.
+//
+// Model is the working Mini model, not a host profile alias. The old sweep
+// proved `deepseek-flash` works (30 turns/64min); `sonnet` alias terminal-fails
+// and `deepseek-v4-flash` hangs, so focus defaults to `deepseek-flash`.
+export const FOCUS_CONFIG: SeatConfig = {
+  caseId: 37,
+  model: 'deepseek-flash',
+  build: 'v4-decision37',
+  lean: '4.24.0',
+  groups: {S: 1, I: 2, F: 2, H: 3},
+  turns: {S: 12, I: 6, F: 6, H: 6},
+  verify: 1,
+  review: 2,
+  fork: {branches: 3, receiverTurns: 6},
+  balanced: false,
+  scope: 'technical-rerun',
+}
+
 const vis: Record<Group, Visibility> = {S: 'solo', I: 'solo', F: 'pool', H: 'H', V: 'verifier', R: 'review', FORK: 'fork'}
 
-export function loadConfig(raw: unknown): SeatConfig {
+export function loadConfig(raw: unknown, focus = false): SeatConfig {
   const c = raw as Partial<SeatConfig> | null
   assert(c && typeof c === 'object', 'config must be an object')
+  const base = focus ? FOCUS_CONFIG : DEFAULT_CONFIG
   const out: SeatConfig = {
-    caseId: Number(c.caseId ?? DEFAULT_CONFIG.caseId),
-    model: String(c.model ?? DEFAULT_CONFIG.model),
-    build: String(c.build ?? DEFAULT_CONFIG.build),
-    lean: String(c.lean ?? DEFAULT_CONFIG.lean),
-    groups: {...DEFAULT_CONFIG.groups, ...(c.groups ?? {})},
-    turns: {...DEFAULT_CONFIG.turns, ...(c.turns ?? {})},
-    verify: Number(c.verify ?? DEFAULT_CONFIG.verify),
-    review: Number(c.review ?? DEFAULT_CONFIG.review),
-    fork: {...DEFAULT_CONFIG.fork, ...(c.fork ?? {})},
-    balanced: c.balanced ?? DEFAULT_CONFIG.balanced,
-    scope: c.scope ?? DEFAULT_CONFIG.scope,
+    caseId: Number(c.caseId ?? base.caseId),
+    model: String(c.model ?? base.model),
+    build: String(c.build ?? base.build),
+    lean: String(c.lean ?? base.lean),
+    groups: {...base.groups, ...(c.groups ?? {})},
+    turns: {...base.turns, ...(c.turns ?? {})},
+    verify: Number(c.verify ?? base.verify),
+    review: Number(c.review ?? base.review),
+    fork: {...base.fork, ...(c.fork ?? {})},
+    balanced: c.balanced ?? base.balanced,
+    scope: c.scope ?? base.scope,
   }
   assert(Number.isInteger(out.caseId) && out.caseId >= 26 && out.caseId <= 37, 'caseId must be 26..37')
   assert(out.model.trim() && out.build.trim(), 'model and build are required')
+  if (out.caseId === 37) assert(out.model === 'fable' || out.model === 'opus' || out.model === 'sonnet' || out.model === 'haiku', 'Case 37 requires a config profile alias')
   for (const g of ['S', 'I', 'F', 'H'] as ResearchGroup[]) {
     assert(Number.isInteger(out.groups[g]) && out.groups[g] > 0, `group ${g} needs at least one seat`)
     assert(Number.isInteger(out.turns[g]) && out.turns[g] > 0, `group ${g} needs a positive turn budget`)

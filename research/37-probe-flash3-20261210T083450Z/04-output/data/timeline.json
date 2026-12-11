@@ -1,0 +1,17 @@
+[
+  {
+    "case": 37,
+    "phase": "research",
+    "seat": "s1",
+    "group": "S",
+    "turn": 1,
+    "start": "2026-12-10T08:35:16.770Z",
+    "end": "2026-12-10T08:36:46.388Z",
+    "duration_ms": 89618,
+    "status": "completed",
+    "model": "deepseek-v4-flash",
+    "session": "math-bc784bd8-3db2-48fd-84c3-c0a348d2bac5",
+    "gateway_turn": "turn_input_fe31b345-4e33-46df-bde1-08f2c5b237fe",
+    "checks": 0
+  }
+]

@@ -21,35 +21,28 @@ math/
 |   `-- project-layout/          # 目录标准入口 project-layout/index.md
 |-- v4/                          # V4 标准单工程源码
 |   |-- README.md                # 工程入口、依赖与命令
-|   |-- src/                     # lab / mini / verify / runtime / tools / ui
-|   |-- tests/                   # lab / mini / verify / runtime / tools
-|   |-- docs/                    # V4 设计与路线
+|   |-- src/                     # lab / mini / verify / tools
+|   |-- tests/                   # lab / mini / tools
 |   |-- experiment/              # 单容器实验环境
-|   |-- fixtures/                # 回放与测试夹具
-|   |-- scripts/                 # 预留薄入口
+|   |-- mcp-filesystem/          # 容器内只读文件服务
+|   |-- scripts/                 # 通用控制器与薄入口
+|   |-- tools/                   # 独立维护工具
 |   |-- package.json             # npm 脚本与依赖
 |   `-- tsconfig.json            # typecheck 配置
 |-- research/                    # 新实验；旧课题 26–37 已归档到 .archive（本地，gitignored）
-|-- docs/                        # 项目文档
-|   |-- README.md                # 项目入口、当前状态与验证
-|   |-- VERSION.md               # 各代际版本状态
-|   |-- history.md               # 历史证据（core-log 引用）
-|   |-- Mini-feedback.md         # 历史证据（core-log 引用）
-|   `-- core-log/                # 核心日志与共同决策
-|       |-- README.md            # 自动生成的索引与单文件阅读版
-|       |-- CHARTER.md           # 记录规范
-|       |-- CURRENT.md           # 当前结论摘要
-|       |-- TEMPLATE.md          # 代际条目模板
-|       |-- DECISION-TEMPLATE.md # 共同决策模板
-|       |-- decisions/           # D001–D020 负责人决定与共同决策
-|       `-- entries/             # 001–014 代际认识
-|-- workspace/                   # 新研究线工作区（目标与授权由负责人指定）
-|   |-- README.md                # 工作区约定
-|   |-- notes/                   # 研究笔记
-|   `-- runs/                    # 新运行产物
-`-- .claude/                     # 清理与目录审计技能
-    `-- skills/
-        `-- clean-up-folder/     # 目录标准审计与 case 骨架生成
+`-- docs/                        # 项目文档
+    |-- README.md                # 项目入口、当前状态与验证
+    |-- VERSION.md               # 各代际版本状态
+    |-- history.md               # 历史证据（core-log 引用）
+    |-- Mini-feedback.md         # 历史证据（core-log 引用）
+    `-- core-log/                # 核心日志与共同决策
+        |-- README.md            # 自动生成的索引与单文件阅读版
+        |-- CHARTER.md           # 记录规范
+        |-- CURRENT.md           # 当前结论摘要
+        |-- TEMPLATE.md          # 代际条目模板
+        |-- DECISION-TEMPLATE.md # 共同决策模板
+        |-- decisions/           # D001–D020 负责人决定与共同决策
+        `-- entries/             # 001–014 代际认识
 ```
 
 案例公共子目录：`public/` 只放可投递题面，`private/` 放含答案材料，`runs/` 保存逐席回合与回执，`reviews/` 保存审查原文，`reports/` 保存逐阶段与逐席报告，`audit/` 保存不回流的主持复算，`selected/` 保存正式交卷。并非每个案例都有全部子目录。完整目录标准见 [standard/project-layout/index.md](standard/project-layout/index.md)。

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "AuditDecision.lean"
+  ],
+  "start": "2026-12-10T11:15:04.871Z",
+  "elapsedMs": 2434,
+  "exit": 1,
+  "signal": null,
+  "stdout": "AuditDecision.lean:22:0: error(lean.unknownIdentifier): Unknown constant `solution`\n",
+  "stderr": ""
+}

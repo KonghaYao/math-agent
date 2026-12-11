@@ -18,6 +18,10 @@ cd "$ROOT"
 
 IMAGE="${V4_IMAGE:-math-exp:v4-sweep}"
 MODEL="${MINI_MODEL:-deepseek-flash}"
+# Case 37 is the decision focus run: it uses its own image and the `sonnet`
+# profile alias, never the raw sweep model or the old v4-sweep image.
+DECISION_IMAGE="${V4_DECISION_IMAGE:-math-exp:v4-decision37-sonnet}"
+DECISION_MODEL="${V4_DECISION_MODEL:-sonnet}"
 CASES="${V4_CASES:-28 29 30 31 32 33 34 35 36 37}"
 FORCE="${FORCE:-0}"
 SWEEP_DIR="$ROOT/research/v4-sweep"
@@ -45,13 +49,24 @@ fi
 [ -r "$SETTINGS" ] || die "settings file is unreadable: $SETTINGS"
 command -v docker >/dev/null 2>&1 || die "docker is not installed"
 docker image inspect "$IMAGE" >/dev/null 2>&1 || die "image not found: $IMAGE (build v4/experiment/Dockerfile.sweep)"
+case " $CASES " in
+    *" 37 "*)
+        docker image inspect "$DECISION_IMAGE" >/dev/null 2>&1 || die "decision image not found: $DECISION_IMAGE (build with tag math-exp:v4-decision37-sonnet)"
+        ;;
+esac
 
 log "sweep start: image=$IMAGE model=$MODEL cases=$CASES"
+case " $CASES " in
+    *" 37 "*) log "case 37: image=$DECISION_IMAGE model=$DECISION_MODEL focus=1 fresh research/37-decision-*" ;;
+esac
 log "scope: archived public cases; V4.2+V4.3 technical sweep; not V4.4 acceptance"
 log "output: research/<NN>; case 28: research/28/v4-sweep"
 
 statuses=()
 for NN in $CASES; do
+    CASE_IMAGE="$IMAGE"
+    CASE_MODEL="$MODEL"
+    CASE_FOCUS=0
     case "$NN" in
         28)
             OUT_HOST="$ROOT/research/28/v4-sweep"
@@ -59,7 +74,19 @@ for NN in $CASES; do
             MOUNT_HOST="$ROOT/research/28"
             MOUNT_CONT="/research/28"
             ;;
-        29|30|31|32|33|34|35|36|37)
+        37)
+            # Never reuse research/37 or the old raw-model image. Each run gets
+            # a fresh decision directory so abort/rerun checks are meaningful.
+            STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+            OUT_HOST="$ROOT/research/37-decision-$STAMP"
+            OUT_CONT="/research/37-decision-$STAMP"
+            MOUNT_HOST="$ROOT/research"
+            MOUNT_CONT="/research"
+            CASE_IMAGE="$DECISION_IMAGE"
+            CASE_MODEL="$DECISION_MODEL"
+            CASE_FOCUS=1
+            ;;
+        29|30|31|32|33|34|35|36)
             OUT_HOST="$ROOT/research/$NN"
             OUT_CONT="/research/$NN"
             MOUNT_HOST="$ROOT/research/$NN"
@@ -87,7 +114,7 @@ for NN in $CASES; do
     VOLUME="math-exp-home-${NN}"
     NAME="math-exp-${NN}-v4"
     CASE_LOG="$SWEEP_DIR/case-${NN}.log"
-    log "case $NN start: container=$NAME volume=$VOLUME out=$OUT_CONT"
+    log "case $NN start: container=$NAME volume=$VOLUME out=$OUT_CONT image=$CASE_IMAGE model=$CASE_MODEL"
     : > "$CASE_LOG"
     # A previous interrupted run may have left a stopped container with this
     # name. Remove only the stopped container; the named volume and logs stay.
@@ -95,17 +122,18 @@ for NN in $CASES; do
     docker run --rm --name "$NAME" --platform linux/amd64 \
         -e PERI_SWARM_API_KEY \
         -e PERI_SWARM_SETTINGS_SECRET=/run/secrets/swarm_settings \
-        -e MINI_MODEL="$MODEL" \
+        -e MINI_MODEL="$CASE_MODEL" \
         -e EXPERIMENT_CASE="$NN" \
         -e EXPERIMENT_FULL=1 \
         -e EXPERIMENT_V4_SWEEP=1 \
+        -e EXPERIMENT_V4_FOCUS="$CASE_FOCUS" \
         -e DOGFOOD_OUT="$OUT_CONT" \
-        -e MATH_EXP_IMAGE="$IMAGE" \
+        -e MATH_EXP_IMAGE="$CASE_IMAGE" \
         -v "$ROOT/.archive/$NN/public:/workspace/case:ro" \
         -v "$MOUNT_HOST:$MOUNT_CONT:rw" \
         -v "$SETTINGS:/run/secrets/swarm_settings:ro" \
         -v "$VOLUME:/var/lib/peri-swarm-mini" \
-        "$IMAGE" >"$CASE_LOG" 2>&1
+        "$CASE_IMAGE" >"$CASE_LOG" 2>&1
     rc=$?
     if [ "$rc" -eq 0 ]; then
         log "case $NN done rc=0"
@@ -118,8 +146,8 @@ done
 
 log "sweep loop finished; statuses: ${statuses[*]:-none}"
 {
-    printf '{\n  "image": "%s",\n  "model": "%s",\n  "finished_at": "%s",\n  "scope": "V4.2+V4.3 technical sweep; not V4.4 acceptance",\n  "cases": [\n' \
-        "$IMAGE" "$MODEL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf '{\n  "image": "%s",\n  "model": "%s",\n  "decision_image": "%s",\n  "decision_model": "%s",\n  "finished_at": "%s",\n  "scope": "V4.2+V4.3 technical sweep; not V4.4 acceptance",\n  "cases": [\n' \
+        "$IMAGE" "$MODEL" "$DECISION_IMAGE" "$DECISION_MODEL" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     first=1
     for s in "${statuses[@]:-}"; do
         [ -n "$s" ] || continue

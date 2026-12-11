@@ -13,6 +13,12 @@ const read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'))
 const exists=fs.existsSync
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/
 const seq=(x:unknown)=>Number.isSafeInteger(x)&&Number(x)>=0
+// Config profile aliases resolve to provider models inside the gateway. The
+// session projection reports the resolved model, not the alias. Keep the
+// expected projection explicit so an unrelated model still fails the drift
+// check (the mappings are the documented profile table, not a wildcard).
+const PROFILE_MODELS:Record<string,string[]>={fable:['gpt-6-astra'],opus:['gpt-6.1-sol'],sonnet:['deepseek-v4-flash'],haiku:['deepseek-v4-flash']}
+const aliasResolved=(alias:string,actual:unknown)=>typeof actual==='string'&&(PROFILE_MODELS[alias]??[]).includes(actual)
 const now=()=>new Date().toISOString()
 function save(p:string,x:unknown){
  const tmp=p+'.'+randomUUID()+'.part'
@@ -82,7 +88,8 @@ function session(s:Json,p:Json,created:boolean,opts:TurnOptions={}){
  if(Array.isArray(v.agent?.tools))check(v.agent.tools.length===expectedTools,'session tool declaration drift')
  const toolCount=v.agent?.toolCount??0
  check(toolCount===0||toolCount===expectedTools,'session tool count drift')
- check((v.agent?.id ?? 'root')==='root'&&v.agent.model===s.model&&v.environment?.type==='none'&&v.sandboxAbsent&&v.noVaults,'session configuration drift')
+ const actual=v.agent?.model
+ check((actual===s.model||aliasResolved(s.model,actual))&&(v.agent?.id ?? 'root')==='root'&&v.environment?.type==='none'&&v.sandboxAbsent&&v.noVaults,'session configuration drift')
  check(v.status==='idle'&&seq(v.lastItemSeq)&&(!created||v.lastItemSeq===0),'session not idle or unexpectedly populated')
  return v
 }

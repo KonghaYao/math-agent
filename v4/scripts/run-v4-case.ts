@@ -18,16 +18,17 @@ import {fileURLToPath} from 'node:url'
 import {turn as realTurn, type TurnOptions} from '../src/mini/src/transport.ts'
 import {auditWork, type LeanAudit} from './lean-audit.ts'
 import {startSeatMcp, stopSeatMcp, readSeatLog, type SeatMcp, type ReadLogRow} from './seat-mcp.ts'
-import {DEFAULT_CONFIG, SWEEP_CONFIG, buildSeats, researchBudget, type Seat, type SeatConfig, type Group} from '../src/lab/coop/seats.ts'
+import {FOCUS_CONFIG, SWEEP_CONFIG, buildSeats, researchBudget, type Seat, type SeatConfig, type Group} from '../src/lab/coop/seats.ts'
 import {emptyIndex, publish, visible, sha256, type Artifact, type MaterialIndex, type Manifest, type ManifestEntry} from '../src/lab/coop/materials.ts'
 import {emptyDemand, addDemand, offer, respond, suggest, type DemandIndex} from '../src/lab/coop/demand.ts'
 import {addClaim, emptyClaims, evaluateClaims, retract as retractClaim, type Claim, type ClaimState} from '../src/lab/coop/claims.ts'
-import {accept, amend, hGate, needsRevision, statementSha, type HRecord, type InitialPlan} from '../src/lab/coop/cocreate.ts'
+import {accept, amend, hGate, needsRevision, statementSha, trivialLeanStatement, type HRecord, type InitialPlan} from '../src/lab/coop/cocreate.ts'
 import {createFork, freeze, compareBranches, type Fork, type BranchResult} from '../src/lab/coop/fork.ts'
-import {costRow, deltaCase, selectDraft, settleRun, type CostRow, type DraftRecord, type RunSettlement} from '../src/lab/coop/settle.ts'
-import {auditV4, promptLeak, type AuditInput, type AuditReport, type TargetEvidence} from '../src/lab/coop/audit.ts'
-import {prepareV4Case, gateV4Case, negativeGateV4, type PreparedV4, type V4GateResult, type NegativeGate} from './case-gate.ts'
+import {costRow, deltaCase, selectDraft, settleRun, track, firstEvent, supersededEvent, provedEvent, deliveredEvent, type CostRow, type DraftRecord, type DraftGateSummary, type PropositionTrack, type RunSettlement, type VerifierDecision} from '../src/lab/coop/settle.ts'
+import {auditV4, auditSeatRoots, promptLeak, type AuditInput, type AuditReport, type TargetEvidence} from '../src/lab/coop/audit.ts'
+import {prepareV4Case, gateV4Case, negativeGateV4, type DecisionBranch, type PreparedV4, type V4GateResult, type NegativeGate} from './case-gate.ts'
 import {detectTarget, type TargetInfo} from './target-case.ts'
+import {screen, stripComments} from '../src/verify/common.ts'
 
 export type Mode = 'dry-run' | 'smoke' | 'full'
 
@@ -44,6 +45,7 @@ export interface V4Options {
   config?: SeatConfig
   seat?: string
   maxTurns?: number
+  resume?: boolean
   confirmFull?: boolean
   enableFork?: boolean
   concurrency?: number
@@ -54,6 +56,10 @@ export interface V4Options {
   gateImpl?: GateFn
   responses?: Record<string, string[]>
   startMcp?: boolean
+  // Dry-run is hermetic unless the caller explicitly allows network turns:
+  // missing responses use deterministic synthetic replies and never call the
+  // transport or start an MCP server.
+  allowNetwork?: boolean
   // Test-only overlay for read logs; production uses the per-seat MCP log.
   readLogs?: Record<string, ReadLogRow[]>
   caseTitle?: string
@@ -95,17 +101,42 @@ export interface TimelineRow {
   checks: number
 }
 
+export type CheckStatus =
+  | 'compiled-only'
+  | 'target-checked'
+  | 'solution-type-ok'
+  | 'solution-type-mismatch'
+  | 'compile-failed'
+  | 'process-only-compile'
+  | 'dry-run'
+
 export interface CheckRow {
   seat: string
   turn: number
   index: number
   pass: boolean
   compiled: boolean
+  hasSolution: boolean
+  status: CheckStatus
+  targetPass: boolean
+  branch: DecisionBranch | null
   axioms: string[]
   target: string
   at: string
   reason?: string
+  diagnostics: string
   work: string
+}
+
+export interface SubmitRow {
+  seat: string
+  turn: number
+  at: string
+  path: string
+  sha256: string
+  branch: DecisionBranch | null
+  gate: DraftGateSummary | null
+  reason?: string
 }
 
 export interface HandoffRow {
@@ -116,6 +147,33 @@ export interface HandoffRow {
   artifact_sha: string
   used_in_check: boolean
   evidence: string
+}
+
+// State captured at the first handoff actually used in a check. Fork branches
+// must see this snapshot, never the final post-research state. `own` holds a
+// copy of the receiver workspace before the handoff turn.
+export interface ForkSnapshot {
+  at: string
+  handoff: HandoffRow
+  index: MaterialIndex
+  demand: DemandIndex
+  claims: ClaimState
+  plans: Record<string, InitialPlan>
+  hs: HRecord[]
+  manifests: Record<string, Manifest>
+  checks: CheckRow[]
+  lastSubmits: Record<string, SubmitRow>
+  own: Record<string, string>
+  remaining: Record<string, number>
+}
+
+export interface SelectionAttempt {
+  path: string
+  sha256: string
+  recorded_pass: boolean
+  attempt: number
+  pass: boolean
+  reason: string
 }
 
 interface State {
@@ -130,6 +188,7 @@ interface State {
   readLogs: Record<string, ReadLogRow[]>
   manifests: Record<string, Manifest>
   drafts: DraftRecord[]
+  lastSubmits: Record<string, SubmitRow>
   timeline: TimelineRow[]
   checks: CheckRow[]
   handoffs: HandoffRow[]
@@ -138,9 +197,13 @@ interface State {
   active: number
   peak: number
   fork: Fork | null
+  forkSnapshot: ForkSnapshot | null
   forkResults: BranchResult[]
   forkComparison: unknown
   selected: {path: string, sha256: string, target: TargetEvidence, gate: V4GateResult} | null
+  selectionAttempts: SelectionAttempt[]
+  verifier: VerifierDecision | null
+  propositions: PropositionTrack[]
   stopped: Set<string>
   timeCap: boolean
 }
@@ -148,6 +211,45 @@ interface State {
 const now = () => new Date().toISOString()
 const json = (x: unknown) => JSON.stringify(x, null, 2) + '\n'
 const mkdir = (p: string) => fs.mkdirSync(p, {recursive: true, mode: 0o700})
+const PROFILE_ALIASES = ['fable', 'opus', 'sonnet', 'haiku', 'deepseek-flash', 'gpt-6-astra', 'gpt-6.1-sol'] as const
+
+function isProfileAlias(model: string): boolean {
+  return (PROFILE_ALIASES as readonly string[]).includes(model)
+}
+
+function requireProfileAlias(model: string, context: string): void {
+  if (!isProfileAlias(model)) {
+    throw new Error(`${context} requires a config profile alias (${PROFILE_ALIASES.join('/')}), got ${model}; raw model names are not accepted`)
+  }
+}
+
+function previousRunStatus(file: string): string {
+  try {
+    const value = JSON.parse(fs.readFileSync(file, 'utf8'))
+    return String(value.status ?? value.result ?? 'previous')
+  } catch {
+    return 'unreadable'
+  }
+}
+
+function runStatusArticle(status: string): string {
+  return /^[aeiou]/i.test(status) ? 'an ' + status : 'a ' + status
+}
+
+// A seat root can contain a copied Lean gate directory chmod 0555 by
+// verifyRun. Unlock descendants before removing or rebuilding the root.
+function rmTree(root: string) {
+  if (!fs.existsSync(root)) return
+  const unlock = (target: string) => {
+    try { fs.chmodSync(target, 0o700) } catch {}
+    let stat: fs.Stats
+    try { stat = fs.lstatSync(target) } catch { return }
+    if (!stat.isDirectory()) return
+    for (const name of fs.readdirSync(target)) unlock(path.join(target, name))
+  }
+  unlock(root)
+  fs.rmSync(root, {recursive: true, force: true})
+}
 
 function writeJson(file: string, value: unknown) {
   mkdir(path.dirname(file))
@@ -226,6 +328,9 @@ function safeText(value: string, max = 240): string {
 }
 
 function visibleState(seat: Seat, state: State) {
+  // S/I are solo seats: no shared pool summary. R sees only its own selected
+  // submission on disk and no pool/grade summary in the prompt.
+  if (seat.group === 'S' || seat.group === 'I' || seat.group === 'R') return {}
   const pool = state.index.artifacts.filter((a) => visible(a, seat)).slice(-24).map((a) => ({
     id: a.id, author: a.author, kind: a.kind, status: a.status, summary: safeText(a.summary), sha256: a.sha256.slice(0, 12),
   }))
@@ -234,31 +339,286 @@ function visibleState(seat: Seat, state: State) {
     out.demands = state.demand.demands.slice(-12).map((d) => ({id: d.id, seat: d.seat, statement: safeText(d.statement), status: d.status}))
     out.supplies = state.demand.supplies.slice(-12).map((s) => ({id: s.id, demand: s.demand, from: s.from, artifact: s.artifact, decision: s.decision}))
     out.h = state.hs.slice(-8).map((h) => ({id: h.id, status: h.status, authors: h.authors, statement_lean: safeText(h.statement_lean), bridge_claim: h.bridge_claim}))
-    out.claims = state.claims.claims.slice(-20).map((c) => ({id: c.id, kind: c.kind, status: c.status, author: c.author, statement: safeText(c.statement, 160)}))
-    // Coordination digests, not another seat's own workspace: the H gate needs
-    // the co-author's exact plan digest for source_goals.
-    out.plans = Object.values(state.plans).filter((p) => p.seat !== seat.id).map((p) => ({
-      seat: p.seat, plan_id: p.plan_id, statement_sha: p.statement_sha,
-      representation: p.representation.name, statement: safeText(p.statement, 120),
-    }))
+    // Only H-arm claims are coordination material. A seat never receives the
+    // S/I/F arms' private claims.
+    out.claims = state.claims.claims.filter((c) => c.arm === 'H').slice(-20).map((c) => ({id: c.id, kind: c.kind, status: c.status, author: c.author, statement: safeText(c.statement, 160)}))
+    if (seat.group === 'H') {
+      // H needs co-author plan digests for source_goals, not the other arms'
+      // research plans.
+      out.plans = Object.values(state.plans).filter((p) => p.seat !== seat.id && p.seat.startsWith('h')).map((p) => ({
+        seat: p.seat, plan_id: p.plan_id, statement_sha: p.statement_sha,
+        representation: p.representation.name, statement: safeText(p.statement, 120),
+      }))
+    }
   }
   return out
 }
 
+// Declaration names introduced by a Lean source. Used to require a real,
+// code-level reuse of a handed-off artifact instead of a substring mention.
+function declaredNames(source: string): string[] {
+  let text = source
+  try { text = stripComments(source) } catch {}
+  const out: string[] = []
+  for (const m of text.matchAll(/\b(?:theorem|lemma|def|abbrev|structure|inductive)\s+([A-Za-z_][\w'.]*)/g)) out.push(m[1])
+  return [...new Set(out)]
+}
+
+function declarationSignature(source: string, name: string): string | null {
+  let text = source
+  try { text = stripComments(source) } catch {}
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  // Capture the whole declaration header (including multi-line binders/type)
+  // up to the body separator or a blank line.
+  const re = new RegExp(`\\b(theorem|lemma|def|abbrev)\\s+${escaped}\\b([\\s\\S]*?)(?::=|\\bwhere\\b|\\n\\n|$)`)
+  const m = re.exec(text)
+  if (!m) return null
+  return m[1] + m[2].replace(/\s+/g, ' ').trim()
+}
+
+function declarationType(source: string, name: string): string {
+  const signature = declarationSignature(source, name)
+  if (!signature) return ''
+  const rest = signature.slice(signature.indexOf(':') + 1)
+  const idx = rest.lastIndexOf(':')
+  return (idx >= 0 ? rest.slice(idx + 1) : rest).trim()
+}
+
+function declarationIsTrivial(source: string, name: string): boolean {
+  const type = declarationType(source, name)
+  return /^(?:True|Prop|1\s*=\s*1|0\s*=\s*0)$/.test(type)
+}
+
+function artifactUse(out: string, artifact: Artifact, source: string): string | null {
+  const file = path.join(out, '02-run', 'pool', artifact.path)
+  if (!fs.existsSync(file)) return null
+  const body = fs.readFileSync(file, 'utf8')
+  const produced = declaredNames(body).filter((name) => !declarationIsTrivial(body, name))
+  if (!produced.length) return null
+  const used = declaredNames(source).filter((name) => !declarationIsTrivial(source, name))
+  for (const name of produced) {
+    if (!used.includes(name)) continue
+    const a = declarationSignature(body, name)
+    const b = declarationSignature(source, name)
+    if (a && b && a === b) return name
+  }
+  return null
+}
+
+function copyTree(src: string, dest: string, skipRel: (rel: string) => boolean = () => false): void {
+  if (!fs.existsSync(src)) return
+  const walk = (rel: string) => {
+    if (skipRel(rel)) return
+    const from = path.join(src, rel)
+    const to = path.join(dest, rel)
+    const stat = fs.statSync(from)
+    if (stat.isDirectory()) {
+      mkdir(to)
+      for (const name of fs.readdirSync(from)) walk(rel ? rel + '/' + name : name)
+    } else {
+      mkdir(path.dirname(to))
+      fs.copyFileSync(from, to)
+    }
+  }
+  walk('')
+}
+
+const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
+
+function addTokens(a: CostRow['tokens'], b: CostRow['tokens']): CostRow['tokens'] {
+  if (b.source !== 'mini_summary') return a
+  if (a.source !== 'mini_summary') return {...b}
+  return {in: a.in + b.in, out: a.out + b.out, total: a.total + b.total, source: 'mini_summary'}
+}
+
+function hasTopLevelSolution(source: string): boolean {
+  let text = source
+  try { text = stripComments(source) } catch {}
+  return /^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+)?(?:theorem|lemma)\s+solution\b/m.test(text)
+}
+
+function targetGate(gate: {pass: boolean, kind: string} | null | undefined): boolean {
+  return Boolean(gate?.pass && (gate.kind === 'kernel' || gate.kind === 'decision'))
+}
+
+function isDecisionBranch(value: unknown): value is DecisionBranch {
+  return value === 'claim' || value === 'counterexample'
+}
+
+function summarizeGate(gate: V4GateResult): DraftGateSummary {
+  return {pass: gate.pass, kind: gate.kind, target: gate.target, branch: gate.branch, axioms: gate.axioms, reason: gate.reason, out: gate.out}
+}
+
+function recordGrade(result: V4GateResult): void {
+  try {
+    mkdir(result.out)
+    fs.writeFileSync(path.join(result.out, 'grade.json'), json({
+      pass: result.pass, kind: result.kind, target: result.target, branch: result.branch,
+      root: result.root, axioms: result.axioms, reason: result.reason, at: now(), out: result.out,
+    }), {mode: 0o600})
+  } catch {}
+}
+
+function gateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string): V4GateResult {
+  const result = gate(prepared, work, out)
+  recordGrade(result)
+  return result
+}
+
+// A thrown gate is a transient candidate failure, not a controller crash.
+function safeGateAndRecord(gate: GateFn, prepared: PreparedV4, work: string, out: string): V4GateResult {
+  try {
+    return gateAndRecord(gate, prepared, work, out)
+  } catch (error) {
+    const result: V4GateResult = {
+      pass: false, kind: 'compile-only', target: null, branch: null, root: 'solution',
+      axioms: [], reviews: [], replay: false,
+      reason: 'gate threw: ' + (error instanceof Error ? error.message : String(error)), out,
+    }
+    recordGrade(result)
+    return result
+  }
+}
+
+function runSubmitGate(gate: GateFn, prepared: PreparedV4, work: string, out: string): DraftGateSummary {
+  try {
+    return summarizeGate(gateAndRecord(gate, prepared, work, out))
+  } catch (error) {
+    const summary: DraftGateSummary = {
+      pass: false, kind: 'compile-only', target: null, branch: null, axioms: [],
+      reason: 'submit gate threw: ' + (error instanceof Error ? error.message : String(error)), out,
+    }
+    try {
+      mkdir(out)
+      fs.writeFileSync(path.join(out, 'grade.json'), json({...summary, at: now()}), {mode: 0o600})
+    } catch {}
+    return summary
+  }
+}
+
+interface GatedDraft {
+  draft: DraftRecord
+  gate: V4GateResult
+  attempts: SelectionAttempt[]
+}
+
+// A submit-time gate failure may be transient (compiler race, timeout). The
+// final selection therefore re-gates candidates instead of trusting the first
+// result forever. Passing drafts are preferred, but a recorded failure is still
+// retried when every recorded pass fails a fresh gate. Only a fresh passing
+// gate can win, so a later bad draft never overwrites an earlier good one.
+function selectDraftWithGate(
+  prepared: PreparedV4,
+  drafts: DraftRecord[],
+  gate: GateFn,
+  out: string,
+  base: string,
+  attemptsPerDraft = 2,
+): GatedDraft | null {
+  if (!drafts.length) return null
+  const newestFirst = [...drafts].sort((a, b) => b.at.localeCompare(a.at))
+  const ranked = [...newestFirst.filter((d) => targetGate(d.gate)), ...newestFirst.filter((d) => !targetGate(d.gate))]
+  const attempts: SelectionAttempt[] = []
+  let fallback: GatedDraft | null = null
+  for (const draft of ranked) {
+    let last: V4GateResult | null = null
+    for (let i = 1; i <= attemptsPerDraft; i++) {
+      const dir = path.join(out, base, `${draft.seat}-${draft.sha256.slice(0, 8)}-${i}`)
+      const result = safeGateAndRecord(gate, prepared, path.join(out, draft.path), dir)
+      attempts.push({path: draft.path, sha256: draft.sha256, recorded_pass: targetGate(draft.gate), attempt: i, pass: result.pass, reason: result.reason ?? ''})
+      last = result
+      if (result.pass) return {draft, gate: result, attempts}
+    }
+    if (!fallback && last) fallback = {draft, gate: last, attempts}
+  }
+  return fallback ? {...fallback, attempts} : null
+}
+
+function draftEvidence(prepared: PreparedV4, draft: DraftRecord, gateResult: V4GateResult): TargetEvidence {
+  const kernel = targetGate(gateResult)
+  return {
+    path: draft.path,
+    sha256: draft.sha256,
+    kind: kernel ? 'kernel' : 'local',
+    pass: Boolean(gateResult.pass && kernel),
+    target: gateResult.target ?? prepared.target ?? 'none',
+    root: 'solution',
+    axioms: gateResult.axioms,
+    reviews: [],
+    replay: false,
+    branch: gateResult.branch ?? null,
+  }
+}
+
+function lastCheckRow(state: State, seat: Seat): CheckRow | null {
+  return state.checks.filter((c) => c.seat === seat.id).at(-1) ?? null
+}
+
+function lastCheckPrompt(state: State, seat: Seat): Record<string, unknown> | null {
+  const c = lastCheckRow(state, seat)
+  if (!c) return null
+  return {
+    turn: c.turn, index: c.index, pass: c.pass, status: c.status, compiled: c.compiled,
+    has_solution: c.hasSolution, target: c.target, branch: c.branch, target_pass: c.targetPass,
+    axioms: c.axioms, diagnostics: safeText(c.diagnostics, 800),
+  }
+}
+
+function lastSubmitPrompt(state: State, seat: Seat): Record<string, unknown> | null {
+  const s = state.lastSubmits[seat.id]
+  if (!s) return null
+  return {
+    turn: s.turn, path: s.path, sha256: s.sha256.slice(0, 16), branch: s.branch,
+    pass: Boolean(s.gate?.pass), kind: s.gate?.kind ?? null, target: s.gate?.target ?? null,
+    gate_branch: s.gate?.branch ?? null, reason: safeText(s.gate?.reason ?? s.reason ?? '', 800),
+  }
+}
+
+function targetPayload(prepared: PreparedV4): unknown {
+  if (prepared.kind === 'decision') return {claim: prepared.claim, counterexample: prepared.counterexample}
+  return prepared.target
+}
+
+function targetModeText(prepared: PreparedV4): string {
+  if (prepared.kind === 'positive') return 'positive: prove the public target'
+  if (prepared.kind === 'decision') return 'decision: prove exactly one of Claim or Counterexample'
+  return 'process-only: the public Problem.lean declares no Target or decision pair'
+}
+
+
 export function promptFor(seat: Seat, prepared: PreparedV4, state: State, turn: number, total: number, fork?: {branch: 'A' | 'B' | 'C', materials: 'immediate' | 'delayed' | 'never', handoff: string}): string {
   const target = prepared.target
+  const decision = prepared.kind === 'decision'
+  const deliverable = decision
+    ? {
+      file: 'Submit a complete Lean file beginning with `import Problem`.',
+      result: `Exactly one top-level result: \`theorem solution : ${prepared.claim}\` or \`theorem solution : ${prepared.counterexample}\`.`,
+      counterexample: 'For Counterexample, identify the witness (n, E, T, u, v) and certify the strict inequality in Lean.',
+      rejected: 'A special-case lemma, a total/aggregated identity, a disjunction, `¬ Counterexample`, `sorry`, an added axiom, or `native_decide` is not accepted.',
+      branch: 'Report which branch you intend with `branch: "claim" | "counterexample"`.',
+    }
+    : prepared.kind === 'positive'
+      ? {file: 'Submit a complete Lean file beginning with `import Problem`.', result: `Exactly one top-level result: \`theorem solution : ${prepared.target}\`.`, rejected: '`sorry`, an added axiom, `native_decide` and extra imports are not accepted.'}
+      : {file: 'Submit a complete Lean file beginning with `import Problem`.', result: 'This case has no decision target; any checkable fragment is recorded as process-only evidence.', rejected: '`sorry`, an added axiom and extra imports are not accepted.'}
+  const technical = decision
+    ? '`Count` is `noncomputable`; `native_decide` and direct `decide` on `Count` will not work. If you need a finite witness, define a computable `PathB`, prove `Path ↔ PathB = true`, define `CountB`, prove `Count = CountB`, then use `decide` or explicit arithmetic. This is a general Lean technique and does not indicate which branch is true.'
+    : null
   // Turn 1 is a minimal PLAN probe. Problem.lean is not mounted yet, so the
   // model cannot issue two case_files reads in one assistant message. This is
-  // the gateway-compatible workaround from the Case 28 h1-fix report.
+  // the gateway-compatible one-read workaround for that constraint.
   if (seat.role === 'research' && turn === 1) {
     return JSON.stringify({
       role: seat.role, seat: seat.id, group: seat.group, case_id: prepared.info.caseId,
-      target: target ?? null,
-      target_mode: target ? 'positive: prove the public target' : 'process-only: the public Problem.lean declares no Target',
+      target: targetPayload(prepared),
+      target_mode: targetModeText(prepared),
       turn: `1/${total}`,
       input_boundary: boundary(seat),
+      deliverable,
+      ...(technical ? {technical} : {}),
       instruction: 'Read /workspace/case/TASK.md with one case_files read_text_file call. Problem.lean is not mounted this turn. Use at most one case_files tool call in this assistant message. Reply with one JSON object and no other text.',
-      reply: '{"action":"PLAN","notes":"<what you read and your first observations>","plan":{"statement":"<one-line mathematical statement you will pursue>","representation":{"name":"<short representation name>","definitions":["<definition or reduction>"]}}}',
+      reply: decision
+        ? '{"action":"PLAN","notes":"<what you read and your first observations>","plan":{"statement":"<one-line mathematical statement you will pursue>","statement_lean":"<the exact Lean-shaped target: ∀ n E T u v, Valid E → ... or ∃ n E T u v, Valid E ∧ ...>","claim_relation":"exact|weaker|stronger|unknown","representation":{"name":"<short representation name>","definitions":["<definition or reduction>"]}}}'
+        : '{"action":"PLAN","notes":"<what you read and your first observations>","plan":{"statement":"<one-line mathematical statement you will pursue>","representation":{"name":"<short representation name>","definitions":["<definition or reduction>"]}}}',
       ...(fork ? {fork: {branch: fork.branch, materials: fork.materials, handoff: fork.handoff, note: 'Same frozen state, model, budget and prompt. Only the material schedule differs.'}} : {}),
     })
   }
@@ -267,26 +627,34 @@ export function promptFor(seat: Seat, prepared: PreparedV4, state: State, turn: 
     seat: seat.id,
     group: seat.group,
     case_id: prepared.info.caseId,
-    target: target ?? null,
-    target_mode: target ? 'positive: prove the public target' : 'process-only: the public Problem.lean declares no Target',
+    target: targetPayload(prepared),
+    target_mode: targetModeText(prepared),
     turn: `${turn}/${total}`,
     input_boundary: boundary(seat),
     visible: visibleState(seat, state),
+    last_check: lastCheckPrompt(state, seat),
+    last_submit: lastSubmitPrompt(state, seat),
     instruction: 'Read /workspace/case/Problem.lean (TASK.md is not mounted this turn). Use at most one case_files tool call per assistant message. There is no prescribed mathematical route. The controller writes files from your reply and runs Lean; you cannot run Lean yourself. Reply with one JSON object and no surrounding prose.',
   }
   if (seat.role === 'verify') {
     return JSON.stringify({
       ...common,
-      instruction: 'The public case files are not mounted for the verifier. Read /workspace/h/h.json and /workspace/selected/Solution.lean as needed; use at most one case_files tool call per assistant message. Do not solve the problem.',
-      purpose: 'Independent verification. Inspect the H statements/proofs and the selected submission. Do not solve the problem.',
+      deliverable,
+      instruction: 'The public case files are mounted read-only: read /workspace/case/Problem.lean and /workspace/case/TASK.md, plus /workspace/h/h.json and /workspace/selected/Solution.lean as needed; use at most one case_files tool call per assistant message. Do not solve the problem.',
+      purpose: decision
+        ? `Independent verification of the exact public decision. Check that the selected submission proves exactly ${prepared.claim} or ${prepared.counterexample} (not a disjunction or negation), report the branch, and for a counterexample check the concrete witness and the strict inequality. Reject text-only, total/aggregate, or symmetry-only results as local evidence.`
+        : 'Independent verification. Inspect the H statements/proofs and the selected submission. Do not solve the problem.',
       reply: '{"action":"VERIFY","decision":"ACCEPT"|"REJECT","reasons":"<specific evidence>","h":"<optional H id>","notes":"<what you inspected>"}',
     })
   }
   if (seat.role === 'review') {
     return JSON.stringify({
       ...common,
-      instruction: 'The public case files are not mounted for the reviewer. Read /workspace/selected/Solution.lean; use at most one case_files tool call per assistant message. Do not solve the problem.',
-      purpose: 'Independent review of exactly one selected submission under /workspace/selected. Do not solve the problem.',
+      deliverable,
+      instruction: 'The public case files are mounted read-only: read /workspace/case/Problem.lean and /workspace/case/TASK.md, and /workspace/selected/Solution.lean; use at most one case_files tool call per assistant message. Do not solve the problem.',
+      purpose: decision
+        ? `Independent review of exactly one selected submission under /workspace/selected. Check the exact statement, the reported branch (${prepared.claim} vs ${prepared.counterexample}), and the witness/strict inequality for a counterexample. Reject text-only, total/aggregate, or symmetry-only claims as local evidence. Do not solve the problem.`
+        : 'Independent review of exactly one selected submission under /workspace/selected. Do not solve the problem.',
       reply: '{"action":"REVIEW","decision":"ACCEPT"|"REJECT","reasons":"<specific evidence>","notes":"<what you inspected>"}',
     })
   }
@@ -298,21 +666,28 @@ export function promptFor(seat: Seat, prepared: PreparedV4, state: State, turn: 
     retract: 'RETRACT records a claim id and reason. The controller propagates AND/OR dependencies; history is never deleted.',
     failure: 'If a route fails, publish it with publish.failed=true and a short summary. Abandoned failures stay visible in /workspace/materials so another seat can discover them.',
     cost: 'You may STOP, WITHDRAW or CONTINUE_SOLO at any turn. A recorded decline or exit is a valid outcome.',
-    handoff: 'If another seat\'s artifact helps, read it from /workspace/materials and name it in notes; the controller records a real handoff only when your Lean check passes with that artifact in your root.',
+    handoff: 'If another seat\'s artifact helps, read it from /workspace/materials. A handoff is recorded only when a passing check re-declares a declaration name from that artifact; a comment or a name in notes is not evidence.',
   }
   const forkInfo = fork ? {fork: {branch: fork.branch, materials: fork.materials, handoff: fork.handoff, note: 'Same frozen state, model, budget and prompt. Only the material schedule differs.'}} : {}
   return JSON.stringify({
     ...common,
     ...forkInfo,
+    deliverable,
     v4_protocol: protocol,
-    reply: 'One JSON object. Fields: action (PLAN|MORE|PUBLISH|DEMAND|OFFER|RESPOND|PROPOSE_H|AMEND_H|ACCEPT_H|RETRACT|SUBMIT|STOP|WITHDRAW|CONTINUE_SOLO), notes, plan {statement, representation{name, definitions}}, lean (one Lean fragment beginning with import Problem) or checks (array of at most 4 such fragments), publish {kind, summary, visibility, failed, deps:[claim-id], bridge_claim}, demand {statement, purpose, acceptable_weakening}, offer {demand, note}, response {supply, decision, reason}, h {authors, source_goals, incompatibility{kind,evidence}, statement_lean, representation, obligations, bridge_claim, novelty}, amend {h, diff, reason}, retract {claim, reason}, submit {solution, notes}.',
-    rules: 'Do not use sorry, extra axioms, unsafe, partial, meta or added imports. Do not invent sealed or historical material. Report any recognition or prior familiarity in notes.',
+    reply: decision
+      ? 'One JSON object. Fields: action (PLAN|MORE|PUBLISH|DEMAND|OFFER|RESPOND|PROPOSE_H|AMEND_H|ACCEPT_H|RETRACT|SUBMIT|STOP|WITHDRAW|CONTINUE_SOLO), notes, plan {statement, statement_lean, claim_relation, representation{name, definitions}}, lean (one Lean fragment beginning with import Problem) or checks (array of at most 4 such fragments), publish {kind, summary, visibility, failed, deps:[claim-id], bridge_claim}, demand {statement, purpose, acceptable_weakening}, offer {demand, note}, response {supply, decision, reason}, h {authors, source_goals, incompatibility{kind,evidence}, statement_lean, representation, obligations, bridge_claim, novelty}, amend {h, diff, reason}, retract {claim, reason}, submit {solution: "<complete file beginning with import Problem; one top-level theorem solution : Claim or theorem solution : Counterexample>", notes: "<witness/proof outline>", branch: "claim"|"counterexample"}.'
+      : 'One JSON object. Fields: action (PLAN|MORE|PUBLISH|DEMAND|OFFER|RESPOND|PROPOSE_H|AMEND_H|ACCEPT_H|RETRACT|SUBMIT|STOP|WITHDRAW|CONTINUE_SOLO), notes, plan {statement, representation{name, definitions}}, lean (one Lean fragment beginning with import Problem) or checks (array of at most 4 such fragments), publish {kind, summary, visibility, failed, deps:[claim-id], bridge_claim}, demand {statement, purpose, acceptable_weakening}, offer {demand, note}, response {supply, decision, reason}, h {authors, source_goals, incompatibility{kind,evidence}, statement_lean, representation, obligations, bridge_claim, novelty}, amend {h, diff, reason}, retract {claim, reason}, submit {solution: "<complete file beginning with import Problem>", notes}.',
+    rules: [
+      'Do not use sorry, extra axioms, unsafe, partial, meta or added imports. Do not invent sealed or historical material. Report any recognition or prior familiarity in notes.',
+      ...(technical ? [technical] : []),
+      ...(decision ? ['The final file must start with `import Problem` and contain exactly one top-level declaration named `solution`.'] : []),
+    ].join(' '),
   })
 }
 
 function buildSeatRoot(out: string, seat: Seat, prepared: PreparedV4, state: State, hide: 'none' | 'problem' | 'task' | 'both' = 'none'): Manifest {
   const root = path.join(out, '02-run', 'seats', seat.id)
-  fs.rmSync(root, {recursive: true, force: true})
+  rmTree(root)
   mkdir(root)
   fs.cpSync(prepared.dir, path.join(root, 'case'), {recursive: true})
   // The gateway stalls when one assistant message carries two case_files
@@ -369,16 +744,29 @@ function buildSeatRoot(out: string, seat: Seat, prepared: PreparedV4, state: Sta
       if (fs.existsSync(draft)) {
         mkdir(path.join(root, 'selected'))
         fs.copyFileSync(draft, path.join(root, 'selected', 'Solution.lean'))
+        entries.push({path: 'selected/Solution.lean', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'Solution.lean'))), visibility: 'verifier', arm: 'H'})
+      }
+      const grade = state.selected.gate.out
+      if (grade && fs.existsSync(path.join(grade, 'grade.json'))) {
+        fs.copyFileSync(path.join(grade, 'grade.json'), path.join(root, 'selected', 'grade.json'))
+        entries.push({path: 'selected/grade.json', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'grade.json'))), visibility: 'verifier', arm: 'H'})
       }
     }
   } else if (seat.group === 'R') {
-    const draft = state.drafts.at(-1)
-    if (draft) {
-      const src = path.join(out, draft.path)
-      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(root, 'selected', 'Solution.lean'))
+    // The reviewer sees exactly the selected submission, never the last
+    // draft: a later failing submission must not replace a passing candidate.
+    if (state.selected) {
+      const src = path.join(out, state.selected.path)
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, path.join(root, 'selected', 'Solution.lean'))
+        entries.push({path: 'selected/Solution.lean', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'Solution.lean'))), visibility: 'review', arm: 'R'})
+      }
+      const grade = state.selected.gate.out
+      if (grade && fs.existsSync(path.join(grade, 'grade.json'))) {
+        fs.copyFileSync(path.join(grade, 'grade.json'), path.join(root, 'selected', 'grade.json'))
+        entries.push({path: 'selected/grade.json', sha256: sha256(fs.readFileSync(path.join(root, 'selected', 'grade.json'))), visibility: 'review', arm: 'R'})
+      }
     }
-    const grade = state.selected?.gate?.out
-    if (grade && fs.existsSync(path.join(grade, 'grade.json'))) fs.copyFileSync(path.join(grade, 'grade.json'), path.join(root, 'selected', 'grade.json'))
   }
   entries.sort((a, b) => a.path.localeCompare(b.path))
   const manifest: Manifest = {seat: seat.id, group: seat.group, root, entries, sha256: sha256(JSON.stringify({seat: seat.id, group: seat.group, root, entries}))}
@@ -387,11 +775,33 @@ function buildSeatRoot(out: string, seat: Seat, prepared: PreparedV4, state: Sta
   return manifest
 }
 
-function recordPlan(state: State, seat: Seat, plan: {statement: string, representation: {name: string, definitions: string[]}}, at: string, out: string) {
+function recordPlan(state: State, seat: Seat, plan: {statement: string, representation: {name: string, definitions: string[]}, statement_lean?: string, claim_relation?: string}, at: string, out: string, turn: number) {
   if (!plan?.statement?.trim() || !plan.representation?.name?.trim()) return
-  const p: InitialPlan = {seat: seat.id, plan_id: 'plan-' + seat.id, statement: plan.statement, statement_sha: statementSha(plan.statement), representation: plan.representation, created_at: at}
+  const relation = plan.claim_relation === 'exact' || plan.claim_relation === 'weaker' || plan.claim_relation === 'stronger' || plan.claim_relation === 'unknown'
+    ? plan.claim_relation
+    : 'unknown'
+  const p: InitialPlan = {
+    seat: seat.id, plan_id: 'plan-' + seat.id, statement: plan.statement, statement_sha: statementSha(plan.statement),
+    representation: plan.representation, created_at: at,
+    ...(typeof plan.statement_lean === 'string' && plan.statement_lean.trim() ? {statement_lean: plan.statement_lean.trim()} : {}),
+    claim_relation: relation,
+  }
   state.plans[seat.id] = p
+  const id = 'plan-' + seat.id
+  if (!state.propositions.some((x) => x.id === id)) {
+    const t = track(id, 'lemma')
+    firstEvent(t, {
+      seat: seat.id, turn, artifact_sha: p.statement_sha,
+      at, statement: plan.statement_lean?.trim() || plan.statement,
+    })
+    state.propositions.push(t)
+  }
   writeJson(path.join(out, '02-run', 'work', seat.id, 'plan.json'), p)
+}
+
+function markProved(state: State, id: string, e: NonNullable<PropositionTrack['proved']>): void {
+  const t = state.propositions.find((p) => p.id === id)
+  if (t && !t.proved) provedEvent(t, e)
 }
 
 function tokensFromProof(dir: string): CostRow['tokens'] {
@@ -412,37 +822,141 @@ function tokensFromProof(dir: string): CostRow['tokens'] {
   return {in: 0, out: 0, total: 0, source: 'unknown'}
 }
 
-function applyDecision(state: State, seat: Seat, decision: Record<string, unknown>, at: string, out: string, turn: number, prepared: PreparedV4, auditFn: AuditFn, mode: Mode, auditEnabled: boolean): {action: string, events: CostRow['events'], checked: boolean, leanPass: boolean, checkCount: number} {
+interface FragmentCheck {
+  audit: LeanAudit
+  row: CheckRow
+  targetPass: boolean
+}
+
+function skippedAudit(prepared: PreparedV4, diagnostics: string): LeanAudit {
+  return {
+    role: 'dry-run', work: null, compiled: false, hasSolution: false, solutionTypeOk: false,
+    axioms: [], axiomsOk: false, pass: false, exitCode: null, timeout: false,
+    diagnostics, root: 'solution', type: prepared.target ?? 'True', kernel: false,
+  }
+}
+
+// Per-turn check semantics. The same strict source screen as the final gate is
+// applied first; a fragment with no top-level `solution` is only a compile
+// check and never counts as a target check. A decision fragment is tested
+// against Claim and then Counterexample; both diagnostics are kept on failure.
+function runFragmentCheck(
+  state: State, seat: Seat, out: string, turn: number, index: number, source: string,
+  prepared: PreparedV4, auditFn: AuditFn, auditEnabled: boolean,
+): FragmentCheck {
+  const dir = path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'check-' + index)
+  mkdir(dir)
+  const work = path.join(dir, 'Work.lean')
+  fs.writeFileSync(work, source, {mode: 0o600})
+  const target = prepared.kind === 'positive' ? prepared.target ?? 'True' : prepared.kind === 'decision' ? `${prepared.claim}|${prepared.counterexample}` : 'True'
+  const base = {seat: seat.id, turn, index, target, at: now(), work: path.relative(out, work)}
+  let screenError: string | null = null
+  try { screen(source, true) } catch (error) { screenError = error instanceof Error ? error.message : String(error) }
+  if (screenError) {
+    const audit = {...skippedAudit(prepared, 'source screen rejected: ' + screenError), role: seat.id, work}
+    writeJson(path.join(dir, 'check.json'), audit)
+    const row: CheckRow = {
+      ...base, pass: false, compiled: false, hasSolution: false, status: 'compile-failed',
+      targetPass: false, branch: null, axioms: [], reason: audit.diagnostics, diagnostics: audit.diagnostics,
+    }
+    state.checks.push(row)
+    return {audit, row, targetPass: false}
+  }
+  const hasSolution = hasTopLevelSolution(source)
+  if (!auditEnabled) {
+    const audit = {...skippedAudit(prepared, 'dry-run: Lean check skipped'), role: seat.id, work}
+    writeJson(path.join(dir, 'check.json'), audit)
+    const row: CheckRow = {
+      ...base, pass: false, compiled: false, hasSolution, status: 'dry-run',
+      targetPass: false, branch: null, axioms: [], reason: audit.diagnostics, diagnostics: audit.diagnostics,
+    }
+    state.checks.push(row)
+    return {audit, row, targetPass: false}
+  }
+  const opts = {target: prepared.target ?? 'True', strict: false, kernel: false, tmpRoot: path.join(out, 'tmp')}
+  let audit: LeanAudit
+  let branch: DecisionBranch | null = null
+  let pass = false
+  let status: CheckRow['status']
+  let diagnostics = ''
+  if (!hasSolution) {
+    audit = auditFn(seat.id, work, prepared.dir, opts)
+    pass = audit.compiled
+    status = prepared.kind === 'process-only' ? 'process-only-compile' : 'compiled-only'
+    diagnostics = audit.diagnostics
+  } else if (prepared.kind === 'positive' && prepared.target) {
+    audit = auditFn(seat.id, work, prepared.dir, {...opts, target: prepared.target, strict: true})
+    pass = audit.pass
+    status = pass ? 'target-checked' : 'solution-type-mismatch'
+    diagnostics = audit.diagnostics
+  } else if (prepared.kind === 'decision' && prepared.claim && prepared.counterexample) {
+    const claim = auditFn(seat.id, work, prepared.dir, {...opts, target: prepared.claim, strict: true})
+    const counter = auditFn(seat.id, work, prepared.dir, {...opts, target: prepared.counterexample, strict: true})
+    if (claim.pass && counter.pass) {
+      // The final AuditDecision fails closed on a type that is defeq to both.
+      audit = claim; pass = false; status = 'solution-type-mismatch'
+      diagnostics = 'ambiguous decision type: solution proves both Claim and Counterexample'
+    } else if (claim.pass) {
+      audit = claim; branch = 'claim'; pass = true; status = 'solution-type-ok'; diagnostics = claim.diagnostics
+    } else if (counter.pass) {
+      audit = counter; branch = 'counterexample'; pass = true; status = 'solution-type-ok'; diagnostics = counter.diagnostics
+    } else {
+      audit = claim; pass = false; status = 'solution-type-mismatch'
+      diagnostics = `Claim attempt:\n${claim.diagnostics}\n\nCounterexample attempt:\n${counter.diagnostics}`
+    }
+  } else {
+    // A process-only case with a `solution` declaration is still compile-only.
+    audit = auditFn(seat.id, work, prepared.dir, opts)
+    pass = audit.compiled
+    status = 'process-only-compile'
+    diagnostics = audit.diagnostics
+  }
+  writeJson(path.join(dir, 'check.json'), audit)
+  const clipped = diagnostics.slice(0, 800)
+  const row: CheckRow = {
+    ...base, pass, compiled: audit.compiled, hasSolution,
+    status, targetPass: pass,
+    branch, axioms: audit.axioms, reason: pass ? undefined : clipped, diagnostics: clipped,
+  }
+  state.checks.push(row)
+  return {audit, row, targetPass: row.targetPass}
+}
+
+function applyDecision(state: State, seat: Seat, decision: Record<string, unknown>, at: string, out: string, turn: number, prepared: PreparedV4, auditFn: AuditFn, gate: GateFn, mode: Mode, auditEnabled: boolean, onHandoff?: (handoff: HandoffRow, seat: Seat, turn: number, at: string) => void): {action: string, events: CostRow['events'], checked: boolean, leanPass: boolean, checkCount: number} {
   const events: CostRow['events'] = []
   let checked = false
   let leanPass = false
   let checkCount = 0
   let lastPublishedClaim: string | null = null
   let lastPublishedKind: string | null = null
-  const notes = String(decision.notes ?? '')
   try {
-    if (typeof decision.plan === 'object' && decision.plan) recordPlan(state, seat, decision.plan as {statement: string, representation: {name: string, definitions: string[]}}, at, out)
+    if (typeof decision.plan === 'object' && decision.plan) recordPlan(state, seat, decision.plan as {statement: string, representation: {name: string, definitions: string[]}, statement_lean?: string, claim_relation?: string}, at, out, turn)
     const checks = Array.isArray(decision.checks)
       ? decision.checks.filter((x): x is string => typeof x === 'string' && x.trim().length > 0).slice(0, 4)
       : typeof decision.lean === 'string' && decision.lean.trim() ? [decision.lean] : []
+    const checkResults: Array<{source: string, row: CheckRow}> = []
     for (let i = 0; i < checks.length; i++) {
-      const dir = path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'check-' + (i + 1))
-      mkdir(dir)
-      const work = path.join(dir, 'Work.lean')
-      fs.writeFileSync(work, checks[i], {mode: 0o600})
-      const audit = mode === 'dry-run' && !auditEnabled
-        ? {pass: false, compiled: false, hasSolution: false, solutionTypeOk: false, axioms: [], axiomsOk: false, timeout: false, diagnostics: 'dry-run: Lean check skipped', root: 'solution', type: prepared.target ?? 'True', kernel: false}
-        : auditFn(seat.id, work, prepared.dir, {target: prepared.target ?? 'True', strict: false, kernel: false, tmpRoot: path.join(out, 'tmp')})
-      leanPass = audit.pass
+      const result = runFragmentCheck(state, seat, out, turn, i + 1, checks[i], prepared, auditFn, auditEnabled)
+      const audit = result.audit
+      leanPass = result.row.pass
       checked = true
       checkCount++
-      writeJson(path.join(dir, 'check.json'), audit)
-      state.checks.push({seat: seat.id, turn, index: i + 1, pass: audit.pass, compiled: audit.compiled, axioms: audit.axioms, target: prepared.target ?? 'True', at, reason: audit.pass ? undefined : audit.diagnostics.slice(0, 600), work: path.relative(out, work)})
-      const artifactName = checks[i].match(/^\s*(?:theorem|lemma|def)\s+([A-Za-z_][\w'.]*)/m)?.[1]
-      for (const artifact of state.index.artifacts.filter((a) => a.author !== seat.id && visible(a, seat) && a.status === 'published' && state.claims.claims.some((c) => c.id === 'claim-' + a.id && (c.status === 'local' || c.status === 'kernel')))) {
-        const mentioned = checks[i].includes(artifact.id) || checks[i].includes(artifact.summary) || (artifactName ? checks[i].includes(artifactName) : false) || notes.includes(artifact.id) || notes.includes(artifact.summary)
-        if (audit.pass && mentioned) {
-          state.handoffs.push({at, from: artifact.author, to: seat.id, claim: 'claim-' + artifact.id, artifact_sha: artifact.sha256, used_in_check: true, evidence: `turn ${turn} check ${i + 1} passed and mentions ${artifact.id}`})
+      checkResults.push({source: checks[i], row: result.row})
+      if (audit.pass) {
+        for (const artifact of state.index.artifacts.filter((a) => a.author !== seat.id && visible(a, seat) && a.status === 'published' && state.claims.claims.some((c) => c.id === 'claim-' + a.id && (c.status === 'local' || c.status === 'kernel')))) {
+          // The check must redeclare a declaration name from the artifact, in
+          // code (comments are stripped). A comment, summary or notes mention
+          // is not a handoff.
+          const used = artifactUse(out, artifact, checks[i])
+          if (!used) continue
+          const handoff: HandoffRow = {
+            at, from: artifact.author, to: seat.id, claim: 'claim-' + artifact.id,
+            artifact_sha: artifact.sha256, used_in_check: true,
+            evidence: `turn ${turn} check ${i + 1} passed and redeclares ${used} from ${artifact.id}`,
+          }
+          state.handoffs.push(handoff)
+          onHandoff?.(handoff, seat, turn, at)
+          break
         }
       }
     }
@@ -466,14 +980,22 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
         summary: p.summary ?? 'published artifact', tags: p.failed ? ['failed'] : [],
       }
       publish(state.index, artifact, {baseDir: path.join(out, '02-run', 'pool')})
-      const pass = leanPass && !p.failed
+      // The published body must be one of the fragments the controller actually
+      // checked in this turn. A bridge additionally needs a non-trivial Lean
+      // declaration; `theorem bridge : True := trivial` is not a bridge theorem.
+      const checkedPublish = checkResults.find((r) => r.source.trim() === body.trim())?.row
+      const declarations = declaredNames(body)
+      const publishedDecl = declarations.find((name) => !declarationIsTrivial(body, name)) ?? declarations[0] ?? null
+      const bridgeBound = kind !== 'bridge' || Boolean(publishedDecl && !declarationIsTrivial(body, publishedDecl))
+      const pass = Boolean(checkedPublish?.pass) && !p.failed && bridgeBound
       const deps = (p.deps ?? []).map((d) => typeof d === 'string' ? {id: d, mode: (p.dep_mode ?? 'and') as 'and' | 'or'} : d)
         .filter((d) => state.claims.claims.some((c) => c.id === d.id))
       const claim: Claim = {
         id: 'claim-' + id, author: seat.id, arm: seat.group,
         kind: kind === 'bridge' ? 'bridge' : kind === 'H' ? 'H' : 'lemma',
         statement: p.summary ?? artifact.id, lean_name: artifact.id, artifact_sha: artifact.sha256,
-        checker: {kind: 'local', pass, at}, checked: pass ? 'local' : 'draft',
+        checker: {kind: 'local', pass, at, work: path.relative(out, file), sha256: artifact.sha256, decl: publishedDecl},
+        checked: pass ? 'local' : 'draft',
         status: pass ? 'local' : 'draft', deps,
         visibility: artifact.visibility === 'public' ? 'public' : seat.group === 'H' ? 'H' : 'verifier',
         supersedes: null, retracted_by: null,
@@ -523,30 +1045,47 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
         statement_lean: typeof h.statement_lean === 'string' ? h.statement_lean : '',
         representation,
         hypotheses: asArray<string>(h.hypotheses).filter((x) => typeof x === 'string'),
-        obligations: asArray<HRecord['obligations'][number]>(h.obligations).filter((o) => o && typeof o === 'object' && typeof o.id === 'string' && typeof o.statement === 'string' && (o.status === 'open' || o.status === 'local' || o.status === 'kernel' || o.status === 'failed') && typeof o.evidence === 'string'),
+        obligations: asArray<HRecord['obligations'][number]>(h.obligations).filter((o) => o && typeof o === 'object' && typeof o.id === 'string' && typeof o.statement === 'string' && (o.status === 'open' || o.status === 'local' || o.status === 'kernel' || o.status === 'failed') && typeof o.evidence === 'string' && o.id !== 'h-statement-elaborates'),
         amendments: [],
         dependencies: asArray<string>(h.dependencies).filter((x) => typeof x === 'string'),
         bridge_claim: bridgeClaim,
         verification: {local: null, kernel: null, verifier: null, at: null},
         novelty,
+        checks: [],
         controller_written: false,
       }
       state.hs.push(record)
+      const hTrack = track(record.id, 'H')
+      firstEvent(hTrack, {
+        seat: seat.id, turn, artifact_sha: statementSha(record.statement_lean || record.id),
+        at, statement: record.statement_lean || record.id,
+      })
+      state.propositions.push(hTrack)
+      // An H proposal that covers an author's initial plan records a
+      // superseded event; history is kept.
+      for (const goal of record.source_goals) {
+        const planTrack = state.propositions.find((p) => p.id.startsWith('plan-') && p.first?.artifact_sha === goal.statement_sha)
+        if (planTrack && !planTrack.superseded) {
+          supersededEvent(planTrack, {by: record.id, evidence: 'source_goals:' + goal.goal_id, scope: 'joint-H', at})
+        }
+      }
       // A real elaboration check for the H statement, distinct from the
       // seat's mathematical obligation. It counts toward the 4-check budget.
       if (record.statement_lean.trim() && auditEnabled && checkCount < 4) {
         const dir = path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'h-statement')
         mkdir(dir)
         const work = path.join(dir, 'HStatement.lean')
-        fs.writeFileSync(work, `import Problem\n\nexample : Prop := ${record.statement_lean}\n`, {mode: 0o600})
+        const source = `import Problem\n\nexample : Prop := ${record.statement_lean}\n`
+        fs.writeFileSync(work, source, {mode: 0o600})
         const audit = auditFn(seat.id, work, prepared.dir, {target: 'True', strict: false, kernel: false, tmpRoot: path.join(out, 'tmp')})
         checkCount++
-        state.checks.push({seat: seat.id, turn, index: checkCount, pass: audit.pass, compiled: audit.compiled, axioms: audit.axioms, target: 'H-statement', at, reason: audit.pass ? undefined : audit.diagnostics.slice(0, 600), work: path.relative(out, work)})
-        if (audit.pass) {
+        const trivial = trivialLeanStatement(record.statement_lean)
+        const pass = audit.pass && !trivial
+        state.checks.push({seat: seat.id, turn, index: checkCount, pass, compiled: audit.compiled, hasSolution: false, status: audit.compiled ? 'compiled-only' : 'compile-failed', targetPass: false, branch: null, axioms: audit.axioms, target: 'H-statement', at, reason: pass ? undefined : trivial ? 'trivial H statement' : audit.diagnostics.slice(0, 600), diagnostics: audit.diagnostics.slice(0, 800), work: path.relative(out, work)})
+        record.checks = [...(record.checks ?? []), {kind: 'local', work: path.relative(out, work), sha256: sha256(source), pass, at}]
+        if (pass) {
           record.verification.local = path.relative(out, work)
-          if (!record.obligations.some((o) => (o.status === 'local' || o.status === 'kernel') && o.evidence.trim())) {
-            record.obligations.push({id: 'h-statement-elaborates', statement: 'H statement elaborates against the public Problem', status: 'local', evidence: path.relative(out, work)})
-          }
+          record.obligations.push({id: 'h-statement-elaborates', statement: 'H statement elaborates against the public Problem', status: 'local', evidence: path.relative(out, work)})
         }
       }
     }
@@ -565,13 +1104,33 @@ function applyDecision(state: State, seat: Seat, decision: Record<string, unknow
       state.stopped.add(seat.id)
     }
     if (action === 'SUBMIT' && typeof decision.submit === 'object' && decision.submit) {
-      const s = decision.submit as {solution: string, notes?: string}
+      const s = decision.submit as {solution: string, notes?: string, branch?: string}
       if (typeof s.solution === 'string' && s.solution.trim()) {
         const rel = `02-run/selected/${seat.id}-${String(turn).padStart(6, '0')}.lean`
         const file = path.join(out, rel)
         mkdir(path.dirname(file))
         fs.writeFileSync(file, s.solution, {mode: 0o600})
-        state.drafts = selectDraft(state.drafts, {seat: seat.id, at, path: rel, sha256: sha256(s.solution)})
+        const declaredBranch = isDecisionBranch(s.branch) ? s.branch : null
+        // Gate every submission immediately. A later failure keeps its own
+        // record and never replaces an earlier passing candidate.
+        const gateDir = path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'submit-gate')
+        const summary = runSubmitGate(gate, prepared, file, gateDir)
+        const sha = sha256(s.solution)
+        state.drafts = selectDraft(state.drafts, {seat: seat.id, at, path: rel, sha256: sha, gate: summary, branch: declaredBranch})
+        state.lastSubmits[seat.id] = {
+          seat: seat.id, turn, at, path: rel, sha256: sha, branch: declaredBranch, gate: summary,
+          reason: summary.reason,
+        }
+        if (targetGate(summary)) {
+          const trackId = prepared.kind === 'decision'
+            ? 'public-' + (summary.branch ?? 'claim')
+            : 'public-target'
+          markProved(state, trackId, {
+            check: summary.out || gateDir,
+            target: summary.target ?? prepared.target ?? prepared.claim ?? prepared.counterexample ?? 'unknown',
+            root: 'solution', axioms: summary.axioms, at,
+          })
+        }
       }
     }
     return {action, events, checked, leanPass, checkCount}
@@ -587,9 +1146,12 @@ async function runWithTrace<T>(dir: string, run: () => Promise<T>): Promise<T> {
   const trace = path.join(dir, 'progress.jsonl')
   const started = Date.now()
   let stopped = false
+  const signal: {wake: (() => void) | null} = {wake: null}
   const loop = (async () => {
     while (!stopped) {
-      await wait(2000)
+      // Wake immediately when the turn finishes; the 2s tick is only a
+      // long-turn heartbeat.
+      await Promise.race([wait(2000), new Promise<void>((resolve) => { signal.wake = resolve })])
       if (stopped) break
       const row = {at: now(), elapsed_ms: Date.now() - started}
       fs.appendFileSync(trace, JSON.stringify(row) + '\n', {mode: 0o600})
@@ -598,11 +1160,13 @@ async function runWithTrace<T>(dir: string, run: () => Promise<T>): Promise<T> {
   try {
     const result = await run()
     stopped = true
+    signal.wake?.()
     await loop
     writeJson(path.join(dir, 'timing.json'), {started_at: new Date(started).toISOString(), finished_at: now(), elapsed_ms: Date.now() - started})
     return result
   } catch (error) {
     stopped = true
+    signal.wake?.()
     await loop
     writeJson(path.join(dir, 'turn-failure.json'), {at: now(), elapsed_ms: Date.now() - started, error: error instanceof Error ? error.message : String(error)})
     throw error
@@ -623,8 +1187,28 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   if (options.mode === 'full' && !options.confirmFull) throw new Error('full mode requires --confirm-full')
   if (![28, 29, 30, 31, 32, 33, 34, 35, 36, 37].includes(options.caseId)) throw new Error('case must be 28..37')
   cfg.caseId = options.caseId
+  // Case 37 is the decision focus run. Its model must stay a config profile
+  // alias so the gateway applies the profile effort; a raw model bypasses it.
+  if (cfg.caseId === 37) requireProfileAlias(cfg.model, 'Case 37')
   const out = path.resolve(options.out)
-  if (fs.existsSync(path.join(out, 'run.json'))) throw new Error('output already contains a run: ' + out)
+  if (fs.existsSync(out) && !fs.statSync(out).isDirectory()) throw new Error('output path is not a directory: ' + out)
+  const runFile = path.join(out, 'run.json')
+  if (options.resume) {
+    if (!fs.existsSync(runFile)) throw new Error('--resume requested but no run.json exists in ' + out)
+    throw new Error(`--resume is not supported for V4 runs: ${out} contains ${runStatusArticle(previousRunStatus(runFile))} run with partial prompts and per-turn records. Start a fresh --out; the transport-level same-key retry only applies inside one process.`)
+  }
+  if (fs.existsSync(runFile)) {
+    throw new Error(`output already contains ${runStatusArticle(previousRunStatus(runFile))} run: ${out}; use a fresh --out (same-directory resume is not supported)`)
+  }
+  if (fs.existsSync(out)) {
+    const entries = fs.readdirSync(out)
+    // smoke/smoke-v4 are prior probe records the entrypoint also allows;
+    // .DS_Store is a macOS mount artifact. Any V4 run artifact is rejected.
+    const foreign = entries.filter((name) => !['smoke', 'smoke-v4', '.DS_Store'].includes(name))
+    if (foreign.length) {
+      throw new Error(`output directory already contains V4 run artifacts: ${out} (found ${foreign.slice(0, 5).join(', ')}); use a fresh --out; partial runs are not resumed`)
+    }
+  }
   mkdir(out)
   const publicCase = path.resolve(options.caseDir)
   const prepared = prepareV4Case(publicCase, path.join(out, '02-run', 'case'), options.caseId)
@@ -647,14 +1231,140 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   const deadline = Date.now() + (options.caseTimeoutMs ?? 90 * 60 * 1000)
   const state: State = {
     index: emptyIndex(), demand: emptyDemand(), claims: emptyClaims(), plans: {}, hs: [], turns: [],
-    ledger: new Map(), prompts: {}, readLogs: {...(options.readLogs ?? {})}, manifests: {}, drafts: [],
+    ledger: new Map(), prompts: {}, readLogs: {...(options.readLogs ?? {})}, manifests: {}, drafts: [], lastSubmits: {},
     timeline: [], checks: [], handoffs: [], errors: [], sessions: new Set(), active: 0, peak: 0,
-    fork: null, forkResults: [], forkComparison: null, selected: null, stopped: new Set(), timeCap: false,
+    fork: null, forkSnapshot: null, forkResults: [], forkComparison: null, selected: null,
+    selectionAttempts: [], verifier: null, propositions: [], stopped: new Set(), timeCap: false,
   }
   const mcp: SeatMcp[] = []
   const startedAt = now()
-  const offline = options.mode === 'dry-run' && !options.turnImpl && !options.responses
-  const useMcp = options.startMcp ?? (options.mode !== 'dry-run')
+  // Frozen public-proposition tracks. `first` is the archived public problem;
+  // `proved`/`delivered` are added only when the controller's gates support it.
+  const publicTracks = prepared.kind === 'decision'
+    ? [
+      {id: 'public-claim', statement: prepared.claim ?? 'Claim'},
+      {id: 'public-counterexample', statement: prepared.counterexample ?? 'Counterexample'},
+    ]
+    : [{id: 'public-target', statement: prepared.target ?? 'process-only'}]
+  for (const row of publicTracks) {
+    const t = track(row.id, 'target')
+    firstEvent(t, {seat: 'archive-public', turn: 0, artifact_sha: prepared.publicProblem, at: startedAt, statement: row.statement})
+    state.propositions.push(t)
+  }
+  const hermetic = options.mode === 'dry-run' && !options.turnImpl && !options.allowNetwork
+  const useMcp = hermetic ? false : (options.startMcp ?? (options.mode !== 'dry-run'))
+  let finalized = false
+
+  const submissionRows = () => state.drafts.map((d) => ({
+    seat: d.seat, at: d.at, path: d.path, sha256: d.sha256, branch: d.gate?.branch ?? null,
+    declared_branch: d.branch ?? null, gate: d.gate ?? null,
+  }))
+  const gateFailureRows = () => state.drafts.filter((d) => d.gate && !d.gate.pass).map((d) => ({
+    seat: d.seat, at: d.at, path: d.path, sha256: d.sha256, branch: d.gate?.branch ?? null,
+    reason: d.gate?.reason ?? 'gate failed',
+  }))
+  const countsNow = () => {
+    const forkTurns = state.forkResults.reduce((n, r) => n + r.turns, 0)
+    const forkChecks = state.forkResults.reduce((n, r) => n + r.checks, 0)
+    return {
+      research_seats: chosen.length,
+      support_seats: seats.filter((s) => s.role === 'verify' || s.role === 'review').length,
+      fork_seats: forkSeats.length,
+      nominal_seats: chosen.length + seats.filter((s) => s.role === 'verify' || s.role === 'review').length + forkSeats.length,
+      native_sessions: state.sessions.size,
+      turns: state.turns.length + state.timeline.filter((t) => t.phase === 'verify' || t.phase === 'review' || t.phase === 'fork').length,
+      research_turns: state.turns.length,
+      fork_turns: forkTurns,
+      checks: state.checks.length + forkChecks,
+      research_checks: state.checks.length,
+      fork_checks: forkChecks,
+      peak_observed: state.peak,
+      peak_configured: concurrency,
+      turn_failures: state.errors.filter((e) => e.error !== 'parse_error' && !e.error.startsWith('snapshot:')).length,
+      parse_errors: state.errors.filter((e) => e.error === 'parse_error').length,
+      time_cap: state.timeCap,
+    }
+  }
+
+  // Incremental run.json/timeline/checks/ledger. A 2.5h abort must leave the
+  // partial model projection and per-turn records, not only turn-failure.json.
+  const provisional = (status: 'running' | 'aborted' | 'failed', result: string, extra: Record<string, unknown> = {}) => {
+    if (finalized) return
+    try {
+      const modelActual = actualModel(out, allSeats)
+      writeJson(path.join(out, '04-output', 'data', 'ledger.json'), [...state.ledger.values()])
+      writeJson(path.join(out, '04-output', 'data', 'timeline.json'), state.timeline)
+      writeJson(path.join(out, '04-output', 'data', 'checks.json'), state.checks)
+      writeJson(runFile, {
+        case: options.caseId, mode: options.mode, out, status, result,
+        started_at: startedAt, updated_at: now(), ...(status === 'running' ? {} : {ended_at: now()}),
+        seats: chosen.map((s) => s.id), budgets: researchBudget(cfg),
+        model: cfg.model, model_requested: cfg.model,
+        model_actual: modelActual.model, model_source: modelActual.source, model_seats: modelActual.seats,
+        target: prepared.target, target_mode: prepared.kind, targets: prepared.targets,
+        branch: state.selected?.target.branch ?? null,
+        process_only: prepared.kind === 'process-only',
+        submissions: submissionRows(), gate_failures: gateFailureRows(),
+        decision_attempted: prepared.kind === 'decision' && state.drafts.length > 0,
+        mechanism: null, mathematics: null, incomplete: true,
+        delta: null, counts: countsNow(), ...extra,
+      })
+    } catch (error) {
+      state.errors.push({at: now(), seat: 'controller', turn: 0, error: 'snapshot: ' + (error instanceof Error ? error.message : String(error))})
+    }
+  }
+
+  const signals: NodeJS.Signals[] = ['SIGTERM', 'SIGINT']
+  const onSignal = (signal: NodeJS.Signals) => {
+    if (finalized) return
+    provisional('aborted', 'aborted', {aborted_signal: signal})
+    for (const server of mcp) {
+      try { server.child?.kill('SIGTERM') } catch {}
+    }
+    process.exit(signal === 'SIGINT' ? 130 : 143)
+  }
+  for (const signal of signals) process.once(signal, onSignal)
+  const heartbeat = setInterval(() => provisional('running', 'running'), 30_000)
+  heartbeat.unref()
+  provisional('running', 'running')
+  const syntheticText = (seat: Seat, turn: number): string => {
+    if (seat.role === 'verify') return JSON.stringify({action: 'VERIFY', decision: 'REJECT', reasons: 'dry-run: verifier turn not executed'})
+    if (seat.role === 'review') return JSON.stringify({action: 'REVIEW', decision: 'REJECT', reasons: 'dry-run: review turn not executed'})
+    if (seat.role === 'fork') return JSON.stringify({action: 'MORE', notes: 'dry-run: fork turn not executed'})
+    return scriptedTurn(seat, turn)
+  }
+  const turnText = async (seat: Seat, turn: number, dir: string, prompt: string, filesUrl?: string): Promise<TurnLike> => {
+    const scripted = options.responses?.[seat.id]?.[turn - 1]
+    if (scripted !== undefined) return {text: scripted}
+    if (hermetic) return {text: syntheticText(seat, turn)}
+    const key = String(turn).padStart(6, '0')
+    return runWithTrace(dir, () => turnFn(dir, key, cfg.model, prompt, {filesUrl, deadlineMs: Math.max(1000, Math.min(turnTimeout, deadline - Date.now()))}))
+  }
+  // Capture the state at the handoff, not after research settles. Fork branches
+  // copy this snapshot; C never receives the handoff artifact and no branch
+  // sees post-handoff plans, claims, demand or checks.
+  const onHandoff = (handoff: HandoffRow, seat: Seat, turn: number, at: string) => {
+    if (state.forkSnapshot) return
+    const destOwn = path.join(out, '02-run', 'forks', 'frozen', 'own', seat.id)
+    rmTree(destOwn)
+    mkdir(destOwn)
+    copyTree(path.join(out, '02-run', 'work', seat.id), destOwn, (rel) => rel === `turns/${turn}` || rel.startsWith(`turns/${turn}/`))
+    const remaining = Object.fromEntries(chosen.map((s) => [s.id, Math.max(0, s.turns - (state.ledger.get(s.id)?.turns ?? 0))]))
+    state.forkSnapshot = {
+      at,
+      handoff: {...handoff},
+      index: clone(state.index),
+      demand: clone(state.demand),
+      claims: clone(state.claims),
+      plans: clone(state.plans),
+      hs: clone(state.hs),
+      manifests: clone(state.manifests),
+      checks: clone(state.checks.filter((c) => !(c.seat === seat.id && c.turn === turn))),
+      lastSubmits: clone(state.lastSubmits),
+      own: {[seat.id]: path.relative(out, destOwn)},
+      remaining,
+    }
+  }
   try {
     for (const seat of chosen) {
       buildSeatRoot(out, seat, prepared, state, 'problem')
@@ -678,7 +1388,6 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       const promptDir = path.join(out, '02-run', 'prompts', seat.id)
       mkdir(promptDir)
       fs.writeFileSync(path.join(promptDir, String(turn).padStart(6, '0') + '.txt'), prompt + '\n', {mode: 0o600, flag: 'wx'})
-      const scripted = options.responses?.[seat.id]?.[turn - 1]
       const nativeDir = path.join(out, '02-run', 'native', seat.id, String(turn).padStart(6, '0'))
       const started = now()
       const startedMs = Date.now()
@@ -690,11 +1399,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       let status: TurnRecord['status'] = 'completed'
       let errorText: string | undefined
       try {
-        const result = scripted !== undefined
-          ? {text: scripted}
-          : offline
-            ? {text: scriptedTurn(seat, turn)}
-            : await runWithTrace(nativeDir, () => turnFn(nativeDir, String(turn).padStart(6, '0'), cfg.model, prompt, {filesUrl: server?.url, deadlineMs: Math.max(1000, Math.min(turnTimeout, deadline - Date.now()))}))
+        const result = await turnText(seat, turn, nativeDir, prompt, server?.url)
         text = result.text
         session = result.session ?? null
         gatewayTurn = result.turn ?? null
@@ -713,7 +1418,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         writeJson(path.join(out, '02-run', 'responses', seat.id, String(turn).padStart(6, '0') + '.json'), {seat: seat.id, turn, at: ended, text})
         const decision = parse(text)
         writeJson(path.join(out, '02-run', 'work', seat.id, 'turns', String(turn), 'reply.json'), decision)
-        const applied = applyDecision(state, seat, decision, ended, out, turn, prepared, auditFn, options.mode, Boolean(options.auditImpl) || options.mode !== 'dry-run')
+        const applied = applyDecision(state, seat, decision, ended, out, turn, prepared, auditFn, gate, options.mode, Boolean(options.auditImpl) || options.mode !== 'dry-run', onHandoff)
         const row = state.ledger.get(seat.id) ?? costRow({seat: seat.id, group: seat.group})
         row.turns = Math.max(row.turns, turn)
         row.events = [...new Set([...row.events, ...applied.events])]
@@ -738,6 +1443,7 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
         state.turns.push({seat: seat.id, group: seat.group, turn, action: 'ERROR', at: ended, start: started, end: ended, duration_ms: duration, session, gatewayTurn, key: `${seat.id}:${turn}`, response: '', prompt_sha: sha256(prompt), status, checks: 0, error: errorText})
         state.timeline.push({case: options.caseId, phase: 'research', seat: seat.id, group: seat.group, turn, start: started, end: ended, duration_ms: duration, status, model: cfg.model, session, gateway_turn: gatewayTurn, checks: 0})
       }
+      provisional('running', 'running')
     }
     const research = chosen
     if (options.mode === 'smoke') await seatTurn(chosen[0])
@@ -760,44 +1466,105 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
       }
       // The verifier sees H + pool + the selected draft once research settles.
       if (state.drafts.length) {
-        const gateResult = gate(prepared, path.join(out, state.drafts.at(-1)!.path), path.join(out, '03-review', 'gate'))
-        state.selected = {path: state.drafts.at(-1)!.path, sha256: state.drafts.at(-1)!.sha256, gate: gateResult, target: {path: state.drafts.at(-1)!.path, sha256: state.drafts.at(-1)!.sha256, kind: gateResult.kind === 'kernel' ? 'kernel' : 'local', pass: gateResult.pass, target: prepared.target ?? 'none', root: 'solution', axioms: gateResult.axioms, reviews: [], replay: false}}
+        // Re-gate candidates with retry/fallback. A transient submit-time
+        // failure cannot permanently exclude a good draft, and the newest bad
+        // draft never replaces an earlier draft that still passes a fresh gate.
+        const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/select')
+        if (picked) {
+          state.selectionAttempts.push(...picked.attempts)
+          state.selected = {path: picked.draft.path, sha256: picked.draft.sha256, gate: picked.gate, target: draftEvidence(prepared, picked.draft, picked.gate)}
+        }
+        provisional('running', 'running')
         const v = seats.find((s) => s.role === 'verify')!
-        buildSeatRoot(out, v, prepared, state, 'both')
+        buildSeatRoot(out, v, prepared, state, 'none')
         if (useMcp) mcp.push(await startSeatMcp({slot: v.slot, root: path.join(out, '02-run', 'seats', v.id), session: `v4-${options.caseId}-${v.id}`}))
         const prompt = promptFor(v, prepared, state, 1, 1)
+        state.prompts[v.id] = prompt
         const nativeDir = path.join(out, '02-run', 'native', v.id, '000001')
         const started = now()
-        try {
-          const result = options.responses?.[v.id]?.[0] !== undefined ? {text: options.responses[v.id][0]} : await runWithTrace(nativeDir, () => turnFn(nativeDir, '000001', cfg.model, prompt, {filesUrl: mcp.find((m) => m.slot === v.slot)?.url, deadlineMs: Math.min(turnTimeout, Math.max(1000, deadline - Date.now()))}))
-          writeJson(path.join(out, '03-review', 'verifier.json'), {seat: v.id, at: now(), prompt_sha: sha256(prompt), response: parse(result.text), text: result.text})
-          state.timeline.push({case: options.caseId, phase: 'verify', seat: v.id, group: v.group, turn: 1, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
-        } catch (error) {
-          writeJson(path.join(out, '03-review', 'verifier.json'), {seat: v.id, at: now(), error: error instanceof Error ? error.message : String(error)})
+        const vLeak = promptLeak(prompt, 'V')
+        if (vLeak) {
+          state.errors.push({at: now(), seat: v.id, turn: 1, error: 'prompt_leak:' + vLeak})
+          state.verifier = {seat: v.id, decision: 'REJECT', reasons: 'prompt leak rejected: ' + vLeak}
+        } else {
+          try {
+            const result = await turnText(v, 1, nativeDir, prompt, mcp.find((m) => m.slot === v.slot)?.url)
+            const decision = parse(result.text)
+            const accept = String(decision.decision ?? '').toUpperCase() === 'ACCEPT'
+            state.verifier = {
+              seat: v.id,
+              decision: accept ? 'ACCEPT' : 'REJECT',
+              reasons: String(decision.reasons ?? decision.notes ?? (accept ? 'ACCEPT' : 'no verifier reason')),
+            }
+            writeJson(path.join(out, '03-review', 'verifier.json'), {seat: v.id, at: now(), prompt_sha: sha256(prompt), response: decision, text: result.text, decision: state.verifier})
+            state.timeline.push({case: options.caseId, phase: 'verify', seat: v.id, group: v.group, turn: 1, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
+            provisional('running', 'running')
+          } catch (error) {
+            const message = error instanceof Error ? error.message : String(error)
+            state.verifier = {seat: v.id, decision: 'REJECT', reasons: 'verifier turn failed: ' + message}
+            writeJson(path.join(out, '03-review', 'verifier.json'), {seat: v.id, at: now(), error: message, decision: state.verifier})
+          }
         }
+        const vRow = state.ledger.get(v.id) ?? costRow({seat: v.id, group: v.group})
+        vRow.turns = Math.max(vRow.turns, 1)
+        vRow.tokens = addTokens(vRow.tokens, tokensFromProof(nativeDir))
+        state.ledger.set(v.id, vRow)
         const reviews: Array<{seat: string, decision: string, reasons: string}> = []
         for (const r of seats.filter((s) => s.role === 'review')) {
-          buildSeatRoot(out, r, prepared, state, 'both')
+          buildSeatRoot(out, r, prepared, state, 'none')
           if (useMcp) mcp.push(await startSeatMcp({slot: r.slot, root: path.join(out, '02-run', 'seats', r.id), session: `v4-${options.caseId}-${r.id}`}))
           const rp = promptFor(r, prepared, state, 1, 1)
+          state.prompts[r.id] = rp
           const nd = path.join(out, '02-run', 'native', r.id, '000001')
           const rs = now()
-          try {
-            const result = options.responses?.[r.id]?.[0] !== undefined ? {text: options.responses[r.id][0]} : await runWithTrace(nd, () => turnFn(nd, '000001', cfg.model, rp, {filesUrl: mcp.find((m) => m.slot === r.slot)?.url, deadlineMs: Math.min(turnTimeout, Math.max(1000, deadline - Date.now()))}))
-            const decision = parse(result.text)
-            const row = {seat: r.id, decision: String(decision.decision ?? 'REJECT'), reasons: String(decision.reasons ?? decision.notes ?? '')}
-            reviews.push(row)
-            writeJson(path.join(out, '03-review', 'reviews', r.id + '.json'), {...row, at: now(), prompt_sha: sha256(rp), text: result.text})
-            state.timeline.push({case: options.caseId, phase: 'review', seat: r.id, group: r.group, turn: 1, start: rs, end: now(), duration_ms: Date.now() - Date.parse(rs), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
-          } catch (error) {
-            reviews.push({seat: r.id, decision: 'REJECT', reasons: 'review turn failed: ' + (error instanceof Error ? error.message : String(error))})
+          const rLeak = promptLeak(rp, 'R')
+          if (rLeak) {
+            state.errors.push({at: now(), seat: r.id, turn: 1, error: 'prompt_leak:' + rLeak})
+            reviews.push({seat: r.id, decision: 'REJECT', reasons: 'prompt leak rejected: ' + rLeak})
+          } else {
+            try {
+              const result = await turnText(r, 1, nd, rp, mcp.find((m) => m.slot === r.slot)?.url)
+              const decision = parse(result.text)
+              const row = {seat: r.id, decision: String(decision.decision ?? 'REJECT'), reasons: String(decision.reasons ?? decision.notes ?? '')}
+              reviews.push(row)
+              writeJson(path.join(out, '03-review', 'reviews', r.id + '.json'), {...row, at: now(), prompt_sha: sha256(rp), text: result.text})
+              state.timeline.push({case: options.caseId, phase: 'review', seat: r.id, group: r.group, turn: 1, start: rs, end: now(), duration_ms: Date.now() - Date.parse(rs), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: 0})
+              provisional('running', 'running')
+            } catch (error) {
+              const message = error instanceof Error ? error.message : String(error)
+              reviews.push({seat: r.id, decision: 'REJECT', reasons: 'review turn failed: ' + message})
+              writeJson(path.join(out, '03-review', 'reviews', r.id + '.json'), {seat: r.id, decision: 'REJECT', reasons: 'review turn failed: ' + message, at: now()})
+            }
           }
+          const rRow = state.ledger.get(r.id) ?? costRow({seat: r.id, group: r.group})
+          rRow.turns = Math.max(rRow.turns, 1)
+          rRow.tokens = addTokens(rRow.tokens, tokensFromProof(nd))
+          state.ledger.set(r.id, rRow)
         }
         if (state.selected) {
           state.selected.target.reviews = reviews.filter((x) => x.decision === 'ACCEPT').map((x) => x.seat)
           if (state.selected.target.reviews.length >= 2 && state.selected.target.pass) {
-            const replay = gate(prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay'))
-            state.selected.target.replay = replay.pass
+            let replay = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay'))
+            state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 1, pass: replay.pass, reason: replay.reason ?? ''})
+            if (!replay.pass) {
+              const retry = safeGateAndRecord(gate, prepared, path.join(out, state.selected.path), path.join(out, '03-review', 'replay-retry'))
+              state.selectionAttempts.push({path: state.selected.path, sha256: state.selected.sha256, recorded_pass: targetGate(state.selected.gate), attempt: 2, pass: retry.pass, reason: retry.reason ?? ''})
+              replay = retry
+            }
+            if (!replay.pass) {
+              // The selected draft failed a fresh gate. Try another candidate
+              // whose submit-time record looked good; its reviews are invalid
+              // until independently repeated, so clear them.
+              const alt = selectDraftWithGate(prepared, state.drafts.filter((d) => d.path !== state.selected!.path), gate, out, '03-review/fallback')
+              if (alt) {
+                state.selectionAttempts.push(...alt.attempts)
+                if (alt.gate.pass) {
+                  state.selected = {path: alt.draft.path, sha256: alt.draft.sha256, gate: alt.gate, target: draftEvidence(prepared, alt.draft, alt.gate)}
+                  state.selected.target.reviews = []
+                }
+              }
+            }
+            state.selected.target.replay = Boolean(state.selected && replay.pass)
           }
         }
       } else {
@@ -807,35 +1574,43 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
     // Fork: freeze at the first handoff actually used in a passing check.
     if (options.enableFork && options.mode !== 'smoke') {
       const handoff = state.handoffs.find((h) => h.used_in_check)
-      if (handoff) {
+      const snap = state.forkSnapshot
+      if (handoff && snap) {
         const receiver = seats.find((s) => s.id === handoff.to)
-        if (receiver) {
+        const artifact = snap.index.artifacts.find((a) => 'claim-' + a.id === handoff.claim)
+        if (receiver && artifact) {
           // The counterfactual allocates the same branch budget to A/B/C. The
           // freeze records that branch budget explicitly instead of pretending
           // it is the receiver's unused research turns.
-          const remaining = Object.fromEntries(chosen.map((s) => [s.id, Math.max(0, s.turns - (state.ledger.get(s.id)?.turns ?? 0))]))
-          remaining[receiver.id] = cfg.fork.receiverTurns
           const frozen = freeze({
-            at: now(),
+            at: snap.at,
             handoff: {from: handoff.from, to: handoff.to, claim: handoff.claim, artifact_sha: handoff.artifact_sha, used_in_check: true},
-            pool_manifest: sha256(JSON.stringify(state.index.artifacts)),
-            workspaces: Object.fromEntries(chosen.map((s) => [s.id, state.manifests[s.id]?.sha256 ?? sha256('missing:' + s.id)])),
-            remaining,
+            pool_manifest: sha256(JSON.stringify(snap.index.artifacts)),
+            workspaces: Object.fromEntries(chosen.map((s) => [s.id, snap.manifests[s.id]?.sha256 ?? sha256('missing:' + s.id)])),
+            remaining: {...snap.remaining, [receiver.id]: cfg.fork.receiverTurns},
             model: cfg.model, build: cfg.build, lean: cfg.lean, prompt_sha: sha256(JSON.stringify({case: options.caseId, target: prepared.target})), seed: null,
           })
           state.fork = createFork(frozen)
-          const artifact = state.index.artifacts.find((a) => 'claim-' + a.id === handoff.claim)
+          writeJson(path.join(out, '02-run', 'forks', 'frozen.json'), {
+            at: snap.at, handoff: snap.handoff, pool_manifest: sha256(JSON.stringify(snap.index.artifacts)),
+            plans: snap.plans, claims: snap.claims, demand: snap.demand, own: snap.own, remaining: snap.remaining,
+          })
           const results = await Promise.all((['A', 'B', 'C'] as const).map(async (branch) => {
-            const branchState = {checks: 0, turns: 0, drafts: [] as Array<{path: string, sha256: string}>, hFormed: false, local: [] as string[]}
+            const branchState = {
+              checks: 0, turns: 0, drafts: [] as Array<{path: string, sha256: string, gate: DraftGateSummary}>, hFormed: false, local: [] as string[],
+              tokens: {in: 0, out: 0, total: 0, source: 'unknown' as const} as CostRow['tokens'],
+            }
             const budget = cfg.fork.receiverTurns
             const branchDir = path.join(out, '02-run', 'forks', branch)
             const root = path.join(branchDir, 'seat')
-            fs.rmSync(root, {recursive: true, force: true})
+            rmTree(root)
             mkdir(root)
             fs.cpSync(prepared.dir, path.join(root, 'case'), {recursive: true})
             mkdir(path.join(root, 'materials'))
-            const own = path.join(out, '02-run', 'work', receiver.id)
-            if (fs.existsSync(own)) fs.cpSync(own, path.join(root, 'own', receiver.id), {recursive: true})
+            // Own space is the frozen pre-handoff copy, never the receiver's
+            // final workspace.
+            const frozenOwn = snap.own[receiver.id]
+            if (frozenOwn && fs.existsSync(path.join(out, frozenOwn))) copyTree(path.join(out, frozenOwn), path.join(root, 'own', receiver.id))
             const branchSeat: Seat = {id: 'fork' + branch, group: 'FORK', slot: 90 + ['A', 'B', 'C'].indexOf(branch), role: 'fork', visibility: 'fork', turns: budget}
             // Turn 1 exposes TASK.md only; later turns expose Problem.lean.
             fs.rmSync(path.join(root, 'case', 'Problem.lean'), {force: true})
@@ -851,25 +1626,40 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
                 fs.copyFileSync(path.join(prepared.dir, 'Problem.lean'), path.join(root, 'case', 'Problem.lean'))
                 fs.rmSync(path.join(root, 'case', 'target.json'), {force: true})
               }
-              const mats = state.index.artifacts.filter((a) => visible(a, receiver))
+              const mats = snap.index.artifacts.filter((a) => visible(a, receiver))
               const includeHandoff = branch === 'A' || (branch === 'B' && t > 2)
               for (const a of mats) {
-                if (artifact && a.id === artifact.id && !includeHandoff) continue
+                if (a.id === artifact.id && !includeHandoff) continue
                 const from = path.join(out, '02-run', 'pool', a.path)
                 if (!fs.existsSync(from)) continue
                 const to = path.join(root, a.path)
                 mkdir(path.dirname(to))
                 fs.copyFileSync(from, to)
               }
-              const promptState: State = {...state, index: {...state.index, artifacts: mats.filter((a) => !artifact || a.id !== artifact.id || includeHandoff)}}
-              const prompt = promptFor(receiver, prepared, promptState, t, budget, {branch, materials: branch === 'A' ? 'immediate' : branch === 'B' ? 'delayed' : 'never', handoff: artifact ? artifact.id : handoff.claim})
+              const promptState: State = {
+                ...state,
+                index: {...snap.index, artifacts: mats.filter((a) => a.id !== artifact.id || includeHandoff)},
+                demand: snap.demand, claims: snap.claims, plans: snap.plans, hs: snap.hs,
+                checks: snap.checks, lastSubmits: snap.lastSubmits,
+              }
+              const prompt = promptFor(receiver, prepared, promptState, t, budget, {branch, materials: branch === 'A' ? 'immediate' : branch === 'B' ? 'delayed' : 'never', handoff: artifact.id})
+              state.prompts[branchSeat.id + ':' + t] = prompt
               const nd = path.join(branchDir, 'native', String(t).padStart(6, '0'))
+              const promptDir = path.join(branchDir, 'prompts')
+              mkdir(promptDir)
+              fs.writeFileSync(path.join(promptDir, String(t).padStart(6, '0') + '.txt'), prompt + '\n', {mode: 0o600, flag: 'wx'})
               const started = now()
+              const leak = promptLeak(prompt)
+              if (leak) {
+                state.errors.push({at: now(), seat: branchSeat.id, turn: t, error: 'prompt_leak:' + leak})
+                break
+              }
               try {
-                const result = options.responses?.[branchSeat.id]?.[t - 1] !== undefined ? {text: options.responses[branchSeat.id][t - 1]} : await runWithTrace(nd, () => turnFn(nd, String(t).padStart(6, '0'), cfg.model, prompt, {filesUrl: branchMcp?.url, deadlineMs: Math.min(turnTimeout, Math.max(1000, deadline - Date.now()))}))
+                const result = await turnText(branchSeat, t, nd, prompt, branchMcp?.url)
                 if (result.session) state.sessions.add(result.session)
                 const decision = parse(result.text)
                 branchState.turns++
+                branchState.tokens = addTokens(branchState.tokens, tokensFromProof(nd))
                 const checks = Array.isArray(decision.checks) ? decision.checks.filter((x): x is string => typeof x === 'string').slice(0, 4) : typeof decision.lean === 'string' ? [decision.lean] : []
                 for (let i = 0; i < checks.length; i++) {
                   const dir = path.join(branchDir, 'work', String(t), String(i + 1))
@@ -887,22 +1677,21 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
                   const rel = path.join(branchDir, 'selected', `t${t}.lean`)
                   mkdir(path.dirname(rel))
                   fs.writeFileSync(rel, (decision.submit as {solution: string}).solution, {mode: 0o600})
-                  branchState.drafts.push({path: path.relative(out, rel), sha256: sha256((decision.submit as {solution: string}).solution)})
+                  // Gate every draft immediately; `solved` is any pass, so a
+                  // later bad draft cannot erase an earlier good one.
+                  const g = runSubmitGate(gate, prepared, rel, path.join(branchDir, 'gate', `t${t}`))
+                  branchState.drafts.push({path: path.relative(out, rel), sha256: sha256((decision.submit as {solution: string}).solution), gate: g})
                 }
                 state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'completed', model: cfg.model, session: result.session ?? null, gateway_turn: result.turn ?? null, checks: checks.length})
+                provisional('running', 'running')
               } catch (error) {
                 state.timeline.push({case: options.caseId, phase: 'fork', branch, seat: branchSeat.id, group: 'FORK', turn: t, start: started, end: now(), duration_ms: Date.now() - Date.parse(started), status: 'failed', model: cfg.model, session: null, gateway_turn: null, checks: 0})
                 state.errors.push({at: now(), seat: branchSeat.id, turn: t, error: error instanceof Error ? error.message : String(error)})
                 break
               }
             }
-            let solved = false
-            if (branchState.drafts.length) {
-              const last = branchState.drafts.at(-1)!
-              const g = gate(prepared, path.join(out, last.path), path.join(branchDir, 'gate'))
-              solved = g.pass
-            }
-            return {branch, solved, localClaims: branchState.local, hFormed: branchState.hFormed, turns: branchState.turns, checks: branchState.checks, tokens: {in: 0, out: 0, total: 0, source: 'unknown' as const}}
+            const solved = branchState.drafts.some((d) => targetGate(d.gate))
+            return {branch, solved, localClaims: branchState.local, hFormed: branchState.hFormed, turns: branchState.turns, checks: branchState.checks, tokens: branchState.tokens}
           }))
           state.forkResults = results as BranchResult[]
           state.forkComparison = state.forkResults.length === 3 ? compareBranches(state.fork, state.forkResults) : null
@@ -911,67 +1700,90 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
           writeJson(path.join(out, '02-run', 'forks', 'comparison.json'), state.forkComparison)
         }
       } else {
-        writeJson(path.join(out, '02-run', 'forks', 'fork.json'), {triggered: false, reason: 'no handoff used in a passing check', at: now()})
+        writeJson(path.join(out, '02-run', 'forks', 'fork.json'), {triggered: false, reason: handoff ? 'handoff snapshot missing' : 'no handoff used in a passing check', at: now()})
       }
     }
+  } catch (error) {
+    provisional('failed', 'failed', {error: error instanceof Error ? error.message : String(error)})
+    throw error
   } finally {
+    clearInterval(heartbeat)
+    for (const signal of signals) process.removeListener(signal, onSignal)
     for (const server of mcp) await stopSeatMcp(server)
   }
 
-  // Positive gate / process-only compile of the last selected draft.
+  // Fresh gate for the best recorded submission. When nothing passed, this
+  // still gates the last candidate for diagnosis; selection stays pass:false.
   let negative: NegativeGate
   if (!state.selected && state.drafts.length) {
-    const draft = state.drafts.at(-1)!
-    const gateResult = gate(prepared, path.join(out, draft.path), path.join(out, '03-review', 'gate'))
-    state.selected = {path: draft.path, sha256: draft.sha256, gate: gateResult, target: {path: draft.path, sha256: draft.sha256, kind: gateResult.kind === 'kernel' ? 'kernel' : 'local', pass: gateResult.pass, target: prepared.target ?? 'none', root: 'solution', axioms: gateResult.axioms, reviews: [], replay: false}}
+    const picked = selectDraftWithGate(prepared, state.drafts, gate, out, '03-review/final-select')
+    if (picked) {
+      state.selectionAttempts.push(...picked.attempts)
+      state.selected = {path: picked.draft.path, sha256: picked.draft.sha256, gate: picked.gate, target: draftEvidence(prepared, picked.draft, picked.gate)}
+    }
   }
-  negative = options.mode === 'dry-run' ? {applicable: Boolean(prepared.target), pass: true, badAxiomRejected: false, localLemmaRejected: false, detail: 'dry-run: negative gate skipped', lean: {}} : negativeGateV4(prepared, path.join(out, '03-review', 'negative'))
+  negative = options.mode === 'dry-run' ? {applicable: prepared.kind !== 'process-only', pass: true, badAxiomRejected: false, localLemmaRejected: false, detail: 'dry-run: negative gate skipped', lean: {}} : negativeGateV4(prepared, path.join(out, '03-review', 'negative'))
   writeJson(path.join(out, '03-review', 'negative.json'), negative)
   for (const s of seats.filter((x) => x.role === 'verify' || x.role === 'review')) {
     if (!state.ledger.has(s.id)) state.ledger.set(s.id, costRow({seat: s.id, group: s.group, turns: 1}))
   }
-  for (const [i, r] of state.forkResults.entries()) {
-    state.ledger.set('fork' + r.branch, costRow({seat: 'fork' + r.branch, group: 'FORK', turns: r.turns, checks: r.checks}))
+  for (const r of state.forkResults) {
+    const row = costRow({seat: 'fork' + r.branch, group: 'FORK', turns: r.turns, checks: r.checks})
+    row.tokens = r.tokens
+    state.ledger.set('fork' + r.branch, row)
   }
   if (state.forkResults.length) state.peak = Math.max(state.peak, Math.min(3, state.forkResults.length))
   const target: TargetEvidence | null = state.selected?.target ?? null
+  const targetKernelPass = Boolean(target?.pass && target.kind === 'kernel' && (prepared.kind !== 'decision' || target.branch !== null))
+  // A verifier REJECT (or a missing verifier decision) blocks `proof` even when
+  // the kernel gate, reviews and replay all passed.
+  const verifierAccepted = state.verifier?.decision === 'ACCEPT'
+  const mathPass = Boolean(targetKernelPass && (target?.reviews.length ?? 0) >= 2 && target?.replay && verifierAccepted)
+  const delta = deltaCase(false, mathPass)
+  if (mathPass && state.selected) {
+    const trackId = prepared.kind === 'decision' ? 'public-' + (target?.branch ?? 'claim') : 'public-target'
+    markProved(state, trackId, {
+      check: state.selected.gate.out,
+      target: target?.target ?? prepared.target ?? prepared.claim ?? prepared.counterexample ?? 'unknown',
+      root: 'solution', axioms: target?.axioms ?? [], at: now(),
+    })
+    const t = state.propositions.find((p) => p.id === trackId)
+    if (t && !t.delivered) {
+      deliveredEvent(t, {
+        by: 'controller', gate: state.selected.gate.out, reviews: target?.reviews ?? [],
+        replay: path.join(out, '03-review', 'replay'), at: now(),
+      })
+    }
+  }
   const auditInput: AuditInput = {
     seats: allSeats, config: cfg, manifests: state.manifests, initialPlans: state.plans, index: state.index,
     demand: state.demand, claims: state.claims, hs: state.hs, fork: state.fork, forkResults: state.forkResults,
     ledger: [...state.ledger.values()], readLogs: state.readLogs, prompts: state.prompts, target,
-    delta: deltaCase(false, Boolean(target?.pass)), scope: cfg.scope,
+    delta, scope: cfg.scope,
   }
   const audit = auditV4(auditInput)
+  const gateFailure = state.selected && !state.selected.gate.pass
+    ? state.selected.gate.reason ?? 'gate rejected the selected submission'
+    : state.drafts.filter((d) => d.gate && !d.gate.pass).at(-1)?.gate?.reason ?? null
   const settlement = settleRun({
     capability: audit.rows, selected: state.selected?.path ?? null,
-    targetKernelPass: Boolean(target?.pass && target.kind === 'kernel'),
+    targetKernelPass,
     reviewed: target?.reviews.length ?? 0, replayed: target?.replay ?? false,
-    solvedS: false, solvedH: Boolean(target?.pass), costs: [...state.ledger.values()],
+    verifier: state.verifier,
+    solvedS: false, solvedH: mathPass, costs: [...state.ledger.values()],
+    propositions: state.propositions,
+    targetMode: prepared.kind, targetBranch: target?.branch ?? null,
+    decisionAttempted: prepared.kind === 'decision' && state.drafts.length > 0,
+    gateFailure,
   })
   const endedAt = now()
   const result = prepared.kind === 'process-only' ? 'process-only'
-    : target?.pass && target.reviews.length >= 2 && target.replay ? 'proof'
-      : state.drafts.length ? 'incomplete' : 'incomplete'
-  const forkTurns = state.forkResults.reduce((n, r) => n + r.turns, 0)
-  const forkChecks = state.forkResults.reduce((n, r) => n + r.checks, 0)
-  const counts = {
-    research_seats: chosen.length,
-    support_seats: seats.filter((s) => s.role === 'verify' || s.role === 'review').length,
-    fork_seats: forkSeats.length,
-    nominal_seats: chosen.length + seats.filter((s) => s.role === 'verify' || s.role === 'review').length + forkSeats.length,
-    native_sessions: state.sessions.size,
-    turns: state.turns.length + state.timeline.filter((t) => t.phase === 'verify' || t.phase === 'review' || t.phase === 'fork').length,
-    research_turns: state.turns.length,
-    fork_turns: forkTurns,
-    checks: state.checks.length + forkChecks,
-    research_checks: state.checks.length,
-    fork_checks: forkChecks,
-    peak_observed: state.peak,
-    peak_configured: concurrency,
-    turn_failures: state.errors.filter((e) => e.error !== 'parse_error').length,
-    parse_errors: state.errors.filter((e) => e.error === 'parse_error').length,
-    time_cap: state.timeCap,
-  }
+    : mathPass && prepared.kind === 'decision' && target?.branch === 'counterexample' ? 'counterexample'
+      : mathPass ? 'proof'
+        : 'incomplete'
+  const submissions = submissionRows()
+  const gateFailures = gateFailureRows()
+  const counts = countsNow()
   writeJson(path.join(out, '04-output', 'data', 'ledger.json'), [...state.ledger.values()])
   writeJson(path.join(out, '04-output', 'data', 'timeline.json'), state.timeline)
   writeJson(path.join(out, '04-output', 'data', 'capability.json'), audit)
@@ -979,51 +1791,94 @@ export async function runV4Case(options: V4Options): Promise<{out: string, state
   writeJson(path.join(out, '04-output', 'data', 'checks.json'), state.checks)
   writeJson(path.join(out, '04-output', 'data', 'evidence.json'), {
     plans: state.plans, demand: state.demand, claims: state.claims, hs: state.hs,
-    handoffs: state.handoffs, fork: state.fork, fork_results: state.forkResults, fork_comparison: state.forkComparison,
-    negative, target, errors: state.errors,
+    handoffs: state.handoffs, fork: state.fork, fork_snapshot: state.forkSnapshot,
+    fork_results: state.forkResults, fork_comparison: state.forkComparison,
+    negative, target, verifier: state.verifier, propositions: state.propositions,
+    selection_attempts: state.selectionAttempts, seat_roots: auditSeatRoots(auditInput),
+    errors: state.errors, submissions, gate_failures: gateFailures,
+    decision_attempted: prepared.kind === 'decision' && state.drafts.length > 0,
   })
-  const modelActual = actualModel(out, chosen)
+  const modelActual = actualModel(out, allSeats)
   const caseDoc = {
     case: options.caseId, archived: true, not_a_new_sample: true,
     source: `.archive/${options.caseId}/public`, scope: 'V4.2+V4.3 technical sweep; not V4.4',
     title: options.caseTitle ?? firstLine(path.join(publicCase, 'TASK.md')),
-    target: {declared: prepared.target, source: prepared.info.targetSource, process_only: prepared.kind === 'process-only', reason: prepared.reason, claim: prepared.info.claim, counterexample: prepared.info.counterexample, archive_target: 'sealed/unknown', prior_counterexample: priorCounterexample},
+    target: {
+      declared: prepared.target, mode: prepared.kind, targets: prepared.targets,
+      source: prepared.info.targetSource, process_only: prepared.kind === 'process-only', reason: prepared.reason,
+      claim: prepared.info.claim, counterexample: prepared.info.counterexample, branch: target?.branch ?? null,
+      archive_target: 'sealed/unknown', prior_counterexample: priorCounterexample,
+    },
+    target_mode: prepared.kind,
+    branch: target?.branch ?? null,
+    submissions, gate_failures: gateFailures,
+    decision_attempted: prepared.kind === 'decision' && state.drafts.length > 0,
     seats: {research: chosen.map((s) => s.id), verifier: seats.filter((s) => s.role === 'verify').map((s) => s.id), reviewers: seats.filter((s) => s.role === 'review').map((s) => s.id), fork: forkSeats.map((s) => s.id)},
-    budgets: researchBudget(cfg), model: cfg.model, model_actual: modelActual.model, model_source: modelActual.source,
+    budgets: researchBudget(cfg), model: cfg.model, model_requested: cfg.model,
+    model_actual: modelActual.model, model_source: modelActual.source, model_seats: modelActual.seats,
     started_at: startedAt, ended_at: endedAt, result, counts, incomplete: settlement.incomplete,
     gate: state.selected?.gate ?? null, target_evidence: state.selected?.target ?? null, negative,
+    verifier: state.verifier, propositions: state.propositions,
+    selection_attempts: state.selectionAttempts, seat_roots: auditSeatRoots(auditInput),
   }
   writeJson(path.join(out, 'case.json'), caseDoc)
   writeJson(path.join(out, 'run.json'), {
-    case: options.caseId, mode: options.mode, out, started_at: startedAt, ended_at: endedAt,
-    seats: chosen.map((s) => s.id), budgets: researchBudget(cfg), model: cfg.model, model_actual: modelActual.model, model_source: modelActual.source,
-    target: prepared.target, process_only: prepared.kind === 'process-only',
+    case: options.caseId, mode: options.mode, out, status: 'completed', result,
+    started_at: startedAt, updated_at: endedAt, ended_at: endedAt,
+    seats: chosen.map((s) => s.id), budgets: researchBudget(cfg),
+    model: cfg.model, model_requested: cfg.model,
+    model_actual: modelActual.model, model_source: modelActual.source, model_seats: modelActual.seats,
+    target: prepared.target, target_mode: prepared.kind, targets: prepared.targets,
+    branch: target?.branch ?? null, process_only: prepared.kind === 'process-only',
+    submissions, gate_failures: gateFailures,
+    decision_attempted: prepared.kind === 'decision' && state.drafts.length > 0,
+    verifier: state.verifier, propositions: state.propositions,
+    selection_attempts: state.selectionAttempts,
     mechanism: audit.pass, mathematics: settlement.mathematics.pass, incomplete: settlement.incomplete,
-    delta: settlement.delta, counts, result,
+    delta: settlement.delta, counts,
   })
+  finalized = true
   fs.writeFileSync(path.join(out, '01-intake', 'registration.md'), registrationMarkdown(prepared, publicCase, cfg, priorCounterexample), {mode: 0o600})
   fs.writeFileSync(path.join(out, 'REPORT.md'), reportMarkdown(caseDoc, state, audit, settlement, prepared, negative), {mode: 0o600})
   fs.copyFileSync(path.join(out, 'REPORT.md'), path.join(out, '04-output', 'REPORT.md'))
   writeJson(path.join(out, 'deployment.json'), {
-    case: options.caseId, mode: options.mode, build: cfg.build, model_requested: cfg.model, model_actual: modelActual.model,
-    lean: cfg.lean, target: prepared.target, target_receipt: prepared.receipt, archive_target: 'sealed/unknown',
+    case: options.caseId, mode: options.mode, build: cfg.build,
+    model_requested: cfg.model, model_actual: modelActual.model, model_source: modelActual.source,
+    model_seats: modelActual.seats,
+    lean: cfg.lean, target: prepared.target, target_mode: prepared.kind, targets: prepared.targets,
+    target_receipt: prepared.receipt, branch: target?.branch ?? null, archive_target: 'sealed/unknown',
     public_problem_sha256: prepared.publicProblem, frozen_problem_sha256: prepared.frozenProblem,
+    problem_pin: prepared.frozenProblem,
     scope: 'V4.2+V4.3 technical sweep; not V4.1/V4.4', image: process.env.MATH_EXP_IMAGE ?? 'unknown',
   })
   return {out, state, audit, settlement, prepared, negative}
 }
 
-function actualModel(out: string, seats: Seat[]): {model: string, source: string} {
+// `created.json` is the gateway's session projection. Record every seat's
+// requested/actual model so the report can prove which profile resolved, not
+// just echo the first research seat or fall back to `unknown`.
+function actualModel(out: string, seats: Seat[]): {model: string, source: string, seats: Array<{seat: string, requested: string | null, actual: string}>} {
+  const rows: Array<{seat: string, requested: string | null, actual: string}> = []
   for (const seat of seats) {
     const created = path.join(out, '02-run', 'native', seat.id, '000001', 'created.json')
+    const session = path.join(out, '02-run', 'native', seat.id, '000001', 'session.json')
     if (!fs.existsSync(created)) continue
     try {
       const v = JSON.parse(fs.readFileSync(created, 'utf8'))
       const model = v?.value?.agent?.model
-      if (typeof model === 'string' && model.trim()) return {model, source: 'gateway_projection'}
+      if (typeof model !== 'string' || !model.trim()) continue
+      let requested: string | null = null
+      try {
+        const s = JSON.parse(fs.readFileSync(session, 'utf8'))
+        if (typeof s?.model === 'string' && s.model.trim()) requested = s.model
+      } catch {}
+      rows.push({seat: seat.id, requested, actual: model})
     } catch {}
   }
-  return {model: process.env.MINI_MODEL_ACTUAL?.trim() || 'unknown', source: 'unknown'}
+  if (rows.length) return {model: rows[0].actual, source: 'gateway_projection', seats: rows}
+  const env = process.env.MINI_MODEL_ACTUAL?.trim()
+  if (env) return {model: env, source: 'env', seats: rows}
+  return {model: 'unknown', source: 'unknown', seats: rows}
 }
 
 function firstLine(file: string): string {
@@ -1070,9 +1925,11 @@ function registrationMarkdown(prepared: PreparedV4, publicCase: string, cfg: Sea
     '',
     '## 目标',
     '',
-    prepared.target
+    prepared.kind === 'positive'
       ? `- 公开 \`Problem.lean\` 声明 \`${prepared.target}\`（${prepared.info.targetSource}）；正向 gate 检查该声明。`
-      : `- 公开 \`Problem.lean\` 没有 \`Target\` 声明；本 case 为 process-only。${prepared.info.claim ? `公开决策命题：\`${prepared.info.claim}\`${prepared.info.counterexample ? ` / \`${prepared.info.counterexample}\`` : ''}。` : ''}`,
+      : prepared.kind === 'decision'
+        ? `- 公开 \`Problem.lean\` 声明决策对 \`${prepared.claim}\` / \`${prepared.counterexample}\`；\`AuditDecision\` 要求 \`solution\` 的类型 defeq 恰好一个，并记录 branch。\`Claim ∨ Counterexample\`、\`¬ Counterexample\`、总量/聚合陈述不接受。`
+        : `- 公开 \`Problem.lean\` 没有 \`Target\` 或完整决策对；本 case 为 process-only。${prepared.info.claim ? `公开不完整决策声明：\`${prepared.info.claim}\`${prepared.info.counterexample ? ` / \`${prepared.info.counterexample}\`` : ''}。` : ''}`,
     `- ${prepared.reason}`,
     '- 归档 sealed target 未读；不声称与本次公开目标相等。',
     '',
@@ -1098,7 +1955,7 @@ function registrationMarkdown(prepared: PreparedV4, publicCase: string, cfg: Sea
     '|---|---|',
     `| 首次提出 | 归档 Case ${prepared.info.caseId} 的 public 题面；归档提出过程 sealed，未读取 |`,
     '| 被更强定理覆盖 | 未知（sealed） |',
-    '| 明确证明 | 本次运行记录；只有完整 public Target kernel check + 双审 + 干净重放才算 |',
+    '| 明确证明 | 本次运行记录；只有完整 public Target（decision 为精确 `Claim` 或 `Counterexample`）kernel check + 双审 + 干净重放才算 |',
     '| 实际选作交付 | 本次运行记录；未通过则 \`incomplete\` |',
     '',
     '## 历史缺口与流程声明',
@@ -1120,13 +1977,19 @@ function registrationMarkdown(prepared: PreparedV4, publicCase: string, cfg: Sea
 
 function reportMarkdown(caseDoc: Record<string, unknown>, state: State, audit: AuditReport, settlement: RunSettlement, prepared: PreparedV4, negative: NegativeGate): string {
   const lines: string[] = []
-  const c = caseDoc as {case: number, title: string, target: {declared: string | null, process_only: boolean, reason: string}, counts: Record<string, number>, result: string}
+  const c = caseDoc as {case: number, title: string, target: {declared: string | null, process_only: boolean, reason: string, mode?: string, branch?: string | null}, counts: Record<string, number>, result: string}
   lines.push(`# Case ${c.case} · V4.2+V4.3 技术 sweep`)
   lines.push('')
   lines.push(`- 题面（public TASK 首行）：${c.title || 'unknown'}`)
-  lines.push(`- 目标：${c.target.declared ? '`' + c.target.declared + '`' : 'process-only'}；${c.target.reason}`)
+  const targetText = prepared.kind === 'decision'
+    ? `decision: \`${prepared.claim}\` | \`${prepared.counterexample}\`；本次 branch ${prepared.kind === 'decision' ? (state.selected?.target.branch ?? '未选定/未通过') : 'n/a'}`
+    : prepared.kind === 'positive'
+      ? '`' + prepared.target + '`'
+      : 'process-only'
+  lines.push(`- 目标：${targetText}；${c.target.reason}`)
   lines.push(`- 模型：${String(caseDoc.model)}（实际 ${String(caseDoc.model_actual)}）`)
   lines.push(`- 结果：${c.result}；机制矩阵 ${audit.pass ? 'pass' : 'not all rows'}；数学 ${settlement.mathematics.pass ? 'closed' : 'incomplete'}`)
+  lines.push(`- SUBMIT：${state.drafts.length}；gate failures：${state.drafts.filter((d) => d.gate && !d.gate.pass).length}`)
   lines.push(`- 原生会话：${c.counts.native_sessions}；研究回合 ${c.counts.research_turns}；检查 ${c.counts.checks}；峰值 ${c.counts.peak_observed}/${c.counts.peak_configured}`)
   lines.push('')
   lines.push('## 输入边界与席位')
@@ -1166,7 +2029,7 @@ function reportMarkdown(caseDoc: Record<string, unknown>, state: State, audit: A
   lines.push('- 只读 public；归档 private/REPORT/FINDINGS/board/packets 未读。')
   lines.push('- 归档题技术复验，不是新数学样本；不是 V4.4 正式验收。')
   lines.push('- 预算缩减且不要求数学正确；结果 correctness 不作成功判据。')
-  lines.push('- public Target 由原文件提供；Case 28/37 无 Target，process-only。')
+  lines.push('- public Target 由原文件提供；Case 28 无目标为 process-only，Case 37 走 `Claim`/`Counterexample` decision gate；未通过写 incomplete。')
   lines.push('')
   return lines.join('\n') + '\n'
 }
@@ -1182,20 +2045,52 @@ export function cli(argv: string[]) {
   if (!Number.isInteger(caseId) || caseId < 28 || caseId > 37) throw new Error('invalid case-id ' + caseId)
   const out = value('out')
   if (!out) throw new Error('--out is required')
-  const config = {...SWEEP_CONFIG, caseId, model: process.env.MINI_MODEL?.trim() || SWEEP_CONFIG.model, build: process.env.MINI_BUILD?.trim() || SWEEP_CONFIG.build}
+  // Focus mode is opt-in and is never applied to the 28-36 sweep. The model is
+  // a config profile alias (fable/opus/sonnet/haiku), not a raw model name; the
+  // gateway applies the profile effort. Raw focus models bypass the config and
+  // are rejected here. `EXPERIMENT_V4_FOCUS` uses the same truthy/falsy words
+  // as entrypoint.sh; an unrecognized value is an error, not a silent fallback.
+  const envFocus = process.env.EXPERIMENT_V4_FOCUS?.trim().toLowerCase()
+  const envFocusOn = envFocus === undefined || envFocus === '' ? false
+    : ['1', 'true', 'yes', 'on'].includes(envFocus) ? true
+      : ['0', 'false', 'no', 'off'].includes(envFocus) ? false
+        : null
+  if (envFocusOn === null) throw new Error('EXPERIMENT_V4_FOCUS must be 1/true/yes/on or 0/false/no/off; got ' + process.env.EXPERIMENT_V4_FOCUS)
+  const focus = argv.includes('--focus') || envFocusOn
+  if (focus && caseId !== 37) throw new Error('--focus is only supported for case 37; got case ' + caseId)
+  const profile = process.env.MINI_MODEL?.trim()
+  if (focus && profile) requireProfileAlias(profile, '--focus')
+  if (caseId === 37) requireProfileAlias(profile || FOCUS_CONFIG.model, 'Case 37')
+  const base = focus ? FOCUS_CONFIG : SWEEP_CONFIG
+  const model = caseId === 37 ? (profile || FOCUS_CONFIG.model) : (profile || base.model)
+  const config = {...base, caseId, model, build: process.env.MINI_BUILD?.trim() || base.build}
+  const turnsRaw = value('turns')
+  const maxTurns = turnsRaw === undefined ? undefined : Number(turnsRaw)
+  if (maxTurns !== undefined && (!Number.isInteger(maxTurns) || maxTurns < 1 || maxTurns > 99)) throw new Error('--turns must be an integer 1..99')
+  const timeoutMs = (name: 'turn-timeout-ms' | 'case-timeout-ms'): number | undefined => {
+    const raw = value(name)
+    if (raw === undefined) return undefined
+    const parsed = Number(raw)
+    if (!Number.isInteger(parsed) || parsed <= 0) throw new Error(`--${name} must be a positive integer (got ${raw})`)
+    return parsed
+  }
   return runV4Case({
     caseId, caseDir: value('case') ?? '/workspace/case', out, mode, config,
-    seat: value('seat'), maxTurns: value('turns') ? Number(value('turns')) : undefined,
+    seat: value('seat'), maxTurns,
+    resume: argv.includes('--resume'),
     confirmFull: argv.includes('--confirm-full'), enableFork: argv.includes('--fork'),
     concurrency: value('concurrency') ? Number(value('concurrency')) : undefined,
-    turnTimeoutMs: value('turn-timeout-ms') ? Number(value('turn-timeout-ms')) : undefined,
-    caseTimeoutMs: value('case-timeout-ms') ? Number(value('case-timeout-ms')) : undefined,
-    startMcp: !argv.includes('--no-mcp'),
+    turnTimeoutMs: timeoutMs('turn-timeout-ms'),
+    caseTimeoutMs: timeoutMs('case-timeout-ms') ?? (focus ? 12 * 60 * 60 * 1000 : undefined),
+    // Dry-run is hermetic by default. MCP and network turns require an
+    // explicit flag; `--no-mcp` still forces them off everywhere.
+    allowNetwork: argv.includes('--allow-network'),
+    startMcp: argv.includes('--no-mcp') ? false : (argv.includes('--allow-network') || argv.includes('--mcp') || mode !== 'dry-run'),
   })
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  cli(process.argv.slice(2)).then((r) => {
+  Promise.resolve().then(() => cli(process.argv.slice(2))).then((r) => {
     console.log(JSON.stringify({out: r.out, case: r.prepared.info.caseId, target: r.prepared.target, process_only: r.prepared.kind === 'process-only', mechanism: r.audit.pass, mathematics: r.settlement.mathematics.pass, incomplete: r.settlement.incomplete}))
   }).catch((error) => {
     console.error(String(error instanceof Error ? error.message : error))

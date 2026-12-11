@@ -2,6 +2,10 @@
 
 版本状态为历史记录；旧 `versions/v3`、`v4` 源码在 `.archive/versions`（本地），当前 V4 源码工程在 `v4/`。
 
+2026-12-10 夜 · **v4 剪枝为 V4.x 代码本体；Case 30 数学通过（带 provenance 限制），Case 37 clean 4-turn 未解。** v4 删除 152 个 tracked 文件，保留通用 28–37 控制器；Case 30 的 `solution : Target` 通过 kernel gate、verifier ACCEPT、双 review 与 replay，但 review 独立性不足、mechanism 未过；Case 37 在 35 turns/13 checks 后仍 incomplete，4 个失败均为 `no final_answer assistant`。见 [12](experiment-v4-37/12_infra_sweep.md)、[D021](core-log/decisions/D021-adversarial-first.md)、[D022](core-log/decisions/D022-v4-prune.md)。
+
+2026-12-10 · **V4 archived 数学候选：条件成立，但被对抗验证削弱，未验收完毕。** 10 个 archived case 中 6 个至少有一份 kernel-complete 候选（post-hoc best-of；单次运行 selected 仍 0/10）；29–34 6/6、positive 29–36 为 6/8、整体 6/10；0 kernel proof 在 29–34 主要是 selection/protocol 假阴性，0 strict proof 未测；35/36 无 SUBMIT、37 process-only；target 是 public，不是 sealed 原题。V4.4 新密封题另列；E1 复核后再定验收。核心日志 016、017。
+
 2026-12-09 · **V4 首批技术 sweep 完成。** Cases 28–37，10/10 跑通，258 原生会话/284 turns/223 checks，0 proof，8 incomplete/2 process-only；H/demand/bridge/证据依赖 0，涌现 not_proven。核心日志 015。
 
 2026-12-08 · **V4 方向已确认，实施参数待冻结。** 见 [D020](core-log/decisions/D020-v4.md)、[014](core-log/entries/014-frontier.md)和[接手基线摘要](../AGENTS.md)。当前最新正式收官代际为 V3。下方按时间倒序保留各阶段当时的状态。

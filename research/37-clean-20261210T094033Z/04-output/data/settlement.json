@@ -1,0 +1,435 @@
+{
+  "mechanism": {
+    "pass": false,
+    "rows": [
+      {
+        "capability": "independent_inputs",
+        "pass": true,
+        "evidence": [
+          "manifest:h1=d5c895f338e7b2194210140cde21e9aca72a45dc52a98e6f4c9cd4785175baf3",
+          "manifest:h2=a18e8b94b7041eef5900d239cd51137506797930644a037c7dab01251ed9bbbe",
+          "plan:h1=plan-h1",
+          "plan:h2=plan-h2"
+        ],
+        "detail": "disjoint own-space, distinct plan and representation"
+      },
+      {
+        "capability": "demand_channel",
+        "pass": false,
+        "evidence": [
+          "demands=0",
+          "supplies=0",
+          "suggestions=0"
+        ],
+        "detail": "no demand"
+      },
+      {
+        "capability": "local_discovery",
+        "pass": false,
+        "evidence": [
+          "index=2",
+          "failed=",
+          "read_hits=artifact-i1-1"
+        ],
+        "detail": "no discoverable/read failed artifact"
+      },
+      {
+        "capability": "cross_representation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no checked, artifact-bound bridge linked to H"
+      },
+      {
+        "capability": "H_cocreation",
+        "pass": false,
+        "evidence": [],
+        "detail": "no H record"
+      },
+      {
+        "capability": "evidence_dependency",
+        "pass": false,
+        "evidence": [
+          "retractions=0",
+          "downstream=",
+          "alternatives=0",
+          "chain=true"
+        ],
+        "detail": " stale="
+      },
+      {
+        "capability": "collaboration_cost",
+        "pass": false,
+        "evidence": [
+          "ledger=11",
+          "budget={\"S\":12,\"I\":12,\"F\":12,\"H\":18}",
+          "unknown_tokens=none",
+          "scope=declared unequal budgets (not an equal-budget comparison)"
+        ],
+        "detail": "equal=false declaredUnequal=true worked=11 unknown=0 events=false"
+      },
+      {
+        "capability": "counterfactual",
+        "pass": false,
+        "evidence": [],
+        "detail": "no fork"
+      },
+      {
+        "capability": "delta",
+        "pass": true,
+        "evidence": [
+          "delta_case=0",
+          "N_team_only=0",
+          "N_solo_only=0"
+        ],
+        "detail": "descriptive Δ_case with non-V4 statement"
+      },
+      {
+        "capability": "seat_manifests",
+        "pass": true,
+        "evidence": [
+          "s1:85671aa61c65:20",
+          "i1:78c77e5695e0:8",
+          "i2:995caaec445b:8",
+          "f1:985056ebe970:12",
+          "f2:07a9f51e647f:25",
+          "h1:d5c895f338e7:23",
+          "h2:a18e8b94b704:20",
+          "h3:c2371f1d2d3d:10",
+          "v1:b26d6e0b5aa4:9",
+          "r1:7ad395b62560:6",
+          "r2:84910f287460:6"
+        ],
+        "detail": "every seat manifest verifies against its root and input boundary"
+      }
+    ]
+  },
+  "mathematics": {
+    "pass": false,
+    "selected": "02-run/selected/h2-000004.lean",
+    "reason": "decision gate failed: Error: unsupported token: sorry",
+    "verifier": {
+      "seat": "v1",
+      "decision": "REJECT",
+      "reasons": "selected/Solution.lean 只有一个顶层结果 `theorem solution : Claim`（分支为 claim，没有给出任何 Counterexample 见证），但该文件并未证明 Claim。(1) 主证明最后一步 `exact path_trans hx (path_of_joins_false (by ... sorry))` 用 `sorry` 直接关闭目标 `Path (Joins A) x v`；这是 deliverable 明确拒绝的占位符，并且 selected/grade.json 已记录 `pass: false`、原因为 `Error: unsupported token: sorry`（其中 Solution.lean 的 hash 2ddec54a… 与 MANIFEST、grade.json 一致）。(2) 即使删除 sorry，该目标也不可能成立：它要求从 `Path (Joins B) x v` 以及 `Path (Linked T A B) (u,false) (x,false)` 推出 `Path (Joins A) x v`，但 A、B 是相互独立且任意选择的子集参数，不能逐对 (A,B) 把 B-连通替换成 A-连通；所谓 swap bijection 只能作为全局计数论证，不能作为这个逐点蕴含。显式实例：n=3，E=[(0,1),(1,2)]，T 仅在顶点 1 处为 true，A=[(0,1)]，B=[(0,1),(1,2)]，u=0，v=2，则 `Path (Linked T A B) (0,false) (2,true)` 成立（在 0 层走 0-1，经 T 的竖直边到 1 层，再在 1 层走 1-2），而 `Path (Linked T A B) (0,false) (2,false)` 不成立（从 (0,false) 可达的顶点只有 (0,false),(1,false),(1,true),(0,true),(2,true)，(2,false) 是孤立点）；即逐点指示不等式 t(A,B) ≤ f(A,B) 为假。此实例不是 Claim 的反例，但足以说明该证明用到的 `sum_map_le` 步骤建立在假命题上，最终 calc 链无法补全。(3) 文件既没有给出 Counterexample 所需的见证 (n,E,T,u,v) 与严格不等式证明，也没有给出可检查的 Claim 证明；materials/artifact-i1-1.lean 和 materials/artifact-h3-2.lean 都只有 `import Problem`，h/h.json 为空，无法弥补这些缺口。(4) 形式上该文件是 `Claim` 而非 `Counterexample`、非析取、非否定，但由于 sorry 和上述假步骤，它没有建立任何一支的有效证明，故 REJECT。"
+    }
+  },
+  "incomplete": true,
+  "delta": {
+    "N_team_only": 0,
+    "N_solo_only": 0,
+    "delta_case": 0,
+    "denominator": 1,
+    "scope": "single-case descriptive",
+    "non_v4_delta": true,
+    "statement": "Δ_case = N_team_only − N_solo_only over one archived case; this is not an estimate of the V4 Δ and must not be pooled across cases."
+  },
+  "costs": [
+    {
+      "seat": "h1",
+      "group": "H",
+      "turns": 4,
+      "checks": 2,
+      "wall_clock_ms": 2064863,
+      "tokens": {
+        "in": 31290,
+        "out": 424246,
+        "total": 1047920,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "f2",
+      "group": "F",
+      "turns": 4,
+      "checks": 4,
+      "wall_clock_ms": 2903729,
+      "tokens": {
+        "in": 42669,
+        "out": 560412,
+        "total": 5157577,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "i2",
+      "group": "I",
+      "turns": 4,
+      "checks": 1,
+      "wall_clock_ms": 3098063,
+      "tokens": {
+        "in": 29513,
+        "out": 428318,
+        "total": 1044455,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h2",
+      "group": "H",
+      "turns": 4,
+      "checks": 2,
+      "wall_clock_ms": 3295616,
+      "tokens": {
+        "in": 196014,
+        "out": 636382,
+        "total": 2855692,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "f1",
+      "group": "F",
+      "turns": 4,
+      "checks": 2,
+      "wall_clock_ms": 2824259,
+      "tokens": {
+        "in": 22843,
+        "out": 382968,
+        "total": 1004595,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "s1",
+      "group": "S",
+      "turns": 4,
+      "checks": 2,
+      "wall_clock_ms": 2933017,
+      "tokens": {
+        "in": 34919,
+        "out": 603990,
+        "total": 2384573,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "h3",
+      "group": "H",
+      "turns": 4,
+      "checks": 0,
+      "wall_clock_ms": 3322761,
+      "tokens": {
+        "in": 18923,
+        "out": 272594,
+        "total": 1067709,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "i1",
+      "group": "I",
+      "turns": 4,
+      "checks": 0,
+      "wall_clock_ms": 3065126,
+      "tokens": {
+        "in": 67203,
+        "out": 579606,
+        "total": 1619993,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "v1",
+      "group": "V",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 12971,
+        "out": 26629,
+        "total": 421936,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r1",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 9321,
+        "out": 4459,
+        "total": 87124,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    },
+    {
+      "seat": "r2",
+      "group": "R",
+      "turns": 1,
+      "checks": 0,
+      "wall_clock_ms": 0,
+      "tokens": {
+        "in": 9060,
+        "out": 9064,
+        "total": 72268,
+        "source": "mini_summary"
+      },
+      "handoffs": [],
+      "events": []
+    }
+  ],
+  "propositions": [
+    {
+      "id": "public-claim",
+      "kind": "target",
+      "first": {
+        "seat": "archive-public",
+        "turn": 0,
+        "artifact_sha": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+        "at": "2026-12-10T09:40:45.854Z",
+        "statement": "Claim"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "public-counterexample",
+      "kind": "target",
+      "first": {
+        "seat": "archive-public",
+        "turn": 0,
+        "artifact_sha": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+        "at": "2026-12-10T09:40:45.854Z",
+        "statement": "Counterexample"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h1",
+      "kind": "lemma",
+      "first": {
+        "seat": "h1",
+        "turn": 1,
+        "artifact_sha": "5af9dc058906e381f6d61b8d8ee98b6478598e5c1f685dff2a1692493afa575b",
+        "at": "2026-12-10T09:41:53.895Z",
+        "statement": "∃ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid E ∧ Count n E T u v 0 0 < Count n E T u v 0 1"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-f2",
+      "kind": "lemma",
+      "first": {
+        "seat": "f2",
+        "turn": 1,
+        "artifact_sha": "f47c9d304e96ee0d7828d4bd13d2420cac61761dfb12d83aceb813d7e875a1aa",
+        "at": "2026-12-10T09:46:10.344Z",
+        "statement": "∀ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid E → Count E T u v 0 ≥ Count E T u v 1（Problem.lean 未挂载，层别以 0/1 记；最终以 Problem 中 Claim 的实际展开为准）"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-i2",
+      "kind": "lemma",
+      "first": {
+        "seat": "i2",
+        "turn": 1,
+        "artifact_sha": "6eac9cc6fe513988191de2c938bcb071114620b8d7245efaca4e015cf36ebed0",
+        "at": "2026-12-10T09:46:26.210Z",
+        "statement": "∃ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid E ∧ Count E T u v 0 0 < Count E T u v 0 1"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h2",
+      "kind": "lemma",
+      "first": {
+        "seat": "h2",
+        "turn": 1,
+        "artifact_sha": "c4d99ba5adf287c80f5466e261b4e5c0e1161567e39856a813a32bc91bdf306d",
+        "at": "2026-12-10T09:47:50.954Z",
+        "statement": "∀ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid E → Count E T u v 0 0 ≥ Count E T u v 0 1"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-f1",
+      "kind": "lemma",
+      "first": {
+        "seat": "f1",
+        "turn": 1,
+        "artifact_sha": "5cbfffc57ad3330ab318a60a7badf4b396b1d50a7518ae8b93f6d0e8adb71f71",
+        "at": "2026-12-10T09:49:32.655Z",
+        "statement": "∀ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid n E → Count1 n E T u v ≥ Count2 n E T u v"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-s1",
+      "kind": "lemma",
+      "first": {
+        "seat": "s1",
+        "turn": 1,
+        "artifact_sha": "4301ffb4c481275295134034d539dd25a00193cbf831cb2755611220b023e759",
+        "at": "2026-12-10T09:51:40.151Z",
+        "statement": "∃ (n : ℕ) (E : SimpleGraph (Fin n)) (T : Finset (Fin n)) (u v : Fin n), E.Connected ∧ Count E T u v 0 0 < Count E T u v 0 1"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-h3",
+      "kind": "lemma",
+      "first": {
+        "seat": "h3",
+        "turn": 1,
+        "artifact_sha": "fe680f0221565a9ad9945116ffda779050756d26ec81580e956a706517c5d310",
+        "at": "2026-12-10T09:51:47.783Z",
+        "statement": "∀ (n : ℕ) (E : Finset (Fin n × Fin n)) (T : Finset (Fin n)) (u v : Fin n), Valid E → Count0 E T u v ≥ Count1 E T u v, where Count0/Count1 are the counts over (A,B)∈2^E×2^E of Path0/Path1 connectivity in H(A,B); exact binder types and names of Valid/Path/Count/Claim to be taken verbatim from Problem.lean (not mounted this turn), and the disallowed forms (special case, aggregate, disjunction, ¬Counterexample, sorry, extra axiom, native_decide on Count) are avoided."
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    },
+    {
+      "id": "plan-i1",
+      "kind": "lemma",
+      "first": {
+        "seat": "i1",
+        "turn": 1,
+        "artifact_sha": "ed277c094976a60c4b3bdc247ea18ab0332d474b8a1db98e43bfdf974972cdc1",
+        "at": "2026-12-10T09:51:57.255Z",
+        "statement": "∃ (n : ℕ) (E : Finset (Sym2 (Fin n))) (T : Finset (Fin n)) (u v : Fin n), Valid E ∧ CountSame n E T u v < CountCross n E T u v"
+      },
+      "superseded": null,
+      "proved": null,
+      "delivered": null
+    }
+  ]
+}

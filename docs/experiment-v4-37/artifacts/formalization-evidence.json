@@ -1,0 +1,248 @@
+{
+  "image": "math-exp:v4-decision37",
+  "imageId": "sha256:fd62e9dee127edcca5a5619eda4ac5b35eb1582e986d42d037b93655b878c686",
+  "problemSha256": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "solutionSha256": "f5c1757242a4e0f2aeb4c0f1c526ddf8d40b1d04317e62a68791a075d90a0d56",
+  "blockerSha256": "4850f75997e958390db332fd74d4087d9706812b28409e857a38ac39d247dbf1",
+  "entrypointFailure": {
+    "exit": 1,
+    "stderr": "math-exp: model settings not readable at /run/secrets/swarm_settings",
+    "elapsedMs": null
+  },
+  "compile": [
+    {
+      "id": "01",
+      "diagnostics": [
+        {
+          "args": [
+            "--version"
+          ],
+          "exit": 0,
+          "elapsedMs": 1340,
+          "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Problem.olean",
+            "Problem.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2765,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Submission.olean",
+            "Submission.lean"
+          ],
+          "exit": 1,
+          "elapsedMs": 1283,
+          "stdout": "Submission.lean:4:0: error: unexpected identifier; expected command\n",
+          "stderr": ""
+        }
+      ],
+      "submission": "import Problem\n\n-- f2 的投影步骤成立；并集映射的单射步骤不成立，故此文件不声明 solution。\nlemma project_path {n : Nat} (T : Fin n → Bool) (A B C D : List (Edge n))\n    (hA : ∀ e, e ∈ A → e ∈ C) (hB : ∀ e, e ∈ B → e ∈ C)\n    {s t : Vertex n} (h : Path (Linked T A B) s t) :\n    Path (Linked T C D) (s.1, false) (t.1, false) := by\n  induction h with\n  | here => exact Path.here\n  | @step x y h edge ih =>\n    rcases edge with ⟨same, horizontal⟩ | ⟨same, vertical⟩\n    · apply Path.step ih\n      apply Or.inl\n      constructor\n      · rfl\n      · have included : ∀ e, e ∈ (if x.2 then B else A) → e ∈ C := by\n          cases x.2 with\n          | false => exact hA\n          | true => exact hB\n        rcases horizontal with forward | backward\n        · exact Or.inl (included _ forward)\n        · exact Or.inr (included _ backward)\n    · simpa only [same] using ih\n\nlemma project_union_path {n : Nat} (T : Fin n → Bool) (A B D : List (Edge n))\n    (u v : Fin n) (h : Path (Linked T A B) (u, false) (v, true)) :\n    Path (Linked T (A ++ B) D) (u, false) (v, false) := by\n  exact project_path T A B (A ++ B) D\n    (fun _ he => List.mem_append.mpr (Or.inl he))\n    (fun _ he => List.mem_append.mpr (Or.inr he)) h\n",
+      "blocker": "import Problem\n\n-- 这是 f2 单射步骤的反证，不是 Claim 的反例。\ndef sampleEdge : Edge 2 := (0, 1)\ndef sampleGraph : List (Edge 2) := [sampleEdge]\ndef sampleT : Fin 2 → Bool := fun _ => true\n\ndef sampleSource (B : List (Edge 2)) : Prop :=\n  Path (Linked sampleT sampleGraph B) (0, false) (1, true)\n\nlemma sample_path (B : List (Edge 2)) : sampleSource B := by\n  apply Path.step (x := (1, false))\n  · apply Path.step Path.here\n    exact Or.inl ⟨rfl, Or.inl (by decide)⟩\n  · exact Or.inr ⟨rfl, by decide, rfl⟩\n\nlemma sample_valid : Valid sampleGraph := by\n  constructor\n  · decide\n  constructor\n  · intro e he\n    have he' : e = sampleEdge := by simpa [sampleGraph] using he\n    subst e\n    decide\n  · intro x y\n    have cases2 : ∀ z : Fin 2, z = 0 ∨ z = 1 := by\n      intro z\n      exact Fin.cases (Or.inl rfl) (fun z => Fin.cases (Or.inr rfl) Fin.elim0 z) z\n    rcases cases2 x with rfl | rfl <;> rcases cases2 y with rfl | rfl\n    · exact Path.here\n    · exact Path.step Path.here (Or.inl (by decide))\n    · exact Path.step Path.here (Or.inr (by decide))\n    · exact Path.here\n\nlemma sample_choices :\n    sampleGraph ∈ Choices sampleGraph ∧\n    ([] : List (Edge 2)) ∈ Choices sampleGraph := by\n  decide\n\nlemma sample_distinct :\n    (sampleGraph, ([] : List (Edge 2))) ≠ (sampleGraph, sampleGraph) := by\n  decide\n\n-- 以全集 E 的顺序 filter，获得规范的集合并；此处并不使用 List.union。\ndef canonicalUnion (E A B : List (Edge 2)) : List (Edge 2) :=\n  E.filter (fun e => decide (e ∈ A ∨ e ∈ B))\n\ndef samplePhi (p : List (Edge 2) × List (Edge 2)) :=\n  (canonicalUnion sampleGraph p.1 p.2, p.1)\n\nlemma sample_collision :\n    samplePhi (sampleGraph, []) = samplePhi (sampleGraph, sampleGraph) := by\n  decide\n\nlemma sample_recovery_fails :\n    ¬ (∀ e, e ∈ sampleGraph ↔\n      e ∈ canonicalUnion sampleGraph sampleGraph sampleGraph ∧ e ∉ sampleGraph) := by\n  intro h\n  have he := (h sampleEdge).mp (by decide)\n  exact he.2 (by decide)\n\n-- 碰撞的两个输入均满足 Choices 和 S1，且 E 满足全部 Valid 条件。\nlemma restricted_injectivity_fails :\n    ¬ (∀ p q : List (Edge 2) × List (Edge 2),\n      p.1 ∈ Choices sampleGraph → p.2 ∈ Choices sampleGraph → sampleSource p.2 →\n      q.1 ∈ Choices sampleGraph → q.2 ∈ Choices sampleGraph → sampleSource q.2 →\n      samplePhi p = samplePhi q → p = q) := by\n  intro h\n  exact sample_distinct (h (sampleGraph, []) (sampleGraph, sampleGraph)\n    sample_choices.1 sample_choices.2 (sample_path [])\n    sample_choices.1 sample_choices.1 (sample_path sampleGraph) sample_collision)\n"
+    },
+    {
+      "id": "02",
+      "diagnostics": [
+        {
+          "args": [
+            "--version"
+          ],
+          "exit": 0,
+          "elapsedMs": 1229,
+          "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Problem.olean",
+            "Problem.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2245,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Submission.olean",
+            "Submission.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2012,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Blocker.olean",
+            "Blocker.lean"
+          ],
+          "exit": 1,
+          "elapsedMs": 2278,
+          "stdout": "Blocker.lean:14:34: error: Expected type must not contain free variables\n  ((0, false).fst, (1, false).fst) ∈ if (0, false).snd = true then B else sampleGraph\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nBlocker.lean:28:68: error: Type mismatch\n  Fin.elim0\nhas type\n  Fin 0 → ?m.72\nbut is expected to have type\n  ∀ (i : Fin 0), i.succ.succ = 0 ∨ i.succ.succ = 1\n",
+          "stderr": ""
+        }
+      ],
+      "submission": "import Problem\n\n-- f2 的投影步骤成立；并集映射的单射步骤不成立，故此文件不声明 solution。\ntheorem project_path {n : Nat} (T : Fin n → Bool) (A B C D : List (Edge n))\n    (hA : ∀ e, e ∈ A → e ∈ C) (hB : ∀ e, e ∈ B → e ∈ C)\n    {s t : Vertex n} (h : Path (Linked T A B) s t) :\n    Path (Linked T C D) (s.1, false) (t.1, false) := by\n  induction h with\n  | here => exact Path.here\n  | @step x y h edge ih =>\n    rcases edge with ⟨same, horizontal⟩ | ⟨same, vertical⟩\n    · apply Path.step ih\n      apply Or.inl\n      constructor\n      · rfl\n      · have included : ∀ e, e ∈ (if x.2 then B else A) → e ∈ C := by\n          cases x.2 with\n          | false => exact hA\n          | true => exact hB\n        rcases horizontal with forward | backward\n        · exact Or.inl (included _ forward)\n        · exact Or.inr (included _ backward)\n    · simpa only [same] using ih\n\ntheorem project_union_path {n : Nat} (T : Fin n → Bool) (A B D : List (Edge n))\n    (u v : Fin n) (h : Path (Linked T A B) (u, false) (v, true)) :\n    Path (Linked T (A ++ B) D) (u, false) (v, false) := by\n  exact project_path T A B (A ++ B) D\n    (fun _ he => List.mem_append.mpr (Or.inl he))\n    (fun _ he => List.mem_append.mpr (Or.inr he)) h\n",
+      "blocker": "import Problem\n\n-- 这是 f2 单射步骤的反证，不是 Claim 的反例。\ndef sampleEdge : Edge 2 := (0, 1)\ndef sampleGraph : List (Edge 2) := [sampleEdge]\ndef sampleT : Fin 2 → Bool := fun _ => true\n\ndef sampleSource (B : List (Edge 2)) : Prop :=\n  Path (Linked sampleT sampleGraph B) (0, false) (1, true)\n\ntheorem sample_path (B : List (Edge 2)) : sampleSource B := by\n  apply Path.step (x := (1, false))\n  · apply Path.step Path.here\n    exact Or.inl ⟨rfl, Or.inl (by decide)⟩\n  · exact Or.inr ⟨rfl, by decide, rfl⟩\n\ntheorem sample_valid : Valid sampleGraph := by\n  constructor\n  · decide\n  constructor\n  · intro e he\n    have he' : e = sampleEdge := by simpa [sampleGraph] using he\n    subst e\n    decide\n  · intro x y\n    have cases2 : ∀ z : Fin 2, z = 0 ∨ z = 1 := by\n      intro z\n      exact Fin.cases (Or.inl rfl) (fun z => Fin.cases (Or.inr rfl) Fin.elim0 z) z\n    rcases cases2 x with rfl | rfl <;> rcases cases2 y with rfl | rfl\n    · exact Path.here\n    · exact Path.step Path.here (Or.inl (by decide))\n    · exact Path.step Path.here (Or.inr (by decide))\n    · exact Path.here\n\ntheorem sample_choices :\n    sampleGraph ∈ Choices sampleGraph ∧\n    ([] : List (Edge 2)) ∈ Choices sampleGraph := by\n  decide\n\ntheorem sample_distinct :\n    (sampleGraph, ([] : List (Edge 2))) ≠ (sampleGraph, sampleGraph) := by\n  decide\n\n-- 以全集 E 的顺序 filter，获得规范的集合并；此处并不使用 List.union。\ndef canonicalUnion (E A B : List (Edge 2)) : List (Edge 2) :=\n  E.filter (fun e => decide (e ∈ A ∨ e ∈ B))\n\ndef samplePhi (p : List (Edge 2) × List (Edge 2)) :=\n  (canonicalUnion sampleGraph p.1 p.2, p.1)\n\ntheorem sample_collision :\n    samplePhi (sampleGraph, []) = samplePhi (sampleGraph, sampleGraph) := by\n  decide\n\ntheorem sample_recovery_fails :\n    ¬ (∀ e, e ∈ sampleGraph ↔\n      e ∈ canonicalUnion sampleGraph sampleGraph sampleGraph ∧ e ∉ sampleGraph) := by\n  intro h\n  have he := (h sampleEdge).mp (by decide)\n  exact he.2 (by decide)\n\n-- 碰撞的两个输入均满足 Choices 和 S1，且 E 满足全部 Valid 条件。\ntheorem restricted_injectivity_fails :\n    ¬ (∀ p q : List (Edge 2) × List (Edge 2),\n      p.1 ∈ Choices sampleGraph → p.2 ∈ Choices sampleGraph → sampleSource p.2 →\n      q.1 ∈ Choices sampleGraph → q.2 ∈ Choices sampleGraph → sampleSource q.2 →\n      samplePhi p = samplePhi q → p = q) := by\n  intro h\n  exact sample_distinct (h (sampleGraph, []) (sampleGraph, sampleGraph)\n    sample_choices.1 sample_choices.2 (sample_path [])\n    sample_choices.1 sample_choices.1 (sample_path sampleGraph) sample_collision)\n"
+    },
+    {
+      "id": "03",
+      "diagnostics": [
+        {
+          "args": [
+            "--version"
+          ],
+          "exit": 0,
+          "elapsedMs": 1236,
+          "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Problem.olean",
+            "Problem.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2035,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Submission.olean",
+            "Submission.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2006,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-o",
+            "Blocker.olean",
+            "Blocker.lean"
+          ],
+          "exit": 0,
+          "elapsedMs": 2277,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "submission": "import Problem\n\n-- f2 的投影步骤成立；并集映射的单射步骤不成立，故此文件不声明 solution。\ntheorem project_path {n : Nat} (T : Fin n → Bool) (A B C D : List (Edge n))\n    (hA : ∀ e, e ∈ A → e ∈ C) (hB : ∀ e, e ∈ B → e ∈ C)\n    {s t : Vertex n} (h : Path (Linked T A B) s t) :\n    Path (Linked T C D) (s.1, false) (t.1, false) := by\n  induction h with\n  | here => exact Path.here\n  | @step x y h edge ih =>\n    rcases edge with ⟨same, horizontal⟩ | ⟨same, vertical⟩\n    · apply Path.step ih\n      apply Or.inl\n      constructor\n      · rfl\n      · have included : ∀ e, e ∈ (if x.2 then B else A) → e ∈ C := by\n          cases x.2 with\n          | false => exact hA\n          | true => exact hB\n        rcases horizontal with forward | backward\n        · exact Or.inl (included _ forward)\n        · exact Or.inr (included _ backward)\n    · simpa only [same] using ih\n\ntheorem project_union_path {n : Nat} (T : Fin n → Bool) (A B D : List (Edge n))\n    (u v : Fin n) (h : Path (Linked T A B) (u, false) (v, true)) :\n    Path (Linked T (A ++ B) D) (u, false) (v, false) := by\n  exact project_path T A B (A ++ B) D\n    (fun _ he => List.mem_append.mpr (Or.inl he))\n    (fun _ he => List.mem_append.mpr (Or.inr he)) h\n",
+      "blocker": "import Problem\n\n-- 这是 f2 单射步骤的反证，不是 Claim 的反例。\ndef sampleEdge : Edge 2 := (0, 1)\ndef sampleGraph : List (Edge 2) := [sampleEdge]\ndef sampleT : Fin 2 → Bool := fun _ => true\n\ndef sampleSource (B : List (Edge 2)) : Prop :=\n  Path (Linked sampleT sampleGraph B) (0, false) (1, true)\n\ntheorem sample_path (B : List (Edge 2)) : sampleSource B := by\n  apply Path.step (x := (1, false))\n  · apply Path.step Path.here\n    apply Or.inl\n    constructor\n    · rfl\n    · change Joins sampleGraph 0 1\n      exact Or.inl (by decide)\n  · exact Or.inr ⟨rfl, by decide, rfl⟩\n\ntheorem sample_valid : Valid sampleGraph := by\n  constructor\n  · decide\n  constructor\n  · intro e he\n    have he' : e = sampleEdge := by simpa [sampleGraph] using he\n    subst e\n    decide\n  · intro x y\n    have cases2 : ∀ z : Fin 2, z = 0 ∨ z = 1 := by\n      intro z\n      exact Fin.cases (Or.inl rfl)\n        (fun z => Fin.cases (Or.inr rfl) (fun z => Fin.elim0 z) z) z\n    rcases cases2 x with rfl | rfl <;> rcases cases2 y with rfl | rfl\n    · exact Path.here\n    · exact Path.step Path.here (Or.inl (by decide))\n    · exact Path.step Path.here (Or.inr (by decide))\n    · exact Path.here\n\ntheorem sample_choices :\n    sampleGraph ∈ Choices sampleGraph ∧\n    ([] : List (Edge 2)) ∈ Choices sampleGraph := by\n  decide\n\ntheorem sample_distinct :\n    (sampleGraph, ([] : List (Edge 2))) ≠ (sampleGraph, sampleGraph) := by\n  decide\n\n-- 以全集 E 的顺序 filter，获得规范的集合并；此处并不使用 List.union。\ndef canonicalUnion (E A B : List (Edge 2)) : List (Edge 2) :=\n  E.filter (fun e => decide (e ∈ A ∨ e ∈ B))\n\ndef samplePhi (p : List (Edge 2) × List (Edge 2)) :=\n  (canonicalUnion sampleGraph p.1 p.2, p.1)\n\ntheorem sample_collision :\n    samplePhi (sampleGraph, []) = samplePhi (sampleGraph, sampleGraph) := by\n  decide\n\ntheorem sample_recovery_fails :\n    ¬ (∀ e, e ∈ sampleGraph ↔\n      e ∈ canonicalUnion sampleGraph sampleGraph sampleGraph ∧ e ∉ sampleGraph) := by\n  intro h\n  have he := (h sampleEdge).mp (by decide)\n  exact he.2 (by decide)\n\n-- 碰撞的两个输入均满足 Choices 和 S1，且 E 满足全部 Valid 条件。\ntheorem restricted_injectivity_fails :\n    ¬ (∀ p q : List (Edge 2) × List (Edge 2),\n      p.1 ∈ Choices sampleGraph → p.2 ∈ Choices sampleGraph → sampleSource p.2 →\n      q.1 ∈ Choices sampleGraph → q.2 ∈ Choices sampleGraph → sampleSource q.2 →\n      samplePhi p = samplePhi q → p = q) := by\n  intro h\n  exact sample_distinct (h (sampleGraph, []) (sampleGraph, sampleGraph)\n    sample_choices.1 sample_choices.2 (sample_path [])\n    sample_choices.1 sample_choices.1 (sample_path sampleGraph) sample_collision)\n"
+    }
+  ],
+  "gate": {
+    "summary": {
+      "kind": "decision",
+      "pass": false,
+      "branch": null,
+      "target": null,
+      "axioms": [],
+      "reason": "decision audit did not report a consistent branch/target: Error: -j1 -t0 AuditDecision.lean failed "
+    },
+    "result": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "decision audit did not report a consistent branch/target: Error: -j1 -t0 AuditDecision.lean failed ",
+      "out": "/out/gate-01/check"
+    },
+    "grade": {
+      "pass": false,
+      "kind": "formal-check-only",
+      "at": "2026-12-10T06:48:33.027Z",
+      "hashes": {
+        "Solution.lean": "f5c1757242a4e0f2aeb4c0f1c526ddf8d40b1d04317e62a68791a075d90a0d56",
+        "Problem.lean": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+        "lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+        "AuditDecision.lean": "3868440dd52ea7f5e9225a0736a81343e0ab690d6607d39b55350550c1f3920e",
+        "common.ts": "2a09b48df8cacfc9a0c7c7d91cd4949c1255e3d7a853b2c2d2a8cb448aa17ef7",
+        "lean": "8fadc3ed92cc9decb94c96ee9c0876e91e03a3a5e69138f32114f02789e2766c"
+      },
+      "steps": [
+        {
+          "args": [
+            "--version"
+          ],
+          "start": "2026-12-10T06:48:33.058Z",
+          "elapsedMs": 1171,
+          "exit": 0,
+          "signal": null,
+          "stdout": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)\n",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-j1",
+            "-t0",
+            "-o",
+            "Problem.olean",
+            "Problem.lean"
+          ],
+          "start": "2026-12-10T06:48:34.230Z",
+          "elapsedMs": 1884,
+          "exit": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-j1",
+            "-t0",
+            "-o",
+            "Submission.olean",
+            "Submission.lean"
+          ],
+          "start": "2026-12-10T06:48:36.114Z",
+          "elapsedMs": 1632,
+          "exit": 0,
+          "signal": null,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "args": [
+            "-j1",
+            "-t0",
+            "AuditDecision.lean"
+          ],
+          "start": "2026-12-10T06:48:37.747Z",
+          "elapsedMs": 6010,
+          "exit": 1,
+          "signal": null,
+          "stdout": "AuditDecision.lean:22:0: error(lean.unknownIdentifier): Unknown constant `solution`\n",
+          "stderr": ""
+        }
+      ],
+      "pin": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed ",
+      "ended": "2026-12-10T06:48:43.760Z",
+      "elapsedMs": 10734
+    },
+    "elapsedMs": 10755
+  },
+  "compileScript": "import fs from 'node:fs'\nimport path from 'node:path'\nimport {spawnSync} from 'node:child_process'\nimport {createHash} from 'node:crypto'\nconst dir = '/out/compile-03'\nfs.mkdirSync(dir, {recursive: false})\nconst files: [string, string][] = [\n  ['/repo/.archive/37/public/Problem.lean', 'Problem.lean'],\n  ['/repo/docs/experiment-v4-37/artifacts/solution_claim.lean', 'Submission.lean'],\n  ['/out/blocker.lean', 'Blocker.lean'],\n]\nfor (const [src, dst] of files) fs.copyFileSync(src, path.join(dir, dst))\nconst logs = []\nfor (const args of [['--version'], ['-o', 'Problem.olean', 'Problem.lean'], ['-o', 'Submission.olean', 'Submission.lean'], ['-o', 'Blocker.olean', 'Blocker.lean']]) {\n  const start = Date.now()\n  const r = spawnSync('lean', args, {cwd: dir, env: {...process.env, LEAN_PATH: dir}, encoding: 'utf8', timeout: 180000})\n  const log = {args, exit: r.status, elapsedMs: Date.now()-start, stdout: r.stdout, stderr: r.stderr, error: r.error?.message}\n  logs.push(log)\n  console.log(JSON.stringify(log))\n  if (r.status !== 0) break\n}\nfs.writeFileSync(path.join(dir, 'diagnostics.json'), JSON.stringify(logs, null, 2)+'\\n')\nconsole.log('sourceSha256='+createHash('sha256').update(fs.readFileSync(path.join(dir, 'Submission.lean'))).digest('hex'))\n",
+  "gateScript": "import fs from 'node:fs'\nimport {createHash} from 'node:crypto'\nimport {prepareV4Case, gateV4Case} from '/repo/v4/scripts/case-gate.ts'\nconst start = Date.now()\nconst expected = 'fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2'\nconst prepared = prepareV4Case('/repo/.archive/37/public', '/out/prepared', 37)\nif (prepared.publicProblem !== expected) throw new Error('Problem hash mismatch')\nprocess.env.PROBLEM_SHA256 = expected\nconst r = gateV4Case(prepared, '/repo/docs/experiment-v4-37/artifacts/solution_claim.lean', '/out/gate-01')\nconst summary = {kind:r.kind, pass:r.pass, branch:r.branch, target:r.target, axioms:r.axioms, reason:r.reason}\nfs.writeFileSync('/out/gate-result.json', JSON.stringify({result:r, elapsedMs:Date.now()-start}, null, 2)+'\\n')\nconsole.log(JSON.stringify(summary))\nconst grade = JSON.parse(fs.readFileSync('/out/gate-01/check/grade.json', 'utf8'))\nconsole.log(JSON.stringify(grade, null, 2))\nconst compile = ['01','02','03'].map(id => ({\n  id,\n  diagnostics:JSON.parse(fs.readFileSync(`/out/compile-${id}/diagnostics.json`,'utf8')),\n  submission:fs.readFileSync(`/out/compile-${id}/Submission.lean`,'utf8'),\n  blocker:fs.readFileSync(`/out/compile-${id}/Blocker.lean`,'utf8'),\n}))\nconst hash = (file:string) => createHash('sha256').update(fs.readFileSync(file)).digest('hex')\nfs.writeFileSync('/out/evidence.json', JSON.stringify({\n  image:'math-exp:v4-decision37',\n  imageId:'sha256:fd62e9dee127edcca5a5619eda4ac5b35eb1582e986d42d037b93655b878c686',\n  problemSha256:expected,\n  solutionSha256:hash('/repo/docs/experiment-v4-37/artifacts/solution_claim.lean'),\n  blockerSha256:hash('/out/blocker.lean'),\n  entrypointFailure:{exit:1,stderr:'math-exp: model settings not readable at /run/secrets/swarm_settings',elapsedMs:null},\n  compile, gate:{summary,result:r,grade,elapsedMs:Date.now()-start},\n  compileScript:fs.readFileSync('/out/compile.ts','utf8'),\n  gateScript:fs.readFileSync('/out/gate.ts','utf8'),\n}, null, 2)+'\\n')\n"
+}

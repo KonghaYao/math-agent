@@ -1,10 +1,12 @@
 # Math Agents 核心日志
 
-**V3 已由负责人正式确认研究收官。V4 首批技术 sweep 已完成（2026-12-09，Cases 28–37）：过程跑通；核心 H/demand/bridge/证据依赖未触发，涌现 not_proven。详见 015。**
+**V3 已由负责人正式确认研究收官。V4 首批技术 sweep 已完成（2026-12-09，Cases 28–37）：过程跑通；核心 H/demand/bridge/证据依赖未触发，涌现 not_proven。详见 015。V4 archived 数学候选在对抗验证后为条件成立但被削弱、未验收完毕（2026-12-10）：10 个 case 中 6 个至少有一份 kernel-complete 候选（post-hoc best-of；单次 selected 0/10）；29–34 6/6、positive 29–36 为 6/8、整体 6/10；0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测；35/36 无 SUBMIT、37 process-only；public Target，不是 sealed 原题。详见 016、017。**
+
+2026-12-10 夜：v4 剪枝为 V4.x 代码本体（删除 152 个 tracked 文件，保留通用 28–37 控制器）；Case 30 clean 4-turn 数学通过（kernel gate + verifier ACCEPT + 双 review + replay；mechanism 未过、review 独立性不足）；Case 37 clean 4-turn 为 incomplete（35 turns/13 checks/4 个 `no final_answer assistant` 失败）。见 12、D021、D022。
 
 Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研究结论和局限见 013。
 
-先读 D020、015、014、D019、013、D018、D017、D016、011、012 和项目 versions/v3/RESULTS.md。再按需追溯 D014、D015、007–010。
+先读 D022、D021、D020、017、016、015、014、D019、013、D018、D017、D016、011、012 和项目 versions/v3/RESULTS.md。再按需追溯 D014、D015、007–010。
 
 ## 代际主线
 
@@ -21,6 +23,8 @@ Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研
 | V3 收官 | 真实纠错、复用与选交已在同题出现，九题的单人也全部完成 | 下一代研究同资源净增益。对称记录团队救回与团队丢失的题 |
 | V4 方向 | 负责人认可研究同等资源下新增的可解范围 | 检验共同改写中间命题的收益，分别对照强单人、隔离多试和 V3 自由协作 |
 | V4 首批技术 sweep | 10 case/258 sessions/0 proof；独立输入/成本/反事实可跑，H/demand/bridge/证据依赖 0 | 修 H/demand/证据依赖，做 focused V4.2；不把 not_proven 当架构胜利 |
+| V4 archived 数学验收（016 首稿） | 6/10 complete（核心 29–34 6/6）；1 counterexample；2 partial；1 process-only；0 proof 为 selection 假阴性 | V4 archived technical acceptance 条件通过；35/36/37 与 V4.4 新题另列 |
+| V4 archived 数学验收（017 纠正） | 6/10 是 post-hoc best-of；positive 29–36 为 6/8；单次 selected 0/10；0 kernel proof 主要是 selection，0 strict proof 未测 | V4 archived 数学候选条件成立但被削弱、未验收完毕；E1 复核后再定；V4.4 另列 |
 
 **可靠性方面的未决问题**是可靠性是否真的提高。必须同时观察能否放弃错误、守住正确、识别被低估的成果，以及在目标闭合时停止。Case 28 没有证明研究者缺乏信心，V2.4 也尚未完成正式验证。
 
@@ -51,6 +55,8 @@ Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研
 | [013 · 一次回合内部也会发生撤回和重新分工](entries/013-depth.md) | V3 压力 · 观察 | 承接 [011](entries/011-cooperation.md)、[012](entries/012-pressure.md) · 关联 [D018](decisions/D018-challenge.md) |
 | [014 · 把同等资源下的新增可解范围作为 V4 主问题](entries/014-frontier.md) | V4 设计 · 决策 | 承接 [013](entries/013-depth.md) · 关联 [D020](decisions/D020-v4.md) |
 | [015 · V4 首批技术 sweep：过程跑通，涌现未证](entries/015-v4-sweep.md) | V4 首批技术 sweep · 观察 | 承接 [014](entries/014-frontier.md) · 关联 [D020](decisions/D020-v4.md) |
+| [016 · V4 archived 数学验收：核心 6/6、整体 6/10、条件通过（结论被 017 削弱）](entries/016-v4-acceptance.md) | V4 验收 · 决策 | 承接 [015](entries/015-v4-sweep.md) · 关联 [D020](decisions/D020-v4.md) |
+| [017 · V4 archived 数学验收被对抗验证削弱](entries/017-v4-acceptance-correction.md) | V4 验收 · 纠正 | 纠正 [016](entries/016-v4-acceptance.md) |
 
 ## 共同决策
 
@@ -76,11 +82,14 @@ Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研
 | [D018 · 直接挑战双层图](decisions/D018-challenge.md) | 负责人明确 | 关联 [011](entries/011-cooperation.md)、[012](entries/012-pressure.md) |
 | [D019 · V3 正式收官，V4 研究同等资源下的能力增益](decisions/D019-close.md) | 负责人明确 | 关联 [012](entries/012-pressure.md)、[013](entries/013-depth.md) |
 | [D020 · 确认 V4 研究方向，分别交接并行工作](decisions/D020-v4.md) | 负责人明确 | 关联 [013](entries/013-depth.md)、[014](entries/014-frontier.md) · 确认 [D019](decisions/D019-close.md) |
+| [D021 · 异常先派独立 subagent 对抗，再行动](decisions/D021-adversarial-first.md) | 负责人明确 | 关联 [017](entries/017-v4-acceptance-correction.md) |
+| [D022 · v4 剪枝为 V4.x 版本化代码本体](decisions/D022-v4-prune.md) | 负责人明确 | 关联 [015](entries/015-v4-sweep.md)、[016](entries/016-v4-acceptance.md)、[017](entries/017-v4-acceptance-correction.md) |
 
 ## 纠正与后续裁决
 
 - [005 · 收窄对 Mini 会话恢复的怀疑](entries/005-recovery.md)，承接 [003](entries/003-interfaces.md)。具体作用范围见原文。
 - [007 · 纠正把未选作交付解释为未发现](entries/007-recognition.md)，纠正 [006](entries/006-direction.md)。具体作用范围见原文。
+- [017 · V4 archived 数学验收被对抗验证削弱](entries/017-v4-acceptance-correction.md)，纠正 [016](entries/016-v4-acceptance.md)。具体作用范围见原文。
 - [D020 · 确认 V4 研究方向，分别交接并行工作](decisions/D020-v4.md)，关联 [013](entries/013-depth.md)、[014](entries/014-frontier.md) · 确认 [D019](decisions/D019-close.md)。具体作用范围见原文。
 
 ## 反向索引 · 哪些记录引用了它
@@ -102,9 +111,12 @@ Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研
 - [012](entries/012-pressure.md) → [013](entries/013-depth.md)、[D017](decisions/D017-depth.md)、[D018](decisions/D018-challenge.md)、[D019](decisions/D019-close.md)
 - [D018](decisions/D018-challenge.md) → [013](entries/013-depth.md)
 - [013](entries/013-depth.md) → [014](entries/014-frontier.md)、[D019](decisions/D019-close.md)、[D020](decisions/D020-v4.md)
-- [D020](decisions/D020-v4.md) → [014](entries/014-frontier.md)、[015](entries/015-v4-sweep.md)
+- [D020](decisions/D020-v4.md) → [014](entries/014-frontier.md)、[015](entries/015-v4-sweep.md)、[016](entries/016-v4-acceptance.md)
 - [014](entries/014-frontier.md) → [015](entries/015-v4-sweep.md)、[D020](decisions/D020-v4.md)
+- [015](entries/015-v4-sweep.md) → [016](entries/016-v4-acceptance.md)、[D022](decisions/D022-v4-prune.md)
+- [016](entries/016-v4-acceptance.md) → [017](entries/017-v4-acceptance-correction.md)、[D022](decisions/D022-v4-prune.md)
 - [D019](decisions/D019-close.md) → [D020](decisions/D020-v4.md)
+- [017](entries/017-v4-acceptance-correction.md) → [D021](decisions/D021-adversarial-first.md)、[D022](decisions/D022-v4-prune.md)
 
 ## 维护
 

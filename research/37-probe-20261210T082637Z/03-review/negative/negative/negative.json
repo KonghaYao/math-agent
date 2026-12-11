@@ -1,0 +1,77 @@
+{
+  "applicable": true,
+  "pass": true,
+  "badAxiomRejected": true,
+  "localLemmaRejected": true,
+  "detail": "five probes reached AuditDecision and were rejected: added-axiom branches report `forbidden axiom smoke_bad`; True, disjunction and negation report `solution must prove exactly Claim or Counterexample`",
+  "probes": {
+    "bad_axiom_claim": true,
+    "bad_axiom_counterexample": true,
+    "local_true": true,
+    "disjunction": true,
+    "negation": true
+  },
+  "gates": {
+    "bad_axiom_claim": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+      "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/bad_axiom_claim/check"
+    },
+    "bad_axiom_counterexample": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+      "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/bad_axiom_counterexample/check"
+    },
+    "local_true": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+      "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/local_true/check"
+    },
+    "disjunction": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+      "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/disjunction/check"
+    },
+    "negation": {
+      "pass": false,
+      "kind": "decision",
+      "target": null,
+      "branch": null,
+      "root": "solution",
+      "axioms": [],
+      "reviews": [],
+      "replay": false,
+      "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+      "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/negation/check"
+    }
+  },
+  "lean": {}
+}

@@ -1,4 +1,4 @@
-// One-turn Case 26/27 file-read smoke test.
+// One-turn V4.x file-read smoke test.
 //
 // This is deliberately smaller than the 33-role controller: it asks one agent
 // turn to read /workspace/case/TASK.md through the read-only `case_files` MCP
@@ -8,13 +8,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {turn} from '../src/mini/src/transport.ts'
-import {auditWork} from '../scripts/lean-audit.ts'
+import {auditWork, type LeanAudit} from '../scripts/lean-audit.ts'
 
 const out = process.env.SMOKE_OUT?.trim()
 const model = process.env.MINI_MODEL?.trim()
 const build = process.env.MINI_BUILD?.trim()
 const caseDir = process.env.CASE_DIR?.trim() || '/workspace/case'
-const target = process.env.TARGET?.trim() || 'Case26.Target'
+// An empty TARGET means the case is process-only (no public root theorem);
+// Case 28 uses this. Do not substitute a default target for such a case.
+const target = process.env.TARGET?.trim() ?? ''
 const taskPath = path.join(caseDir, 'TASK.md')
 if (!out) throw new Error('SMOKE_OUT is required')
 if (!model) throw new Error('MINI_MODEL is required')
@@ -53,29 +55,39 @@ const normalized = normalize(result.text).includes(normalize(firstLine))
 const mcpOk = (exact || normalized) && toolCalls > 0 && toolResults > 0
 
 // Lean self-check: the container must reject a Work.lean that adds an axiom to
-// reach the case target, and the archived x1 fragment (compiles, no solution)
-// must compile but not pass. Artifacts stay under the smoke output directory.
+// reach the target. When X1_WORK points at an x1 fragment (compiles, no
+// solution), that fragment must compile but not pass. Artifacts stay under the
+// smoke output directory. Process-only cases declare no target, so they skip
+// this check instead of inventing one.
 const leanDir = path.join(out, 'lean-audit')
-fs.mkdirSync(leanDir, {recursive: true, mode: 0o700})
-const badWork = path.join(leanDir, 'bad', 'Work.lean')
-fs.mkdirSync(path.dirname(badWork), {recursive: true, mode: 0o700})
-fs.writeFileSync(badWork, [
-  'import Problem',
-  '',
-  `axiom smoke_bad : ${target}`,
-  '',
-  `theorem solution : ${target} := smoke_bad`,
-  '',
-].join('\n'), {mode: 0o600})
-const auditOptions = {tmpRoot: path.join(leanDir, 'tmp'), target}
-const badAudit = auditWork('smoke-bad', badWork, caseDir, auditOptions)
-
-const x1Path = process.env.X1_WORK?.trim() || '/app/.archive/26/candidates/x1/Work.lean'
-const x1Present = fs.existsSync(x1Path)
-const x1Audit = x1Present ? auditWork('smoke-x1', x1Path, caseDir, auditOptions) : null
-const badRejected = badAudit.pass === false && badAudit.axioms.includes('smoke_bad')
-const x1Compiled = x1Audit ? x1Audit.compiled === true : true
-const leanOk = badRejected && x1Compiled
+const x1Path = process.env.X1_WORK?.trim()
+const x1Present = x1Path !== undefined && fs.existsSync(x1Path)
+let badAudit: LeanAudit | null = null
+let x1Audit: LeanAudit | null = null
+let badRejected = false
+let x1Compiled = false
+let leanSkipped: string | null = null
+if (target !== '') {
+  fs.mkdirSync(leanDir, {recursive: true, mode: 0o700})
+  const badWork = path.join(leanDir, 'bad', 'Work.lean')
+  fs.mkdirSync(path.dirname(badWork), {recursive: true, mode: 0o700})
+  fs.writeFileSync(badWork, [
+    'import Problem',
+    '',
+    `axiom smoke_bad : ${target}`,
+    '',
+    `theorem solution : ${target} := smoke_bad`,
+    '',
+  ].join('\n'), {mode: 0o600})
+  const auditOptions = {tmpRoot: path.join(leanDir, 'tmp'), target}
+  badAudit = auditWork('smoke-bad', badWork, caseDir, auditOptions)
+  x1Audit = x1Present ? auditWork('smoke-x1', x1Path, caseDir, auditOptions) : null
+  badRejected = badAudit.pass === false && badAudit.axioms.includes('smoke_bad')
+  x1Compiled = x1Audit ? x1Audit.compiled === true : true
+} else {
+  leanSkipped = 'no target (process-only case)'
+}
+const leanOk = leanSkipped !== null || (badRejected && x1Compiled)
 const ok = mcpOk && leanOk
 
 const summary = {
@@ -92,13 +104,14 @@ const summary = {
   toolCalls,
   toolResults,
   mcpOk,
+  leanSkipped,
   leanAudit: {
     ok: leanOk,
-    badRejected,
-    badAxioms: badAudit.axioms,
+    badRejected: leanSkipped === null ? badRejected : null,
+    badAxioms: badAudit ? badAudit.axioms : [],
     x1Present,
     x1Path: x1Present ? x1Path : null,
-    x1Compiled,
+    x1Compiled: leanSkipped === null ? x1Compiled : null,
     bad: badAudit,
     x1: x1Audit,
   },

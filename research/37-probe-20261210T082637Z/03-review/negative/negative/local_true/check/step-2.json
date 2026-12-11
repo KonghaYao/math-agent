@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "-o",
+    "Problem.olean",
+    "Problem.lean"
+  ],
+  "start": "2026-12-10T08:27:28.973Z",
+  "elapsedMs": 1911,
+  "exit": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": ""
+}

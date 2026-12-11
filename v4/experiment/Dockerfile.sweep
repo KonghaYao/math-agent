@@ -12,8 +12,16 @@ FROM math-exp:case28-v4
 
 USER root
 WORKDIR /app/v4
+# The base image predates the V4.x prune and still carries legacy per-case
+# output roots. Remove them so the final image only exposes the generic roots.
+RUN rm -rf /research/26 /app/.archive/26
+# The base image predates the V4.x prune. Docker COPY merges directories, so
+# delete the legacy trees first; otherwise deleted controllers, lab/runtime
+# modules and fixtures would survive in the image.
+RUN rm -rf /app/v4/src /app/v4/scripts /app/v4/fixtures
 COPY v4/src ./src
 COPY v4/scripts ./scripts
+COPY v4/package.json ./package.json
 COPY v4/experiment/entrypoint.sh /usr/local/bin/math-exp-entrypoint.sh
 COPY v4/experiment/smoke.ts ./experiment/smoke.ts
 RUN chmod 0755 /usr/local/bin/math-exp-entrypoint.sh

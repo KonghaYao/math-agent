@@ -22,7 +22,7 @@ const save=(dir:string,file:string,data:Buffer|string)=>fs.writeFileSync(path.jo
 
 // Conservative subset shared by draft and final runs. Never mistake a source
 // screen for kernel validation. Comments are whitespace, not token splices.
-export function screen(source:string,final:boolean,problem=false) {
+export function stripComments(source:string) {
   let s='',depth=0
   for(let i=0;i<source.length;i++){
     if(source.startsWith('/-',i)){depth++;i++;s+=' ';continue}
@@ -31,6 +31,10 @@ export function screen(source:string,final:boolean,problem=false) {
     s+=source[i]
   }
   if(depth)throw Error('unterminated comment')
+  return s
+}
+export function screen(source:string,final:boolean,problem=false) {
+  let s=stripComments(source)
   if(problem) s=s.replace(/^(?:\s*import\s+(?:Init|Std|Lean)(?:\.[\w]+)*(?=\s|$))*/u,'')
   else {
     if(!/^\s*import\s+Problem(?=\s|$)/u.test(s))throw Error('begin with import Problem')
@@ -57,16 +61,23 @@ export function next(work:string) {
 }
 type Step={args:string[],start:string,elapsedMs:number,exit:number|null,signal:string|null,stdout:string,stderr:string,error?:string}
 export interface RunOptions {
-  // Receipt shape written by the audit module, e.g. Problem/Case28.Target.
+  // Receipt shape written by the audit module, e.g. Problem/Target.
   target?: string
+  // Alternative accepted receipts. A decision audit writes exactly one of
+  // Problem/Claim or Problem/Counterexample and must also record a branch.
+  targets?: string[]
   // Declaration whose type is checked, e.g. Submission/solution.
   root?: string
-  // Audit module under src/verify. `Audit` preserves the Case 26/27 default.
+  // Audit module under src/verify. `Audit` preserves the default `Target` receipt.
   auditModule?: string
   // Generated audit module for a case-specific target name. The text is
   // written next to the other snapshots; the module name defaults to
   // `AuditCase`. This never changes the public Problem or the submission.
   auditSource?: {text: string, module?: string}
+  problemSha256?: string
+  // Controller-generated negative probes must reach the audit module to test
+  // its axiom/type checks. Normal submissions always use the source screen.
+  skipScreen?: boolean
 }
 export function run(pub:string,file:string,out:string,final:boolean,options:RunOptions={}){
   const target=options.target??'Problem/Target'
@@ -87,8 +98,9 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
     const p=snapshot('Problem.lean',path.join(pub,'Problem.lean'))
     const tool=snapshot('lean-toolchain',path.join(pub,'lean-toolchain'))
     if(final){
-      r.pin=process.env.PROBLEM_SHA256||null
-      if(r.pin&&r.pin!==sha(p))throw Error('public statement digest mismatch')
+      r.pin=options.problemSha256??process.env.PROBLEM_SHA256??null
+      if(!r.pin)throw Error('missing public statement digest pin')
+      if(r.pin!==sha(p))throw Error('public statement digest mismatch')
       if(options.auditSource){
         const text=options.auditSource.text
         save(out,auditModule+'.lean',text)
@@ -98,7 +110,8 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
       }
     }
     if(!/^(?:leanprover\/lean4:)?v?4\.24\.0$/.test(text(tool).trim()))throw Error('expected Lean 4.24.0 pin')
-    screen(text(src),final);screen(text(p),true,true)
+    if(!options.skipScreen)screen(text(src),final)
+    screen(text(p),true,true)
     r.hashes['common.ts']=sha(read(path.join(here,'common.ts')))
     r.hashes.lean=lean.includes('/')&&fs.existsSync(lean)?sha(fs.readFileSync(lean)):sha('lean-on-path')
     tmp=fs.mkdtempSync(path.join(out,'build-'))
@@ -113,7 +126,10 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
       const step:Step={args,start,elapsedMs:Math.round(performance.now()-t),exit:p.status,signal:p.signal,stdout:p.stdout||'',stderr:p.stderr||'',error:p.error?.message}
       r.steps.push(step)
       save(out,'step-'+r.steps.length+'.json',json(step))
-      if(p.status!==0||p.error)throw Error(args.join(' ')+' failed '+(p.error?.message||p.signal||''))
+      if(p.status!==0||p.error){
+        const summary=[p.error?.message,p.stdout,p.stderr].filter(Boolean).join('\n').slice(0,1200)
+        throw Error(args.join(' ')+' failed '+(p.error?.message||p.signal||'')+(summary?'\n'+summary:''))
+      }
       return step.stdout
     }
     if(!/^Lean \(version 4\.24\.0,/.test(invoke(['--version'])))throw Error('wrong compiler')
@@ -123,7 +139,13 @@ export function run(pub:string,file:string,out:string,final:boolean,options:RunO
     if(final){
       const bytes=read(path.join(tmp,'audit.json'))
       const a=JSON.parse(text(bytes))
-      if(a.target!==target||a.root!==root||a.graph?.[0]?.name!==rootName||!Array.isArray(a.axioms)||a.axioms.some((x:string)=>!['propext','Classical.choice','Quot.sound'].includes(x)))throw Error('bad audit receipt')
+      const accepted=options.targets??(options.target?[options.target]:['Problem/Target'])
+      // A decision receipt must name the branch that matches its target. A
+      // positive receipt has no branch; an unexpected branch is failed closed.
+      const branchOk=Array.isArray(options.targets)&&options.targets.length>1
+        ? (a.branch==='claim'&&a.target===options.targets[0])||(a.branch==='counterexample'&&a.target===options.targets[1])
+        : a.branch===undefined
+      if(!Array.isArray(a.graph)||a.graph.length===0||a.graph[0]?.name!==rootName||a.root!==root||!accepted.includes(a.target)||!branchOk||!Array.isArray(a.axioms)||a.axioms.some((x:string)=>!['propext','Classical.choice','Quot.sound'].includes(x)))throw Error('bad audit receipt')
       save(out,'audit.json',bytes);r.hashes['audit.json']=sha(bytes);r.audit=a
     }
     r.pass=true

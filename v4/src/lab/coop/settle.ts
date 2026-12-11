@@ -26,11 +26,28 @@ export interface CostRow {
   events: Array<'STOP' | 'WITHDRAW' | 'CONTINUE_SOLO' | 'DECLINE' | 'ACCEPT'>
 }
 
+export interface DraftGateSummary {
+  pass: boolean
+  kind: string
+  target: string | null
+  branch: 'claim' | 'counterexample' | null
+  axioms: string[]
+  reason?: string
+  out: string
+}
+
 export interface DraftRecord {
   seat: string
   at: string
   path: string
   sha256: string
+  // Every SUBMIT is gated immediately. The first draft is never overwritten;
+  // gate summaries are additive records for selection and diagnosis.
+  gate?: DraftGateSummary | null
+  // Branch declared in the submission reply, if any. The actual gate branch is
+  // in `gate.branch`; selection prefers a passing draft whose reported branch
+  // agrees with this declaration.
+  branch?: 'claim' | 'counterexample' | null
 }
 
 export interface DeltaCase {
@@ -116,12 +133,19 @@ export function deltaCase(solvedS: boolean, solvedH: boolean): DeltaCase {
   }
 }
 
+export interface VerifierDecision {
+  seat: string
+  decision: 'ACCEPT' | 'REJECT'
+  reasons: string
+}
+
 export interface RunSettlement {
   mechanism: {pass: boolean, rows: Array<{capability: string, pass: boolean, evidence: string[]}>}
-  mathematics: {pass: boolean, selected: string | null, reason: string}
+  mathematics: {pass: boolean, selected: string | null, reason: string, verifier: VerifierDecision | null}
   incomplete: boolean
   delta: DeltaCase
   costs: CostRow[]
+  propositions: PropositionTrack[]
 }
 
 export function settleRun(input: {
@@ -130,22 +154,56 @@ export function settleRun(input: {
   targetKernelPass: boolean
   reviewed: number
   replayed: boolean
+  // An independent verifier is part of the mathematical gate: a verifier REJECT
+  // must never be reported as `proof`. A missing decision also fails closed.
+  verifier?: VerifierDecision | null
   solvedS: boolean
   solvedH: boolean
   costs: CostRow[]
+  propositions?: PropositionTrack[]
+  // Decision cases report the exact public branch; process-only cases never
+  // pretend to be a decision attempt.
+  targetMode?: 'positive' | 'decision' | 'process-only'
+  targetBranch?: 'claim' | 'counterexample' | null
+  decisionAttempted?: boolean
+  gateFailure?: string | null
 }): RunSettlement {
   const mechanismPass = input.capability.length > 0 && input.capability.every((r) => r.pass)
-  const mathPass = input.targetKernelPass && input.reviewed >= 2 && input.replayed
+  // `undefined` means the caller has no verifier seat (legacy Case 28).
+  // An explicit null is a V4 decision run with no verifier decision and fails
+  // closed, as does an explicit REJECT.
+  const verifierRequired = input.verifier !== undefined
+  const verifierAccepted = Boolean(verifierRequired && input.verifier?.decision === 'ACCEPT')
+  const mathPass = input.targetKernelPass && input.reviewed >= 2 && input.replayed && (!verifierRequired || verifierAccepted)
+  const reason = (() => {
+    if (mathPass) {
+      return input.targetMode === 'decision'
+        ? `full target kernel check (${input.targetBranch ?? 'decision branch'}), verifier ACCEPT, two reviews and clean replay`
+        : 'full target kernel check, verifier ACCEPT, two reviews and clean replay'
+    }
+    if (input.targetMode === 'process-only') return 'no Target or decision pair; process-only'
+    if (verifierRequired && input.targetKernelPass && !input.verifier) return 'independent verifier has no decision'
+    if (verifierRequired && input.targetKernelPass && !verifierAccepted) return 'independent verifier rejected: ' + (input.verifier?.reasons || 'no reason recorded')
+    if (input.targetMode === 'decision') {
+      if (input.targetKernelPass) return 'decision kernel check passed; verifier ACCEPT, two reviews and clean replay not complete'
+      if (input.gateFailure) return 'decision gate failed: ' + input.gateFailure
+      if (input.decisionAttempted) return 'decision attempted, no passing submission'
+      return 'no decision attempt'
+    }
+    return 'original target is not closed'
+  })()
   return {
     mechanism: {pass: mechanismPass, rows: input.capability},
     mathematics: {
       pass: mathPass,
       selected: input.selected,
-      reason: mathPass ? 'full target kernel check, two reviews and clean replay' : 'original target is not closed',
+      reason,
+      verifier: input.verifier ?? null,
     },
     incomplete: !mathPass,
     delta: deltaCase(input.solvedS, input.solvedH),
     costs: input.costs,
+    propositions: input.propositions ?? [],
   }
 }
 

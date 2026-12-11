@@ -1,0 +1,36 @@
+[
+  {
+    "seat": "i1",
+    "turn": 2,
+    "index": 1,
+    "target": "Claim|Counterexample",
+    "at": "2026-12-10T09:28:32.759Z",
+    "work": "02-run/work/i1/turns/2/check-1/Work.lean",
+    "pass": false,
+    "compiled": false,
+    "hasSolution": false,
+    "status": "compile-failed",
+    "targetPass": false,
+    "branch": null,
+    "axioms": [],
+    "reason": "source screen rejected: unsupported quotation, directive or control",
+    "diagnostics": "source screen rejected: unsupported quotation, directive or control"
+  },
+  {
+    "seat": "f2",
+    "turn": 2,
+    "index": 1,
+    "target": "Claim|Counterexample",
+    "at": "2026-12-10T09:30:20.471Z",
+    "work": "02-run/work/f2/turns/2/check-1/Work.lean",
+    "pass": false,
+    "compiled": false,
+    "hasSolution": false,
+    "status": "compile-failed",
+    "targetPass": false,
+    "branch": null,
+    "axioms": [],
+    "reason": "source screen rejected: unsupported quotation, directive or control",
+    "diagnostics": "source screen rejected: unsupported quotation, directive or control"
+  }
+]

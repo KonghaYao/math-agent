@@ -23,7 +23,17 @@ export interface Claim {
   statement: string
   lean_name: string
   artifact_sha: string
-  checker: {kind: 'local' | 'kernel', pass: boolean, at: string}
+  checker: {
+    kind: 'local' | 'kernel'
+    pass: boolean
+    at: string
+    // Controller-written binding to the exact checked artifact. A model cannot
+    // populate these: they are added only after the controller gated the
+    // published Lean file. Bridge claims require them.
+    work?: string
+    sha256?: string
+    decl?: string | null
+  }
   checked: CheckedStatus
   status: ClaimStatus
   deps: ClaimDependency[]

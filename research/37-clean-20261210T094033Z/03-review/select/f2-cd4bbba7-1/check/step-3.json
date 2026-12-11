@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "-o",
+    "Submission.olean",
+    "Submission.lean"
+  ],
+  "start": "2026-12-10T11:14:47.025Z",
+  "elapsedMs": 1435,
+  "exit": 1,
+  "signal": null,
+  "stdout": "Submission.lean:5:8: error: don't know how to synthesize placeholder\ncontext:\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\nSubmission.lean:3:28: error: unsolved goals\nn : Nat\nE : List (Edge n)\nT : Fin n → Bool\nu v : Fin n\nh : Valid E\n⊢ Count E T u v true ≤ Count E T u v false\n",
+  "stderr": ""
+}

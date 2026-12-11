@@ -1,0 +1,206 @@
+{
+  "case": 37,
+  "archived": true,
+  "not_a_new_sample": true,
+  "source": ".archive/37/public",
+  "scope": "V4.2+V4.3 technical sweep; not V4.4",
+  "title": "# Comparing two connection counts",
+  "target": {
+    "declared": null,
+    "mode": "decision",
+    "targets": [
+      "Claim",
+      "Counterexample"
+    ],
+    "source": null,
+    "process_only": false,
+    "reason": "public decision pair Claim / Counterexample used unchanged",
+    "claim": "Claim",
+    "counterexample": "Counterexample",
+    "branch": null,
+    "archive_target": "sealed/unknown",
+    "prior_counterexample": null
+  },
+  "target_mode": "decision",
+  "branch": null,
+  "submissions": [],
+  "gate_failures": [],
+  "decision_attempted": false,
+  "seats": {
+    "research": [
+      "s1",
+      "i1",
+      "i2",
+      "f1",
+      "f2",
+      "h1",
+      "h2",
+      "h3"
+    ],
+    "verifier": [
+      "v1"
+    ],
+    "reviewers": [
+      "r1",
+      "r2"
+    ],
+    "fork": [
+      "forkA",
+      "forkB",
+      "forkC"
+    ]
+  },
+  "budgets": {
+    "S": 12,
+    "I": 12,
+    "F": 12,
+    "H": 18
+  },
+  "model": "sonnet",
+  "model_requested": "sonnet",
+  "model_actual": "sonnet",
+  "model_source": "gateway_projection",
+  "model_seats": [
+    {
+      "seat": "s1",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "i1",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "i2",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "f1",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "f2",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "h1",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "h2",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    },
+    {
+      "seat": "h3",
+      "requested": "sonnet",
+      "actual": "sonnet"
+    }
+  ],
+  "started_at": "2026-12-10T08:26:49.208Z",
+  "ended_at": "2026-12-10T08:27:49.662Z",
+  "result": "incomplete",
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 0,
+    "turns": 8,
+    "research_turns": 8,
+    "fork_turns": 0,
+    "checks": 0,
+    "research_checks": 0,
+    "fork_checks": 0,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 8,
+    "parse_errors": 0,
+    "time_cap": false
+  },
+  "incomplete": true,
+  "gate": null,
+  "target_evidence": null,
+  "negative": {
+    "applicable": true,
+    "pass": true,
+    "badAxiomRejected": true,
+    "localLemmaRejected": true,
+    "detail": "five probes reached AuditDecision and were rejected: added-axiom branches report `forbidden axiom smoke_bad`; True, disjunction and negation report `solution must prove exactly Claim or Counterexample`",
+    "probes": {
+      "bad_axiom_claim": true,
+      "bad_axiom_counterexample": true,
+      "local_true": true,
+      "disjunction": true,
+      "negation": true
+    },
+    "gates": {
+      "bad_axiom_claim": {
+        "pass": false,
+        "kind": "decision",
+        "target": null,
+        "branch": null,
+        "root": "solution",
+        "axioms": [],
+        "reviews": [],
+        "replay": false,
+        "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+        "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/bad_axiom_claim/check"
+      },
+      "bad_axiom_counterexample": {
+        "pass": false,
+        "kind": "decision",
+        "target": null,
+        "branch": null,
+        "root": "solution",
+        "axioms": [],
+        "reviews": [],
+        "replay": false,
+        "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: forbidden axiom smoke_bad\n",
+        "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/bad_axiom_counterexample/check"
+      },
+      "local_true": {
+        "pass": false,
+        "kind": "decision",
+        "target": null,
+        "branch": null,
+        "root": "solution",
+        "axioms": [],
+        "reviews": [],
+        "replay": false,
+        "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+        "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/local_true/check"
+      },
+      "disjunction": {
+        "pass": false,
+        "kind": "decision",
+        "target": null,
+        "branch": null,
+        "root": "solution",
+        "axioms": [],
+        "reviews": [],
+        "replay": false,
+        "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+        "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/disjunction/check"
+      },
+      "negation": {
+        "pass": false,
+        "kind": "decision",
+        "target": null,
+        "branch": null,
+        "root": "solution",
+        "axioms": [],
+        "reviews": [],
+        "replay": false,
+        "reason": "Error: -j1 -t0 AuditDecision.lean failed \nAuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+        "out": "/research/37-probe-20261210T082637Z/03-review/negative/negative/negation/check"
+      }
+    },
+    "lean": {}
+  }
+}

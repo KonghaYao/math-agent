@@ -12,8 +12,11 @@ export interface Declaration {
   line: number
 }
 
+export type TargetKind = 'positive' | 'decision' | 'process-only'
+
 export interface TargetInfo {
   caseId: number
+  kind: TargetKind
   target: string | null
   targetDeclaration: Declaration | null
   targetSource: 'Case<NN>.Target' | 'root Target' | null
@@ -21,6 +24,7 @@ export interface TargetInfo {
   claim: string | null
   counterexample: string | null
   processOnly: boolean
+  reason: string
   source: 'public Problem.lean'
   sha256: string
 }
@@ -74,15 +78,32 @@ export function detectTarget(caseDir: string, caseId: number): TargetInfo {
   const targetDeclaration = namespaced ?? root
   const claim = pick(declarations, 'Claim') ?? pick(declarations, 'Case' + caseId + '.Claim')
   const counterexample = pick(declarations, 'Counterexample') ?? pick(declarations, 'Case' + caseId + '.Counterexample')
+  // A decision case needs both public propositions. A single Claim or a single
+  // Counterexample is ambiguous, so it fails closed to process-only instead of
+  // guessing which branch the public problem intended.
+  const decision = Boolean(claim && counterexample)
+  if (targetDeclaration && (claim || counterexample)) {
+    throw new Error('ambiguous public target: Target cannot coexist with Claim/Counterexample declarations')
+  }
+  const kind: TargetKind = targetDeclaration ? 'positive' : decision ? 'decision' : 'process-only'
+  const reason = targetDeclaration
+    ? `public ${namespaced ? 'Case<NN>.Target' : 'root Target'} used unchanged`
+    : decision
+      ? `public decision pair ${claim!.name} / ${counterexample!.name} used unchanged`
+      : claim || counterexample
+        ? `incomplete decision pair: ${claim?.name ?? 'missing Claim'} / ${counterexample?.name ?? 'missing Counterexample'}`
+        : 'no Target or Claim/Counterexample in public Problem.lean'
   return {
     caseId,
+    kind,
     target: targetDeclaration?.name ?? null,
     targetDeclaration,
     targetSource: namespaced ? 'Case<NN>.Target' : root ? 'root Target' : null,
     declarations,
     claim: claim?.name ?? null,
     counterexample: counterexample?.name ?? null,
-    processOnly: !targetDeclaration,
+    processOnly: kind === 'process-only',
+    reason,
     source: 'public Problem.lean',
     sha256: sha256(text),
   }

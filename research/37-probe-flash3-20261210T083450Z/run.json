@@ -1,0 +1,99 @@
+{
+  "case": 37,
+  "mode": "full",
+  "out": "/research/37-probe-flash3-20261210T083450Z",
+  "status": "running",
+  "result": "running",
+  "started_at": "2026-12-10T08:35:01.973Z",
+  "updated_at": "2026-12-10T08:36:48.045Z",
+  "seats": [
+    "s1",
+    "i1",
+    "i2",
+    "f1",
+    "f2",
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "budgets": {
+    "S": 4,
+    "I": 4,
+    "F": 4,
+    "H": 9
+  },
+  "model": "deepseek-v4-flash",
+  "model_requested": "deepseek-v4-flash",
+  "model_actual": "deepseek-v4-flash",
+  "model_source": "gateway_projection",
+  "model_seats": [
+    {
+      "seat": "s1",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "i1",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "i2",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "f1",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "f2",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "h1",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    },
+    {
+      "seat": "h2",
+      "requested": "deepseek-v4-flash",
+      "actual": "deepseek-v4-flash"
+    }
+  ],
+  "target": null,
+  "target_mode": "decision",
+  "targets": [
+    "Claim",
+    "Counterexample"
+  ],
+  "branch": null,
+  "process_only": false,
+  "submissions": [],
+  "gate_failures": [],
+  "decision_attempted": false,
+  "mechanism": null,
+  "mathematics": null,
+  "incomplete": true,
+  "delta": null,
+  "counts": {
+    "research_seats": 8,
+    "support_seats": 3,
+    "fork_seats": 3,
+    "nominal_seats": 14,
+    "native_sessions": 1,
+    "turns": 1,
+    "research_turns": 1,
+    "fork_turns": 0,
+    "checks": 0,
+    "research_checks": 0,
+    "fork_checks": 0,
+    "peak_observed": 6,
+    "peak_configured": 6,
+    "turn_failures": 0,
+    "parse_errors": 0,
+    "time_cap": false
+  }
+}

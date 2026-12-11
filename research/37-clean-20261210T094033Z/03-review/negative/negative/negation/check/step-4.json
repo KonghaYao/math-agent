@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "AuditDecision.lean"
+  ],
+  "start": "2026-12-10T11:19:45.693Z",
+  "elapsedMs": 2451,
+  "exit": 1,
+  "signal": null,
+  "stdout": "AuditDecision.lean:22:0: error: solution must prove exactly Claim or Counterexample\n",
+  "stderr": ""
+}

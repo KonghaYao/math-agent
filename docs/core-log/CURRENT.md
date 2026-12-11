@@ -1,10 +1,12 @@
 # Math Agents 核心日志
 
-**V3 已由负责人正式确认研究收官。V4 首批技术 sweep 已完成（2026-12-09，Cases 28–37）：过程跑通；核心 H/demand/bridge/证据依赖未触发，涌现 not_proven。详见 015。**
+**V3 已由负责人正式确认研究收官。V4 首批技术 sweep 已完成（2026-12-09，Cases 28–37）：过程跑通；核心 H/demand/bridge/证据依赖未触发，涌现 not_proven。详见 015。V4 archived 数学候选在对抗验证后为条件成立但被削弱、未验收完毕（2026-12-10）：10 个 case 中 6 个至少有一份 kernel-complete 候选（post-hoc best-of；单次 selected 0/10）；29–34 6/6、positive 29–36 为 6/8、整体 6/10；0 kernel proof 在 29–34 主要是 selection，0 strict proof 未测；35/36 无 SUBMIT、37 process-only；public Target，不是 sealed 原题。详见 016、017。**
+
+2026-12-10 夜：v4 剪枝为 V4.x 代码本体（删除 152 个 tracked 文件，保留通用 28–37 控制器）；Case 30 clean 4-turn 数学通过（kernel gate + verifier ACCEPT + 双 review + replay；mechanism 未过、review 独立性不足）；Case 37 clean 4-turn 为 incomplete（35 turns/13 checks/4 个 `no final_answer assistant` 失败）。见 12、D021、D022。
 
 Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研究结论和局限见 013。
 
-先读 D020、015、014、D019、013、D018、D017、D016、011、012 和项目 versions/v3/RESULTS.md。再按需追溯 D014、D015、007–010。
+先读 D022、D021、D020、017、016、015、014、D019、013、D018、D017、D016、011、012 和项目 versions/v3/RESULTS.md。再按需追溯 D014、D015、007–010。
 
 ## 代际主线
 
@@ -21,6 +23,8 @@ Case 37 三臂均通过。自由组发生组内撤回并完成重新合成。研
 | V3 收官 | 真实纠错、复用与选交已在同题出现，九题的单人也全部完成 | 下一代研究同资源净增益。对称记录团队救回与团队丢失的题 |
 | V4 方向 | 负责人认可研究同等资源下新增的可解范围 | 检验共同改写中间命题的收益，分别对照强单人、隔离多试和 V3 自由协作 |
 | V4 首批技术 sweep | 10 case/258 sessions/0 proof；独立输入/成本/反事实可跑，H/demand/bridge/证据依赖 0 | 修 H/demand/证据依赖，做 focused V4.2；不把 not_proven 当架构胜利 |
+| V4 archived 数学验收（016 首稿） | 6/10 complete（核心 29–34 6/6）；1 counterexample；2 partial；1 process-only；0 proof 为 selection 假阴性 | V4 archived technical acceptance 条件通过；35/36/37 与 V4.4 新题另列 |
+| V4 archived 数学验收（017 纠正） | 6/10 是 post-hoc best-of；positive 29–36 为 6/8；单次 selected 0/10；0 kernel proof 主要是 selection，0 strict proof 未测 | V4 archived 数学候选条件成立但被削弱、未验收完毕；E1 复核后再定；V4.4 另列 |
 
 **可靠性方面的未决问题**是可靠性是否真的提高。必须同时观察能否放弃错误、守住正确、识别被低估的成果，以及在目标闭合时停止。Case 28 没有证明研究者缺乏信心，V2.4 也尚未完成正式验证。
 

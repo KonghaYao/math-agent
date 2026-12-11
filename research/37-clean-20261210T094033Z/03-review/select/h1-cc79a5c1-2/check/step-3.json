@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-j1",
+    "-t0",
+    "-o",
+    "Submission.olean",
+    "Submission.lean"
+  ],
+  "start": "2026-12-10T11:15:14.701Z",
+  "elapsedMs": 1480,
+  "exit": 1,
+  "signal": null,
+  "stdout": "Submission.lean:5:0: error: unexpected identifier; expected command\nSubmission.lean:27:82: error: unexpected identifier; expected '#guard_msgs', 'abbrev', 'add_decl_doc', 'axiom', 'binder_predicate', 'builtin_dsimproc', 'builtin_dsimproc_decl', 'builtin_grind_propagator', 'builtin_initialize', 'builtin_simproc', 'builtin_simproc_decl', 'class', 'declare_simp_like_tactic', 'declare_syntax_cat', 'def', 'dsimproc', 'dsimproc_decl', 'elab', 'elab_rules', 'example', 'grind_propagator', 'inductive', 'infix', 'infixl', 'infixr', 'initialize', 'instance', 'macro', 'macro_rules', 'notation', 'opaque', 'postfix', 'prefix', 'recommended_spelling', 'register_error_explanation', 'register_tactic_tag', 'simproc', 'simproc_decl', 'structure', 'syntax', 'tactic_extension', 'theorem' or 'unif_hint'\nSubmission.lean:39:2: error: Type mismatch\n  Nat.le_refl ?m.14\nhas type\n  ?m.14 ≤ ?m.14\nbut is expected to have type\n  Count E T u v true ≤ Count E T u v false\n",
+  "stderr": ""
+}

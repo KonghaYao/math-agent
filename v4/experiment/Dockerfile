@@ -1,4 +1,4 @@
-# One Case 26 experiment in one container.
+# One V4.x math experiment in one container.
 #
 # Base: the official public Peri Swarm Mini image, pinned by digest. It carries
 # peri-swarm, pgx and the official Mini entrypoint (pgx + gateway), but no Lean,
@@ -6,7 +6,7 @@
 # PostgreSQL 18 binary set so the experiment is self-contained.
 #
 # Build from the math repository root:
-#   docker build --platform linux/amd64 -f v4/experiment/Dockerfile -t math-exp:case26 .
+#   docker build --platform linux/amd64 -f v4/experiment/Dockerfile -t math-exp:v4 .
 
 FROM ghcr.io/konghayao/peri-swarm-mini:5.7.1@sha256:7b5d8b729a64631c8b2cced6e0dc63383d42f7b971c5d295a82240aa40849ae8
 
@@ -53,7 +53,6 @@ RUN npm ci --no-audit --no-fund
 # cannot leak into the image.
 WORKDIR /app/v4
 COPY v4/src ./src
-COPY v4/fixtures ./fixtures
 COPY v4/scripts ./scripts
 COPY v4/mcp-filesystem/server.mjs ./mcp-filesystem/server.mjs
 COPY v4/mcp-filesystem/test.mjs ./mcp-filesystem/test.mjs
@@ -86,7 +85,7 @@ RUN set -eux; \
 
 # Mount points and writable output root. The host bind mounts overlay these;
 # /research is writable by the non-root runtime user.
-RUN mkdir -p /workspace/case /research/26 /app/.archive/26 /run/secrets \
+RUN mkdir -p /workspace/case /research /run/secrets \
  && chown -R 10001:10001 /var/lib/peri-swarm-mini /research \
  && chmod 0755 /workspace /research
 
