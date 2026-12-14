@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-13",
+  "base_sha256": "6468d62986f14a86c2f68f1179231ec11e3611651237f5ebd077700c0e582fef",
+  "checkpoint": "Math-Agent-v6-Checkpoint.zip",
+  "checkpoint_sha256": "b7dc5f28749071d4ca6e8341feae064aba32e83f975b8310615d4b598fdde78f",
+  "prior_metadata_relocated_to": "history/2026-12-13-premerge/",
+  "v4": {
+    "unchanged": 143,
+    "case37_runs": 3
+  },
+  "v5": {
+    "full_source_present": false,
+    "case37_public_statement_verified": true
+  },
+  "v6": {
+    "unchanged": 475,
+    "artifacts": [
+      "Math-Agent-v6.html",
+      "Math-Agent-v6-Blind.zip"
+    ]
+  },
+  "new_model_experiments": 0
+}

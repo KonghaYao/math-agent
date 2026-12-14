@@ -1,0 +1,9 @@
+{
+  "input": "e82d767fa4a243aca0f188b0ec449b533638b836c96e9885a89411f97a96d63b",
+  "at": 1797126490164,
+  "elapsed": 2583,
+  "num": 4,
+  "left": 14,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:159:35: warning: unused variable `hd`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nCandidate.lean:198:42: error: unsolved goals\nh : Nat → Nat\nj : Nat\nhj : j ≤ 0\n⊢ h 0 ≤ h 0\nCandidate.lean:205:6: error: unsolved goals\ncase pos\nh : Nat → Nat\nl i : Nat\nhi : i ≤ l\nhh : ∀ (j : Nat), j ≤ l → h j ≤ h i\ne : h i ≤ h (l + 1)\nj : Nat\nhj : j ≤ l + 1\nee : j = l + 1\n⊢ h (l + 1) ≤ h (l + 1)\nCandidate.lean:287:68: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  o ≥ 0\n  n ≥ 1\n  n - o ≥ 1\n  k ≥ 1\n  k - n ≥ 1\n  j ≥ 1\n  e ≥ 1\n  e + j ≥ 1\nwhere\n e := ↑a\n j := ↑b\n k := ↑m * ↑d\n n := ↑i\n o := ↑m * ↑(a + b)\nCandidate.lean:290:55: error: Type mismatch\n  Eq.symm (if_neg hp)\nhas type\n  ?m.280 = if p = 0 then ?m.276 else ?m.280\nbut is expected to have type\n  f p = h p\n"
+}

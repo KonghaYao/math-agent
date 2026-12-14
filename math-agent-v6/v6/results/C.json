@@ -1,0 +1,193 @@
+{
+  "name": "C",
+  "head": "a1884de90bc8d9f2bd08bf4a8445467a0581e56d84a44777d163ba914415ff6c",
+  "problem": "f7366cf34dbc8a18c239302d869bc2af2cc968ad35f4866723247c765c4276e7",
+  "roles": {
+    "planner": {
+      "sent": 1797125552261,
+      "at": 1797125615374,
+      "seconds": 63,
+      "bytes": 1986,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review1": {
+      "sent": 1797126093704,
+      "at": 1797126134119,
+      "seconds": 40,
+      "bytes": 3271,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review2": {
+      "sent": 1797126093713,
+      "at": 1797126131929,
+      "seconds": 38,
+      "bytes": 2738,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review3": {
+      "sent": 1797126093721,
+      "at": 1797126136558,
+      "seconds": 43,
+      "bytes": 3431,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "solo": {
+      "sent": 1797125582375,
+      "at": 1797125833733,
+      "seconds": 251,
+      "bytes": 22917,
+      "limit": 18,
+      "checks": 8,
+      "ms": 42936,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 1037,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 984,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 6056,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 9420,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 13439,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 15883,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 18580,
+          "type": "compiled"
+        },
+        {
+          "status": "compiled",
+          "bytes": 21073,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6a": {
+      "sent": 1797125876882,
+      "at": 1797126021285,
+      "seconds": 144,
+      "bytes": 12572,
+      "limit": 5,
+      "checks": 3,
+      "ms": 4897,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 6686,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 11743,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 11905,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6b": {
+      "sent": 1797125876890,
+      "at": 1797126024394,
+      "seconds": 148,
+      "bytes": 12161,
+      "limit": 5,
+      "checks": 2,
+      "ms": 4727,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 10995,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 11417,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6c": {
+      "sent": 1797125898912,
+      "at": 1797126024419,
+      "seconds": 126,
+      "bytes": 9690,
+      "limit": 5,
+      "checks": 2,
+      "ms": 8635,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 8982,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 9089,
+          "type": "compiled"
+        }
+      ]
+    }
+  },
+  "solo": true,
+  "team": true,
+  "cooperative": true,
+  "strict": false,
+  "soloObserved": true,
+  "retestObserved": false,
+  "retest": null,
+  "teamChecks": 7,
+  "modules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "initialModules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "authors": [
+    "v6c",
+    "v6b",
+    "v6a"
+  ],
+  "claims": {
+    "solo": "c09c4d5de59c6be952bb6499a47b08ed7d1dd7e7c4ce95c8987cadd37c9c5cae",
+    "team": "3a23f2833fd3f1255de874c6caf53d91867b06843bb63f59db456fb1fc1f551f"
+  }
+}

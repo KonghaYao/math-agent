@@ -1,0 +1,50 @@
+ by
+  intro a b ha hb hab
+  let d := a + b
+  have hd : 0 < d := Nat.add_pos_left ha b
+  have hca : Nat.gcd d a = 1 := by
+    unfold d
+    rw [Nat.add_comm, Nat.gcd_add_self_left, Nat.gcd_comm, hab]
+  have hcb : Nat.gcd d b = 1 := by
+    unfold d
+    rw [Nat.gcd_add_self_left, hab]
+  constructor
+  · intro q
+    have hr := aa_low hd hcb (fun i => i * b % d) (by simp) 0 q
+      (fun i _ => Nat.le_of_lt (Nat.mod_lt _ hd))
+      (fun i _ => Nat.mod_mod _ _)
+      (fun i _ _ => by
+        change (i * d) * b % d = 0
+        rw [Nat.mul_assoc, Nat.mul_comm d b, ← Nat.mul_assoc, Nat.mul_mod_left])
+    simpa [d] using hr
+  · intro C len h cy
+    have hv : d ∣ len := by
+      apply aa_cancel hca
+      have he := aa_congr cy len (Nat.le_refl len)
+      rw [cy.2.2.1, Nat.zero_mod] at he
+      exact he.symm
+    obtain ⟨m, hlen⟩ := hv
+    rw [Nat.mul_comm d m] at hlen
+    subst len
+    have hm : 0 < m := by
+      have hn := cy.1
+      by_cases hz : m = 0
+      · rw [hz, Nat.zero_mul] at hn
+        omega
+      · omega
+    let base := m * d * (d - 1) + 2 * (m - 1) * d
+    have step : ∀ f, BatchTank.Cycle a b C (m * d) f →
+        2 * BatchTank.occupancy f (m * d) = base ∨
+        ∃ g, BatchTank.Cycle a b C (m * d) g ∧
+          BatchTank.occupancy f (m * d) = BatchTank.occupancy g (m * d) + d := by
+      intro f cf
+      obtain ⟨p, hp, hm'⟩ := aa_max f (m * d)
+      by_cases high : d < f p
+      · exact Or.inr (aa_swap ha hb cf p hp hm' high)
+      · left
+        apply aa_low_cycle hd hca f cf
+        intro i hi
+        exact Nat.le_trans (hm' i (Nat.le_of_lt hi)) (Nat.le_of_not_gt high)
+    obtain ⟨j, hj, hall⟩ := aa_down hd step (BatchTank.occupancy h (m * d) + 1) h cy
+      (Nat.lt_succ_self _)
+    exact ⟨m, j, hm, rfl, hj, hall⟩

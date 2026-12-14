@@ -1,0 +1,42 @@
+{
+  "recorded": "2026-12-13",
+  "version": "v6.0",
+  "change": "documentation and release checkpoint only",
+  "base_status": "v4 and v5 source archives missing",
+  "parent": {
+    "file": "Math-Agent-v6.zip",
+    "sha256": "9f254b8ed9d98e3b4ce3295c35a114646bbb95667acc4eff0fe1015a7609591c",
+    "preserved_files": 475
+  },
+  "recovered_v5": {
+    "case": 37,
+    "type": "public Lean statement only",
+    "concatenated_sha256": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2"
+  },
+  "v6_evidence": {
+    "role_records": 42,
+    "trials": 95,
+    "checks_by_status": {
+      "compile_failed": 54,
+      "compiled": 41
+    },
+    "verified_proofs": 12,
+    "accept_votes": 36,
+    "ablated_dependencies": 11,
+    "primary_cases": [
+      "A",
+      "C",
+      "G"
+    ],
+    "supplementary_cases": [
+      "F",
+      "L"
+    ],
+    "complete_budget_team_only_wins": 0,
+    "F_observation_points_with_team_only_completion_s": [
+      240
+    ],
+    "L_210s_team_only": false
+  },
+  "checkpoint_validation": "File continuity, static receipt and vote checks. No new model sampling or Lean replay."
+}

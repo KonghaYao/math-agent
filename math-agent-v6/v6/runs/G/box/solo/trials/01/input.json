@@ -1,0 +1,9 @@
+{
+  "id": "b5c745ca-1d23-4942-b1b4-7a2a10db83ed/solo",
+  "num": 1,
+  "source": "import Problem\n\ntheorem test1 (a b : Int) (c : Prop) : a + b = b + a := by omega\ntheorem test2 (n : Nat) : n = n := by grind\ntheorem test3 : True := by\n  trace_state\n  exact True.intro\n",
+  "digest": "7feb6a0c644cc99a42786d87d871450fc0071d90da1fa95d7483238a25e7491a",
+  "request": "fd3860ca3fc7b66bcabf8ba06652d93f6398dfa44afea92ad2d53c9f06a00c21",
+  "problem": "31f8277a248e6c23e21cf462d8c058229983be95420b0341102110a5d9bf5977",
+  "at": 1797125617052
+}

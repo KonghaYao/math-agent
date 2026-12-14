@@ -1,0 +1,9 @@
+{
+  "input": "6f19cb5239b20f009fd3cbb5f473c4e771a400307e05887bcc4d6e42f6877ad6",
+  "at": 1797125628002,
+  "elapsed": 1821,
+  "num": 2,
+  "left": 16,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:44:5: error: unknown tactic\nCandidate.lean:42:22: error: unsolved goals\na b c : Nat\nh : a * c = b * b + 21\nk : b < a\nl : a ≤ c\nha : Admissible a\nhc : Admissible c\nh1 : a * a ≤ a * c\nh2 : (b + 1) * (b + 1) ≤ a * a\nh3 : b ≤ 10\nu : b * b ≤ 10 * 10\n⊢ a ≤ 11\nCandidate.lean:38:55: error: unsolved goals\na b c : Nat\nh : a * c = b * b + 21\nk : b < a\nl : a ≤ c\nha : Admissible a\nhc : Admissible c\nh1 : a * a ≤ a * c\nh2 : (b + 1) * (b + 1) ≤ a * a\nh3 : b ≤ 10\nh4 : a ≤ 11\n⊢ a = 1\n"
+}

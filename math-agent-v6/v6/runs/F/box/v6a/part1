@@ -1,0 +1,119 @@
+theorem aa_cancel {d a i : Nat} (hc : Nat.gcd d a = 1)
+    (h : (i * a) % d = 0) : d ∣ i := by
+  have hd : d ∣ Nat.gcd (i * d) (i * a) :=
+    Nat.dvd_gcd (Nat.dvd_mul_left d i) (Nat.dvd_of_mod_eq_zero h)
+  rw [Nat.gcd_mul_left, hc, Nat.mul_one] at hd
+  exact hd
+
+theorem aa_nonzero {d a i : Nat} (hc : Nat.gcd d a = 1)
+    (hi : 0 < i) (hil : i < d) : (i * a) % d ≠ 0 := by
+  intro he
+  have hz := Nat.mod_eq_zero_of_dvd (aa_cancel hc he)
+  rw [Nat.mod_eq_of_lt hil] at hz
+  omega
+
+theorem aa_range_eq {x d : Nat} (_hd : 0 < d)
+    (hl : 0 < x) (hu : x < d + d) (he : x % d = 0) : x = d := by
+  by_cases hx : x < d
+  · rw [Nat.mod_eq_of_lt hx] at he
+    omega
+  · rw [Nat.mod_eq_sub_mod (by omega : x ≥ d),
+        Nat.mod_eq_of_lt (by omega : x - d < d)] at he
+    omega
+
+theorem aa_opposite {d a i j x y : Nat}
+    (hc : Nat.gcd d a = 1) (hi : 0 < i) (hj : 0 < j) (hs : i + j = d)
+    (hx : x ≤ d) (hy : y ≤ d)
+    (ex : x % d = i * a % d) (ey : y % d = j * a % d) : x + y = d := by
+  have hn : x % d ≠ 0 := ex.symm ▸ aa_nonzero hc hi (by omega)
+  have hx0 : x ≠ 0 := by
+    intro he
+    rw [he, Nat.zero_mod] at hn
+    contradiction
+  have hxd : x ≠ d := by
+    intro he
+    rw [he, Nat.mod_self] at hn
+    contradiction
+  apply aa_range_eq (by omega) (by omega) (by omega)
+  rw [Nat.add_mod, ex, ey, ← Nat.add_mod, ← Nat.add_mul, hs, Nat.mul_mod_right]
+
+theorem aa_pair (h : Nat → Nat) (x n d : Nat)
+    (hp : ∀ i, i < n → h (x + i) + h (x + (n - 1 - i)) = d) :
+    2 * BatchTank.occupancy h (x + n) =
+      2 * BatchTank.occupancy h x + n * d := by
+  have hr : ∀ y, y ≤ n →
+      BatchTank.occupancy h (x + y) + BatchTank.occupancy h (x + n) =
+      BatchTank.occupancy h x + BatchTank.occupancy h (x + (n - y)) + y * d := by
+    intro y
+    induction y with
+    | zero => intro hy; simp
+    | succ y ih =>
+      intro hy
+      have h1 := hp y hy
+      have h2 := ih (by omega)
+      rw [show x + (n - y) = (x + (n - 1 - y)) + 1 by omega,
+        BatchTank.occupancy] at h2
+      rw [show x + (y + 1) = x + y + 1 by omega, BatchTank.occupancy,
+          show x + (n - (y + 1)) = x + (n - 1 - y) by omega, Nat.succ_mul]
+      omega
+  have h3 := hr n (Nat.le_refl n)
+  rw [Nat.sub_self, Nat.add_zero] at h3
+  omega
+
+theorem aa_offset (d a q i : Nat) :
+    (q * d + i) * a % d = i * a % d := by
+  rw [Nat.add_mul, Nat.mul_assoc, Nat.mul_comm d a,
+      ← Nat.mul_assoc, Nat.add_comm, Nat.add_mul_mod_self_right]
+
+theorem aa_block {d a : Nat} (hd : 0 < d) (hc : Nat.gcd d a = 1)
+    (h : Nat → Nat) (q : Nat)
+    (hb : ∀ i, i < q * d + d → h i ≤ d)
+    (he : ∀ i, i < q * d + d → h i % d = i * a % d) :
+    2 * BatchTank.occupancy h (q * d + d) =
+      2 * BatchTank.occupancy h (q * d) + 2 * h (q * d) + d * (d - 1) := by
+  have hp : ∀ i, i < d - 1 →
+      h (q * d + 1 + i) + h (q * d + 1 + (d - 1 - 1 - i)) = d := by
+    intro i hi
+    rw [Nat.add_assoc, Nat.add_assoc (q * d)]
+    apply aa_opposite (i := 1 + i) (j := 1 + (d - 1 - 1 - i)) hc
+      (by omega) (by omega) (by omega) (hb _ (by omega)) (hb _ (by omega))
+    · rw [he _ (by omega), aa_offset]
+    · rw [he _ (by omega), aa_offset]
+  have ht := aa_pair h (q * d + 1) (d - 1) d hp
+  rw [show q * d + 1 + (d - 1) = q * d + d by omega,
+    BatchTank.occupancy, Nat.mul_comm (d - 1) d] at ht
+  omega
+
+theorem aa_low {d a : Nat} (hd : 0 < d) (hc : Nat.gcd d a = 1)
+    (h : Nat → Nat) (hz : h 0 = 0) (c m : Nat)
+    (hb : ∀ i, i < m * d → h i ≤ d)
+    (he : ∀ i, i < m * d → h i % d = i * a % d)
+    (hh : ∀ q, 0 < q → q < m → h (q * d) = c) :
+    2 * BatchTank.occupancy h (m * d) =
+      m * d * (d - 1) + 2 * (m - 1) * c := by
+  induction m with
+  | zero => simp [BatchTank.occupancy]
+  | succ m ih =>
+    rw [Nat.succ_mul m d] at hb he ⊢
+    have hi := ih (fun i hlo => hb i (by omega)) (fun i hlo => he i (by omega))
+      (fun q hq hqm => hh q hq (by omega))
+    rw [aa_block hd hc h m hb he, hi, Nat.add_mul]
+    cases m with
+    | zero => simp [hz]
+    | succ m =>
+      rw [hh (m + 1) (by omega) (by omega), Nat.succ_sub_one, Nat.succ_sub_one,
+          Nat.mul_succ 2 m, Nat.add_mul (2 * m) 2 c]
+      omega
+
+theorem aa_congr {a b C n : Nat} {h : Nat → Nat} (hc : BatchTank.Cycle a b C n h)
+    (i : Nat) (hi : i ≤ n) : h i % (a + b) = i * a % (a + b) := by
+  induction i with
+  | zero => rw [hc.2.1, Nat.zero_mul]
+  | succ i ih =>
+    have hx := ih (by omega)
+    rw [Nat.succ_mul, ← Nat.mod_add_mod (i * a), ← hx, Nat.mod_add_mod]
+    rcases hc.2.2.2.2 i hi with up | down
+    · rw [up]
+    · rw [down, Nat.add_assoc, Nat.add_comm b a,
+          Nat.add_mod_right]
+

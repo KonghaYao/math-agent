@@ -1,0 +1,26 @@
+{
+  "id": "5afdea76-afc5-4131-930f-ec705dd46bbd/planner",
+  "shared": "",
+  "parts": [
+    {
+      "goal": "∀ (q r : Nat) (w : List (Fin q)), 2 ≤ q → r + 1 ≤ w.length →\n  let h := min q (w.length - r)\n  let f := fun i : Nat => if i < w.length then Deletion.diversity (w.drop (i + 1)) r else 0\n  let s := ((List.finRange q).map (fun i => f i.val)).sum\n  Deletion.diversity w (r + 1) ≤ s ∧\n  ((w.take h).Nodup → Deletion.diversity w (r + 1) = s) ∧\n  (f h < f (h - 1) → Deletion.diversity w (r + 1) = s → (w.take h).Nodup)",
+      "deps": [],
+      "scope": "Prove the one-step diversity estimate, its attainment for a distinct initial block, and necessity of distinctness in the presence of a strict drop at the cutoff."
+    },
+    {
+      "goal": "∀ (q r : Nat) (w : List (Fin q)), 2 ≤ q → r + 1 ≤ w.length → w.length ≤ (r + 1) * q →\n  Deletion.diversity w (r + 1) ≤ Deletion.bound q w.length (r + 1) ∧\n  (Deletion.diversity w (r + 1) = Deletion.bound q w.length (r + 1) ↔\n    (w.take (min q (w.length - r))).Nodup ∧\n    ∀ d : Nat, 1 ≤ d → d ≤ q → r ≤ (w.drop d).length → (w.drop d).length ≤ r * q →\n      Deletion.diversity (w.drop d) r = Deletion.bound q (w.drop d).length r)",
+      "deps": [
+        "v6a"
+      ],
+      "scope": "Establish the numerical upper bound and the exact recursive criterion for equality in terms of the initial block and all suffixes in the indicated length range."
+    },
+    {
+      "goal": "Claim",
+      "deps": [
+        "v6b"
+      ],
+      "scope": "Identify the recursive equality criterion with the stated factorization condition and establish existence of an attaining word for every allowed length."
+    }
+  ],
+  "risk": "Positions beyond the end have zero contribution even when the empty output has diversity one. The recursive criterion only constrains suffixes of length at most r * q. The window length for a suffix can be smaller than the original window length."
+}

@@ -1,0 +1,9 @@
+{
+  "input": "8b4d7b835e8e294b2d79aaffd295e131ed5af50d55ab1e74595b6a296b352b24",
+  "at": 1797125811086,
+  "elapsed": 1860,
+  "num": 1,
+  "left": 4,
+  "status": "compiled",
+  "diagnostic": "Candidate.lean:29:13: warning: This simp argument is unused:\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  simp only [̵N̵a̵t̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵N̵a̵t̵.̵m̵u̵l̵_̵l̵e̵f̵t̵_̵c̵o̵m̵m̵,̵[̲N̲a̲t̲.̲m̲u̲l̲_̲l̲e̲f̲t̲_̲c̲o̲m̲m̲,̲ Nat.mul_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:73:41: warning: This simp argument is unused:\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.mul_add, Nat.add_mul, N̵a̵t̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵Nat.mul_left_comm, Nat.mul_comm, Nat.add_assoc,\n  ̲  ̲ ̲ ̲ ̲ ̲Nat.add_left_comm, Nat.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:74:40: warning: This simp argument is unused:\n  Nat.add_comm\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm,\n        Nat.add_assoc, Nat.add_left_comm,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵c̵o̵m̵m̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:77:41: warning: This simp argument is unused:\n  Nat.mul_assoc\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.mul_add, Nat.add_mul, N̵a̵t̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵,̵ ̵Nat.mul_left_comm, Nat.mul_comm, Nat.add_assoc,\n  ̲  ̲ ̲ ̲ ̲ ̲Nat.add_left_comm, Nat.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+}

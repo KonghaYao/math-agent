@@ -1,0 +1,9 @@
+{
+  "input": "245dce0ac848125f325963155a33559a123c56943304ca5cda929edda1b0e0e5",
+  "at": 1797126774298,
+  "elapsed": 1213,
+  "num": 1,
+  "left": 5,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:70:9: error: unsolved goals\ncase zero\nn m : Nat\nw : Nat → Nat\nhr : RingRoutes.Ring n m w\nrot : ∀ (j : Nat), (RingRoutes.total n fun i => w (i + j)) = m\n⊢ (List.map (fun i => 0) (List.range n)).sum = 0\nCandidate.lean:94:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 1\n  2*a - b ≥ 2\nwhere\n a := ↑2 ^ q\n b := ↑(q + 1) * ↑(2 ^ (q + 1))\nCandidate.lean:80:42: warning: This simp argument is unused:\n  Nat.zero_mul\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.pow_zero, Nat.mul_one, N̵a̵t̵.̵z̵e̵r̵o̵_̵m̵u̵l̵,̵ ̵Nat.add_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:93:17: warning: This simp argument is unused:\n  Nat.zero_add\n\nHint: Omit it from the simp argument list.\n  simp only [̵N̵a̵t̵.̵z̵e̵r̵o̵_̵a̵d̵d̵,̵ ̵N̵a̵t̵.̵o̵n̵e̵_̵m̵u̵l̵,̵[̲N̲a̲t̲.̲o̲n̲e̲_̲m̲u̲l̲,̲ Nat.pow_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:93:31: warning: This simp argument is unused:\n  Nat.one_mul\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.zero_add, Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵a̵t̵.̵pow_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+}

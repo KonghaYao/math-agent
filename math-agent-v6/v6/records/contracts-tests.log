@@ -1,0 +1,14 @@
+✔ typed join and isolated ablation (1.29391ms)
+✔ reject disconnected, cyclic or extra contracts (5.352204ms)
+✔ three distinct reviewers with digest-bound complete ballots (0.292723ms)
+✔ immutable payload and history corruption (13.43355ms)
+✔ only the wrapper applies a premise: no collaboration credit (23558.772954ms)
+✔ needed conditional proofs: both deletions fail (13466.032086ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37328.019671

@@ -1,0 +1,9 @@
+{
+  "input": "d3667beea91910669bc225ee68407a483e5e4fa9dd302a4622d702bb8c999d2f",
+  "at": 1797126645023,
+  "elapsed": 4094,
+  "num": 5,
+  "left": 13,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:318:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e - g ≥ 1\n  d ≥ 0\n  c ≥ 1\nwhere\n c := ↑n\n d := ↑(W w i k)\n e := ↑((i + k + 1) * m + b) / ↑n\n f := ↑(((i + k + 1) * m + b) / n - ((i + k) * m + b) / n)\n g := ↑((i + k).succ * m + b) / ↑n\nCandidate.lean:333:4: error: Tactic `apply` failed: could not unify the conclusion of `Nat.lt_of_mul_lt_mul_right`\n  k * m / n + 2 < n\nwith the goal\n  W w i k < k * m / n + 2\n\nNote: The full type of `Nat.lt_of_mul_lt_mul_right` is\n  (k * m / n + 2) * W w i k < n * W w i k → k * m / n + 2 < n\n\nn m b : Nat\nw : Nat → Nat\nhn : 0 < n\nhf : ∀ (i : Nat), w i = ((i + 1) * m + b) / n - (i * m + b) / n\nk : Nat\nhk : k < n\ni : Nat\nhi : i < n\nl : (i * m + b) / n * n ≤ i * m + b ∧ i * m + b < (i * m + b) / n * n + n\nu : (i * m + b) / n * n + W w i k * n ≤ i * m + k * m + b ∧ i * m + k * m + b < (i * m + b) / n * n + W w i k * n + n\na : k * m < (W w i k + 1) * n\nq : k * m / n < W w i k + 1\nz : k * m / n * n ≤ k * m ∧ k * m < k * m / n * n + n\n⊢ W w i k < k * m / n + 2\n"
+}

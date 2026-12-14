@@ -1,0 +1,9 @@
+{
+  "input": "82df2e47f5a073db4390bb32481d1ba095102a004c1595715584640928fc2dfe",
+  "at": 1797126512243,
+  "elapsed": 3282,
+  "num": 1,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:89:2: error: unsolved goals\ncase neg\nB r T d : Nat\nhB : d - 1 ≤ B\nhT : T + d = 2 * (r * B) + 1\nx y : Nat\nhle : x ≤ y\nhx : ¬x < r\n⊢ T ≤ T\nCandidate.lean:95:9: error: unsolved goals\ncase zero\nB r T d : Nat\nhr : 0 < r\nhB : d - 1 ≤ B\nhT : T + d = 2 * (r * B) + 1\ny : Nat\nhy : 0 < y\n⊢ B + cc_max B r T y ≤ B + cc_max B r T y\nCandidate.lean:190:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?n * 0\nin the target expression\n  2 * BatchTank.occupancy h len ≤ cc_bound B r T d (x + 0) (0 + 1)\n\ncase pos\na b C d B r T : Nat\nhr : 0 < r\nhB : d - 1 ≤ B\nhT : T + d = 2 * (r * B) + 1\nsingle :\n  ∀ (len : Nat) (h : Nat → Nat),\n    BatchTank.Cycle a b C len h →\n      ∃ m j,\n        0 < m ∧\n          len = m * d ∧\n            2 * BatchTank.occupancy h len = cc_base d m 1 j ∧ 2 * BatchTank.occupancy h len ≤ cc_max B r T m * d\nk✝ steps✝ A len k steps total : Nat\nh : Nat → Nat\ncyc : BatchTank.Cycle a b C len h\ntail : BatchTank.Schedule a b C k steps total\ny j : Nat\nhky : k ≤ y\nhsteps : steps = y * d\nhtotal : 2 * total = cc_base d y k j\nhbound : 2 * total ≤ cc_bound B r T d y k\nhempty : k = 0 → y = 0 ∧ total = 0\nx i : Nat\nhx : 0 < x\nhlen : len = x * d\nhocc : 2 * BatchTank.occupancy h len = cc_base d x 1 i\nhmax : 2 * BatchTank.occupancy h len ≤ cc_max B r T x * d\nhk : k = 0\nhy : y = 0\nht : total = 0\n⊢ 2 * BatchTank.occupancy h len ≤ cc_bound B r T d (x + 0) (0 + 1)\n"
+}

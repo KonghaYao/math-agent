@@ -1,0 +1,9 @@
+{
+  "input": "6ca3bb129360f5d5db02809effe428587762509121065e69dcaef7e4a8752fc1",
+  "at": 1797126449578,
+  "elapsed": 1402,
+  "num": 3,
+  "left": 15,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:27:44: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but\n  BatchTank.occupancy (fun i => f (n + i)) ?a✝\nis a value of type\n  Nat\nCandidate.lean:152:3: error: unknown tactic\nCandidate.lean:146:48: error: unsolved goals\na b c l : Nat\nh : Nat → Nat\nH : BatchTank.Cycle a b c l h\ng : a.gcd b = 1\nhe : 0 = resT a (a + b) l\nm : Nat\nhm : l = (a + b) * m\nthis : 0 < l\n⊢ 0 < m\n"
+}

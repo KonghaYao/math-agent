@@ -1,0 +1,26 @@
+{
+  "id": "b5c745ca-1d23-4942-b1b4-7a2a10db83ed/planner",
+  "shared": "def V6Color {n : Nat} (T : Fin n → Bool) (A B : List (Edge n))\n    (x : Vertex n) (r p : Fin n) (s i j k : Bool) : Prop :=\n  (Path (Linked T A B) x (r,false) → s = i) ∧\n  (Path (Linked T A B) x (r,true) → s = j) ∧\n  (Path (Linked T A B) x (p,false) → s = k) ∧\n  (Path (Linked T A B) (r,false) (r,true) → i = j) ∧\n  (Path (Linked T A B) (r,false) (p,false) → i = k) ∧\n  (Path (Linked T A B) (r,true) (p,false) → j = k)\n\nnoncomputable def V6ind (P : Prop) : Int :=\n  @ite Int P (Classical.propDecidable P) 1 0",
+  "parts": [
+    {
+      "goal": "∀ (n : Nat) (A B C D : List (Edge n)) (T side : Fin n → Bool) (u v r p : Fin n),\n  r ≠ p → T p = true →\n  OnSide side r p false (A ++ B) → OnSide side r p true (C ++ D) →\n  Fits side r p false u → Fits side r p true v →\n  ∀ b : Bool,\n    (¬ Path (Linked T (A ++ C) (B ++ D)) (u,false) (v,b)) ↔\n    ∃ i j k : Bool,\n      V6Color T A B (u,false) r p false i j k ∧\n      V6Color T C D (v,b) r p true i j k",
+      "deps": [],
+      "scope": "Characterize disconnection of the two terminals in a fixed joined configuration by compatible local colors on the three boundary representatives."
+    },
+    {
+      "goal": "∀ (n : Nat) (A B C D : List (Edge n)) (T side : Fin n → Bool) (u v r p : Fin n),\n  r ≠ p → T p = true →\n  OnSide side r p false (A ++ B) → OnSide side r p true (C ++ D) →\n  Fits side r p false u → Fits side r p true v →\n  let dL := V6ind (Path (Linked T A B) (u,false) (r,false)) -\n            V6ind (Path (Linked T A B) (u,false) (r,true))\n  let dR := V6ind (Path (Linked T C D) (v,false) (r,false)) -\n            V6ind (Path (Linked T C D) (v,false) (r,true))\n  V6ind (Path (Linked T (A ++ C) (B ++ D)) (u,false) (v,false)) -\n    V6ind (Path (Linked T (A ++ D) (B ++ C)) (u,false) (v,true)) =\n    dL * dR -\n    (V6ind (Marked T A B u r p false) * dL) * (V6ind (Marked T C D v r p false) * dR) -\n    (V6ind (Marked T A B u r p true) * dL) * (V6ind (Marked T C D v r p true) * dR)",
+      "deps": [
+        "v6a"
+      ],
+      "scope": "Prove the signed identity for a fixed pair of side configurations, with the two right choices exchanged in the upper-target term."
+    },
+    {
+      "goal": "Claim",
+      "deps": [
+        "v6b"
+      ],
+      "scope": "Establish the count identity for arbitrary permuted edge lists from the signed configuration identity, accounting for all ordered choices and the marked counts."
+    }
+  ],
+  "risk": "The boundary includes both copies of p, represented by one color because T p is true. Either terminal can be a boundary vertex. The upper-target term exchanges the right layer choices only. The counting statement concerns lists with their full multiplicities."
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Math Agent v6 · 协作证明实验</title>
+<style>
+:root{--ink:#122942;--ink2:#37536c;--sub:#496478;--teal:#086755;--mint:#dff3e9;--gold:#a34c12;--paper:#fbfaf5;--line:#ced8dd;--white:#fff;--pale:#edf1f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.75}main,header>div,footer>div{width:min(1112px,91vw);margin:auto}header{border-bottom:1px solid var(--line);background:#fffefa}header>div,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}header>div{min-height:71px}.brand{font:750 18px/1.5 ui-monospace,monospace;letter-spacing:.04em}.brand b{color:var(--teal)}.date,small,.muted{font-size:13px;color:var(--sub)}.date{letter-spacing:.05em}a{color:var(--teal);text-underline-offset:4px}nav{gap:22px}nav a{text-decoration:none;font-size:14px;font-weight:600}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(29px,4vw,49px);line-height:1.28;letter-spacing:-.035em}h2{font-size:clamp(22px,2.6vw,29px);line-height:1.45;letter-spacing:-.015em}h3{font-size:19px}p+p{margin-top:10px}section{margin:42px 0 56px;scroll-margin-top:24px}.eyebrow{font:600 12px/1.7 ui-monospace,monospace;color:var(--teal);letter-spacing:.13em;margin-bottom:12px}.intro{display:grid;grid-template-columns:1fr 270px;align-items:center;gap:45px;margin:46px auto 34px}.intro p{font-size:17px;color:var(--ink2);line-height:1.85;margin-top:18px;max-width:755px}.call{background:#123149;color:white;border-radius:14px;padding:23px 25px}.call b{font-size:39px;line-height:1.4;display:block;font-variant-numeric:tabular-nums}.call span{font-size:14px;color:#bcdfd7}.call div{font-size:13px;margin-top:10px;border-top:1px solid #ffffff44;padding-top:10px}.panel{border:1px solid var(--line);border-radius:14px;background:var(--white);overflow:hidden}.padded{padding:26px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:14px 21px;min-width:83px;white-space:nowrap}th{color:var(--sub);font-size:13px;font-weight:600;background:#f1f4f4}td{border-top:1px solid #e0e6e8;font-size:14px}th:first-child,td:first-child{width:28%}.badge,.bad{font-weight:600;font-size:13px;display:inline-flex;padding:2px 10px;background:var(--mint);color:var(--teal);border-radius:5px}.bad{color:var(--gold);background:#fff0de}.code{font-family:ui-monospace,monospace;font-weight:600;margin-right:8px;color:var(--teal)}.note{margin-top:12px;font-size:13.5px;color:var(--sub)}.lead{margin:8px 0 18px;color:var(--sub);max-width:850px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}.tabs button,button{font:inherit;font-size:14px;background:white;border:1px solid var(--line);border-radius:7px;padding:8px 15px;color:var(--ink);cursor:pointer}button:hover,button:focus-visible{border-color:var(--teal)}.tabs button[aria-pressed=true],button.sel{color:white;background:var(--ink);border-color:var(--ink)}.casehead{padding:24px 27px;border-bottom:1px solid var(--line)}.casehead p{margin:8px 0;color:var(--ink2);max-width:920px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 18px}.card{display:block;background:#f4f7f7;cursor:pointer;text-align:left;padding:17px;position:relative;line-height:1.6;min-width:0}.card strong{font-size:17px;display:block;margin:8px 0}.card span{color:var(--ink2);display:block}.card.active{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:#f0faf5}.card em{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--teal)}.card small{display:block;margin-top:10px}.proof{padding:23px 27px}.proof h4{font-size:15px}.cut{background:#f8f4e9;padding:11px 16px;margin:10px 0;border-left:3px solid #c89640;color:#573e1f;font-size:14px}.stats{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px;color:var(--ink2)}summary{cursor:pointer;font-weight:600;font-size:14px;overflow-wrap:anywhere}details{border-top:1px solid #dee5e8;padding:13px 0}details:last-child{padding-bottom:0}pre{background:#102b40;color:#edf7f6;font:13px/1.7 ui-monospace,"DejaVu Sans Mono",monospace;border-radius:8px;padding:17px;margin:12px 0 0;overflow:auto;max-height:460px;white-space:pre-wrap;overflow-wrap:anywhere}code,.dig{font-family:ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere;color:var(--ink2)}.comment{font-size:14px;color:var(--ink2);margin-top:10px;line-height:1.7;overflow-wrap:anywhere}.evidence{padding:20px 27px;background:#f9fbfb;border-top:1px solid var(--line)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:30px}.plot{background:#f0f6f4;border-radius:10px;padding:15px}.plot svg{width:100%;height:auto;display:block}.form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}label{font-weight:600;color:var(--ink2)}select{font:inherit;color:var(--ink);border:1px solid var(--line);background:white;padding:3px;border-radius:6px;min-width:50px}input[type=range]{width:100%;accent-color:var(--teal)}.number{font-size:26px;color:var(--teal);font-weight:700}.marker{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--teal)}.how{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}.how h3{font-size:17px;margin:8px 0}.how p{font-size:14px;color:var(--ink2)}footer{border-top:1px solid var(--line);padding:24px 0 42px;color:var(--sub);font-size:13px}.thin{height:1px;background:var(--line);margin:24px 0}.flow{padding:0 0 13px;font-weight:600;color:var(--teal);font-size:14px}.discussion{border-left:3px solid var(--teal);padding:10px 19px;background:#ecf4f0;margin-top:23px}.text{margin-top:11px;color:var(--ink2)}.inline{border:none;background:transparent;padding:0;text-decoration:underline;text-decoration-color:#99b7ba;text-underline-offset:4px;font-weight:600;text-align:left}.inline:hover{color:var(--teal)}
+@media(max-width:810px){nav{display:none}.intro,.cols,.how{grid-template-columns:1fr;gap:18px}.intro{margin:30px auto 25px}.call{padding:16px 21px}.call b{display:inline;font-size:26px;margin-right:16px}.call div{margin-top:6px;padding-top:5px}.cards{grid-template-columns:1fr;gap:9px}.card{padding:12px}.card strong{display:inline-block;margin:0 8px;font-size:15px}.card span{margin-top:5px}.card small{margin-top:4px}.proof,.casehead,.evidence,.padded{padding:17px}.date{font-size:11px}section{margin:28px 0 39px}th,td{padding:12px 13px}.tabs button{padding:7px 10px}.brand{font-size:15px}.intro p{font-size:15px}.flex{flex-wrap:wrap}}@media print{.tabs,nav,.form,input,button.inline+span{display:none}body,header,.panel{background:white}.intro{grid-template-columns:1fr}.call{color:var(--ink);border:1px solid}.call span{color:var(--ink)}section{break-inside:avoid;margin:20px 0}table{font-size:11px}th,td{padding:7px}.scroll{overflow:visible}}
+.barrow{display:grid;grid-template-columns:69px minmax(0,1fr) 82px;align-items:center;gap:9px;font-size:14px;margin:11px 0;font-variant-numeric:tabular-nums}.barrow b{text-align:right}.track{position:relative;background:#edf2f4;height:20px;border-radius:3px}.bar{height:100%;border-radius:3px}.track span{position:absolute;top:-6px;bottom:-6px;border-left:2px solid #c5761a}.track .dashed{border-color:#182f42;border-left-style:dashed}.track.head{background:transparent;height:14px}.track small{position:absolute;top:-4px;transform:translateX(-50%);font-size:12px}
+@media(max-width:530px){.barrow{grid-template-columns:54px minmax(0,1fr) 60px;gap:5px;font-size:12px}}
+@media(max-width:600px){#results th,#results td{min-width:auto;padding:10px 8px;font-size:12px}#results .badge,#results .bad{font-size:12px;padding:2px 6px}#results .inline{font-size:12px}#results .code{margin-right:5px;font-size:12px}.scroll{scrollbar-width:thin}.scroll:after{content:"表格可左右滑动";display:block;padding:3px 11px;font-size:11px;color:#516d80;background:#f5f8fa}.call b{font-size:22px}}
+</style></head>
+<body>
+<header><div><div class="brand">MATH AGENT <b>/ v6</b></div><nav><a href="#results">实验结果</a><a href="#inspect">证明核查</a><a href="#example">数学实例</a><a href="#method">实验标准</a></nav><span class="date">2026.12.13 &nbsp; · &nbsp; LEAN 4.24.0</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">FORMAL MATHEMATICS &nbsp; / &nbsp; 06</div><h1 id="headline">三位作者，一份完整证明</h1><p id="abstract"></p></div><aside class="call"><b>6 / 6</b><span>首批跨作者依赖经删除验证</span><div>三道题的每份团队证明都使用了三位证明作者的成果。</div></aside></div>
+<section id="results" style="margin-top:12px">
+<div class="panel scroll"><table><thead><tr><th>题目</th><th>单席 S</th><th>团队 T</th><th>检查次数 S / T</th><th>团队完成模块</th><th>严格突破</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">主批为 A、C、G。F 在主批单席全部通过后追加，独立报告。检查次数只计求解时主动调用 Lean，单席和团队各有 18 次额度。团队的三个证明席各有 5 次，整合修订另有 3 次。</p>
+<div id="front"></div><div id="lpanel"></div>
+</section>
+<section id="inspect"><div class="eyebrow">01 &nbsp; / &nbsp; PROOF EXPLORER</div><h2>逐题核查证明</h2>
+<p class="lead">选择题目和模块，查看准确的 Lean 命题、上游成果的用途及删除实验。原始代码与评审意见均可展开。</p>
+<div id="tabs" class="tabs"></div><div class="panel" id="case"></div>
+</section>
+<section id="example"><div class="eyebrow">02 &nbsp; / &nbsp; MATHEMATICAL EXAMPLES</div><h2>为什么双层图需要两项修正？</h2>
+<p class="lead">四边形的两层复制相同的四条边。只有 p 有固定竖边。每层独立选择任意边集，共有 16 × 16 种配置。</p>
+<div class="panel padded"><div class="cols">
+<div class="plot"><svg viewBox="0 0 440 297" role="img" aria-label="两张相同的四边形图，左右两侧共享 r 和 p，p 在两层之间永久连接">
+<defs><g id="layer"><path d="M220 7 L62 58 L220 109" fill="none" stroke="#0c7768" stroke-width="4"/><path d="M220 7 L378 58 L220 109" fill="none" stroke="#446592" stroke-width="4"/><g fill="#fff" stroke="#18384c" stroke-width="2.5"><circle cx="220" cy="7" r="6"/><circle cx="62" cy="58" r="6"/><circle cx="378" cy="58" r="6"/><circle cx="220" cy="109" r="6" fill="#e9aa48"/></g><g font-size="16" font-weight="600" fill="#16354b"><text x="234" y="11">r</text><text x="234" y="115">p</text><text x="39" y="63">u</text><text x="393" y="63">v</text></g></g></defs>
+<path d="M220 124L220 269" stroke="#bd751b" stroke-width="4" stroke-dasharray="6 4"/><use href="#layer" y="15"/><use href="#layer" y="160"/><g fill="#496478" font-size="13"><text x="15" y="22">上层</text><text x="15" y="167">下层</text><text x="237" y="148" fill="#975414">永久连接</text><text x="64" y="285" fill="#086755">左侧 L</text><text x="340" y="285">右侧 R</text></g></svg></div>
+<div><p class="marker">G · 具体算例</p><h3>从下层 u 连接到两层 v</h3>
+<p class="text">到下层 v 有两条互不共边的两步路线。至少一条可用的下层选择有 7 种，上层可任取，得到 112 种。到上层 v 则必须经过 p，两边各有 9 种选择，得到 81 种。</p>
+<p class="number">112 − 81 = 31</p>
+<p>左右局部差值各为 8 − 2 = 6。在 r 至少一份连到 p 的配置里，按本侧起点能否连到 p 分类，两类差值分别为 1 和 2。代入协作证明的恒等式，得到相同的结果。</p><p class="number">6 × 6 − 1 × 1 − 2 × 2 = 31</p></div></div>
+<p class="note">独立程序在 2 至 4 个顶点上核对了 137,024 组输入，固定边的枚举顺序和两个无关的边界位。G 证明的是满足分割条件时的等式，原 Case 37 的任意图非负性没有在此得到证明。</p>
+</div>
+</section>
+<section><h2>圆环上的最优排列</h2>
+<p class="lead">L 的每条顺时针路线在首尾符号相同时得零分，否则，若路线内部有 j 个 1，得分就是路线长度乘以 2ʲ。总分对所有起点和从 1 到环长的距离求和。</p>
+<div class="panel padded"><div class="cols"><div class="plot"><svg viewBox="0 0 410 270" id="ring" role="img" aria-label="圆环上的零一排列及示例路线"></svg></div>
+<div><h3>改变排列，看看总分</h3>
+<div class="tabs" id="ringChoice"></div>
+<div class="number" id="ringScore"></div>
+<p class="text" id="ringNote"></p><p class="muted" id="route"></p>
+</div></div>
+<p class="note">独立核验长度 1 至 12 的 8,190 个标号二进制词，474 个达到上界。它们与存在统一偏移量的 474 个词逐个相同。有限测试不能代替任意环长的证明。</p></div>
+</section>
+<section><h2>加压题 F 的可达值</h2>
+<p class="lead">每步进入 a 或流出 b 个单位，容量为 rab，触底就计一个循环。用穷举生成小实例的实际轨迹，逐项核对公式给出的所有累计库存值。</p>
+<div class="panel padded"><div class="cols">
+<div><div class="form" id="params"></div>
+<p id="rangeText" class="text"></p><div id="rangeValue" class="number"></div>
+<input type="range" id="totals" min="0" max="0" value="0" aria-label="选择可达总量">
+<p class="muted">移动滑块查看对应的库存轨迹。累计值 A 等于每一步开始前的库存之和。</p>
+</div>
+<div class="plot"><svg id="trajectory" viewBox="0 0 485 236" role="img" aria-label="一步一格的库存轨迹"></svg><div id="verify" class="muted"></div></div>
+</div><p class="note">独立校验另对 a、b ≤ 7，r ≤ 5，1 ≤ k ≤ n ≤ 8 的 5,832 组合法输入核对了完整集合。有限枚举不计作形式证明。</p></div></section>
+<section id="method"><div class="eyebrow">03 &nbsp; / &nbsp; EXPERIMENT DESIGN</div><h2>怎样才算协作突破？</h2>
+<div class="how"><div><div class="marker">01 / 同题对照</div><h3>先封存单席答卷</h3><p>命题人单独出题，答案只作私下校验。单席与团队收到相同的公开题面及 Lean 定义。设计者可先拆题，证明席在单席锁卷之后才会收到任务。角色靠独立上下文和明确的读写范围隔离，共享同一文件系统。</p></div>
+<div><div class="marker">02 / 真正使用</div><h3>让下游定理显式依赖上游</h3><p>下游独立证明带参数的条件命题。控制器用已证定理消去全部前提。核查器在证明项里追溯变量使用，单独删除前提、重编译，再请评审检查用途。删除实验仅说明本份证明的依赖。</p></div>
+<div><div class="marker">03 / 整题裁决</div><h3>内核、三票与干净重放</h3><p>必须交付精确类型为 Claim 的 solution。全部声明只允许 Lean 的三项标准公理。每份完整候选须经三位独立评审同意，并在新目录重编译。只有两次有效单席均未完成、协作整题通过，才记为严格突破。</p></div></div>
+<div class="discussion">本轮采用重新命题，阻断角色间的参考答案传递。它不能排除训练数据中的同构题、已知方法或同模型偏差。不同角色继承同一模型环境，缺少可核对的总 token 与内层算力记录。结果是具体题目和预算下的观测。</div>
+</section></main>
+<footer><div>Math Agent v6 · 独立实现，沿用 v5 的 Case 37 底层定义与核验目标。报告离线可用，源码包保留协议、尝试记录、哈希与全部答卷。</div></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent)
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const label=(ok,yes='通过',no='未完成')=>'<span class="'+(ok?'badge':'bad')+'">'+(ok?yes:no)+'</span>'
+const names={A:'整数表示',C:'不同子序列',G:'双层图',F:'储罐累计库存',L:'二进制圆环'}
+const partNames={A:['数值递降','逆向还原','存在与唯一性'],C:['初始段的计数','递归取等条件','窗口与最值'],G:['边界连通','交换右侧两层','配置求和'],L:['路线和恒等式','逐窗口的最值','统一偏移量'],F:['余数与向下封闭','单周期的精确上界','多周期的可达值']}
+const meanings={
+L:['沿着圆环，只有首尾符号不同的路线才计分。若中间有 j 个 1，得分是距离乘以 2ʲ。证明总分上界，并证明全部最优排列都可由同一偏移量的取整公式给出。','把所有路线的总分转换成对每个长度的循环窗口求和的精确等式。','证明窗口和的下界，确定每个窗口的计数在何种条件下取等。','把对所有窗口的限制转化为单个偏移量的取整公式，据此闭合整题。'],
+A:['给定 ac = b² + 21，判定能否把 a、b、c 同时写成两个非负整数向量在权重 (1, 21) 下的两个平方范数和一个内积，并证明表示唯一。','分出终止情形 (1, 0, 21)，或得到更小的中间数。','从任意扩张后的表示反向恢复非负整数向量。','把递降用在存在性，把反向恢复用在唯一性，再处理对称与必要条件。'],
+C:['长度为 n 的词删去 n − m 个字母。求不同结果的最大数，并完整刻画何时取到最大值。','估计首字母选择的总贡献，刻画截点出现严格下降时的取等条件。','将局部估计提升到元组计数上界，刻画所有受约束后缀的取等条件。','把递归条件转换成题设窗口条件，构造达到上界的词。'],
+G:['两个子图只能共享 r 与 p，其中 p 有永久竖边。求两层连通计数差值的精确组合公式，找出从局部差值乘积中应扣掉的两项。','用三个位点的相容着色刻画拼接后两端不连通。','交换右侧的两层配置，证明单对配置的带符号恒等式。','求和并处理边表排列，把逐项结论提升为整图恒等式。'],
+F:['对互素进出量、容量、总步数和循环次数，精确刻画所有可能的累计库存值。题目要求证明没有遗漏的中间值。','证明余数和、长度限制、单周期的下界与所有更小允许值的可达性。','证明容量饱和前后的精确上界，并给出单周期全部可达值。','从单周期结论得到多周期的精确上界与所有允许总量。']}
+const fileNames={solo:'单席 S',team:'团队 T',retest:'单席 S2',plus:'扩展团队 T+',cont:'延长单席'}
+const ids=['v6a','v6b','v6c']
+const show=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>'
+const code=s=>'<pre>'+esc(s)+'</pre>'
+let n='G',idx=2,extended=false
+function times(timing){
+ const ms=timing.ms
+ if(!ms.solo||!ms.retest||!ms.team)return ''
+ const max=Math.max(ms.solo,ms.retest,ms.team,300000)*1.06
+ const cut=240000/max*100,major=300000/max*100
+ const bars=[['协作组',ms.team],['单席 S',ms.solo],['单席 S2',ms.retest]].map(([s,t],i)=>'<div class="barrow"><div>'+s+'</div><div class="track"><div class="bar" style="background:'+(i?'#516d86':'#086755')+';width:'+t*100/max+'%"></div><span style="left:'+cut+'%"></span><span class="dashed" style="left:'+major+'%"></span></div><b>'+(t/1000).toFixed(1)+' 秒</b></div>').join('')
+ return '<div class="panel padded" style="margin-top:18px"><h3>储罐题 F · 写齐证明所需时间</h3><p class="lead">按最终通过的同一份源码追溯首次可确认的完成时刻。以秒计，越短越早。</p><div class="barrow"><div></div><div class="track head"><small style="left:'+cut+'%">240</small><small style="left:'+major+'%">300</small></div><div></div></div>'+bars+'<p class="note">实线为 240 秒观察点，虚线为 300 秒主观察点。团队含 '+(timing.design/1000).toFixed(1)+' 秒接口设计与核验，以及 '+((ms.team-timing.design)/1000).toFixed(1)+' 秒并行写作。未计强制等待单席锁卷的闲置时间及各组最终验收。</p></div>'
+}
+function setup(){
+ const f=data.F
+ $('abstract').textContent='首批三道无界命题，单席与协作团队各完成三道。逐一删除团队证明使用的六个前提，六次都在调用点失败。首批严格突破为 0 道。'
+ $('rows').innerHTML=Object.entries(data).filter(([k])=>k!=='L').map(([k,{s}])=>'<tr><td><button class="inline" onclick="pick(\''+k+'\',true)"><span class="code">'+k+'</span>'+names[k]+'</button></td><td>'+label(s.solo)+'</td><td>'+label(s.cooperative)+'</td><td>'+s.roles.solo.checks+' / '+s.teamChecks+'</td><td>'+s.modules.length+' / 3</td><td>'+(s.strict?'是':'否')+'</td></tr>').join('')
+ if(f){
+ const x=f.extra?.s
+ $('front').innerHTML='<div class="discussion"><b>独立加压题 F</b>　第二次全新单席使用 '+f.s.roles.retest.checks+' 次检查，'+(f.s.retest?'通过整题。':'未完成整题。')+(x?'扩展团队另用 '+x.extra+' 次检查，完成 '+x.modules.length+' / 3 个条件模块，'+(x.team?'通过整题。':'尚未通过整题。')+'扩展实验单列，保留上表原分。':'')+'</div>'
+ }
+ if(f?.timing){
+   const m=f.timing.ms
+   const secs=x=>x?((x/1000).toFixed(1)+' 秒'):'无通过记录'
+   $('front').innerHTML+=times(f.timing); $('front').innerHTML+='<p class="note">F 与正式交卷逐字相同的最早版本用时，S 为 '+secs(m.solo)+'，S2 为 '+secs(m.retest)+'，T 为 '+secs(m.team)+'。团队包含接口设计与检查，均不含最终验收。预设 300 秒的观察点'+(f.timing.windows.find(w=>w.sec===300).teamOnly?'仅团队完成。':'没有出现仅团队完成。')+'</p>'
+ }
+ if(f?.timing){
+  const m=f.timing.ms
+  if(f.timing.windows.find(w=>w.sec===240).teamOnly&&f.s.solo){
+   $('headline').textContent='储罐题，团队快了 66.6 秒'
+   $('abstract').textContent='从接口设计到三份证明就绪，团队用 '+(m.team/1000).toFixed(1)+' 秒，最快单席用 294.1 秒。预设的 240 秒观察点只有团队写齐证明。到 300 秒时，两位单席都已编译出整题。首批三道题均打平。'
+  }
+  $('front').innerHTML+='<p class="note">S2 在第 9 稿就已编译出完整证明，用时 298.3 秒。图中按正式文件计到第 10 稿，后者只清理了一个未使用的参数。240 秒前，两位单席的试稿均缺多周期的完整构造，团队已用第三位作者的 cc_backward 补全。</p>'
+  $('front').innerHTML+='<details class="note"><summary>查看 F 的全部预设观察点</summary><div class="scroll"><table><thead><tr><th>时间</th><th>单席 S</th><th>单席 S2</th><th>团队 T</th></tr></thead><tbody>'+f.timing.windows.map(w=>'<tr><td>'+w.sec+' 秒'+(w.sec===300?' · 主观察点':'')+'</td>'+[w.solo,w.retest,w.team].map((b,i)=>'<td>'+(b?'已有通过稿':w.sec===300&&i===1?'早期整题已编译':'未见正式稿')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'
+ }
+ if(data.L){
+  const s=data.L.s
+  if(s.cooperative&&data.F?.s.cooperative)document.querySelector('.call').innerHTML='<b>11 / 11</b><span>跨作者依赖经删除验证</span><div>五份团队证明都用到了三位作者的成果。逐一移除前提，每次都会在调用点编译失败。</div>'
+  const role=(id,title,pass)=>'<tr><td>'+title+'</td><td>'+label(pass)+'</td><td>'+s.roles[id].checks+' / 18</td><td>'+s.roles[id].seconds.toFixed(1)+' 秒</td><td>'+s.roles[id].bytes.toLocaleString()+'</td></tr>'
+  const last=Math.max(...ids.map(k=>s.roles[k].seconds)),bytes=ids.reduce((a,k)=>a+s.roles[k].bytes,0)
+  $('lpanel').innerHTML='<div class="thin"></div><div class="flex"><h3>L　独立限时实验 · 二进制圆环</h3><button class="inline" onclick="pick(\'L\',true)">查看三组答卷</button></div><p class="lead">两次单席和协作组拿到完全相同的题目与接口方案。各组从派发起有 210 秒写作时间。三位作者共享团队截止时间。到时按原字节锁定源码。</p><div class="panel scroll"><table><thead><tr><th>组别</th><th>整题</th><th>检查次数</th><th>入选稿时间</th><th>入选源码字节</th></tr></thead><tbody>'+role('solo','单席 S',s.solo)+role('retest','单席 S2',s.retest)+'<tr><td>团队 T</td><td>'+label(s.cooperative)+'</td><td>'+s.teamChecks+' / 18</td><td>'+last.toFixed(1)+' 秒</td><td>'+bytes.toLocaleString()+'</td></tr></tbody></table></div><p class="note">'+(s.latencyWin?'在这道题的 210 秒写作窗口内，只有团队完成了经验证的整题证明。':'本次没有达到限时协作独有成功的判据。')+'团队时间取最后一份必要源码的入选时刻，字节数按三份文件相加。时限参考首批用时选定。没有对 L 做延长时间的单席对照。</p>'
+  if(s.latencyWin){
+    $('headline').textContent='210 秒内，只有团队完成了证明'
+    $('abstract').textContent='二进制圆环题在同一写作时限、同一拆题方案下，两个单席均未完成。三位作者的合并证明通过 Lean 和三次独立评审。首批三题的完整预算对照均打平。'
+  }
+ }
+ pick(data.L?.s.latencyWin?'L':data.F?'F':data.G?'G':'A')
+}
+function pick(k,go=false){
+ n=k;idx=2;extended=!!data[n].extra
+ $('tabs').innerHTML=Object.keys(data).map(z=>'<button aria-pressed="'+(n===z)+'" onclick="pick(\''+z+'\')">'+z+'　'+names[z]+'</button>').join('')
+ draw()
+ if(go)$('inspect').scrollIntoView({behavior:'smooth'})
+}
+function draw(){
+ const e=data[n],s=e.s,cur=extended?e.extra:e,parts=e.plan.parts
+ const files=Object.entries(e.files).map(([id,f])=>{
+   const vs=['plus','cont'].includes(id)?e.extra.votes:e.votes
+   const rows=Object.entries(vs).flatMap(([r,v])=>v.filter(a=>a.digest===f.digest).map(a=>'<p class="comment"><b>评审 '+r.slice(-1)+' · '+esc(a.decision)+'</b>　'+esc(a.evidence)+'</p>'))
+   const status=f.ok?'整题通过':'未通过'
+   return show(fileNames[id]+'　'+status+' · '+f.bytes.toLocaleString()+' 字节 · '+rows.length+' 份审稿','<p class="dig">SHA-256 '+f.digest+'</p><p class="note">'+(f.count?'证明值可达声明 '+f.count+' 个，含 Lean 自动生成项。公理 '+esc(f.axioms.join(' / ')):'本次没有完整通过的证明。')+'</p>'+ (f.gap?'<p class="comment">'+esc(f.gap)+'</p>':'')+rows.join('')+code(f.source))
+ }).join('')
+ const cards=parts.map((p,i)=>{
+  const m=cur.modules[p.name]
+  return '<button aria-pressed="'+(idx===i)+'" onclick="idx='+i+';draw()" class="card '+(idx===i?'active':'')+'"><em>'+p.name+'　'+(m.ok?'✓ 通过':'未闭合')+'</em><strong>'+partNames[n][i]+'</strong><span>'+meanings[n][i+1]+'</span><small>作者 '+esc(m.author)+'　·　'+(p.deps.length?'使用 '+p.deps.join('、'):'无需前提')+'</small></button>'
+ }).join('')
+ const p=parts[idx],m=cur.modules[p.name]
+ const incident=cur.cuts.filter(c=>[c.from,c.to].includes(p.name)).map(c=>{
+ const text=c.cut.diagnostic.split('\n').filter(x=>x.includes('Unknown identifier')&&x.includes(c.from))[0]||c.cut.diagnostic.slice(0,170)
+ return '<div class="cut"><b>'+c.from+' → '+c.to+'</b>　'+(c.used&&c.broken?'证明项使用了该参数，删除后编译失败。':'未通过依赖核验。')+'<br><code>'+esc(text)+'</code></div>'
+ }).join('')
+ const rr=Object.entries(s.roles).filter(([k])=>!k.startsWith('review')).map(([k,r])=>'<tr><td>'+k+'</td><td>'+r.seconds+' 秒</td><td>'+r.checks+' / '+r.limit+'</td><td>'+r.bytes.toLocaleString()+'</td></tr>').join('')
+ $('case').innerHTML='<div class="casehead"><div class="flex"><h3>'+n+'　'+names[n]+'</h3>'+label(extended?cur.s.team:s.cooperative,'协作整题通过','协作未完成')+'</div><p>'+meanings[n][0]+'</p><div class="stats"><span>单席 S 用 '+s.roles.solo.checks+' 次检查</span><span>团队 '+s.teamChecks+' 次检查</span><span>初稿通过 '+s.initialModules.length+' / 3 个模块</span></div>'+(e.extra?'<div class="tabs"><button aria-pressed="'+!extended+'" onclick="extended=false;draw()">原始团队</button><button aria-pressed="'+extended+'" onclick="extended=true;draw()">扩展团队</button></div>':'')+'</div><div class="proof"><div class="flow">证明依赖　'+parts.flatMap(p=>p.deps.map(d=>d+' → '+p.name)).join('　·　')+'</div><div class="cards">'+cards+'</div><h4>'+p.name+'　'+partNames[n][idx]+'</h4>'+incident+(!m.ok&&m.gap?'<p class="comment">'+esc(m.gap)+'</p>':'')+show('展开模块目标与源码',code(p.goal)+code(m.source))+(!m.ok?show('编译诊断',code(m.diagnostic)):'')+'</div><div class="evidence"><h4 style="margin-bottom:11px">整题证据</h4>'+show('公开题面及冻结定义','<p class="dig">Problem.lean · '+s.problem+'</p>'+code(e.task)+code(e.problem))+files+show('首轮预算与响应记录','<div class="scroll"><table><thead><tr><th>角色</th><th>响应时间</th><th>检查 / 上限</th><th>回复字节</th></tr></thead><tbody>'+rr+'</tbody></table></div><p class="note">'+(n==='L'?'按组派发起算，显示入选代码的时间与源码字节。':'各角色从派发时计时，可重叠。回复字节含 JSON 字段。')+'审阅时间保留在原记录中。</p>')+'</div>'
+}
+const opt=(id,label,items)=>'<label>'+label+' <select id="'+id+'" onchange="walk()">'+items.map(([s,v])=>'<option value="'+v+'">'+s+'</option>').join('')+'</select></label>'
+$('params').innerHTML=opt('pair','(a, b)',[['2, 3','2,3'],['3, 4','3,4'],['1, 2','1,2'],['3, 2','3,2']])+opt('r','r',[[2,2],[3,3],[4,4]])+opt('n','n',[[4,4],[3,3],[5,5]])+opt('k','k',[[2,2],[1,1],[3,3]])
+const val=id=>Number($(id).value)
+let spectra=[],cap=0,k0=0
+function walk(){
+ const [a,b]=$('pair').value.split(',').map(Number),r=val('r'),n=val('n'),k=val('k'),d=a+b,C=r*a*b,t=n+1-k,u=Math.min(t,r)
+ cap=C;k0=k
+ let states=new Map([['0,0,0',[0]]])
+ for(let step=0;step<n*d;step++){
+   let next=new Map()
+   for(const [key,path] of states){
+     const [h,c,z]=key.split(',').map(Number)
+     for(const j of [h+a,h-b]){
+       if(j<0||j>C||c>=k)continue
+       const label=[j,c+Number(j===0),z+h].join(',')
+       if(!next.has(label))next.set(label,[...path,j])
+     }
+   }
+   states=next
+ }
+ spectra=[...states].filter(([key])=>key.startsWith('0,'+k+',')).map(([key,path])=>[Number(key.split(',')[2]),path]).sort((a,b)=>a[0]-b[0])
+ const lo=n*d*(d-1)/2+(n-k)*d,hi=((k-1)*a*b*d+u*u*a*b*d+(t-u)*d*(2*C+1-d))/2
+ const ok=spectra.length===1+(hi-lo)/d&&spectra.every(([z],i)=>z===lo+d*i)
+ $('rangeText').textContent='容量 '+C+'，共 '+n*d+' 步，恰好 '+k+' 次回到零。公式给出的最小值为 '+lo+'，最大值为 '+hi+'，相邻值相差 '+d+'。'
+ $('verify').textContent=ok?'✓ 直接枚举的 '+spectra.length+' 个可达值均与公式一致。':'枚举结果与公式有差异。'
+ $('totals').max=spectra.length-1;$('totals').value=Math.floor(spectra.length/2)
+ render()
+}
+function render(){
+ const [z,path]=spectra[val('totals')],N=path.length-1
+ const X=i=>35+425*i/N,Y=h=>202-173*h/cap
+ $('rangeValue').textContent='A = '+z
+ const circles=path.map((h,i)=>'<circle cx="'+X(i)+'" cy="'+Y(h)+'" r="'+(h?2.6:4.6)+'" fill="'+(h?'#0b6757':'#b26315')+'"><title>'+i+' 步 · 库存 '+h+'</title></circle>').join('')
+ $('trajectory').innerHTML='<path d="M35 29H460 M35 202H460" stroke="#96b2b2" stroke-dasharray="4 4"/><g fill="#3a536a" font-size="13"><text x="7" y="33">'+cap+'</text><text x="12" y="206">0</text><text x="32" y="225">0</text><text x="435" y="225">'+N+' 步</text><text x="35" y="16">库存</text></g><path d="'+path.map((h,i)=>(i?'L':'M')+X(i)+' '+Y(h)).join(' ')+'" stroke="#0b6757" stroke-width="2.3" fill="none"/>'+circles
+}
+$('totals').oninput=render
+function ring(word='0101'){
+ const w=word.split('').map(Number),n=w.length,m=w.reduce((a,b)=>a+b),points=w.map((x,i)=>[205+100*Math.sin(2*Math.PI*i/n),135-100*Math.cos(2*Math.PI*i/n)])
+ let score=0,route={value:0}
+ for(let i=0;i<n;i++){
+  let ones=0
+  for(let h=1;h<=n;h++){
+   const j=(i+h)%n
+   const v=w[i]===w[j]?0:h*2**ones
+   if(v>route.value)route={i,h,j,ones,value:v}
+   score+=v;ones+=w[j]
+  }
+ }
+ let B=0;const off=[]
+ for(let b=0;b<n;b++){
+  B+=(n+b*m%n)*2**Math.floor(b*m/n)
+  if(w.every((z,i)=>z===Math.floor(((i+1)*m+b)/n)-Math.floor((i*m+b)/n)))off.push(b)
+ }
+ const top=2*n*(n+1-m)*2**m-2*(B+n)
+ $('ringChoice').innerHTML=['0011','0101','1110000','0101010'].map(s=>'<button aria-pressed="'+(s===word)+'" onclick="ring(\''+s+'\')">'+s+'</button>').join('')
+ $('ringScore').textContent='总分 '+score+'　上界 '+top
+ $('ringNote').textContent=off.length?'达到上界。统一偏移量 b 可取 '+off.join('、')+'。':'还差 '+(top-score)+' 分。没有一个偏移量能同时生成所有位置。'
+ $('route').textContent='金色为一条得分最高的路线。从位置 '+route.i+' 到 '+route.j+'，距离 '+route.h+'，中途经过 '+route.ones+' 个 1，得到 '+route.value+' 分。'
+ const arc=points[route.i],end=points[route.j]
+ $('ring').innerHTML='<circle cx="205" cy="135" r="100" fill="none" stroke="#aec6c4" stroke-width="3"/><path d="M'+arc.join(' ')+' A100 100 0 '+(route.h*2>n?1:0)+' 1 '+end.join(' ')+'" stroke="#c28325" stroke-width="6" fill="none"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(w[i]?'#0a6658':'#fff')+'" stroke="#0a6658" stroke-width="2"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" fill="'+(w[i]?'white':'#143448')+'" font-size="16" font-weight="bold">'+w[i]+'</text><text x="'+(205+.69*(x-205))+'" y="'+(139+.69*(y-135))+'" font-size="11.5" text-anchor="middle" fill="#496478">'+i+'</text>').join('')+'<text x="205" y="143" text-anchor="middle" font-size="26" fill="#18384c">↻</text>'
+}
+ring()
+setup();walk()
+</script></body></html>

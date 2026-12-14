@@ -1,0 +1,25 @@
+{
+  "run": "4503e363-b6f8-4fb8-b256-5906bb506781",
+  "name": "L",
+  "at": 1797126480154,
+  "model": "OpenAI Codex inherited context, exact snapshot unavailable",
+  "pins": {
+    "src/store.ts": "e8bab6611d1b85294aeea6ea759b09f1318339c849a03b47d7bdab7e15c7755e",
+    "src/protocol.ts": "728facfed7132909e1bf940210c9dd392ab809b1474eb123840467597a404cec",
+    "src/contracts.ts": "4331bffe60f47ea291843f164a4e30c67015cbcf5b34ebd1cc7feed7c77de8c3",
+    "src/open.ts": "74f43eae6484878f963ef1c425afc1df8cc3ed3871eae4aed30b2b45618b52cc",
+    "PROTOCOL.md": "b58465be376ce1d011f83941eebb4cb28b4ae405241d885463bc388b3382b951",
+    "cases/L/public/Problem.lean": "85b6905d8698657b76dbe73b398b0a7fe13ae64853d92d4ee644e335905b184b",
+    "cases/L/public/TASK.md": "6d8f1852703d71a87680d487b04a05bd49050dafcfe916d8c30c174d415400a9",
+    "cases/L/public/lean-toolchain": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "cases/L/private/reference.md": "b15d0b8d477dae7e703a993d9fc78e9316a2bea344c9fbf2cbfd38d946af2511"
+  },
+  "caps": {
+    "solo": 18,
+    "retest": 18,
+    "v6a": 5,
+    "v6b": 5,
+    "v6c": 5,
+    "repair": 3
+  }
+}

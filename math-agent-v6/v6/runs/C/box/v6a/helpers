@@ -1,0 +1,308 @@
+def aa_f {q : Nat} (r : Nat) (w : List (Fin q)) (i : Nat) : Nat :=
+  if i < w.length then Deletion.diversity (w.drop (i+1)) r else 0
+
+def aa_cap (n : Nat) (f : Nat → Nat) : Nat :=
+  ((List.finRange n).map fun i => f i.val).sum
+
+theorem aa_cap_zero (f : Nat → Nat) : aa_cap 0 f = 0 := by
+  simp [aa_cap]
+
+theorem aa_left (n : Nat) (f : Nat → Nat) :
+    aa_cap (n+1) f = f 0 + aa_cap n (fun i => f (i+1)) := by
+  simp [aa_cap, List.finRange_succ, Function.comp_def]
+
+theorem aa_right (n : Nat) (f : Nat → Nat) :
+    aa_cap (n+1) f = aa_cap n f + f n := by
+  induction n generalizing f with
+  | zero => simp [aa_left, aa_cap_zero]
+  | succ n ih =>
+    rw [aa_left (n+1) f, aa_left n f, ih (fun i => f (i+1))]
+    exact (Nat.add_assoc _ _ _).symm
+
+theorem aa_shift {q : Nat} (r : Nat) (x : Fin q) (w : List (Fin q)) (i : Nat) :
+    aa_f r (x :: w) (i+1) = aa_f r w i := by
+  simp [aa_f]
+
+theorem aa_head {q : Nat} (r : Nat) (x : Fin q) (w : List (Fin q)) :
+    aa_f r (x :: w) 0 = Deletion.diversity w r := by
+  simp [aa_f]
+
+theorem aa_cap_step {q : Nat} (r n : Nat) (x : Fin q) (w : List (Fin q)) :
+    aa_cap (n+1) (aa_f r (x :: w)) = Deletion.diversity w r + aa_cap n (aa_f r w) := by
+  rw [aa_left]
+  simp only [aa_head, aa_shift]
+
+theorem aa_count_mono {α : Type} (xs : List α) (p s : α → Bool)
+    (h : ∀ a, p a = true → s a = true) : xs.countP p ≤ xs.countP s := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    rw [List.countP_cons, List.countP_cons]
+    have ha := h a
+    split <;> split <;> first | omega | simp_all
+
+theorem aa_mono {q : Nat} (r : Nat) (w : List (Fin q)) {i j : Nat}
+    (h : i ≤ j) : aa_f r w j ≤ aa_f r w i := by
+  unfold aa_f
+  by_cases hj : j < w.length
+  · rw [if_pos hj, if_pos (Nat.lt_of_le_of_lt h hj)]
+    have hs : ((w.drop (i+1)).drop (j-i)).Sublist (w.drop (i+1)) := List.drop_sublist _ _
+    rw [List.drop_drop, show i+1+(j-i) = j+1 by omega] at hs
+    unfold Deletion.diversity
+    apply aa_count_mono
+    intro a ha
+    exact decide_eq_true ((of_decide_eq_true ha).trans hs)
+  · simp [hj]
+
+theorem aa_size {q r : Nat} {u : List (Fin q)}
+    (hu : u ∈ Deletion.words q r) : u.length = r := by
+  induction r generalizing u with
+  | zero =>
+    simp [Deletion.words] at hu
+    simp [hu]
+  | succ r ih =>
+    simp only [Deletion.words, List.mem_flatMap, List.mem_map] at hu
+    obtain ⟨x, _, v, hv, rfl⟩ := hu
+    simp [ih hv]
+
+theorem aa_none {α : Type} (xs : List α) (p : α → Bool)
+    (h : ∀ a, a ∈ xs → p a = false) : xs.countP p = 0 := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    have ha := h a (by simp)
+    have ht := ih (fun b hb => h b (by simp [hb]))
+    simp [ha, ht]
+
+theorem aa_short {q r : Nat} (w : List (Fin q)) (h : w.length ≤ r) (n : Nat) :
+    aa_cap n (aa_f r w) = 0 := by
+  have hz : ∀ i, aa_f r w i = 0 := by
+    intro i
+    unfold aa_f
+    split
+    · unfold Deletion.diversity
+      apply aa_none
+      intro a ha
+      apply decide_eq_false
+      intro hs
+      have hm := hs.length_le
+      rw [aa_size ha, List.length_drop] at hm
+      omega
+    · rfl
+  induction n with
+  | zero => exact aa_cap_zero _
+  | succ n ih => rw [aa_right, hz, ih]
+
+def aa_c {q : Nat} (r : Nat) (w : List (Fin q)) (x : Fin q) : Nat :=
+  (Deletion.words q r).countP (fun u => decide ((x :: u).Sublist w))
+
+def aa_d {q : Nat} (r : Nat) (w S : List (Fin q)) : Nat :=
+  (S.flatMap (fun x => (Deletion.words q r).map (fun u => x :: u))).countP
+    (fun v => decide (v.Sublist w))
+
+theorem aa_cons {q : Nat} (r : Nat) (w S : List (Fin q)) (x : Fin q) :
+    aa_d r w (x :: S) = aa_c r w x + aa_d r w S := by
+  simp [aa_d, aa_c, List.countP_append, List.countP_map, Function.comp_def]
+
+theorem aa_c_same {q : Nat} (r : Nat) (w : List (Fin q)) (x : Fin q) :
+    aa_c r (x :: w) x = Deletion.diversity w r := by
+  simp [aa_c, Deletion.diversity]
+
+theorem aa_c_diff {q : Nat} (r : Nat) (w : List (Fin q)) (x y : Fin q)
+    (hne : x ≠ y) : aa_c r (x :: w) y = aa_c r w y := by
+  have hs : ∀ u, (y :: u).Sublist (x :: w) ↔ (y :: u).Sublist w := by
+    intro u
+    constructor
+    · intro hh
+      cases hh with
+      | cons _ ht => exact ht
+      | cons₂ _ ht => exact False.elim (hne rfl)
+    · exact fun hh => hh.cons x
+  simp only [aa_c, hs]
+
+theorem aa_miss {q : Nat} (r : Nat) (w S : List (Fin q)) (x : Fin q)
+    (hx : x ∉ S) : aa_d r (x :: w) S = aa_d r w S := by
+  induction S with
+  | nil => simp [aa_d]
+  | cons y S ih =>
+    simp only [List.mem_cons, not_or] at hx
+    rw [aa_cons, aa_cons r w, aa_c_diff r w x y hx.1, ih hx.2]
+
+theorem aa_hit {q : Nat} (r : Nat) (w S : List (Fin q)) (x : Fin q)
+    (hd : S.Nodup) (hx : x ∈ S) :
+    ∃ T : List (Fin q), T.Nodup ∧ S.length = T.length + 1 ∧
+      (∀ y, y ∈ T ↔ y ∈ S ∧ y ≠ x) ∧
+      aa_d r (x :: w) S = Deletion.diversity w r + aa_d r w T := by
+  induction S with
+  | nil => simp at hx
+  | cons y S ih =>
+    rw [List.nodup_cons] at hd
+    by_cases he : x = y
+    · subst y
+      refine ⟨S, hd.2, rfl, ?_, ?_⟩
+      · intro z
+        simp only [List.mem_cons]
+        by_cases hz : z = x
+        · subst z
+          simp [hd.1]
+        · simp [hz]
+      · rw [aa_cons, aa_c_same, aa_miss r w S x hd.1]
+    · have ht : x ∈ S := by simpa [he] using hx
+      obtain ⟨T, hn, hl, hm, heq⟩ := ih hd.2 ht
+      refine ⟨y :: T, ?_, ?_, ?_, ?_⟩
+      · rw [List.nodup_cons]
+        exact ⟨fun hy => hd.1 ((hm y).mp hy).1, hn⟩
+      · simp [hl]
+      · intro z
+        simp only [List.mem_cons, hm]
+        by_cases hz : z = y
+        · subst z
+          simp [Ne.symm he]
+        · simp [hz]
+      · rw [aa_cons, aa_cons r w, aa_c_diff r w x y he, heq]
+        omega
+
+theorem aa_empty {q : Nat} (r : Nat) (S : List (Fin q)) : aa_d r [] S = 0 := by
+  induction S with
+  | nil => simp [aa_d]
+  | cons x S ih =>
+    rw [aa_cons, ih, Nat.add_zero]
+    unfold aa_c
+    apply aa_none
+    intro a _
+    simp
+
+theorem aa_all {q : Nat} (x : Fin q) : x ∈ List.finRange q := by
+  induction q with
+  | zero => exact Fin.elim0 x
+  | succ q ih =>
+    rw [List.finRange_succ]
+    refine Fin.cases ?_ (fun i => ?_) x
+    · simp
+    · exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨i, ih i, rfl⟩)
+
+theorem aa_map_nd {q : Nat} (S : List (Fin q)) (hd : S.Nodup) :
+    (S.map Fin.succ).Nodup := by
+  induction S with
+  | nil => simp
+  | cons x S ih =>
+    rw [List.nodup_cons] at hd
+    rw [List.map_cons, List.nodup_cons]
+    refine ⟨?_, ih hd.2⟩
+    intro hx
+    obtain ⟨y, hy, he⟩ := List.mem_map.mp hx
+    have hev := congrArg Fin.val he
+    change y.val + 1 = x.val + 1 at hev
+    have he' : y = x := Fin.ext (Nat.succ.inj hev)
+    subst y
+    exact hd.1 hy
+
+theorem aa_nd (q : Nat) : (List.finRange q).Nodup := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [List.finRange_succ, List.nodup_cons]
+    refine ⟨?_, aa_map_nd _ ih⟩
+    intro hx
+    obtain ⟨y, _, he⟩ := List.mem_map.mp hx
+    have hev := congrArg Fin.val he
+    change y.val + 1 = 0 at hev
+    omega
+
+theorem aa_diff {q : Nat} (r : Nat) (x : Fin q) (w : List (Fin q)) (n : Nat) :
+    aa_cap n (aa_f r w) + aa_f r (x :: w) 0 =
+      aa_cap n (aa_f r (x :: w)) + aa_f r (x :: w) n := by
+  cases n with
+  | zero => rw [aa_cap_zero, aa_cap_zero]
+  | succ n =>
+    rw [aa_cap_step, aa_right, aa_head, aa_shift]
+    omega
+
+theorem aa_le {q : Nat} (r : Nat) (w S : List (Fin q)) (hd : S.Nodup) :
+    aa_d r w S ≤ aa_cap S.length (aa_f r w) := by
+  induction w generalizing S with
+  | nil => rw [aa_empty]; exact Nat.zero_le _
+  | cons x w ih =>
+    by_cases hx : x ∈ S
+    · obtain ⟨T, hn, hl, _, heq⟩ := aa_hit r w S x hd hx
+      rw [heq, hl, aa_cap_step]
+      exact Nat.add_le_add_left (ih T hn) _
+    · rw [aa_miss r w S x hx]
+      have h1 := ih S hd
+      have h2 := aa_diff r x w S.length
+      have h3 := aa_mono r (x :: w) (Nat.zero_le S.length)
+      omega
+
+theorem aa_suff {q : Nat} (r : Nat) (w S : List (Fin q)) (hd : S.Nodup)
+    (hn : (w.take (min S.length (w.length-r))).Nodup)
+    (hm : ∀ y, y ∈ w.take (min S.length (w.length-r)) → y ∈ S) :
+    aa_d r w S = aa_cap S.length (aa_f r w) := by
+  induction w generalizing S with
+  | nil => rw [aa_empty, aa_short [] (by simp)]
+  | cons x w ih =>
+    by_cases hs : S.length = 0
+    · have hi := aa_le r (x :: w) S hd
+      rw [hs, aa_cap_zero] at hi ⊢
+      omega
+    by_cases ht : (x :: w).length ≤ r
+    · have hi := aa_le r (x :: w) S hd
+      rw [aa_short _ ht] at hi ⊢
+      omega
+    let t := min (S.length - 1) (w.length-r)
+    have he : min S.length ((x :: w).length-r) = t + 1 := by
+      dsimp only [t]
+      rw [List.length_cons] at ht ⊢
+      omega
+    rw [he, List.take_succ_cons, List.nodup_cons] at hn
+    rw [he, List.take_succ_cons] at hm
+    have hx := hm x (by simp)
+    obtain ⟨T, hnT, hl, hmem, heq⟩ := aa_hit r w S x hd hx
+    have ht' : t = min T.length (w.length-r) := by
+      simp [t, hl]
+    rw [ht'] at hn hm
+    rw [heq, hl, aa_cap_step]
+    apply congrArg (Nat.add (Deletion.diversity w r))
+    apply ih T hnT hn.2
+    intro y hy
+    apply (hmem y).mpr
+    refine ⟨hm y (List.mem_cons_of_mem _ hy), ?_⟩
+    intro hey
+    subst y
+    exact hn.1 hy
+
+theorem aa_nec {q : Nat} (r : Nat) (w S : List (Fin q)) (t : Nat) (hd : S.Nodup)
+    (ht : t ≤ S.length) (hf : aa_f r w t < aa_f r w (t-1))
+    (he : aa_d r w S = aa_cap S.length (aa_f r w)) :
+    (w.take t).Nodup ∧ (∀ y, y ∈ w.take t → y ∈ S) := by
+  induction t generalizing w S with
+  | zero => simp
+  | succ t ih =>
+    cases w with
+    | nil => simp
+    | cons x w =>
+      by_cases hx : x ∈ S
+      · obtain ⟨T, hnT, hl, hm, heq⟩ := aa_hit r w S x hd hx
+        have hrec : (w.take t).Nodup ∧ (∀ y, y ∈ w.take t → y ∈ T) := by
+          cases t with
+          | zero => simp
+          | succ k =>
+            apply ih w T hnT (by omega)
+            · change aa_f r (x :: w) ((k+1)+1) < aa_f r (x :: w) (k+1) at hf
+              rw [aa_shift, aa_shift] at hf
+              exact hf
+            · rw [heq, hl, aa_cap_step] at he
+              exact Nat.add_left_cancel he
+        rw [List.take_succ_cons, List.nodup_cons]
+        refine ⟨⟨?_, hrec.1⟩, ?_⟩
+        · intro hh
+          exact ((hm x).mp (hrec.2 x hh)).2 rfl
+        · intro y hy
+          rcases List.mem_cons.mp hy with hy | hy
+          · exact hy.symm ▸ hx
+          · exact ((hm y).mp (hrec.2 y hy)).1
+      · rw [aa_miss r w S x hx] at he
+        have h1 := aa_le r w S hd
+        have h2 := aa_diff r x w S.length
+        have h3 := aa_mono r (x :: w) ht
+        have h4 := aa_mono r (x :: w) (Nat.zero_le ((t+1)-1))
+        omega

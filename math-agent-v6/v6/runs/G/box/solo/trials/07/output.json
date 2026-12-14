@@ -1,0 +1,9 @@
+{
+  "input": "6c4a0d2d63e841362875ebad4f279d6ddb1a01f9aec9827f5aee48daf18b7835",
+  "at": 1797125712608,
+  "elapsed": 2322,
+  "num": 7,
+  "left": 11,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:201:36: error: Expected type must not contain free variables\n  (p, true).snd ≠ (p, false).snd\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\n"
+}

@@ -1,0 +1,9 @@
+{
+  "input": "9319fac469cf80e4f55aefa026efa86928315bd6c143c714afd8a3513f393ae9",
+  "at": 1797126603651,
+  "elapsed": 7351,
+  "num": 7,
+  "left": 11,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:159:35: warning: unused variable `hd`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nCandidate.lean:618:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  2 * r - 1 + 1\nin the target expression\n  (2 * r - 1).succ * (a * b) = 2 * (r * a * b)\n\na b r : Nat\nha : 0 < a\nhb : 0 < b\nhr : 0 < r\nh1 : a + b ≤ a * b + 1\n⊢ (2 * r - 1).succ * (a * b) = 2 * (r * a * b)\nCandidate.lean:630:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  k - 1 + 1\nin the target expression\n  (k - 1).succ * P = k * P\n\nr P D m n k : Nat\nhr : 0 < r\nhD : (2 * r - 1) * P ≤ D\nhm : 0 < m\nhk : 0 < k\nhn : k ≤ n\nhh : ceilingT r P D m + ceilingT r P D (n + 1 - k) ≤ P + ceilingT r P D (m + (n + 1 - k) - 1)\n⊢ (k - 1).succ * P = k * P\nCandidate.lean:637:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  k - 1 + 1\nin the target expression\n  (k - 1).succ * P = k * P\n\nr n k : Nat\nhr : 0 < r\nhk : 0 < k\nP D : Nat\n⊢ (k - 1).succ * P = k * P\n"
+}

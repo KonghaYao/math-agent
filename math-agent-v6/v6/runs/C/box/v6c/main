@@ -1,0 +1,45 @@
+ by
+  intro q n m hq hm hlo hhi
+  have hmain : ∀ (r : Nat) (w : List (Fin q)), r ≤ w.length → w.length ≤ r * q →
+      Deletion.diversity w r ≤ Deletion.bound q w.length r ∧
+      (Deletion.diversity w r = Deletion.bound q w.length r ↔ Deletion.windows w r) := by
+    intro r
+    induction r with
+    | zero =>
+      intro w lo hi
+      rw [Nat.zero_mul] at hi
+      have he : w = [] := List.eq_nil_of_length_eq_zero (by omega)
+      subst w
+      have hh : Deletion.diversity ([] : List (Fin q)) 0 = Deletion.bound q 0 0 := by rfl
+      have hz : Deletion.windows ([] : List (Fin q)) 0 := by
+        intro a b c j k _ e
+        omega
+      exact ⟨Nat.le_of_eq hh, ⟨fun _ => hz, fun _ => hh⟩⟩
+    | succ r ih =>
+      intro w lo hi
+      have hin := v6b q r w hq lo hi
+      refine ⟨hin.1, hin.2.trans ?_⟩
+      constructor
+      · intro hw
+        apply cc_backward hq lo hw.1
+        intro d hd hdq ld ud
+        exact (ih _ ld ud).2.mp (hw.2 d hd hdq ld ud)
+      · intro hw
+        have hw0 := cc_forward hq lo hi hw
+        refine ⟨hw0.1, ?_⟩
+        intro d hd hdq ld ud
+        exact (ih _ ld ud).2.mpr (hw0.2 d hd hdq ld ud)
+  constructor
+  · let v := cc_word q hq n
+    have hv : v.length = n := cc_len q hq n
+    refine ⟨v, hv, ?_⟩
+    have hwv : Deletion.windows v m := by
+      intro a b c j k hfac _ _ _ _ _ hb
+      exact cc_window q hq a b c n hfac (by omega)
+    have he := (hmain m v (by omega) (by omega)).2.mpr hwv
+    rw [hv] at he
+    exact he
+  · intro w hw
+    have ht := hmain m w (by omega) (by omega)
+    rw [hw] at ht
+    exact ht

@@ -1,0 +1,15 @@
+{
+  "id": "b5c745ca-1d23-4942-b1b4-7a2a10db83ed/review1",
+  "votes": [
+    {
+      "digest": "0e5d9f19292d247229e3f394df5ee68e27c606e56a7653b564ad32c8962dc2ac",
+      "decision": "ACCEPT",
+      "evidence": "The sole import is Problem and the proof closes the original solution : Claim. In classify the cut premise applied to the constructed L and R yields boundary witnesses i,j. Sat proves closure when the two successive local paths have three distinct boundary endpoints, and in the reverse direction the inclusions pg and qg turn the spanning pairs into global paths. bridge discharges cut by induction on Path, using OnSide for each horizontal step and post hp for agreement at (p,true). Its Fits invariant handles boundary terminals, including coincident ones. pointwise invokes bridge on C,D and on D,C, then flipEq, xp and z exchange the two r copies while preserving the p component. tripEq and tripThree supply the hypotheses of balance for both local relations. balMark removes the product exactly when both sides link r to p and the terminal hit bits match. markedEq expands the existential over both r layers. permGap, bappend and bswap on just the upper term reindex the actual ordered Choices sums, with csub supplying local side membership and bmul distributing products. No use of Valid or r ≠ p is needed, which gives a stronger identity without weakening Claim. No placeholders, new axioms or native evaluation appear."
+    },
+    {
+      "digest": "76d3b052510f670420b0fa4131ec97a48dd2d66f5b36870e44083c0ffda02d6e",
+      "decision": "ACCEPT",
+      "evidence": "v6a proves the separation equivalence in both directions. It restricts the global target component indicator and conversely extends compatible colors by aa_local, using hp for agreement at the upper copy of p. aa_ends and aa_split handle horizontal edges and aa_along contradicts opposite terminal colors, including when a terminal fits both sides. The conditional premises are essential in the supplied derivation. In v6b, lines 441–449 instantiate the local v6a premise at (C,D,false) and (D,C,true), using hR' for the latter. bb_switch converts the second coloring, then bb_sep_ok and bb_num_neg turn h0 and h1 into n0 and n1, the two rewrites that convert bb_finite's Boolean terms into the global path indicators. bb_good_ok proves the finite rule's two consistency hypotheses and bb_num_mark recovers the precise Marked predicate. The finite check uses ordinary decide. In v6c, cc_hit_perm and cc_both_app preserve the original list counts and cc_both_swap exchanges the right choices only in the upper count. Inside both cc_both_congr applications, line 721 uses the local v6b premise directly to prove the summand equality with cc_side on each side. cc_gap, cc_marked and distributivity recover exactly the two matching-hit corrections. The final application v6c (v6b v6a) discharges both premises with proved theorems. The only import is Problem and no extra hypotheses, placeholders or bypasses appear."
+    }
+  ]
+}

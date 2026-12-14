@@ -1,0 +1,9 @@
+{
+  "input": "c4399131521954f9b72622b87b50468abb777058c0de381cb37b4573c928bd4d",
+  "at": 1797126645650,
+  "elapsed": 2994,
+  "num": 6,
+  "left": 12,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:323:90: error: Invalid argument name `k` for function `Nat.div_le_div_right`\n\nHint: Perhaps you meant one of the following parameter names:\n  • `a`: k̵a̲\n  • `b`: k̵b̲\n  • `c`: k̵c̲\n  • `h`: k̵h̲\n"
+}

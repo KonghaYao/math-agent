@@ -1,0 +1,9 @@
+{
+  "id": "4503e363-b6f8-4fb8-b256-5906bb506781/v6a",
+  "num": 1,
+  "source": "import Problem\n\ndef v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))\n\ntheorem aa_s (n : Nat) (f : Nat → Nat) :\n    RingRoutes.total (n+1) f = RingRoutes.total n f + f n := by\n  simp [RingRoutes.total, List.range_succ]\n\ntheorem aa_z (n : Nat) : RingRoutes.total n (fun _ => 0) = 0 := by\n  induction n with\n  | zero => rfl\n  | succ n ih => rw [aa_s, ih, Nat.add_zero]\n\ntheorem aa_add (n : Nat) (f g : Nat → Nat) :\n    RingRoutes.total n (fun i => f i + g i) = RingRoutes.total n f + RingRoutes.total n g := by\n  induction n with\n  | zero => rfl\n  | succ n ih => rw [aa_s, aa_s n f, aa_s n g, ih]; omega\n\ntheorem aa_mul (n a : Nat) (f : Nat → Nat) :\n    RingRoutes.total n (fun i => a * f i) = a * RingRoutes.total n f := by\n  induction n with\n  | zero => simp [RingRoutes.total]\n  | succ n ih => rw [aa_s, aa_s n f, ih, Nat.mul_add]\n\ntheorem aa_sh (n : Nat) (f : Nat → Nat) :\n    RingRoutes.total n (fun i => f (i+1)) + f 0 = RingRoutes.total n f + f n := by\n  induction n with\n  | zero => rfl\n  | succ n ih => rw [aa_s, aa_s n f]; omega\n\ntheorem aa_swap (n k : Nat) (f : Nat → Nat → Nat) :\n    RingRoutes.total n (fun i => RingRoutes.total k (f i)) =\n    RingRoutes.total k (fun j => RingRoutes.total n (fun i => f i j)) := by\n  induction k with\n  | zero => exact aa_z n\n  | succ k ih => simp only [aa_s, aa_add, ih]\n\ntheorem aa_test (a b c : Nat) : (4*a+2)*b + (a+1)*c = 2*b + 4*a*b+a*c+c := by\n  grind\n\n",
+  "digest": "ab3b7a828c53e201cab808f32475e429a356b084be3ac435c5c45c51dc023c47",
+  "request": "42abf1262f89aeaf46933c1e8c9480072c2ae2cb5b46e304cf1f58eead8478e7",
+  "problem": "85b6905d8698657b76dbe73b398b0a7fe13ae64853d92d4ee644e335905b184b",
+  "at": 1797126758936
+}

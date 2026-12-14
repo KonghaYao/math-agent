@@ -1,0 +1,9 @@
+{
+  "input": "888699e8659b0c3a52dbbd1fae04154aa03550039c1f6af0226fd1c70477dc5b",
+  "at": 1797126799719,
+  "elapsed": 1637,
+  "num": 3,
+  "left": 3,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:141:16: error: unsolved goals\ncase succ\nn m : Nat\nw : Nat → Nat\nhn : 0 < n\nb : Nat\nhw : ∀ (i : Nat), w i = ((i + 1) * m + b) / n - (i * m + b) / n\ni : Nat\na✝¹ : i < n\nk : Nat\nih : k < n → ((i * m + b) / n + RingRoutes.total k fun j => w (i + j)) = ((i + k) * m + b) / n\na✝ : k + 1 < n\n⊢ k < n\n"
+}

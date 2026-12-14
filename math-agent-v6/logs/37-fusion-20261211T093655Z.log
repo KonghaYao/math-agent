@@ -1,0 +1,22 @@
+math-exp: container: Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release); node v24.22.3
+math-exp: mode: full; build: exp37-full-20261211T093657Z
+math-exp: starting official Mini entrypoint (pgx + gateway)
+math-exp: starting Mirage MCP file server on 127.0.0.1:18081 (root /workspace, read-only)
+math-exp: gateway healthy at http://127.0.0.1:8080/healthz
+math-exp: MCP healthy at http://127.0.0.1:18081/healthz
+math-exp: full: Case 37 V4 sweep -> /research/37-fusion-20261211T093655Z (model deepseek-flash)
+file:///app/v4/src/lab/fusion/mini.ts:239
+        if(!final.complete)throw Error('Mini turn completed without a final_answer assistant message after 5 rereads '+
+                                 ^
+
+Error: Mini turn completed without a final_answer assistant message after 5 rereads (roles=["user"], finalCount=0, itemCount=25)
+    at Object.ask (file:///app/v4/src/lab/fusion/mini.ts:239:34)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ask (file:///app/v4/src/lab/fusion/workflow.ts:61:17)
+    at async file:///app/v4/src/lab/fusion/workflow.ts:148:17
+    at async Promise.allSettled (index 0)
+    at async runResearch (file:///app/v4/src/lab/fusion/workflow.ts:145:19)
+    at async file:///app/v4/scripts/run-v4-fusion.ts:64:16
+
+Node.js v24.22.3
+math-exp: work finished with status 1; stopping services

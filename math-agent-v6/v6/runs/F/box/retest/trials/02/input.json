@@ -1,0 +1,9 @@
+{
+  "id": "ce4b6132-cbb5-4132-8785-24fa6e405e36/retest",
+  "num": 2,
+  "source": "import Problem\ntheorem divz (a d m : Nat) (g : Nat.gcd a d = 1) (h : d ∣ a*m) : d ∣ m := by\n  have H := Nat.dvd_gcd h (Nat.dvd_mul_right d m)\n  rw [Nat.gcd_mul_right,g,Nat.one_mul] at H\n  exact H\ntheorem gc (a b : Nat) : Nat.gcd a (a+b) = Nat.gcd a b := by\n  rw [Nat.add_comm,Nat.gcd_add_self_right]\ntheorem mm (x d q : Nat) : (x+q*d)%d=x%d := by simp\ntheorem descent (a b c : Nat) (h : a ≤ b) : (b-a)*c+a*c=b*c := by\n  rw [← Nat.add_mul,Nat.sub_add_cancel h]\ntheorem sq (a b c : Nat) (h : a ≤ b) : (b-a)*c+a*c=b*c := by\n  have e : b-a+a=b := by omega\n  generalize b-a = u at *\n  grind\ntheorem add (a b c d : Nat) (h : a ≤ b) : (a+b)*(c+d) ≤ 2*(d*b+c*b) := by\n  have m := Nat.mul_le_mul_right (c+d) h\n  calc\n    _ = a*(c+d)+b*(c+d) := by grind\n    _ ≤ b*(c+d)+b*(c+d) := by omega\n    _ = _ := by grind\ntheorem cg (x y d : Nat) (h : x%d=y%d) : (x+a)%d=(y+a)%d := by\n  rw [Nat.add_mod, Nat.add_mod y, h]\ntheorem mod0 (a d : Nat) (h : a%d=0) : d ∣ a := Nat.dvd_of_mod_eq_zero h\ntheorem g (t d : Nat) (h : d > 0) (k : t ≥ d) : t%d=(t-d)%d := by rw [Nat.mod_eq_sub_mod k]\n\n",
+  "digest": "769e07b7ade5904624528172463018e6249e6b46f22497e5cd947dac302fd393",
+  "request": "9e730ae6a4fd7cab2e262a438ebcfd2556df0faede36fb4d860c186f4a46abea",
+  "problem": "5bb340e11438633bc5d2a4840c670807f0dacb29d79e48db674455c4607b225a",
+  "at": 1797126404756
+}

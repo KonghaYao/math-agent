@@ -1,0 +1,48 @@
+ by
+  intro q r w hq hlo hhi
+  have hall : ∀ (k : Nat) (v : List (Fin q)), k ≤ v.length → v.length ≤ k * q →
+      Deletion.diversity v k ≤ Deletion.bound q v.length k := by
+    intro k
+    induction k with
+    | zero =>
+      intro v _ _
+      simp [Deletion.diversity, Deletion.bound, Deletion.words]
+    | succ k ih =>
+      intro v hl _
+      exact Nat.le_trans (v6a q k v hq hl).1 (bb_range q k ih v).1
+  have ha := v6a q r w hq hlo
+  have hb := bb_range q r (hall r) w
+  let h := min q (w.length - r)
+  let s := ((List.finRange q).map (fun i => bb_f r w i.val)).sum
+  have hs : Deletion.diversity w (r + 1) ≤ s := ha.1
+  have ht : s ≤ Deletion.bound q w.length (r + 1) := hb.1
+  refine ⟨Nat.le_trans hs ht, ?_, ?_⟩
+  · intro he
+    have he' : s = Deletion.bound q w.length (r + 1) := by omega
+    have hi := hb.2.1.mp he'
+    constructor
+    · have hh : 1 ≤ h ∧ h ≤ q ∧ r + h ≤ w.length ∧ w.length - h ≤ r * q := by
+        rw [Nat.succ_mul] at hhi
+        have hr := bb_mul q r hq
+        unfold h
+        omega
+      have hl : bb_f r w h < bb_f r w (h - 1) := by
+        rw [hi (h - 1) (by omega)]
+        exact Nat.lt_of_le_of_lt (hb.2.2 h) (bb_lt q r w.length h hq hh.1 hh.2.2.1 hh.2.2.2)
+      exact ha.2.2 hl (show Deletion.diversity w (r + 1) = s by omega)
+    · intro d hd hdq hl hu
+      by_cases hz : r = 0
+      · subst r
+        simp [Deletion.diversity, Deletion.bound, Deletion.words]
+      have hdw : d ≤ w.length := by
+        simp only [List.length_drop] at hl
+        omega
+      have hx := hi (d - 1) (by omega)
+      unfold bb_f at hx
+      rw [if_pos (by omega), bb_bl q r _ _ (by omega), show d - 1 + 1 = d by omega] at hx
+      simpa using hx
+  · rintro ⟨hn, he⟩
+    have hp : s = Deletion.bound q w.length (r + 1) :=
+      hb.2.1.mpr (fun i hi =>
+        Nat.le_antisymm (hb.2.2 i) (bb_rev q r w hhi hq he i hi))
+    exact Eq.trans (ha.2.1 hn) hp

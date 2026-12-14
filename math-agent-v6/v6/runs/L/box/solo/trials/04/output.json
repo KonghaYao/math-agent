@@ -1,0 +1,9 @@
+{
+  "input": "03867392e0987abf92a22f2accc787d175512e63b6039254ba13b04980b9d7c6",
+  "at": 1797126613188,
+  "elapsed": 3006,
+  "num": 4,
+  "left": 14,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:189:2: error: 'change' tactic failed, pattern\n  2 ^ q * (n + k * m) ≤ F n w k + n * (2 ^ q * q) ∧ (2 ^ q * (n + k * m) = F n w k + n * (2 ^ q * q) ↔ ?m.273)\nis not definitionally equal to target\n  2 ^ q * (n + k * m) ≤ (RingRoutes.total n fun i => 2 ^ win w i k) + 2 ^ q * (n * q) ∧\n    (2 ^ q * (n + k * m) = (RingRoutes.total n fun i => 2 ^ win w i k) + 2 ^ q * (n * q) ↔\n      ∀ (i : Nat), i < n → 2 ^ q * (1 + win w i k) = 2 ^ win w i k + 2 ^ q * q)\n"
+}

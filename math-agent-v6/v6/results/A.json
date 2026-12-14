@@ -1,0 +1,173 @@
+{
+  "name": "A",
+  "head": "5e0587d3684be2a7c4b7ef315c95b05ddd2f3723e67a1f992b9edeb231ba0650",
+  "problem": "b705161b7f9af67f95f63320bbfcc70fdadbb970d24dd4d2946c381a41881cea",
+  "roles": {
+    "planner": {
+      "sent": 1797125552134,
+      "at": 1797125584666,
+      "seconds": 33,
+      "bytes": 1407,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review1": {
+      "sent": 1797125860613,
+      "at": 1797125894494,
+      "seconds": 34,
+      "bytes": 3227,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review2": {
+      "sent": 1797125860631,
+      "at": 1797125899727,
+      "seconds": 39,
+      "bytes": 2890,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review3": {
+      "sent": 1797125860652,
+      "at": 1797125903169,
+      "seconds": 43,
+      "bytes": 2937,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "solo": {
+      "sent": 1797125582212,
+      "at": 1797125694399,
+      "seconds": 112,
+      "bytes": 9735,
+      "limit": 18,
+      "checks": 5,
+      "ms": 11626,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 850,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 2475,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 3996,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 6532,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 9037,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6a": {
+      "sent": 1797125731487,
+      "at": 1797125792564,
+      "seconds": 61,
+      "bytes": 3526,
+      "limit": 5,
+      "checks": 2,
+      "ms": 7588,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 2972,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 3036,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6b": {
+      "sent": 1797125731501,
+      "at": 1797125797529,
+      "seconds": 66,
+      "bytes": 3291,
+      "limit": 5,
+      "checks": 2,
+      "ms": 5525,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 2224,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 2888,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6c": {
+      "sent": 1797125731506,
+      "at": 1797125820203,
+      "seconds": 89,
+      "bytes": 5176,
+      "limit": 5,
+      "checks": 2,
+      "ms": 3650,
+      "states": [
+        {
+          "status": "compiled",
+          "bytes": 4801,
+          "type": "compiled"
+        },
+        {
+          "status": "compiled",
+          "bytes": 4742,
+          "type": "compiled"
+        }
+      ]
+    }
+  },
+  "solo": true,
+  "team": true,
+  "cooperative": true,
+  "strict": false,
+  "soloObserved": true,
+  "retestObserved": false,
+  "retest": null,
+  "teamChecks": 6,
+  "modules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "initialModules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "authors": [
+    "v6c",
+    "v6b",
+    "v6a"
+  ],
+  "claims": {
+    "solo": "4399dcfc74251e1c755cb51298339557e767b09ff31b472c61c9a063e42472df",
+    "team": "233b7b78247051fc88be120e20db4b8d1af40a35574eb146aac070bbb4849b2b"
+  }
+}

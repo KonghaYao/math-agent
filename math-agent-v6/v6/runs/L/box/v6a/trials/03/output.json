@@ -1,0 +1,9 @@
+{
+  "input": "837a1229c6deb2b4261d8d522c6ba0356f22da4bffa212cd4472068bd36e2cca",
+  "at": 1797126801480,
+  "elapsed": 2069,
+  "num": 3,
+  "left": 3,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:124:30: error: unsolved goals\nn m : Nat\nw : Nat → Nat\nhw : RingRoutes.Ring n m w\n⊢ RingRoutes.total n (aa_F w n) = n * 2 ^ m\nCandidate.lean:125:19: warning: This simp argument is unused:\n  aa_F\n\nHint: Omit it from the simp argument list.\n  simp only [aa_W, aa_F̵,̵ ̵a̵a̵_̵full n m w hw, aa_const]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:125:25: warning: This simp argument is unused:\n  aa_full n m w hw\n\nHint: Omit it from the simp argument list.\n  simp only [aa_W, aa_F, aa_f̵u̵l̵l̵ ̵n̵ ̵m̵ ̵w̵ ̵h̵w̵,̵ ̵a̵a̵_̵const]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:125:43: warning: This simp argument is unused:\n  aa_const\n\nHint: Omit it from the simp argument list.\n  simp only [aa_W, aa_F, aa_full n m w hw,̵ ̵a̵a̵_̵c̵o̵n̵s̵t̵]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:147:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  fun i d => if w i = w (i + d + 1) then 0 else (d + 1) * 2 ^ RingRoutes.between w i d\nin the target expression\n  (RingRoutes.total n fun i =>\n      RingRoutes.total n fun d => if w i = w (i + d + 1) then 0 else (d + 1) * 2 ^ RingRoutes.between w i d) =\n    RingRoutes.total n fun k => (k + 1) * RingRoutes.total n (aa_D w k)\n\nn : Nat\nw : Nat → Nat\nh :\n  (fun i d => if w i = w (i + d + 1) then 0 else (d + 1) * 2 ^ RingRoutes.between w i d) = fun i d =>\n    (d + 1) * aa_D w d i\n⊢ (RingRoutes.total n fun i =>\n      RingRoutes.total n fun d => if w i = w (i + d + 1) then 0 else (d + 1) * 2 ^ RingRoutes.between w i d) =\n    RingRoutes.total n fun k => (k + 1) * RingRoutes.total n (aa_D w k)\n"
+}

@@ -1,0 +1,9 @@
+{
+  "input": "3b1607a08f8b65c70dbea5d7945acd41ae0e5cb95a126c5607d97024656e8dc5",
+  "at": 1797126320221,
+  "elapsed": 7629,
+  "num": 7,
+  "left": 11,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:684:6: error: Type mismatch\n  T\nhas type\n  2 * A ≤ tankLimit a b r K t\nbut is expected to have type\n  2 * A ≤\n    K * a * b * (a + b) + min t r * min t r * a * b * (a + b) +\n      (t - min t r) * (a + b) * (2 * (r * a * b) + 1 - (a + b))\nCandidate.lean:694:4: error: 'change' tactic failed, pattern\n  2 * A ≤ tankLimit a b r K t\nis not definitionally equal to target\n  2 * A ≤\n    (k - 1) * a * b * (a + b) + min (n + 1 - k) r * min (n + 1 - k) r * a * b * (a + b) +\n      (n + 1 - k - min (n + 1 - k) r) * (a + b) * (2 * (r * a * b) + 1 - (a + b))\n"
+}

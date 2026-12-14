@@ -1,0 +1,9 @@
+{
+  "input": "35ff13c2e3b56897a9e9c6f9997aa8e923b418933154f77b1e735a3efa94a21b",
+  "at": 1797126548799,
+  "elapsed": 1783,
+  "num": 1,
+  "left": 17,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:41:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  a - b - c ≤ 0\n  a - b ≤ -1\nwhere\n a := ↑(RingRoutes.total k fun j => f j)\n b := ↑(RingRoutes.total k f)\n c := ↑(RingRoutes.total n fun j => f (k + j))\n"
+}

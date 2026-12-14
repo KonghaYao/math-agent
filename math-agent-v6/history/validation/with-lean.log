@@ -1,0 +1,39 @@
+✔ H01–H03 • Lean checks the revised bridge, every local dependency and the frozen final theorem (4539.385508ms)
+✔ R02 queue pins bytes, keeps all origins and rechecks each stage independently (fixture) (4.032613ms)
+✔ R02 on-disk changes revoke old votes even after the original bytes are restored (2.077747ms)
+✔ R02 a newly selected revision starts with no prior approvals (fixture) (0.418237ms)
+✔ R02 rejection, changed branch, gate outage and expired authority block closure (fixture) (0.811729ms)
+✔ R03 source gate rejects added axiom, fragment, changed target and disjunction separately (3.563421ms)
+✔ R03 Lean positive fixture with three synthetic votes and a fresh final replay (4011.195824ms)
+✔ R04 no candidate means no positive or review evidence (0.315225ms)
+✔ connectivity public inputs identify a reconstruction and contain only definitions and task (1.821138ms)
+✔ Lean checks the reconstructed graph semantics and mutually exclusive result types (744.015251ms)
+✔ source policy rejects directives, escapes, bogus declarations and wrong targets (7.659848ms)
+✔ only exact final bytes go to the gate, policy and frozen inputs cannot be bypassed (5.949613ms)
+✔ missing compiler and changed pins are infrastructure failures (5.467982ms)
+✔ expected hashes bind both files before the first check, including exact line endings (2.33018ms)
+✔ real Lean separates draft, local and audited final, leaves no compiled artifacts (2492.635538ms)
+✔ real Lean verifies Counterexample and rejects inherited unapproved axioms (1306.910303ms)
+✔ a pinned file cannot hide a mismatched executable version (7.441826ms)
+✔ real Lean audits a standard axiom and binds the original source hash (642.583919ms)
+✔ P05 • a wrong problem or toolchain hash blocks reuse before any compilation (13.748626ms)
+✔ P05 • even a successful Lean audit loses credit if its input bytes change during compilation (7256.80357ms)
+✔ P05 • no compiler, duplicate identity, withdrawn material, source rejection and wrong pin fail closed (4.507524ms)
+✔ P05 • Lean identifies only the exact named dependencies of new compiled declarations (1655.561664ms)
+✔ P05 • Lean rejects failed proofs, mere copies and comment-only sources (4351.083299ms)
+✔ P05 • CRLF and Unicode positions do not truncate the end of a declaration (1875.46954ms)
+✔ workflow: fail closed when one H plan is incomplete, independent seats stay isolated (8.98906ms)
+✔ workflow: visible next wave only, exact Lean reuse required, pool rejected (4773.349584ms)
+✔ workflow: blind plan precedes evidence and independent verdict, personal stop is scoped (2.433682ms)
+✔ workflow: whole proof, three blind votes, final replay and immutable choice (3961.250212ms)
+✔ workflow: insufficient budget ends cleanly without a partial wave (1.752928ms)
+✔ workflow: one malformed decision cannot end another seat (1.406467ms)
+✔ workflow: verified repair wakes the waiting recipient only after the exact declaration passes (1599.186092ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20589.590902

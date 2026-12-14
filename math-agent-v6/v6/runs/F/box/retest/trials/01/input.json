@@ -1,0 +1,9 @@
+{
+  "id": "ce4b6132-cbb5-4132-8785-24fa6e405e36/retest",
+  "num": 1,
+  "source": "import Problem\n\ntheorem g1 (a b c d : Nat) : (a+b)*(c+d) = d*a+d*b+c*a+c*b := by grind\ntheorem g2 (a b c d : Nat) (h : a ≤ b) : (a+b)*(c+d) ≤ 2*(d*b+c*b) := by grind\ntheorem g3 (a b c : Nat) (h : a ∣ b*c) (h' : a.gcd b = 1) : a ∣ c := by\n  exact Nat.dvd_of_dvd_mul_left_of_gcd_eq_one h h'\ntheorem g4 (a b : Nat) : Nat.gcd (a + b) a = Nat.gcd a b := by\n  rw [Nat.gcd_comm,Nat.gcd_add_self_right]\ntheorem g5 (a b c : Nat) (h : a ≤ b) : (b-a)*c+a*c=b*c := by grind\ntheorem solution : Claim := by\n  unfold Claim\n  done\n",
+  "digest": "68c8924ca896ea65c9a912cd5aa82d9a3e85487e3f7b004996677425c8bcb2df",
+  "request": "9e730ae6a4fd7cab2e262a438ebcfd2556df0faede36fb4d860c186f4a46abea",
+  "problem": "5bb340e11438633bc5d2a4840c670807f0dacb29d79e48db674455c4607b225a",
+  "at": 1797126384324
+}

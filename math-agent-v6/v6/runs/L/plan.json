@@ -1,0 +1,29 @@
+{
+  "shared": "def v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))",
+  "parts": [
+    {
+      "name": "v6a",
+      "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m",
+      "deps": [],
+      "scope": "Establish the exact identity relating the route score to the sum over cyclic windows.",
+      "prefix": "aa_"
+    },
+    {
+      "name": "v6b",
+      "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n)",
+      "deps": [],
+      "scope": "Prove the benchmark lower bound for the window sum and characterize equality by the two strict inequalities for every cyclic window of length less than n.",
+      "prefix": "bb_"
+    },
+    {
+      "name": "v6c",
+      "goal": "Claim",
+      "deps": [
+        "v6a",
+        "v6b"
+      ],
+      "scope": "Establish the equivalence between the window conditions and the prescribed formula with one common offset for all nonnegative sites, and conclude the claim.",
+      "prefix": "cc_"
+    }
+  ]
+}

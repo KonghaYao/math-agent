@@ -1,0 +1,9 @@
+{
+  "input": "bc5ff8299216d7199cbda7ca58be8938d9bde18131f4a817fc4149955e458ac4",
+  "at": 1797126063951,
+  "elapsed": 2247,
+  "num": 1,
+  "left": 17,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:5:12: error(lean.unknownIdentifier): Unknown constant `Nat.dvd_of_dvd_mul_left_of_gcd_one`\nCandidate.lean:3:113: error: unsolved goals\na b c d n : Nat\nha : 0 < a\nhb : 0 < b\ng : a.gcd b = 1\nhc : a + b ∣ n * a\nt : a.gcd b ∣ a\n⊢ a + b ∣ n\nCandidate.lean:8:22: warning: unused variable `c`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nCandidate.lean:8:24: warning: unused variable `d`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+}

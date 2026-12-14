@@ -1,0 +1,1533 @@
+{
+  "target": "solution",
+  "digest": "4399dcfc74251e1c755cb51298339557e767b09ff31b472c61c9a063e42472df",
+  "bytes": 9037,
+  "pass": true,
+  "status": "pass",
+  "diagnostic": "",
+  "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reachable": [
+    "solution",
+    "UniqueRep",
+    "ascend",
+    "solution._proof_1",
+    "represented_adm",
+    "determinant_pos",
+    "ascend._proof_1",
+    "ascend_sorted",
+    "reverse_unique",
+    "ascend._proof_2",
+    "ascend._proof_3",
+    "norm_adm",
+    "determinant_pos._proof_1",
+    "can_reduce",
+    "ascend_sorted._proof_1",
+    "extend_unique",
+    "reduce_det",
+    "reduce_adm",
+    "small_case",
+    "ascend_sorted._proof_2",
+    "ascend_sorted._proof_3",
+    "first_unique",
+    "reversePair",
+    "reverse_rep",
+    "norm_adm._proof_1",
+    "norm_adm._proof_2",
+    "can_reduce._proof_1",
+    "can_reduce._proof_2",
+    "can_reduce._proof_3",
+    "extendPair",
+    "extend_rep",
+    "shortenPair",
+    "shorten_rep",
+    "reduce_det._proof_1",
+    "reduce_det._proof_2",
+    "reduce_adm._proof_1",
+    "reduce_adm._proof_2",
+    "reduce_adm._proof_3",
+    "reduce_adm._proof_4",
+    "reduce_adm._proof_5",
+    "reduce_adm._proof_6",
+    "small_case._proof_1",
+    "small_case._proof_2",
+    "small_case._proof_3",
+    "small_case._proof_4",
+    "small_case._proof_5",
+    "small_case._proof_6",
+    "first_unique._proof_1",
+    "square_one",
+    "first_unique._proof_2",
+    "first_unique._proof_3",
+    "reverse_rep._proof_1",
+    "extend_rep._proof_1",
+    "extend_rep._proof_2",
+    "shorten_rep.match_1",
+    "coord_pair",
+    "shorten_rep._proof_1",
+    "shorten_rep._proof_2",
+    "shorten_rep._proof_3",
+    "shorten_rep._proof_4",
+    "square_one._proof_1",
+    "coord_pair._proof_1",
+    "coord_le",
+    "unit_bound",
+    "coord_pair._proof_2",
+    "coord_le._proof_1",
+    "coord_le._proof_2",
+    "coord_le._proof_3",
+    "coord_le._proof_4",
+    "coord_le._proof_5",
+    "unit_bound._proof_1",
+    "unit_bound._proof_2",
+    "unit_bound._proof_3",
+    "unit_bound._proof_4"
+  ],
+  "edges": [
+    [
+      "solution",
+      "UniqueRep"
+    ],
+    [
+      "solution",
+      "ascend"
+    ],
+    [
+      "solution",
+      "solution._proof_1"
+    ],
+    [
+      "solution",
+      "represented_adm"
+    ],
+    [
+      "ascend",
+      "UniqueRep"
+    ],
+    [
+      "ascend",
+      "determinant_pos"
+    ],
+    [
+      "ascend",
+      "ascend._proof_1"
+    ],
+    [
+      "ascend",
+      "ascend_sorted"
+    ],
+    [
+      "ascend",
+      "reverse_unique"
+    ],
+    [
+      "ascend",
+      "ascend._proof_2"
+    ],
+    [
+      "ascend",
+      "ascend._proof_3"
+    ],
+    [
+      "represented_adm",
+      "norm_adm"
+    ],
+    [
+      "determinant_pos",
+      "determinant_pos._proof_1"
+    ],
+    [
+      "ascend_sorted",
+      "UniqueRep"
+    ],
+    [
+      "ascend_sorted",
+      "can_reduce"
+    ],
+    [
+      "ascend_sorted",
+      "determinant_pos"
+    ],
+    [
+      "ascend_sorted",
+      "ascend_sorted._proof_1"
+    ],
+    [
+      "ascend_sorted",
+      "extend_unique"
+    ],
+    [
+      "ascend_sorted",
+      "reduce_det"
+    ],
+    [
+      "ascend_sorted",
+      "reduce_adm"
+    ],
+    [
+      "ascend_sorted",
+      "small_case"
+    ],
+    [
+      "ascend_sorted",
+      "ascend_sorted._proof_2"
+    ],
+    [
+      "ascend_sorted",
+      "ascend_sorted._proof_3"
+    ],
+    [
+      "ascend_sorted",
+      "first_unique"
+    ],
+    [
+      "reverse_unique",
+      "UniqueRep"
+    ],
+    [
+      "reverse_unique",
+      "reversePair"
+    ],
+    [
+      "reverse_unique",
+      "reverse_rep"
+    ],
+    [
+      "norm_adm",
+      "norm_adm._proof_1"
+    ],
+    [
+      "norm_adm",
+      "norm_adm._proof_2"
+    ],
+    [
+      "can_reduce",
+      "can_reduce._proof_1"
+    ],
+    [
+      "can_reduce",
+      "can_reduce._proof_2"
+    ],
+    [
+      "can_reduce",
+      "determinant_pos"
+    ],
+    [
+      "can_reduce",
+      "can_reduce._proof_3"
+    ],
+    [
+      "extend_unique",
+      "UniqueRep"
+    ],
+    [
+      "extend_unique",
+      "extendPair"
+    ],
+    [
+      "extend_unique",
+      "extend_rep"
+    ],
+    [
+      "extend_unique",
+      "shortenPair"
+    ],
+    [
+      "extend_unique",
+      "shorten_rep"
+    ],
+    [
+      "reduce_det",
+      "reduce_det._proof_1"
+    ],
+    [
+      "reduce_det",
+      "reduce_det._proof_2"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_1"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_2"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_3"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_4"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_5"
+    ],
+    [
+      "reduce_adm",
+      "reduce_adm._proof_6"
+    ],
+    [
+      "small_case",
+      "small_case._proof_1"
+    ],
+    [
+      "small_case",
+      "small_case._proof_2"
+    ],
+    [
+      "small_case",
+      "small_case._proof_3"
+    ],
+    [
+      "small_case",
+      "small_case._proof_4"
+    ],
+    [
+      "small_case",
+      "small_case._proof_5"
+    ],
+    [
+      "small_case",
+      "small_case._proof_6"
+    ],
+    [
+      "first_unique",
+      "first_unique._proof_1"
+    ],
+    [
+      "first_unique",
+      "square_one"
+    ],
+    [
+      "first_unique",
+      "first_unique._proof_2"
+    ],
+    [
+      "first_unique",
+      "first_unique._proof_3"
+    ],
+    [
+      "reverse_rep",
+      "reversePair"
+    ],
+    [
+      "reverse_rep",
+      "reverse_rep._proof_1"
+    ],
+    [
+      "extend_rep",
+      "extend_rep._proof_1"
+    ],
+    [
+      "extend_rep",
+      "extendPair"
+    ],
+    [
+      "extend_rep",
+      "extend_rep._proof_2"
+    ],
+    [
+      "shorten_rep",
+      "shortenPair"
+    ],
+    [
+      "shorten_rep",
+      "extendPair"
+    ],
+    [
+      "shorten_rep",
+      "shorten_rep.match_1"
+    ],
+    [
+      "shorten_rep",
+      "coord_pair"
+    ],
+    [
+      "shorten_rep",
+      "shorten_rep._proof_1"
+    ],
+    [
+      "shorten_rep",
+      "shorten_rep._proof_2"
+    ],
+    [
+      "shorten_rep",
+      "shorten_rep._proof_3"
+    ],
+    [
+      "shorten_rep",
+      "shorten_rep._proof_4"
+    ],
+    [
+      "square_one",
+      "square_one._proof_1"
+    ],
+    [
+      "coord_pair",
+      "coord_pair._proof_1"
+    ],
+    [
+      "coord_pair",
+      "coord_le"
+    ],
+    [
+      "coord_pair",
+      "unit_bound"
+    ],
+    [
+      "coord_pair",
+      "coord_pair._proof_2"
+    ],
+    [
+      "coord_le",
+      "coord_le._proof_1"
+    ],
+    [
+      "coord_le",
+      "coord_le._proof_2"
+    ],
+    [
+      "coord_le",
+      "coord_le._proof_3"
+    ],
+    [
+      "coord_le",
+      "coord_le._proof_4"
+    ],
+    [
+      "coord_le",
+      "coord_le._proof_5"
+    ],
+    [
+      "unit_bound",
+      "unit_bound._proof_1"
+    ],
+    [
+      "unit_bound",
+      "unit_bound._proof_2"
+    ],
+    [
+      "unit_bound",
+      "unit_bound._proof_3"
+    ],
+    [
+      "unit_bound",
+      "unit_bound._proof_4"
+    ]
+  ],
+  "usedArgs": {
+    "UniqueRep": [
+      true,
+      true,
+      true
+    ],
+    "ascend": [
+      true
+    ],
+    "ascend._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend_sorted": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend_sorted._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend_sorted._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "ascend_sorted._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "can_reduce": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "can_reduce._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "can_reduce._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "can_reduce._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le._proof_4": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_le._proof_5": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_pair": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_pair._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "coord_pair._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "determinant_pos": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "determinant_pos._proof_1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "extendPair": [
+      true
+    ],
+    "extend_rep": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "extend_rep._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "extend_rep._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "extend_unique": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "first_unique": [],
+    "first_unique._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "first_unique._proof_2": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "first_unique._proof_3": [
+      true,
+      true,
+      true
+    ],
+    "norm_adm": [
+      true,
+      true
+    ],
+    "norm_adm._proof_1": [
+      true,
+      true
+    ],
+    "norm_adm._proof_2": [
+      true,
+      true
+    ],
+    "reduce_adm": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_4": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_5": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_adm._proof_6": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_det": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_det._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reduce_det._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "represented_adm": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reversePair": [
+      true
+    ],
+    "reverse_rep": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "reverse_rep._proof_1": [
+      true,
+      true,
+      true
+    ],
+    "reverse_unique": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "shortenPair": [
+      true
+    ],
+    "shorten_rep": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "shorten_rep._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "shorten_rep._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "shorten_rep._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "shorten_rep._proof_4": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "shorten_rep.match_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_1": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_4": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_5": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "small_case._proof_6": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "solution": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "solution._proof_1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "square_one": [
+      true,
+      true
+    ],
+    "square_one._proof_1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "unit_bound": [
+      true,
+      true,
+      true
+    ],
+    "unit_bound._proof_1": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "unit_bound._proof_2": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "unit_bound._proof_3": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "unit_bound._proof_4": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "paths": {
+    "solution": [
+      "solution"
+    ],
+    "UniqueRep": [
+      "solution",
+      "UniqueRep"
+    ],
+    "ascend": [
+      "solution",
+      "ascend"
+    ],
+    "solution._proof_1": [
+      "solution",
+      "solution._proof_1"
+    ],
+    "represented_adm": [
+      "solution",
+      "represented_adm"
+    ],
+    "determinant_pos": [
+      "solution",
+      "ascend",
+      "determinant_pos"
+    ],
+    "ascend._proof_1": [
+      "solution",
+      "ascend",
+      "ascend._proof_1"
+    ],
+    "ascend_sorted": [
+      "solution",
+      "ascend",
+      "ascend_sorted"
+    ],
+    "reverse_unique": [
+      "solution",
+      "ascend",
+      "reverse_unique"
+    ],
+    "ascend._proof_2": [
+      "solution",
+      "ascend",
+      "ascend._proof_2"
+    ],
+    "ascend._proof_3": [
+      "solution",
+      "ascend",
+      "ascend._proof_3"
+    ],
+    "norm_adm": [
+      "solution",
+      "represented_adm",
+      "norm_adm"
+    ],
+    "determinant_pos._proof_1": [
+      "solution",
+      "ascend",
+      "determinant_pos",
+      "determinant_pos._proof_1"
+    ],
+    "can_reduce": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "can_reduce"
+    ],
+    "ascend_sorted._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "ascend_sorted._proof_1"
+    ],
+    "extend_unique": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique"
+    ],
+    "reduce_det": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_det"
+    ],
+    "reduce_adm": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm"
+    ],
+    "small_case": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case"
+    ],
+    "ascend_sorted._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "ascend_sorted._proof_2"
+    ],
+    "ascend_sorted._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "ascend_sorted._proof_3"
+    ],
+    "first_unique": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique"
+    ],
+    "reversePair": [
+      "solution",
+      "ascend",
+      "reverse_unique",
+      "reversePair"
+    ],
+    "reverse_rep": [
+      "solution",
+      "ascend",
+      "reverse_unique",
+      "reverse_rep"
+    ],
+    "norm_adm._proof_1": [
+      "solution",
+      "represented_adm",
+      "norm_adm",
+      "norm_adm._proof_1"
+    ],
+    "norm_adm._proof_2": [
+      "solution",
+      "represented_adm",
+      "norm_adm",
+      "norm_adm._proof_2"
+    ],
+    "can_reduce._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "can_reduce",
+      "can_reduce._proof_1"
+    ],
+    "can_reduce._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "can_reduce",
+      "can_reduce._proof_2"
+    ],
+    "can_reduce._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "can_reduce",
+      "can_reduce._proof_3"
+    ],
+    "extendPair": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "extendPair"
+    ],
+    "extend_rep": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "extend_rep"
+    ],
+    "shortenPair": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shortenPair"
+    ],
+    "shorten_rep": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep"
+    ],
+    "reduce_det._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_det",
+      "reduce_det._proof_1"
+    ],
+    "reduce_det._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_det",
+      "reduce_det._proof_2"
+    ],
+    "reduce_adm._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_1"
+    ],
+    "reduce_adm._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_2"
+    ],
+    "reduce_adm._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_3"
+    ],
+    "reduce_adm._proof_4": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_4"
+    ],
+    "reduce_adm._proof_5": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_5"
+    ],
+    "reduce_adm._proof_6": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "reduce_adm",
+      "reduce_adm._proof_6"
+    ],
+    "small_case._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_1"
+    ],
+    "small_case._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_2"
+    ],
+    "small_case._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_3"
+    ],
+    "small_case._proof_4": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_4"
+    ],
+    "small_case._proof_5": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_5"
+    ],
+    "small_case._proof_6": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "small_case",
+      "small_case._proof_6"
+    ],
+    "first_unique._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique",
+      "first_unique._proof_1"
+    ],
+    "square_one": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique",
+      "square_one"
+    ],
+    "first_unique._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique",
+      "first_unique._proof_2"
+    ],
+    "first_unique._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique",
+      "first_unique._proof_3"
+    ],
+    "reverse_rep._proof_1": [
+      "solution",
+      "ascend",
+      "reverse_unique",
+      "reverse_rep",
+      "reverse_rep._proof_1"
+    ],
+    "extend_rep._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "extend_rep",
+      "extend_rep._proof_1"
+    ],
+    "extend_rep._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "extend_rep",
+      "extend_rep._proof_2"
+    ],
+    "shorten_rep.match_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "shorten_rep.match_1"
+    ],
+    "coord_pair": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair"
+    ],
+    "shorten_rep._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "shorten_rep._proof_1"
+    ],
+    "shorten_rep._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "shorten_rep._proof_2"
+    ],
+    "shorten_rep._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "shorten_rep._proof_3"
+    ],
+    "shorten_rep._proof_4": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "shorten_rep._proof_4"
+    ],
+    "square_one._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "first_unique",
+      "square_one",
+      "square_one._proof_1"
+    ],
+    "coord_pair._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_pair._proof_1"
+    ],
+    "coord_le": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le"
+    ],
+    "unit_bound": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "unit_bound"
+    ],
+    "coord_pair._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_pair._proof_2"
+    ],
+    "coord_le._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le",
+      "coord_le._proof_1"
+    ],
+    "coord_le._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le",
+      "coord_le._proof_2"
+    ],
+    "coord_le._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le",
+      "coord_le._proof_3"
+    ],
+    "coord_le._proof_4": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le",
+      "coord_le._proof_4"
+    ],
+    "coord_le._proof_5": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "coord_le",
+      "coord_le._proof_5"
+    ],
+    "unit_bound._proof_1": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "unit_bound",
+      "unit_bound._proof_1"
+    ],
+    "unit_bound._proof_2": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "unit_bound",
+      "unit_bound._proof_2"
+    ],
+    "unit_bound._proof_3": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "unit_bound",
+      "unit_bound._proof_3"
+    ],
+    "unit_bound._proof_4": [
+      "solution",
+      "ascend",
+      "ascend_sorted",
+      "extend_unique",
+      "shorten_rep",
+      "coord_pair",
+      "unit_bound",
+      "unit_bound._proof_4"
+    ]
+  },
+  "observed": true
+}

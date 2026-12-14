@@ -1,0 +1,284 @@
+def bb_top (a b L M R i : Nat) : Nat :=
+  if i ≤ L then i * a
+  else if i ≤ L + M then L * a - ((i - L) * b) % (a + b)
+  else (L + M + R - i) * b
+
+theorem bb_left (a b L M R i : Nat) (hi : i ≤ L) :
+    bb_top a b L M R i = i * a := by
+  unfold bb_top
+  exact if_pos hi
+
+theorem bb_mid (a b L M R i : Nat) (hi : i ≤ M) :
+    bb_top a b L M R (L + i) = L * a - (i * b) % (a + b) := by
+  unfold bb_top
+  split
+  · have : i = 0 := by omega
+    subst i
+    simp
+  · rw [if_pos (by omega), Nat.add_sub_cancel_left]
+
+theorem bb_right (a b L M R : Nat) (bal : L * a = R * b)
+    (he : (M * b) % (a + b) = 0) (i : Nat) :
+    bb_top a b L M R (L + M + i) = (R - i) * b := by
+  by_cases hiz : i = 0
+  · subst i
+    rw [Nat.add_zero, bb_mid a b L M R M (Nat.le_refl _), he, Nat.sub_zero, Nat.sub_zero, bal]
+  · unfold bb_top
+    rw [if_neg (by omega), if_neg (by omega)]
+    congr 1
+    omega
+
+theorem bb_middle_step (a b H i : Nat) (ha : 0 < a) (hb : 0 < b) (hh : a + b ≤ H) :
+    H - ((i + 1) * b) % (a + b) = H - (i * b) % (a + b) + a ∨
+    H - (i * b) % (a + b) = H - ((i + 1) * b) % (a + b) + b := by
+  have h := Nat.mod_lt (i * b) (show 0 < a + b by omega)
+  rw [Nat.succ_mul, Nat.add_mod, Nat.mod_eq_of_lt (show b < a + b by omega)]
+  by_cases hx : (i * b) % (a + b) + b < a + b
+  · rw [Nat.mod_eq_of_lt hx]
+    omega
+  · rw [Nat.mod_eq_sub_mod (Nat.le_of_not_lt hx),
+        Nat.mod_eq_of_lt (show (i * b) % (a + b) + b - (a + b) < a + b by omega)]
+    omega
+
+theorem bb_cycle (a b L M R C : Nat) (ha : 0 < a) (hb : 0 < b)
+    (hL : 0 < L) (bal : L * a = R * b) (he : (M * b) % (a + b) = 0)
+    (hC : L * a ≤ C) (hm : 0 < M → a + b ≤ L * a) :
+    BatchTank.Cycle a b C (L + M + R) (bb_top a b L M R) := by
+  refine ⟨by omega, ?_, ?_, ?_, ?_⟩
+  · rw [bb_left a b L M R 0 (by omega), Nat.zero_mul]
+  · rw [bb_right a b L M R bal he R, Nat.sub_self, Nat.zero_mul]
+  · intro i hi hn
+    by_cases hx : i ≤ L
+    · rw [bb_left a b L M R i hx]
+      exact ⟨Nat.mul_pos hi ha, Nat.le_trans (Nat.mul_le_mul_right a hx) hC⟩
+    by_cases hy : i ≤ L + M
+    · rw [show i = L + (i - L) by omega, bb_mid a b L M R (i - L) (by omega)]
+      have := Nat.mod_lt ((i - L) * b) (show 0 < a + b by omega)
+      have := hm (by omega)
+      omega
+    · rw [show i = L + M + (i - (L + M)) by omega, bb_right a b L M R bal he]
+      refine ⟨Nat.mul_pos (by omega) hb, ?_⟩
+      exact Nat.le_trans (Nat.mul_le_mul_right b (Nat.sub_le _ _)) (by omega)
+  · intro i hi
+    by_cases hx : i < L
+    · left
+      rw [bb_left a b L M R (i + 1) (by omega), bb_left a b L M R i (by omega), Nat.succ_mul]
+    by_cases hy : i < L + M
+    · rw [show i = L + (i - L) by omega, Nat.add_assoc L (i - L) 1,
+          bb_mid a b L M R (i - L + 1) (by omega), bb_mid a b L M R (i - L) (by omega)]
+      exact bb_middle_step a b (L * a) (i - L) ha hb (hm (by omega))
+    · right
+      rw [show i = L + M + (i - (L + M)) by omega, Nat.add_assoc (L + M) (i - (L + M)) 1,
+          bb_right a b L M R bal he (i - (L + M)), bb_right a b L M R bal he (i - (L + M) + 1)]
+      rw [show R - (i - (L + M)) = (R - (i - (L + M) + 1)) + 1 by omega, Nat.succ_mul]
+
+theorem bb_up (a b C n : Nat) (h : Nat → Nat) (hc : BatchTank.Cycle a b C n h)
+    (i : Nat) (hi : i ≤ n) : h i ≤ i * a ∧ ∃ s, h i + i * b = s * (a + b) := by
+  induction i with
+  | zero =>
+    rw [hc.2.1]
+    exact ⟨Nat.zero_le _, 0, by simp⟩
+  | succ i ih =>
+    obtain ⟨hu, s, hs⟩ := ih (by omega)
+    rw [Nat.succ_mul, Nat.succ_mul]
+    rcases hc.2.2.2.2 i hi with ht | ht
+    · refine ⟨by omega, s + 1, ?_⟩
+      rw [Nat.succ_mul]
+      omega
+    · exact ⟨by omega, s, by omega⟩
+
+theorem bb_down (a b C n : Nat) (h : Nat → Nat) (hc : BatchTank.Cycle a b C n h)
+    (i : Nat) (hi : i ≤ n) : h (n - i) ≤ i * b := by
+  induction i with
+  | zero => simp [hc.2.2.1]
+  | succ i ih =>
+    have hh := ih (by omega)
+    have hs := hc.2.2.2.2 (n - (i + 1)) (by omega)
+    rw [show n - (i + 1) + 1 = n - i by omega] at hs
+    rw [Nat.succ_mul]
+    omega
+
+theorem bb_congr (a b L i x s : Nat) (hx : x ≤ L * a) (hs : x + (L + i) * b = s * (a + b)) :
+    x ≤ L * a - (i * b) % (a + b) := by
+  have h : L * a - x + s * (a + b) = i * b + L * (a + b) := by
+    rw [← hs, Nat.add_mul, Nat.mul_add]
+    omega
+  have hh := congrArg (fun t : Nat => t % (a + b)) h
+  simp only [Nat.add_mul_mod_self_right] at hh
+  have := Nat.mod_le (L * a - x) (a + b)
+  omega
+
+theorem bb_dom (a b L M R C : Nat) (h : Nat → Nat)
+    (hc : BatchTank.Cycle a b C (L + M + R) h) (hm : 0 < M → L * a = C)
+    (i : Nat) (hi : i < L + M + R) : h i ≤ bb_top a b L M R i := by
+  obtain ⟨hu, s, hs⟩ := bb_up a b C _ h hc i (by omega)
+  unfold bb_top
+  split
+  · exact hu
+  · split
+    · apply bb_congr a b L (i - L) (h i) s
+      · rw [hm (by omega)]
+        exact (hc.2.2.2.1 i (by omega) hi).2
+      · rw [show L + (i - L) = i by omega]
+        exact hs
+    · have hd := bb_down a b C _ h hc (L + M + R - i) (by omega)
+      rw [show L + M + R - (L + M + R - i) = i by omega] at hd
+      exact hd
+
+theorem bb_mono (h g : Nat → Nat) (n : Nat) (hle : ∀ i, i < n → h i ≤ g i) :
+    BatchTank.occupancy h n ≤ BatchTank.occupancy g n := by
+  induction n with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    rw [BatchTank.occupancy, BatchTank.occupancy]
+    exact Nat.add_le_add (ih fun i hi => hle i (by omega)) (hle n (by omega))
+
+theorem bb_rise (f : Nat → Nat) (L a : Nat) (hf : ∀ i, i < L → f i = i * a) :
+    2 * BatchTank.occupancy f L + L * a = L * (L * a) := by
+  induction L with
+  | zero => simp [BatchTank.occupancy]
+  | succ L ih =>
+    have h := ih (fun i hi => hf i (by omega))
+    rw [BatchTank.occupancy, hf L (by omega), Nat.succ_mul L a,
+        Nat.succ_mul L (L * a + a), Nat.mul_add L (L * a) a]
+    omega
+
+theorem bb_flat (f g : Nat → Nat) (L M H : Nat)
+    (hf : ∀ i, i < M → f (L + i) + g i = H) :
+    BatchTank.occupancy f (L + M) + BatchTank.occupancy g M =
+      BatchTank.occupancy f L + M * H := by
+  induction M with
+  | zero => simp [BatchTank.occupancy]
+  | succ M ih =>
+    have h := ih (fun i hi => hf i (by omega))
+    have hM := hf M (by omega)
+    rw [Nat.add_succ, BatchTank.occupancy, BatchTank.occupancy, Nat.succ_mul M H]
+    omega
+
+theorem bb_fall (f : Nat → Nat) (N R b : Nat) (hf : ∀ i, f (N + i) = (R - i) * b)
+    (i : Nat) (hi : i ≤ R) :
+    2 * BatchTank.occupancy f (N + R - i) + i * (i * b) + i * b =
+      2 * BatchTank.occupancy f (N + R) := by
+  induction i with
+  | zero => simp
+  | succ i ih =>
+    have h := ih (by omega)
+    have he := hf (R - (i + 1))
+    rw [show R - (R - (i + 1)) = i + 1 by omega,
+        show N + (R - (i + 1)) = N + R - (i + 1) by omega] at he
+    rw [show N + R - i = (N + R - (i + 1)) + 1 by omega,
+        BatchTank.occupancy, he, Nat.succ_mul i b] at h
+    rw [Nat.succ_mul i b, Nat.succ_mul i (i * b + b), Nat.mul_add i (i * b) b]
+    omega
+
+theorem bb_area (a b L M R : Nat) (ha : 0 < a)
+    (bal : L * a = R * b) (he : (M * b) % (a + b) = 0)
+    (hm : 0 < M → a + b ≤ L * a) :
+    2 * BatchTank.occupancy (bb_top a b L M R) (L + M + R) +
+    2 * BatchTank.occupancy (fun i => (i * b) % (a + b)) M =
+    (L + R) * (L * a) + 2 * (M * (L * a)) := by
+  have h₁ := bb_rise (bb_top a b L M R) L a (fun i hi => bb_left a b L M R i (by omega))
+  have hf : ∀ i, i < M → bb_top a b L M R (L + i) + (i * b) % (a + b) = L * a := by
+    intro i hi
+    rw [bb_mid a b L M R i (by omega)]
+    apply Nat.sub_add_cancel
+    have := Nat.mod_lt (i * b) (show 0 < a + b by omega)
+    have := hm (by omega)
+    omega
+  have h₂ := bb_flat (bb_top a b L M R) (fun i => (i * b) % (a + b)) L M (L * a) hf
+  have h₃ := bb_fall (bb_top a b L M R) (L + M) R b (bb_right a b L M R bal he) R (Nat.le_refl _)
+  rw [show L + M + R - R = L + M by omega, ← bal] at h₃
+  rw [Nat.add_mul L R (L * a)]
+  omega
+
+theorem bb_rectangle (M H d C : Nat) (hd : 0 < d) (hC : d ≤ C) (hm : 0 < M → H = C) :
+    2 * (M * H) = M * (2 * C + 1 - d) + M * (d - 1) := by
+  by_cases hz : M = 0
+  · simp [hz]
+  rw [hm (by omega), ← Nat.mul_add, show 2 * C + 1 - d + (d - 1) = 2 * C by omega]
+  ac_rfl
+
+theorem bb_peak (a b r m : Nat) (ha : 0 < a) (hb : 0 < b) (hr : 0 < r)
+    (hc : a + b ≤ r * a * b) (hm : 0 < m)
+    (hp : ∀ q : Nat, 2 * BatchTank.occupancy (fun i => (i * b) % (a + b)) (q * (a + b)) =
+      q * (a + b) * (a + b - 1)) :
+    let d := a + b
+    let C := r * a * b
+    let u := min m r
+    ∃ g : Nat → Nat, BatchTank.Cycle a b C (m * d) g ∧
+      2 * BatchTank.occupancy g (m * d) = u * u * a * b * d + (m - u) * d * (2 * C + 1 - d) ∧
+      ∀ h, BatchTank.Cycle a b C (m * d) h →
+        BatchTank.occupancy h (m * d) ≤ BatchTank.occupancy g (m * d) := by
+  intro d C u
+  let L := u * b
+  let M := (m - u) * d
+  let R := u * a
+  have hd : 0 < d := by omega
+  have hu : 0 < u := by omega
+  have hL : 0 < L := Nat.mul_pos hu hb
+  have bal : L * a = R * b := Nat.mul_right_comm u b a
+  have hC : L * a ≤ C := by
+    rw [bal]
+    exact Nat.mul_le_mul_right b (Nat.mul_le_mul_right a (show u ≤ r by omega))
+  have eq : 0 < M → L * a = C := by
+    intro hx
+    have hur : u = r := by
+      by_cases h : u = m
+      · have hmz : M = 0 := by simp [M, h]
+        omega
+      omega
+    rw [bal]
+    unfold R
+    rw [hur]
+  have hM : 0 < M → a + b ≤ L * a := fun hx => (eq hx).symm ▸ hc
+  have he : M * b % (a + b) = 0 := by
+    unfold M d
+    rw [Nat.mul_right_comm (m - u) (a + b) b]
+    simp
+  have hn : L + M + R = m * d := by
+    have hlr : L + R = u * d := by
+      unfold L R d
+      rw [Nat.mul_add, Nat.add_comm]
+    rw [Nat.add_right_comm, hlr]
+    unfold M
+    rw [← Nat.add_mul, show u + (m - u) = m by omega]
+  have harea := bb_area a b L M R ha bal he hM
+  have ht : (L + R) * (L * a) = u * u * a * b * d := by
+    unfold L R d
+    rw [Nat.add_comm (u * b) (u * a), ← Nat.mul_add]
+    ac_rfl
+  have hs : 2 * BatchTank.occupancy (fun i => (i * b) % (a + b)) M = M * (d - 1) :=
+    hp (m - u)
+  rw [ht, hs, bb_rectangle M (L * a) d C hd hc eq] at harea
+  rw [← hn]
+  refine ⟨bb_top a b L M R, bb_cycle a b L M R C ha hb hL bal he hC hM, ?_, ?_⟩
+  · change 2 * BatchTank.occupancy (bb_top a b L M R) (L + M + R) =
+      u * u * a * b * d + M * (2 * C + 1 - d)
+    omega
+  · intro h hh
+    exact bb_mono h (bb_top a b L M R) _ (bb_dom a b L M R C h hh eq)
+
+@header@ by
+  intro a b r m A ha hb hab hr hc hm d C u
+  obtain ⟨hp, hs⟩ := v6a a b ha hb hab
+  obtain ⟨g, hg, hmax, hle⟩ := bb_peak a b r m ha hb hr hc hm hp
+  have hd : 0 < d := by omega
+  constructor
+  · rintro ⟨h, hh, rfl⟩
+    obtain ⟨p, j, _, he, ha₁, _⟩ := hs C (m * d) h hh
+    have hmp : m = p := Nat.eq_of_mul_eq_mul_right hd he
+    subst p
+    refine ⟨⟨j, ha₁⟩, ?_⟩
+    rw [← hmax]
+    exact Nat.mul_le_mul_left 2 (hle h hh)
+  · rintro ⟨⟨j, hj⟩, hupper⟩
+    obtain ⟨p, z, _, he, ha₁, ha₂⟩ := hs C (m * d) g hg
+    have hmp : m = p := Nat.eq_of_mul_eq_mul_right hd he
+    subst p
+    have hz : 2 * d * j ≤ 2 * d * z := by
+      rw [← hmax, ha₁, hj] at hupper
+      exact Nat.le_of_add_le_add_left hupper
+    have hjz : j ≤ z := Nat.le_of_mul_le_mul_left hz (by omega)
+    obtain ⟨h, hh, hhA⟩ := ha₂ j hjz
+    exact ⟨h, hh, Nat.eq_of_mul_eq_mul_left (show 0 < 2 by omega) (hhA.trans hj.symm)⟩
+

@@ -1,0 +1,9 @@
+{
+  "input": "da91be004f8046c9d056e474dcb6a3bcea87302b53de83aee4f0ceb6a2a87db5",
+  "at": 1797125780661,
+  "elapsed": 3272,
+  "num": 1,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:17:5: error: unknown tactic\nCandidate.lean:16:22: error: unsolved goals\na b c : Nat\nh : a * c = b * b + 21\nha : Admissible a\nhc : Admissible c\nhac : a ≤ c\nhb : b < a\nhs : a * a ≤ b * b + 21\nbound : ∀ (k : Nat), b + k ≤ a → a * k + b * k ≤ 21\nh1 : a * 1 + b * 1 ≤ 21\n⊢ a ≤ 11\nCandidate.lean:5:30: error: unsolved goals\na b c : Nat\nh : a * c = b * b + 21\nha : Admissible a\nhc : Admissible c\nhac : a ≤ c\nhb : b < a\nhs : a * a ≤ b * b + 21\nbound : ∀ (k : Nat), b + k ≤ a → a * k + b * k ≤ 21\nh1 : a * 1 + b * 1 ≤ 21\nht : a ≤ 11\n⊢ a = 1 ∧ b = 0 ∧ c = 21\nCandidate.lean:53:5: error: unknown tactic\nCandidate.lean:52:22: error: unsolved goals\na b c : Nat\nh : a * c = b * b + 21\nha : Admissible a\nhc : Admissible c\nhac : a ≤ c\nhb : ¬b < a\n⊢ 0 < a\nCandidate.lean:47:207: error: unsolved goals\ncase neg.h\na b c : Nat\nh : a * c = b * b + 21\nha : Admissible a\nhc : Admissible c\nhac : a ≤ c\nhb : ¬b < a\nhap : 0 < a\n⊢ ∃ d e, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e\n"
+}

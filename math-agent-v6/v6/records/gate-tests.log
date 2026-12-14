@@ -1,0 +1,19 @@
+✔ transitive value graph traverses helpers, omits unused and imported constants (7210.136254ms)
+✔ only references in values count, even for local definitions (2362.801854ms)
+✔ explicit application and binder use are separate evidence (1314.088474ms)
+✔ de Bruijn indices exclude uses in later binder domains (2555.22915ms)
+✔ ordinary mathematical syntax, noncomputable def, classical, tactics and permitted axioms (1170.656546ms)
+✔ empty targets check full local file and require no solution (3036.904432ms)
+✔ no theorem or local environment leaks across invocations (7310.716824ms)
+✔ failure to match exact final declaration (14008.291953ms)
+✔ no extra imports, commands, options, declaration tricks or placeholders (31930.915059ms)
+✔ indirect non-standard axioms rejected even through a neutral imported name and unused code (4737.136654ms)
+✔ toolchain failures fail closed (0.415744ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75766.139635

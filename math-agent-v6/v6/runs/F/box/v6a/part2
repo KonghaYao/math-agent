@@ -1,0 +1,122 @@
+theorem aa_max (h : Nat → Nat) (n : Nat) :
+    ∃ p, p ≤ n ∧ ∀ i, i ≤ n → h i ≤ h p := by
+  induction n with
+  | zero =>
+    refine ⟨0, Nat.le_refl 0, ?_⟩
+    intro i hi
+    rw [show i = 0 by omega]
+    exact Nat.le_refl _
+  | succ n ih =>
+    obtain ⟨p, hp, hi⟩ := ih
+    by_cases hl : h p ≤ h (n + 1)
+    · refine ⟨n + 1, Nat.le_refl _, ?_⟩
+      intro i hil
+      by_cases he : i = n + 1
+      · exact he ▸ Nat.le_refl _
+      · exact Nat.le_trans (hi i (by omega)) hl
+    · refine ⟨p, by omega, ?_⟩
+      intro i hil
+      by_cases he : i = n + 1
+      · rw [he]
+        omega
+      · exact hi i (by omega)
+
+theorem aa_swap_sum (h g : Nat → Nat) (d p : Nat)
+    (he : h p = g p + d) (ha : ∀ i, i ≠ p → h i = g i) (n : Nat) :
+    BatchTank.occupancy h n = BatchTank.occupancy g n + if p < n then d else 0 := by
+  induction n with
+  | zero => simp [BatchTank.occupancy]
+  | succ n ih =>
+    rw [BatchTank.occupancy, BatchTank.occupancy, ih]
+    by_cases heq : n = p
+    · subst n
+      simp [he, Nat.add_assoc]
+    · rw [ha n heq]
+      split <;> split <;> omega
+
+theorem aa_swap {a b C n : Nat} {h : Nat → Nat}
+    (ha : 0 < a) (hb : 0 < b) (hc : BatchTank.Cycle a b C n h)
+    (p : Nat) (hp : p ≤ n) (hmax : ∀ i, i ≤ n → h i ≤ h p)
+    (high : a + b < h p) :
+    ∃ g, BatchTank.Cycle a b C n g ∧
+      BatchTank.occupancy h n = BatchTank.occupancy g n + (a + b) := by
+  obtain ⟨hn, hz, he, hbnd, hs⟩ := hc
+  have hp0 : p ≠ 0 := by intro hv; rw [hv, hz] at high; omega
+  have hpn : p ≠ n := by intro hv; rw [hv, he] at high; omega
+  let g := fun i => if i = p then h p - (a + b) else h i
+  have hout (i : Nat) (hi : i ≠ p) : g i = h i := if_neg hi
+  have hin : g p = h p - (a + b) := if_pos rfl
+  have hd : h p = g p + (a + b) := by omega
+  refine ⟨g, ⟨hn, (hout 0 (Ne.symm hp0)).trans hz, (hout n (Ne.symm hpn)).trans he,
+    ?_, ?_⟩, ?_⟩
+  · intro i hi hi'
+    by_cases hip : i = p
+    · subst i
+      have ht := hbnd p hi hi'
+      omega
+    · rw [hout i hip]
+      exact hbnd i hi hi'
+  · intro i hi
+    have hstep := hs i hi
+    by_cases hip : i = p
+    · subst i
+      have ht := hmax (p + 1) hi
+      left
+      rw [hout _ (by omega)]
+      omega
+    · rw [hout i hip]
+      by_cases hip' : i + 1 = p
+      · have ht := hmax i (by omega)
+        rw [hip'] at hstep ⊢
+        right
+        omega
+      · rw [hout _ hip']
+        exact hstep
+  · rw [aa_swap_sum h g (a + b) p hd (fun i hi => (hout i hi).symm) n,
+      if_pos (by omega : p < n)]
+
+theorem aa_low_cycle {a b C m : Nat} (hd : 0 < a + b) (hc : Nat.gcd (a + b) a = 1)
+    (h : Nat → Nat) (cy : BatchTank.Cycle a b C (m * (a + b)) h)
+    (hl : ∀ i, i < m * (a + b) → h i ≤ a + b) :
+    2 * BatchTank.occupancy h (m * (a + b)) =
+      m * (a + b) * (a + b - 1) + 2 * (m - 1) * (a + b) := by
+  apply aa_low hd hc h cy.2.1 (a + b) m hl
+    (fun i hi => aa_congr cy i (by omega))
+  intro q hq hqm
+  have hi := Nat.mul_lt_mul_of_pos_right hqm hd
+  have hp := Nat.mul_pos hq hd
+  have hpos := (cy.2.2.2.1 _ hp hi).1
+  have hle := hl _ hi
+  apply aa_range_eq hd hpos (by omega)
+  rw [aa_congr cy _ (by omega), Nat.mul_assoc, Nat.mul_comm (a + b) a,
+    ← Nat.mul_assoc, Nat.mul_mod_left]
+
+theorem aa_down {a b C n d base : Nat} (hd : 0 < d)
+    (step : ∀ h, BatchTank.Cycle a b C n h →
+      2 * BatchTank.occupancy h n = base ∨
+      ∃ g, BatchTank.Cycle a b C n g ∧
+        BatchTank.occupancy h n = BatchTank.occupancy g n + d)
+    (q : Nat) (h : Nat → Nat) (cy : BatchTank.Cycle a b C n h)
+    (hq : BatchTank.occupancy h n < q) :
+    ∃ j, 2 * BatchTank.occupancy h n = base + 2 * d * j ∧
+    ∀ i, i ≤ j → ∃ g, BatchTank.Cycle a b C n g ∧
+      2 * BatchTank.occupancy g n = base + 2 * d * i := by
+  induction q generalizing h with
+  | zero => omega
+  | succ q ih =>
+    rcases step h cy with he | ⟨g, cg, he⟩
+    · refine ⟨0, by simpa using he, ?_⟩
+      intro i hi
+      rw [show i = 0 by omega]
+      exact ⟨h, cy, by simpa using he⟩
+    · obtain ⟨j, hj, hr⟩ := ih g cg (by omega)
+      have hnew : 2 * BatchTank.occupancy h n = base + 2 * d * (j + 1) := by
+        rw [Nat.mul_succ (2 * d) j]
+        omega
+      refine ⟨j + 1, hnew, ?_⟩
+      intro i hi
+      by_cases hiv : i = j + 1
+      · rw [hiv]
+        exact ⟨h, cy, hnew⟩
+      · exact hr i (by omega)
+

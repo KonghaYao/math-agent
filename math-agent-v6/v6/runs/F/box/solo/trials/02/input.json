@@ -1,0 +1,9 @@
+{
+  "id": "ce4b6132-cbb5-4132-8785-24fa6e405e36/solo",
+  "num": 2,
+  "source": "import Problem\ntheorem q1 : True := by exact @List.Perm.of_subset\ntheorem q2 : True := by exact @List.Perm.of_subset_of_length_le\ntheorem q3 : True := by exact @List.perm_of_subset_of_length_le\ntheorem q4 : True := by exact @List.perm_ext_iff_of_nodup\ntheorem q5 : True := by exact @List.Nodup.map_on\ntheorem q6 : True := by exact @List.nodup_map_iff_inj_on\ntheorem q7 : True := by exact @List.Perm.sum_eq\ntheorem q8 : True := by exact @List.Nodup.subperm\ntheorem q9 : True := by exact @Nat.gcd_mul_right\ntheorem q10 : True := by exact @Nat.mod_eq_of_lt\ntheorem q11 : True := by exact @Nat.add_mul_mod_self_left\ntheorem q12 : True := by exact @Nat.dvd_sub\ntheorem q13 : True := by exact @Nat.dvd_sub'\ntheorem q14 : True := by exact @Nat.dvd_of_mul_dvd_mul_left\ntheorem q15 : True := by exact @List.range_succ\ntheorem q16 : True := by exact @List.Perm.of_eq_count\ntheorem q17 : True := by exact @Nat.dvd_add_iff_right\ntheorem q18 : True := by exact @Nat.mod_add_div\n\n",
+  "digest": "6f42cf6246f09b9fe06e7d22a012f76150fc0978df7eb26fba64b23b74dc1820",
+  "request": "6f197c46e0dbf48ff604a8fc338a870a1079f5de21753861c978c2fcfc87d5b5",
+  "problem": "5bb340e11438633bc5d2a4840c670807f0dacb29d79e48db674455c4607b225a",
+  "at": 1797126086401
+}

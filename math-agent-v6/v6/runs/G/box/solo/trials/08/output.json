@@ -1,0 +1,9 @@
+{
+  "input": "c8b175f0c0e92b7e29f8e6c54947a90eb53f64fa02d742bf838317fe61c198d2",
+  "at": 1797125741459,
+  "elapsed": 2471,
+  "num": 8,
+  "left": 10,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:201:33: error(lean.unknownIdentifier): Unknown constant `Bool.true_ne_false`\n"
+}

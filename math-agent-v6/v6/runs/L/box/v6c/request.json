@@ -1,0 +1,68 @@
+{
+  "id": "4503e363-b6f8-4fb8-b256-5906bb506781/v6c",
+  "sent": 1797126737976,
+  "deadline": 1797127037976,
+  "problem": "import Std\n\nnamespace RingRoutes\n\ndef total (n : Nat) (f : Nat → Nat) : Nat :=\n  ((List.range n).map f).sum\n\ndef Ring (n m : Nat) (w : Nat → Nat) : Prop :=\n  (∀ i, w i ≤ 1) ∧ (∀ i, w (i + n) = w i) ∧ total n w = m\n\ndef between (w : Nat → Nat) (i d : Nat) : Nat :=\n  total d (fun j => w (i + 1 + j))\n\ndef score (n : Nat) (w : Nat → Nat) : Nat :=\n  total n fun i =>\n    total n fun d =>\n      if w i = w (i + d + 1) then 0 else\n        (d + 1) * 2 ^ between w i d\n\ndef benchmark (n m : Nat) : Nat :=\n  total n fun k => (n + (k * m) % n) * 2 ^ ((k * m) / n)\n\nend RingRoutes\n\nopen RingRoutes\n\ndef Claim : Prop :=\n  ∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → Ring n m w →\n    let lhs := score n w + 2 * (benchmark n m + n)\n    let rhs := 2 * n * (n + 1 - m) * 2 ^ m\n    lhs ≤ rhs ∧\n      (lhs = rhs ↔ ∃ b : Nat, b < n ∧ ∀ i : Nat,\n        w i = ((i + 1) * m + b) / n - (i * m + b) / n)\n\n",
+  "task": "# Routes on a binary ring\n\nLet \\(n\\ge 1\\) and \\(0\\le m\\le n\\) be integers. Place \\(m\\) ones and \\(n-m\\) zeros on a ring of \\(n\\) sites. Write \\(w_i\\) for the symbol at site \\(i\\), with indices starting at zero and extended periodically to all nonnegative integers.\n\nFor each starting site \\(0\\le i<n\\) and each clockwise distance \\(1\\le h\\le n\\), consider the route from \\(i\\) to \\(i+h\\). If the two endpoint symbols agree, its score is zero. If they differ, its score is\n\\[\nh\\,2^{w_{i+1}+\\cdots+w_{i+h-1}}.\n\\]\nAn empty sum is zero. Let \\(S(w)\\) be the sum of the scores of all these routes.\n\nFor \\(0\\le k<n\\), let \\(q_k,r_k\\) be the quotient and remainder on dividing \\(km\\) by \\(n\\). Put\n\\[\nB(n,m)=\\sum_{k=0}^{n-1}(n+r_k)2^{q_k}.\n\\]\nProve that\n\\[\nS(w)+2\\bigl(B(n,m)+n\\bigr)\\le 2n(n+1-m)2^m,\n\\]\nwith equality if and only if there exists an integer \\(0\\le b<n\\) such that for every \\(i\\ge0\\),\n\\[\nw_i=\\left\\lfloor\\frac{(i+1)m+b}{n}\\right\\rfloor\n    -\\left\\lfloor\\frac{im+b}{n}\\right\\rfloor .\n\\]\n\n## Submission\n\nUse Lean 4.24.0 and the supplied Problem.lean unchanged. Submit Solution.lean beginning with\n\n```lean\nimport Problem\n```\n\nYou may add helper definitions and lemmas. End with a proof under the unchanged declaration\n\n```lean\ntheorem solution : Claim := by\n  -- your proof\n```\n\nUse only the supplied problem and Lean's standard distribution. The proof must check without placeholders, new axioms, or trusted computational shortcuts.\n",
+  "contract": "You are an isolated research context. Only read this request and your own files in its directory. Do not read other roles, the evaluator, external sources, web or other tools. Never delegate or upload. Local IO is permitted. Compiler use only via the specified command when supplied. Work in English. Provide mathematical deliverables, no hidden reasoning. Write a single JSON object to response.tmp then rename atomically to response.json next to your request. Do not alter the request. Report only delivery status outside. Prove your assigned conditional theorem. Your submission begins with the exact provided preamble. Follow it with optional helper declarations whose names all start with helperPrefix, then paste your exact header once and prove it. Use ONLY your own helpers and preamble. Premises are local binders of the main theorem. You may pass them to helpers with explicit arguments. All shared code is immutable. No theorem solution. Lean 4.24.0. Use only import Problem on line 1, followed by plain top-level theorem, def or noncomputable def declarations. No other imports, comments with active directives, commands, namespaces, opens, private, attributes, options, axioms, unsafe or meta code, native_decide, admits or placeholders. Keep each top-level declaration starting on its own unindented line. Use classical inside a tactic block if needed. Use only what the public module imports. Never put a command or import in a declaration body. Return {id, status:\"COMPLETE\"|\"PARTIAL\", source:\"exact full contents of the file you submit\", summary:\"short verifiable mathematical statement of progress\", gap:\"first missing mathematical or Lean obligation if incomplete\", familiarity:\"method\"|\"likely-seen\"|\"unknown\"|\"unfamiliar\"}. Supply whatever progress you have even at the budget limit. Status only signals intent, the controller grades the actual bytes. Time-limited experiment. All solvers have the exact same interface plan. The team must follow its assigned template. An individual solving the entire problem may freely choose a different route. Write the best complete Lean source you can to scratch.lean in your own directory BEFORE cutoff (epoch milliseconds). Budget 210 seconds from group dispatch INCLUDING startup. Check time by Date.now(). No coding or compiler use after cutoff. A source already written in full before cutoff may be submitted as is with a JSON progress report within 90 further seconds. Deliver response.json even if partial. Do not wait for the deadline once finished.",
+  "cutoff": 1797126947968,
+  "templates": [
+    {
+      "target": "v6a",
+      "preamble": "import Problem\n\ndef v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))\n\n",
+      "header": "theorem v6a : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m) :=",
+      "scope": "Establish the exact identity relating the route score to the sum over cyclic windows.",
+      "helperPrefix": "aa_"
+    },
+    {
+      "target": "v6b",
+      "preamble": "import Problem\n\ndef v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))\n\n",
+      "header": "theorem v6b : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n)) :=",
+      "scope": "Prove the benchmark lower bound for the window sum and characterize equality by the two strict inequalities for every cyclic window of length less than n.",
+      "helperPrefix": "bb_"
+    },
+    {
+      "target": "v6c",
+      "preamble": "import Problem\n\ndef v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))\n\n",
+      "header": "theorem v6c (v6a : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m)) (v6b : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n))) : Claim :=",
+      "scope": "Establish the equivalence between the window conditions and the prescribed formula with one common offset for all nonnegative sites, and conclude the claim.",
+      "helperPrefix": "cc_"
+    }
+  ],
+  "plan": {
+    "shared": "def v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))",
+    "parts": [
+      {
+        "name": "v6a",
+        "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m",
+        "deps": [],
+        "scope": "Establish the exact identity relating the route score to the sum over cyclic windows.",
+        "prefix": "aa_"
+      },
+      {
+        "name": "v6b",
+        "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n)",
+        "deps": [],
+        "scope": "Prove the benchmark lower bound for the window sum and characterize equality by the two strict inequalities for every cyclic window of length less than n.",
+        "prefix": "bb_"
+      },
+      {
+        "name": "v6c",
+        "goal": "Claim",
+        "deps": [
+          "v6a",
+          "v6b"
+        ],
+        "scope": "Establish the equivalence between the window conditions and the prescribed formula with one common offset for all nonnegative sites, and conclude the claim.",
+        "prefix": "cc_"
+      }
+    ]
+  },
+  "target": "v6c",
+  "preamble": "import Problem\n\ndef v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))\n\n",
+  "header": "theorem v6c (v6a : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m)) (v6b : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n))) : Claim :=",
+  "scope": "Establish the equivalence between the window conditions and the prescribed formula with one common offset for all nonnegative sites, and conclude the claim.",
+  "helperPrefix": "cc_",
+  "limit": 6,
+  "command": "node src/check.ts L v6c scratch.lean"
+}

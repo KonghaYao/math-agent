@@ -1,0 +1,25 @@
+{
+  "id": "bf6f57cf-4ce4-4ddf-b143-207864868c8a/planner",
+  "shared": "",
+  "parts": [
+    {
+      "goal": "∀ a b c : Nat, a * c = b * b + 21 → Admissible a → Admissible c → a ≤ c → (a = 1 ∧ b = 0 ∧ c = 21) ∨ ∃ d e : Nat, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e",
+      "deps": [],
+      "scope": "Classify every admissible triple with ordered diagonal entries as the terminal triple or an expansion of an admissible triple with smaller middle entry."
+    },
+    {
+      "goal": "∀ a d e : Nat, a * e = d * d + 21 → ∀ r : Frame, Represents a (a + d) (a + d + d + e) r → ∃ s : Frame, Represents a d e s ∧ r = ⟨s.x, s.y, s.x + s.z, s.y + s.w⟩",
+      "deps": [],
+      "scope": "Establish that every nonnegative frame representing an expanded triple comes from a nonnegative frame for the original triple by the displayed column addition."
+    },
+    {
+      "goal": "Claim",
+      "deps": [
+        "v6a",
+        "v6b"
+      ],
+      "scope": "Prove the complete equivalence and uniqueness for arbitrary diagonal order, including necessity of admissibility, the terminal case and the forward correspondence of frames."
+    }
+  ],
+  "risk": "The numerical classification includes all small reduced triples. The reverse correspondence must hold even when d is zero or a coordinate vanishes. Uniqueness in Claim is unconditional."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "b5c745ca-1d23-4942-b1b4-7a2a10db83ed/review2",
+  "votes": [
+    {
+      "digest": "0e5d9f19292d247229e3f394df5ee68e27c606e56a7653b564ad32c8962dc2ac",
+      "decision": "ACCEPT",
+      "evidence": "The only import is Problem and the final theorem proves its unmodified Claim. In classify, the forward implication actually applies cut to the two locally closed sets (lines 96–123). Sat supplies the missing crossing case when three successive boundary contacts are distinct, forcing two boundary links and hence spans. Conversely, pg and qg lift local paths, and spans connects all three representatives in G. The bridge lemma proves cut by global path induction using both edge orientations, Fits on each side and post hp to handle either copy of p. The overlap argument also covers u or v on the boundary. In pointwise the second bridge instance exchanges only C,D, and flipEq plus post and symmetry give the right boundary transposition. The eight trip facts come from the two actual path equivalences. balProp and balMark account for both equal-hit corrections, and markedEq expands the existential over both copies of r. permGap, bappend and bswap reindex the original ordered Choices sums, with bswap applied solely to the upper-target term. countEq casts the Nat counts before subtraction. The final application uses csub to inherit OnSide for every selection. Unused Valid and distinctness hypotheses impose no extra restrictions. I found no placeholder, added axiom or native evaluation in the source."
+    },
+    {
+      "digest": "76d3b052510f670420b0fa4131ec97a48dd2d66f5b36870e44083c0ffda02d6e",
+      "decision": "ACCEPT",
+      "evidence": "v6a proves both directions of separation. A coloring by global reachability to the target gives the forward implication. For the converse aa_local extends each compatible assignment to locally constant colors. The agree proof uses T p for the upper p copy, and aa_ends, aa_split and aa_along transfer agreement to every path, including boundary terminals. The conditional premise in v6b is essential. Lines 441–445 apply v6a at (C,D,false) and (D,C,true), use bb_switch on the second result, then compose both with bb_sep_ok and bb_num_neg. These equalities n0 and n1 rewrite the two complemented separation indicators of bb_finite into the actual global path indicators at line 449. The finite rule uses ordinary decide over twelve Bool variables, with both restrictions proved for arbitrary local graphs by bb_good_ok. bb_num_mark checks exactly the two r copies and the hit equivalence. In v6c, cc_both_swap exchanges right choices in the upper count only. Under both sum congruences line 721 directly applies its v6b premise to replace that paired integrand, supplying both OnSide proofs via cc_side. cc_count, cc_hit_perm, cc_both_app, cc_gap, cc_marked and distributivity preserve the original multiplicities, signs and both correction products. The final application v6c (v6b v6a) discharges both premises and has exactly type Claim. Only Problem is imported and no extra assumption, placeholder or bypass appears."
+    }
+  ]
+}

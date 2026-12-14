@@ -1,0 +1,9 @@
+{
+  "input": "75d2c915942db5f996b85d7ffb9dea40c7babf4f363266bc5ae19555cedba914",
+  "at": 1797126010265,
+  "elapsed": 1882,
+  "num": 2,
+  "left": 3,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:196:27: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  c - d ≥ 1\n  b ≥ 0\n  b - c ≥ 1\n  b - d ≥ 1\n  a ≥ 0\n  a - b ≤ 0\nwhere\n a := ↑↑x.succ\n b := ↑q\n c := ↑↑x\n d := ↑↑y\nCandidate.lean:208:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≤ 0\nwhere\n a := ↑↑0\n b := ↑q\n"
+}

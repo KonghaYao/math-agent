@@ -1,0 +1,15 @@
+{
+  "id": "b5c745ca-1d23-4942-b1b4-7a2a10db83ed/review3",
+  "votes": [
+    {
+      "digest": "0e5d9f19292d247229e3f394df5ee68e27c606e56a7653b564ad32c8962dc2ac",
+      "decision": "ACCEPT",
+      "evidence": "Direct proof of the imported Claim. In classify the forward implication applies the cut hypothesis to the specific P- and Q-closed sets L and R. Sat proves their agreement on the three boundary representatives, and the converse uses pg, qg and transitivity to realize the paths in meet. In bridge the cut is proved by induction on the global path, using OnSide for both orientations of a horizontal step and post hp to transfer agreement to (p,true). The initial and final steps use only Fits, so terminals on the boundary are included. In pointwise the second bridge uses D,C and the upper target. flipEq and xp convert this to the swapped right boundary data. The trip premises come from actual reachability equivalences, and balProp and balMark turn the difference into the product minus exactly the two equal-hit terms. markedEq expands the Boolean existential of Marked. permGap, bappend and bswap preserve multiplicities, with the right choices exchanged only in the upper count. csub supplies the four local side hypotheses. Valid and distinctness are unnecessary for this argument. The source has only import Problem and an unconditional solution, with no proof bypass apparent."
+    },
+    {
+      "digest": "76d3b052510f670420b0fa4131ec97a48dd2d66f5b36870e44083c0ffda02d6e",
+      "decision": "ACCEPT",
+      "evidence": "The modular premises supply essential equalities. v6a proves the separation criterion by coloring the global target component in one direction and gluing aa_local colorings in the other. The permanent link gives agreement at (p,true), and Fits allows either terminal to be shared. In v6b the parameter v6a gives h0 for C,D,false and h1 for D,C,true. bb_switch transports h1 by swapping the r colors while preserving the p color. The two equivalences are composed with bb_sep_ok and passed through bb_num_neg to get n0 and n1, which rewrite the two separation indicators in bb_finite into precisely the two global path indicators. bb_good_ok proves the finite rule's consistency premises by path symmetry and composition. Ordinary decide is used for that Boolean rule. bb_num_mark translates the existential and hit equivalence of Marked. In v6c, cc_hit_perm, cc_both_app and cc_both_swap give the paired sum over all ordered choices. The parameter v6b directly proves its summand equality under two cc_both_congr applications, using cc_side on the four memberships. Distribution and cc_gap and cc_marked recover the requested integer formula. The final application v6c (v6b v6a) discharges both premises without extra assumptions, imports or placeholders."
+    }
+  ]
+}

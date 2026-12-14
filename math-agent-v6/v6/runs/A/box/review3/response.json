@@ -1,0 +1,15 @@
+{
+  "id": "bf6f57cf-4ce4-4ddf-b143-207864868c8a/review3",
+  "votes": [
+    {
+      "digest": "233b7b78247051fc88be120e20db4b8d1af40a35574eb146aac070bbb4849b2b",
+      "decision": "ACCEPT",
+      "evidence": "Both conditional parameters of v6c are used substantively in solveAll. Its ordered case splits on v6a a b c h ha hc hac. The terminal equalities identify cc_terminal, while the other equalities put the target in the lifted form and hd, he, hae justify ih d hd a e he ha hae. For arbitrary competing s, v6b a d e he s hs supplies t, ht, hst. The equation hst and the recursive uniqueness hu t ht identify s with the lifted witness. The final application supplies both proved lemmas. In v6a, b<a forces a≤11, and among admissible positive a=1,4,6,9,10 only a=1 gives an admissible integral c with b<a≤c. Otherwise a>0 and b=a+d give a*e=d²+21 and d<b. If e were 2 mod 3, a=d=0 mod 3 would force c=2 mod 3. If e were 3 mod 4, a=2 mod 4 and odd d would force c=3 mod 4. For v6b, bb_det gives (xw-yz)²=1 over the integers. If x>z, the dot product bound forces w>y and y>0, making xw-yz≥x+y>1. The swapped argument proves y≤w, so the inverse uses genuine nonnegative differences. Forward lifting, involutive column swap, the explicit (1,0,0,1) terminal witness, and norm residues together give the exact equivalence and uniqueness for all frames. The final proof term has the stated Claim type and introduces no assumption or placeholder."
+    },
+    {
+      "digest": "4399dcfc74251e1c755cb51298339557e767b09ff31b472c61c9a063e42472df",
+      "decision": "ACCEPT",
+      "evidence": "norm_adm checks the two exact excluded residues. For reduce_adm, modulo 3 either one endpoint vanishes and b vanishes, or both endpoints are 1 and b is ±1. Modulo 4 the only endpoint pairs are (1,1) with b even and (1,2),(2,1) with b odd. Thus d=c+a−2b is admissible. In the ordered b<a case, (b+1)²≤a²≤b²+21 gives b≤10 and a≤11, within the finite decision bounds. For a=4,9 divisibility fails, for a=6 the only c is 5, and for a=10 the possibilities 3,7 are excluded. The remaining a=1 forces b=0,c=21 with exactly the frame in first_unique. In the a≤b case, a>0 and a(c+a−2b)=(b−a)²+21 ensure d is defined without truncation and a+d<a+c, so ascend_sorted legitimately applies ih. coord_pair uses the determinant equation to bound each signed cross-product difference by 1. A larger first coordinate would force the other coordinate strictly smaller and positive in the first column, contradicting that bound. Hence shorten_rep has nonnegative differences and extendPair recovers every competitor. extend_unique uses this inverse and the smaller problem's uniqueness. Swapping twice is the identity, so ascend covers both orders. represented_adm recovers admissibility from any witness for the unconditional uniqueness clause. The final theorem proves Claim with no extra hypothesis, axiom or placeholder."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "5afdea76-afc5-4131-930f-ec705dd46bbd/solo",
+  "num": 1,
+  "source": "import Problem\ndef a1 := @List.countP_flatMap\ndef a2 := @List.countP_map\ndef a3 := @List.finRange_succ\ndef a4 := @List.nodup_finRange\ndef a5 := @List.mem_finRange\ndef a6 := @List.erase_cons_head\ndef a7 := @List.erase_cons_tail\ndef a8 := @List.Nodup.mem_erase_iff\ndef a9 := @List.Nodup.erase\ndef a10 := @List.length_erase_of_mem\ndef a11 := @List.Sublist.cons_cons_iff\ndef a12 := @List.cons_sublist_cons\ndef a13 := @List.sublist_cons_iff\ndef a14 := @List.countP_le_countP\ndef a15 := @List.countP_mono\ndef a16 := @List.countP_eq_zero\ndef a17 := @List.Sublist.length_le\ndef a18 := @List.sum_map_erase\ndef a19 := @List.sum_erase_add\ndef a20 := @List.Nodup.length_le\ndef a21 := @List.drop_append_of_le_length\ndef a22 := @List.take_append_of_le_length\ndef a23 := @List.drop_left\ndef a24 := @List.Nodup.append_left\ndef a25 := @List.Nodup.of_append_right\ndef a26 := @List.take_append_drop\ndef a27 := @List.nodup_cons\ndef a28 := @List.sublist_append_right\ndef a29 := @List.Nodup.sublist\ndef a30 := @List.Sublist.drop\ndef a31 := @List.drop_sublist\n",
+  "digest": "4be250174a338eda2dba3716cc1990e147263ac044ae4044efbc05473c20abeb",
+  "request": "5b5c54945f8d97bf18809b74478f56b470d5ba824497640e0944b05cea5a9a4f",
+  "problem": "f7366cf34dbc8a18c239302d869bc2af2cc968ad35f4866723247c765c4276e7",
+  "at": 1797125636045
+}

@@ -1,0 +1,4276 @@
+{
+  "parts": {
+    "v6a": {
+      "target": "v6a",
+      "digest": "56cff658bf8458a7a6c87f888515083237b747445633ff43b1a08379929a74b7",
+      "bytes": 3036,
+      "pass": true,
+      "status": "pass",
+      "diagnostic": "",
+      "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "reachable": [
+        "v6a",
+        "aa_small",
+        "v6a._proof_1",
+        "v6a._proof_2",
+        "v6a._proof_3",
+        "v6a._proof_4",
+        "v6a._proof_5",
+        "v6a._proof_6",
+        "v6a._proof_7",
+        "aa_pres",
+        "aa_small._proof_1",
+        "aa_small._proof_2",
+        "aa_small._proof_3",
+        "aa_small._proof_4",
+        "aa_small._proof_5",
+        "aa_small._proof_6",
+        "aa_small._proof_7",
+        "aa_small._proof_8",
+        "aa_small._proof_9",
+        "aa_small._proof_10",
+        "aa_small._proof_11",
+        "aa_small._proof_12",
+        "aa_small._proof_13",
+        "aa_small._proof_14",
+        "aa_small._proof_15",
+        "aa_small._proof_16",
+        "aa_small._proof_17",
+        "aa_small._proof_18",
+        "aa_small._proof_19",
+        "aa_small._proof_20",
+        "aa_small._proof_21",
+        "aa_small._proof_22",
+        "aa_small._proof_23",
+        "aa_small._proof_24",
+        "aa_small._proof_25",
+        "aa_small._proof_26",
+        "aa_small._proof_27",
+        "aa_small._proof_28",
+        "aa_small._proof_29",
+        "aa_small._proof_30",
+        "aa_small._proof_31",
+        "aa_small._proof_32",
+        "aa_small._proof_33",
+        "aa_small._proof_34",
+        "aa_small._proof_35",
+        "aa_small._proof_36",
+        "aa_small._proof_37",
+        "aa_small._proof_38",
+        "aa_small._proof_39",
+        "aa_small._proof_40",
+        "aa_small._proof_41",
+        "aa_small._proof_42",
+        "aa_small._proof_43",
+        "aa_small._proof_44",
+        "aa_small._proof_45",
+        "aa_small._proof_46",
+        "aa_small._proof_47",
+        "aa_small._proof_48",
+        "aa_small._proof_49",
+        "aa_small._proof_50",
+        "aa_small._proof_51",
+        "aa_small._proof_52",
+        "aa_small._proof_53",
+        "aa_small._proof_54",
+        "aa_small._proof_55",
+        "aa_pres._proof_1",
+        "aa_pres._proof_2",
+        "aa_pres._proof_3",
+        "aa_pres._proof_4",
+        "aa_pres._proof_5",
+        "aa_pres._proof_6",
+        "aa_pres._proof_7",
+        "aa_pres._proof_8",
+        "aa_pres._proof_9",
+        "aa_pres._proof_10",
+        "aa_pres._proof_11",
+        "aa_pres._proof_12",
+        "aa_pres._proof_13",
+        "aa_pres._proof_14",
+        "aa_pres._proof_15",
+        "aa_pres._proof_16",
+        "aa_pres._proof_17",
+        "aa_pres._proof_18",
+        "aa_pres._proof_19",
+        "aa_pres._proof_20",
+        "aa_pres._proof_21",
+        "aa_pres._proof_22"
+      ],
+      "edges": [
+        [
+          "v6a",
+          "aa_small"
+        ],
+        [
+          "v6a",
+          "v6a._proof_1"
+        ],
+        [
+          "v6a",
+          "v6a._proof_2"
+        ],
+        [
+          "v6a",
+          "v6a._proof_3"
+        ],
+        [
+          "v6a",
+          "v6a._proof_4"
+        ],
+        [
+          "v6a",
+          "v6a._proof_5"
+        ],
+        [
+          "v6a",
+          "v6a._proof_6"
+        ],
+        [
+          "v6a",
+          "v6a._proof_7"
+        ],
+        [
+          "v6a",
+          "aa_pres"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_1"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_2"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_3"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_4"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_5"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_6"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_7"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_8"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_9"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_10"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_11"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_12"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_13"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_14"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_15"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_16"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_17"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_18"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_19"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_20"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_21"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_22"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_23"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_24"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_25"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_26"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_27"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_28"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_29"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_30"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_31"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_32"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_33"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_34"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_35"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_36"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_37"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_38"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_39"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_40"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_41"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_42"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_43"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_44"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_45"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_46"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_47"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_48"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_49"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_50"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_51"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_52"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_53"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_54"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_55"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_1"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_2"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_3"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_4"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_5"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_6"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_7"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_8"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_9"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_10"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_11"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_12"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_13"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_14"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_15"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_16"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_17"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_18"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_19"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_20"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_21"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_22"
+        ]
+      ],
+      "usedArgs": {
+        "aa_pres": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_10": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_11": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_12": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_13": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_14": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_15": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_16": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_17": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_18": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_19": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_20": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_21": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_22": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_4": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_5": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_6": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_7": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_8": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_9": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_10": [
+          true,
+          true
+        ],
+        "aa_small._proof_11": [
+          true,
+          true
+        ],
+        "aa_small._proof_12": [
+          true,
+          true
+        ],
+        "aa_small._proof_13": [
+          true,
+          true
+        ],
+        "aa_small._proof_14": [
+          true,
+          true
+        ],
+        "aa_small._proof_15": [
+          true,
+          true
+        ],
+        "aa_small._proof_16": [
+          true,
+          true
+        ],
+        "aa_small._proof_17": [
+          true,
+          true
+        ],
+        "aa_small._proof_18": [
+          true,
+          true
+        ],
+        "aa_small._proof_19": [
+          true,
+          true
+        ],
+        "aa_small._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_20": [
+          true,
+          true
+        ],
+        "aa_small._proof_21": [
+          true,
+          true
+        ],
+        "aa_small._proof_22": [
+          true,
+          true
+        ],
+        "aa_small._proof_23": [
+          true,
+          true
+        ],
+        "aa_small._proof_24": [
+          true,
+          true
+        ],
+        "aa_small._proof_25": [
+          true,
+          true
+        ],
+        "aa_small._proof_26": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_27": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_28": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_29": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_30": [
+          true,
+          true
+        ],
+        "aa_small._proof_31": [
+          true,
+          true
+        ],
+        "aa_small._proof_32": [
+          true,
+          true
+        ],
+        "aa_small._proof_33": [
+          true,
+          true
+        ],
+        "aa_small._proof_34": [
+          true,
+          true
+        ],
+        "aa_small._proof_35": [
+          true,
+          true
+        ],
+        "aa_small._proof_36": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_37": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_38": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_39": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_40": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_41": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_42": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_43": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_44": [
+          true,
+          true
+        ],
+        "aa_small._proof_45": [
+          true,
+          true
+        ],
+        "aa_small._proof_46": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_47": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_48": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_49": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_50": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_51": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_52": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_53": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_54": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_55": [
+          true,
+          true
+        ],
+        "aa_small._proof_6": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_7": [
+          true,
+          true
+        ],
+        "aa_small._proof_8": [
+          true,
+          true
+        ],
+        "aa_small._proof_9": [
+          true,
+          true
+        ],
+        "v6a": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_2": [
+          true,
+          true
+        ],
+        "v6a._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_4": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_7": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "paths": {
+        "v6a": [
+          "v6a"
+        ],
+        "aa_small": [
+          "v6a",
+          "aa_small"
+        ],
+        "v6a._proof_1": [
+          "v6a",
+          "v6a._proof_1"
+        ],
+        "v6a._proof_2": [
+          "v6a",
+          "v6a._proof_2"
+        ],
+        "v6a._proof_3": [
+          "v6a",
+          "v6a._proof_3"
+        ],
+        "v6a._proof_4": [
+          "v6a",
+          "v6a._proof_4"
+        ],
+        "v6a._proof_5": [
+          "v6a",
+          "v6a._proof_5"
+        ],
+        "v6a._proof_6": [
+          "v6a",
+          "v6a._proof_6"
+        ],
+        "v6a._proof_7": [
+          "v6a",
+          "v6a._proof_7"
+        ],
+        "aa_pres": [
+          "v6a",
+          "aa_pres"
+        ],
+        "aa_small._proof_1": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_1"
+        ],
+        "aa_small._proof_2": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_2"
+        ],
+        "aa_small._proof_3": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_3"
+        ],
+        "aa_small._proof_4": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_4"
+        ],
+        "aa_small._proof_5": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_5"
+        ],
+        "aa_small._proof_6": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_6"
+        ],
+        "aa_small._proof_7": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_7"
+        ],
+        "aa_small._proof_8": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_8"
+        ],
+        "aa_small._proof_9": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_9"
+        ],
+        "aa_small._proof_10": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_10"
+        ],
+        "aa_small._proof_11": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_11"
+        ],
+        "aa_small._proof_12": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_12"
+        ],
+        "aa_small._proof_13": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_13"
+        ],
+        "aa_small._proof_14": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_14"
+        ],
+        "aa_small._proof_15": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_15"
+        ],
+        "aa_small._proof_16": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_16"
+        ],
+        "aa_small._proof_17": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_17"
+        ],
+        "aa_small._proof_18": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_18"
+        ],
+        "aa_small._proof_19": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_19"
+        ],
+        "aa_small._proof_20": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_20"
+        ],
+        "aa_small._proof_21": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_21"
+        ],
+        "aa_small._proof_22": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_22"
+        ],
+        "aa_small._proof_23": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_23"
+        ],
+        "aa_small._proof_24": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_24"
+        ],
+        "aa_small._proof_25": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_25"
+        ],
+        "aa_small._proof_26": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_26"
+        ],
+        "aa_small._proof_27": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_27"
+        ],
+        "aa_small._proof_28": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_28"
+        ],
+        "aa_small._proof_29": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_29"
+        ],
+        "aa_small._proof_30": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_30"
+        ],
+        "aa_small._proof_31": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_31"
+        ],
+        "aa_small._proof_32": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_32"
+        ],
+        "aa_small._proof_33": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_33"
+        ],
+        "aa_small._proof_34": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_34"
+        ],
+        "aa_small._proof_35": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_35"
+        ],
+        "aa_small._proof_36": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_36"
+        ],
+        "aa_small._proof_37": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_37"
+        ],
+        "aa_small._proof_38": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_38"
+        ],
+        "aa_small._proof_39": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_39"
+        ],
+        "aa_small._proof_40": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_40"
+        ],
+        "aa_small._proof_41": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_41"
+        ],
+        "aa_small._proof_42": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_42"
+        ],
+        "aa_small._proof_43": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_43"
+        ],
+        "aa_small._proof_44": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_44"
+        ],
+        "aa_small._proof_45": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_45"
+        ],
+        "aa_small._proof_46": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_46"
+        ],
+        "aa_small._proof_47": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_47"
+        ],
+        "aa_small._proof_48": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_48"
+        ],
+        "aa_small._proof_49": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_49"
+        ],
+        "aa_small._proof_50": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_50"
+        ],
+        "aa_small._proof_51": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_51"
+        ],
+        "aa_small._proof_52": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_52"
+        ],
+        "aa_small._proof_53": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_53"
+        ],
+        "aa_small._proof_54": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_54"
+        ],
+        "aa_small._proof_55": [
+          "v6a",
+          "aa_small",
+          "aa_small._proof_55"
+        ],
+        "aa_pres._proof_1": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_1"
+        ],
+        "aa_pres._proof_2": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_2"
+        ],
+        "aa_pres._proof_3": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_3"
+        ],
+        "aa_pres._proof_4": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_4"
+        ],
+        "aa_pres._proof_5": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_5"
+        ],
+        "aa_pres._proof_6": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_6"
+        ],
+        "aa_pres._proof_7": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_7"
+        ],
+        "aa_pres._proof_8": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_8"
+        ],
+        "aa_pres._proof_9": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_9"
+        ],
+        "aa_pres._proof_10": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_10"
+        ],
+        "aa_pres._proof_11": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_11"
+        ],
+        "aa_pres._proof_12": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_12"
+        ],
+        "aa_pres._proof_13": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_13"
+        ],
+        "aa_pres._proof_14": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_14"
+        ],
+        "aa_pres._proof_15": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_15"
+        ],
+        "aa_pres._proof_16": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_16"
+        ],
+        "aa_pres._proof_17": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_17"
+        ],
+        "aa_pres._proof_18": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_18"
+        ],
+        "aa_pres._proof_19": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_19"
+        ],
+        "aa_pres._proof_20": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_20"
+        ],
+        "aa_pres._proof_21": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_21"
+        ],
+        "aa_pres._proof_22": [
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_22"
+        ]
+      }
+    },
+    "v6b": {
+      "target": "v6b",
+      "digest": "e87805337b4882fc9af2b85187264ecbfa6fb45627752d8d6b3a34494e878d5b",
+      "bytes": 2888,
+      "pass": true,
+      "status": "pass",
+      "diagnostic": "",
+      "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "axioms": [
+        "Classical.choice",
+        "propext",
+        "Quot.sound"
+      ],
+      "reachable": [
+        "v6b",
+        "bb_det",
+        "bb_mono",
+        "v6b._proof_1",
+        "bb_diff",
+        "v6b._proof_2",
+        "v6b._proof_3",
+        "v6b._proof_4",
+        "v6b._proof_5",
+        "v6b._proof_6",
+        "bb_det._proof_1",
+        "bb_det._proof_2",
+        "bb_det._proof_3",
+        "bb_det._proof_4",
+        "bb_mono._proof_1",
+        "bb_mono._proof_2",
+        "bb_mono._proof_3",
+        "bb_mono._proof_4",
+        "bb_mono._proof_5",
+        "bb_mono._proof_6",
+        "bb_diff._proof_1",
+        "bb_diff._proof_2",
+        "bb_diff._proof_3"
+      ],
+      "edges": [
+        [
+          "v6b",
+          "bb_det"
+        ],
+        [
+          "v6b",
+          "bb_mono"
+        ],
+        [
+          "v6b",
+          "v6b._proof_1"
+        ],
+        [
+          "v6b",
+          "bb_diff"
+        ],
+        [
+          "v6b",
+          "v6b._proof_2"
+        ],
+        [
+          "v6b",
+          "v6b._proof_3"
+        ],
+        [
+          "v6b",
+          "v6b._proof_4"
+        ],
+        [
+          "v6b",
+          "v6b._proof_5"
+        ],
+        [
+          "v6b",
+          "v6b._proof_6"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_1"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_2"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_3"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_4"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_1"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_2"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_3"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_4"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_5"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_6"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_1"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_2"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_3"
+        ]
+      ],
+      "usedArgs": {
+        "bb_det": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_2": [
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_3": [
+          true,
+          true
+        ],
+        "bb_det._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_diff": [
+          true,
+          true,
+          true
+        ],
+        "bb_diff._proof_1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_diff._proof_2": [
+          true,
+          true
+        ],
+        "bb_diff._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_3": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_5": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "paths": {
+        "v6b": [
+          "v6b"
+        ],
+        "bb_det": [
+          "v6b",
+          "bb_det"
+        ],
+        "bb_mono": [
+          "v6b",
+          "bb_mono"
+        ],
+        "v6b._proof_1": [
+          "v6b",
+          "v6b._proof_1"
+        ],
+        "bb_diff": [
+          "v6b",
+          "bb_diff"
+        ],
+        "v6b._proof_2": [
+          "v6b",
+          "v6b._proof_2"
+        ],
+        "v6b._proof_3": [
+          "v6b",
+          "v6b._proof_3"
+        ],
+        "v6b._proof_4": [
+          "v6b",
+          "v6b._proof_4"
+        ],
+        "v6b._proof_5": [
+          "v6b",
+          "v6b._proof_5"
+        ],
+        "v6b._proof_6": [
+          "v6b",
+          "v6b._proof_6"
+        ],
+        "bb_det._proof_1": [
+          "v6b",
+          "bb_det",
+          "bb_det._proof_1"
+        ],
+        "bb_det._proof_2": [
+          "v6b",
+          "bb_det",
+          "bb_det._proof_2"
+        ],
+        "bb_det._proof_3": [
+          "v6b",
+          "bb_det",
+          "bb_det._proof_3"
+        ],
+        "bb_det._proof_4": [
+          "v6b",
+          "bb_det",
+          "bb_det._proof_4"
+        ],
+        "bb_mono._proof_1": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_1"
+        ],
+        "bb_mono._proof_2": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_2"
+        ],
+        "bb_mono._proof_3": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_3"
+        ],
+        "bb_mono._proof_4": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_4"
+        ],
+        "bb_mono._proof_5": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_5"
+        ],
+        "bb_mono._proof_6": [
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_6"
+        ],
+        "bb_diff._proof_1": [
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_1"
+        ],
+        "bb_diff._proof_2": [
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_2"
+        ],
+        "bb_diff._proof_3": [
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_3"
+        ]
+      }
+    },
+    "v6c": {
+      "target": "v6c",
+      "digest": "572095a42cf8a2dcafc8124a15879d5f9167beb997f59f250c6dcc243f25979f",
+      "bytes": 4742,
+      "pass": true,
+      "status": "pass",
+      "diagnostic": "",
+      "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "reachable": [
+        "v6c",
+        "cc_unique",
+        "cc_terminal",
+        "cc_forward",
+        "cc_swap",
+        "cc_necessary",
+        "cc_terminal._proof_1",
+        "cc_sq_one",
+        "cc_terminal._proof_2",
+        "cc_flip",
+        "cc_flip_rep",
+        "cc_admissible",
+        "cc_sq_one._proof_1",
+        "cc_admissible._proof_1",
+        "cc_admissible._proof_2"
+      ],
+      "edges": [
+        [
+          "v6c",
+          "cc_unique"
+        ],
+        [
+          "v6c",
+          "cc_terminal"
+        ],
+        [
+          "v6c",
+          "cc_forward"
+        ],
+        [
+          "v6c",
+          "cc_swap"
+        ],
+        [
+          "v6c",
+          "cc_necessary"
+        ],
+        [
+          "cc_terminal",
+          "cc_terminal._proof_1"
+        ],
+        [
+          "cc_terminal",
+          "cc_sq_one"
+        ],
+        [
+          "cc_terminal",
+          "cc_terminal._proof_2"
+        ],
+        [
+          "cc_swap",
+          "cc_unique"
+        ],
+        [
+          "cc_swap",
+          "cc_flip"
+        ],
+        [
+          "cc_swap",
+          "cc_flip_rep"
+        ],
+        [
+          "cc_necessary",
+          "cc_admissible"
+        ],
+        [
+          "cc_sq_one",
+          "cc_sq_one._proof_1"
+        ],
+        [
+          "cc_flip_rep",
+          "cc_flip"
+        ],
+        [
+          "cc_admissible",
+          "cc_admissible._proof_1"
+        ],
+        [
+          "cc_admissible",
+          "cc_admissible._proof_2"
+        ]
+      ],
+      "usedArgs": {
+        "cc_admissible": [
+          true,
+          true
+        ],
+        "cc_admissible._proof_1": [
+          true,
+          true
+        ],
+        "cc_admissible._proof_2": [
+          true,
+          true
+        ],
+        "cc_flip": [
+          true
+        ],
+        "cc_flip_rep": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_forward": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_necessary": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_sq_one": [
+          true,
+          true
+        ],
+        "cc_sq_one._proof_1": [
+          true,
+          true,
+          true
+        ],
+        "cc_swap": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_terminal": [],
+        "cc_terminal._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_terminal._proof_2": [
+          true,
+          true,
+          true
+        ],
+        "cc_unique": [
+          true,
+          true,
+          true
+        ],
+        "v6c": [
+          true,
+          true
+        ]
+      },
+      "paths": {
+        "v6c": [
+          "v6c"
+        ],
+        "cc_unique": [
+          "v6c",
+          "cc_unique"
+        ],
+        "cc_terminal": [
+          "v6c",
+          "cc_terminal"
+        ],
+        "cc_forward": [
+          "v6c",
+          "cc_forward"
+        ],
+        "cc_swap": [
+          "v6c",
+          "cc_swap"
+        ],
+        "cc_necessary": [
+          "v6c",
+          "cc_necessary"
+        ],
+        "cc_terminal._proof_1": [
+          "v6c",
+          "cc_terminal",
+          "cc_terminal._proof_1"
+        ],
+        "cc_sq_one": [
+          "v6c",
+          "cc_terminal",
+          "cc_sq_one"
+        ],
+        "cc_terminal._proof_2": [
+          "v6c",
+          "cc_terminal",
+          "cc_terminal._proof_2"
+        ],
+        "cc_flip": [
+          "v6c",
+          "cc_swap",
+          "cc_flip"
+        ],
+        "cc_flip_rep": [
+          "v6c",
+          "cc_swap",
+          "cc_flip_rep"
+        ],
+        "cc_admissible": [
+          "v6c",
+          "cc_necessary",
+          "cc_admissible"
+        ],
+        "cc_sq_one._proof_1": [
+          "v6c",
+          "cc_terminal",
+          "cc_sq_one",
+          "cc_sq_one._proof_1"
+        ],
+        "cc_admissible._proof_1": [
+          "v6c",
+          "cc_necessary",
+          "cc_admissible",
+          "cc_admissible._proof_1"
+        ],
+        "cc_admissible._proof_2": [
+          "v6c",
+          "cc_necessary",
+          "cc_admissible",
+          "cc_admissible._proof_2"
+        ]
+      }
+    }
+  },
+  "authors": {
+    "v6a": "v6a",
+    "v6b": "v6b",
+    "v6c": "v6c"
+  },
+  "files": {
+    "v6a": "import Problem\n\ntheorem aa_small (a b c : Nat) (h : a * c = b * b + 21)\n    (ha : Admissible a) (hc : Admissible c) (hac : a ≤ c) (hb : b < a) :\n    a = 1 ∧ b = 0 ∧ c = 21 := by\n  have hs : a * a ≤ b * b + 21 := by\n    rw [← h]\n    exact Nat.mul_le_mul_left a hac\n  have bound (k : Nat) (hk : b + k ≤ a) : a * k + b * k ≤ 21 := by\n    have p := Nat.mul_le_mul_left a hk\n    have q := Nat.mul_le_mul_left b hk\n    rw [Nat.mul_add, Nat.mul_comm a b] at p\n    rw [Nat.mul_add] at q\n    omega\n  have h1 := bound 1 hb\n  have ht : a ≤ 11 := by\n    apply Classical.byContradiction\n    intro hbig\n    have h2 := bound 2 (by omega)\n    omega\n  unfold Admissible at ha hc\n  have hal : a = 1 ∨ a = 4 ∨ a = 6 ∨ a = 9 ∨ a = 10 := by omega\n  have hbl : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨\n      b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8 ∨ b = 9 := by omega\n  rcases hal with rfl | rfl | rfl | rfl | rfl <;>\n    rcases hbl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>\n    omega\n\ntheorem aa_pres (a d e : Nat) (he : a * e = d * d + 21)\n    (ha : Admissible a) (hc : Admissible (a + d + d + e)) : Admissible e := by\n  unfold Admissible at *\n  constructor\n  · intro h\n    have hm : (a * e) % 3 = (d * d + 21) % 3 := congrArg (fun n => n % 3) he\n    rw [Nat.mul_mod a e, Nat.add_mod, Nat.mul_mod d d, h] at hm\n    have ca : a % 3 = 0 ∨ a % 3 = 1 := by omega\n    have cd : d % 3 = 0 ∨ d % 3 = 1 ∨ d % 3 = 2 := by omega\n    rcases ca with p | p <;> rcases cd with q | q | q <;>\n      rw [p, q] at hm <;> omega\n  · intro h\n    have hm : (a * e) % 4 = (d * d + 21) % 4 := congrArg (fun n => n % 4) he\n    rw [Nat.mul_mod a e, Nat.add_mod, Nat.mul_mod d d, h] at hm\n    have ca : a % 4 = 0 ∨ a % 4 = 1 ∨ a % 4 = 2 := by omega\n    have cd : d % 4 = 0 ∨ d % 4 = 1 ∨ d % 4 = 2 ∨ d % 4 = 3 := by omega\n    rcases ca with p | p | p <;> rcases cd with q | q | q | q <;>\n      rw [p, q] at hm <;> omega\n\ntheorem v6a : (∀ a b c : Nat, a * c = b * b + 21 → Admissible a → Admissible c → a ≤ c → (a = 1 ∧ b = 0 ∧ c = 21) ∨ ∃ d e : Nat, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e) := by\n  intro a b c h ha hc hac\n  by_cases hb : b < a\n  · exact Or.inl (aa_small a b c h ha hc hac hb)\n  right\n  have hap : 0 < a := by\n    apply Classical.byContradiction\n    intro hn\n    have haz : a = 0 := by omega\n    rw [haz, Nat.zero_mul] at h\n    omega\n  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (show a ≤ b by omega)\n  have hid : a * c = a * (a + d + d) + (d * d + 21) := by\n    rw [h, Nat.add_mul a d (a + d), Nat.mul_add a a d, Nat.mul_add d a d,\n      Nat.mul_comm d a, Nat.mul_add a (a + d) d, Nat.mul_add a a d]\n    omega\n  have hle : a + d + d ≤ c :=\n    Nat.le_of_mul_le_mul_left (show a * (a + d + d) ≤ a * c by omega) hap\n  obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hle\n  rw [Nat.mul_add a (a + d + d) e] at hid\n  have he : a * e = d * d + 21 := by omega\n  exact ⟨d, e, rfl, rfl, by omega, he, aa_pres a d e he ha hc⟩\n",
+    "v6b": "import Problem\n\ntheorem bb_diff (u v : Nat) (h : u*u + v*v = 1 + 2*u*v) : u ≤ v+1 := by\n  apply Classical.byContradiction\n  intro hn\n  obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le (show v+2 ≤ u by omega)\n  subst u\n  have h' : (v+2+k)*(v+2+k)+v*v=(k*k+4*k+4)+2*(v+2+k)*v := by\n    clear h hn\n    grind\n  omega\n\ntheorem bb_mono (x y z w K L : Nat) (hK : 0 < K)\n    (hd : K*x*x + L*y*y ≤ K*x*z + L*y*w)\n    (hu : x*w ≤ y*z + 1) : x ≤ z := by\n  apply Classical.byContradiction\n  intro h\n  have hz : z+1 ≤ x := by omega\n  have hx : 0 < x := by omega\n  have hlt := Nat.mul_lt_mul_of_pos_left (show z < x from hz) (Nat.mul_pos hK hx)\n  have hy : y<w := by\n    by_cases h' : y<w\n    · exact h'\n    have hw := Nat.mul_le_mul_left (L*y) (show w≤y by omega)\n    omega\n  have hw := Nat.mul_le_mul_left x (show y+1 ≤ w from hy)\n  have hz' := Nat.mul_le_mul_left y hz\n  rw [Nat.mul_add, Nat.mul_one] at hw hz'\n  rw [Nat.mul_comm y x] at hz'\n  have hzro : y=0 := by omega\n  subst y\n  simp at hd\n  omega\n\ntheorem bb_det (x y z w a d e : Nat)\n    (ha : a = x*x+21*y*y) (hb : a+d = x*z+21*y*w) (hc : a+d+d+e = z*z+21*w*w)\n    (h : a*e=d*d+21) :\n    x*w*(x*w)+y*z*(y*z) = 1+2*(x*w)*(y*z) := by\n  have H : (x*x+21*y*y)*(z*z+21*w*w)+21*(2*(x*w)*(y*z)) =\n      (x*z+21*y*w)*(x*z+21*y*w) + 21*(x*w*(x*w)+y*z*(y*z)) := by\n    clear ha hb hc h\n    grind\n  rw [← ha, ← hb, ← hc] at H\n  have H₁ : a*(a+d+d+e) = (a*a+(a*d+a*d))+a*e := by\n    clear ha hb hc h H\n    grind\n  have H₂ : (a+d)*(a+d) = (a*a+(a*d+a*d))+d*d := by\n    clear ha hb hc h H H₁\n    grind\n  rw [H₁,H₂] at H\n  omega\n\ntheorem v6b : (∀ a d e : Nat, a * e = d * d + 21 → ∀ r : Frame, Represents a (a + d) (a + d + d + e) r → ∃ s : Frame, Represents a d e s ∧ r = ⟨s.x, s.y, s.x + s.z, s.y + s.w⟩) := by\n  intro a d e h r hR\n  rcases r with ⟨x,y,z,w⟩\n  change a = x*x+21*y*y ∧ a+d = x*z+21*y*w ∧ a+d+d+e = z*z+21*w*w at hR\n  obtain ⟨ha,hb,hc⟩ := hR\n  have hdet := bb_det x y z w a d e ha hb hc h\n  have hxz : x ≤ z := by\n    apply bb_mono x y z w 1 21 (by decide)\n    · simp only [Nat.one_mul]\n      omega\n    · exact bb_diff _ _ hdet\n  have hyw : y ≤ w := by\n    apply bb_mono y x w z 21 1 (by decide)\n    · simp only [Nat.one_mul]\n      omega\n    · apply bb_diff\n      rw [Nat.add_comm (y*z*(y*z)) (x*w*(x*w)), hdet, Nat.mul_right_comm 2 (x*w) (y*z)]\n  obtain ⟨u,hu⟩ := Nat.exists_eq_add_of_le hxz\n  obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le hyw\n  subst z\n  subst w\n  have db : d = x*u+21*y*v := by\n    have H : x*(x+u)+21*y*(y+v) = (x*x+21*y*y)+(x*u+21*y*v) := by\n      clear ha hb hc h hdet hxz hyw\n      grind\n    omega\n  have dc : e = u*u+21*v*v := by\n    have H : (x+u)*(x+u)+21*(y+v)*(y+v) =\n        (x*x+21*y*y)+(x*u+21*y*v)+(x*u+21*y*v)+(u*u+21*v*v) := by\n      clear ha hb hc h hdet hxz hyw db\n      grind\n    omega\n  exact ⟨⟨x,y,u,v⟩, ⟨ha,db,dc⟩,rfl⟩\n",
+    "v6c": "import Problem\n\ntheorem cc_admissible (x y : Nat) : Admissible (x * x + 21 * y * y) := by\n  constructor\n  · have hx : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega\n    have hy : y % 3 = 0 ∨ y % 3 = 1 ∨ y % 3 = 2 := by omega\n    rw [Nat.add_mod, Nat.mul_mod x x, Nat.mul_mod (21 * y) y, Nat.mul_mod 21 y]\n    rcases hx with h | h | h <;> rcases hy with k | k | k <;> rw [h, k] <;> decide\n  · have hx : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    have hy : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    rw [Nat.add_mod, Nat.mul_mod x x, Nat.mul_mod (21 * y) y, Nat.mul_mod 21 y]\n    rcases hx with h | h | h | h <;> rcases hy with k | k | k | k <;> rw [h, k] <;> decide\n\ntheorem cc_necessary {a b c : Nat} {r : Frame} (h : Represents a b c r) :\n    Admissible a ∧ Admissible c := by\n  rw [h.1, h.2.2]\n  exact ⟨cc_admissible _ _, cc_admissible _ _⟩\n\ndef cc_unique (a b c : Nat) : Prop :=\n  ∃ r : Frame, Represents a b c r ∧ ∀ s : Frame, Represents a b c s → s = r\n\ndef cc_flip (r : Frame) : Frame := ⟨r.z, r.w, r.x, r.y⟩\n\ntheorem cc_flip_rep {a b c : Nat} {r : Frame} (h : Represents a b c r) :\n    Represents c b a (cc_flip r) := by\n  refine ⟨h.2.2, ?_, h.1⟩\n  change b = r.z * r.x + 21 * r.w * r.y\n  rw [h.2.1]\n  simp only [Nat.mul_left_comm, Nat.mul_comm]\n\ntheorem cc_swap {a b c : Nat} (h : cc_unique a b c) : cc_unique c b a := by\n  obtain ⟨r, hr, hu⟩ := h\n  refine ⟨cc_flip r, cc_flip_rep hr, ?_⟩\n  intro s hs\n  exact congrArg cc_flip (hu (cc_flip s) (cc_flip_rep hs))\n\ntheorem cc_sq_one {n : Nat} (h : n * n = 1) : n = 1 := by\n  cases n with\n  | zero => simp at h\n  | succ n =>\n    rw [Nat.succ_mul] at h\n    omega\n\ntheorem cc_terminal : cc_unique 1 0 21 := by\n  refine ⟨⟨1, 0, 0, 1⟩, ⟨rfl, rfl, rfl⟩, ?_⟩\n  rintro ⟨x, y, z, w⟩ ⟨h₁, h₂, h₃⟩\n  change 1 = x * x + 21 * y * y at h₁\n  change 0 = x * z + 21 * y * w at h₂\n  change 21 = z * z + 21 * w * w at h₃\n  have hy : y = 0 := by\n    rw [Nat.mul_assoc] at h₁\n    cases y with\n    | zero => rfl\n    | succ y =>\n      rw [Nat.succ_mul y] at h₁\n      omega\n  subst y\n  simp only [Nat.mul_zero, Nat.zero_mul, Nat.add_zero] at h₁ h₂\n  have hx := cc_sq_one h₁.symm\n  subst x\n  rw [Nat.one_mul] at h₂\n  subst z\n  rw [Nat.zero_mul, Nat.zero_add, Nat.mul_assoc] at h₃\n  have hw : w = 1 := cc_sq_one (by omega)\n  subst w\n  rfl\n\ntheorem cc_forward {a d e : Nat} {r : Frame} (h : Represents a d e r) :\n    Represents a (a + d) (a + d + d + e) ⟨r.x, r.y, r.x + r.z, r.y + r.w⟩ := by\n  refine ⟨h.1, ?_, ?_⟩\n  · change a + d = r.x * (r.x + r.z) + 21 * r.y * (r.y + r.w)\n    rw [h.1, h.2.1]\n    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_left_comm, Nat.mul_comm,\n      Nat.add_assoc, Nat.add_left_comm]\n  · change a + d + d + e = (r.x + r.z) * (r.x + r.z) + 21 * (r.y + r.w) * (r.y + r.w)\n    rw [h.1, h.2.1, h.2.2]\n    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_left_comm, Nat.mul_comm,\n      Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]\n\ntheorem v6c (v6a : (∀ a b c : Nat, a * c = b * b + 21 → Admissible a → Admissible c → a ≤ c → (a = 1 ∧ b = 0 ∧ c = 21) ∨ ∃ d e : Nat, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e)) (v6b : (∀ a d e : Nat, a * e = d * d + 21 → ∀ r : Frame, Represents a (a + d) (a + d + d + e) r → ∃ s : Frame, Represents a d e s ∧ r = ⟨s.x, s.y, s.x + s.z, s.y + s.w⟩)) : Claim := by\n  have solveAll : ∀ b a c : Nat, a * c = b * b + 21 → Admissible a → Admissible c →\n      cc_unique a b c := by\n    intro b\n    induction b using Nat.strongRecOn with\n    | ind b ih =>\n      have ordered : ∀ a c : Nat, a * c = b * b + 21 → Admissible a → Admissible c →\n          a ≤ c → cc_unique a b c := by\n        intro a c h ha hc hac\n        rcases v6a a b c h ha hc hac with ⟨rfl, rfl, rfl⟩ | ⟨d, e, rfl, rfl, hd, he, hae⟩\n        · exact cc_terminal\n        · obtain ⟨r, hr, hu⟩ := ih d hd a e he ha hae\n          refine ⟨⟨r.x, r.y, r.x + r.z, r.y + r.w⟩, cc_forward hr, ?_⟩\n          intro s hs\n          obtain ⟨t, ht, hst⟩ := v6b a d e he s hs\n          rw [hst, hu t ht]\n      intro a c h ha hc\n      rcases Nat.le_total a c with hac | hca\n      · exact ordered a c h ha hc hac\n      · exact cc_swap (ordered c a ((Nat.mul_comm c a).trans h) hc ha hca)\n  intro a b c h\n  constructor\n  · constructor\n    · rintro ⟨ha, hc⟩\n      obtain ⟨r, hr, _⟩ := solveAll b a c h ha hc\n      exact ⟨r, hr⟩\n    · rintro ⟨r, hr⟩\n      exact cc_necessary hr\n  · intro r s hr hs\n    obtain ⟨ha, hc⟩ := cc_necessary hr\n    obtain ⟨t, _, hu⟩ := solveAll b a c h ha hc\n    exact (hu r hr).trans (hu s hs).symm\n"
+  },
+  "link": {
+    "pass": true,
+    "status": "collaboration",
+    "source": "import Problem\n\ntheorem aa_small (a b c : Nat) (h : a * c = b * b + 21)\n    (ha : Admissible a) (hc : Admissible c) (hac : a ≤ c) (hb : b < a) :\n    a = 1 ∧ b = 0 ∧ c = 21 := by\n  have hs : a * a ≤ b * b + 21 := by\n    rw [← h]\n    exact Nat.mul_le_mul_left a hac\n  have bound (k : Nat) (hk : b + k ≤ a) : a * k + b * k ≤ 21 := by\n    have p := Nat.mul_le_mul_left a hk\n    have q := Nat.mul_le_mul_left b hk\n    rw [Nat.mul_add, Nat.mul_comm a b] at p\n    rw [Nat.mul_add] at q\n    omega\n  have h1 := bound 1 hb\n  have ht : a ≤ 11 := by\n    apply Classical.byContradiction\n    intro hbig\n    have h2 := bound 2 (by omega)\n    omega\n  unfold Admissible at ha hc\n  have hal : a = 1 ∨ a = 4 ∨ a = 6 ∨ a = 9 ∨ a = 10 := by omega\n  have hbl : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨\n      b = 5 ∨ b = 6 ∨ b = 7 ∨ b = 8 ∨ b = 9 := by omega\n  rcases hal with rfl | rfl | rfl | rfl | rfl <;>\n    rcases hbl with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>\n    omega\n\ntheorem aa_pres (a d e : Nat) (he : a * e = d * d + 21)\n    (ha : Admissible a) (hc : Admissible (a + d + d + e)) : Admissible e := by\n  unfold Admissible at *\n  constructor\n  · intro h\n    have hm : (a * e) % 3 = (d * d + 21) % 3 := congrArg (fun n => n % 3) he\n    rw [Nat.mul_mod a e, Nat.add_mod, Nat.mul_mod d d, h] at hm\n    have ca : a % 3 = 0 ∨ a % 3 = 1 := by omega\n    have cd : d % 3 = 0 ∨ d % 3 = 1 ∨ d % 3 = 2 := by omega\n    rcases ca with p | p <;> rcases cd with q | q | q <;>\n      rw [p, q] at hm <;> omega\n  · intro h\n    have hm : (a * e) % 4 = (d * d + 21) % 4 := congrArg (fun n => n % 4) he\n    rw [Nat.mul_mod a e, Nat.add_mod, Nat.mul_mod d d, h] at hm\n    have ca : a % 4 = 0 ∨ a % 4 = 1 ∨ a % 4 = 2 := by omega\n    have cd : d % 4 = 0 ∨ d % 4 = 1 ∨ d % 4 = 2 ∨ d % 4 = 3 := by omega\n    rcases ca with p | p | p <;> rcases cd with q | q | q | q <;>\n      rw [p, q] at hm <;> omega\n\ntheorem v6a : (∀ a b c : Nat, a * c = b * b + 21 → Admissible a → Admissible c → a ≤ c → (a = 1 ∧ b = 0 ∧ c = 21) ∨ ∃ d e : Nat, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e) := by\n  intro a b c h ha hc hac\n  by_cases hb : b < a\n  · exact Or.inl (aa_small a b c h ha hc hac hb)\n  right\n  have hap : 0 < a := by\n    apply Classical.byContradiction\n    intro hn\n    have haz : a = 0 := by omega\n    rw [haz, Nat.zero_mul] at h\n    omega\n  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (show a ≤ b by omega)\n  have hid : a * c = a * (a + d + d) + (d * d + 21) := by\n    rw [h, Nat.add_mul a d (a + d), Nat.mul_add a a d, Nat.mul_add d a d,\n      Nat.mul_comm d a, Nat.mul_add a (a + d) d, Nat.mul_add a a d]\n    omega\n  have hle : a + d + d ≤ c :=\n    Nat.le_of_mul_le_mul_left (show a * (a + d + d) ≤ a * c by omega) hap\n  obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hle\n  rw [Nat.mul_add a (a + d + d) e] at hid\n  have he : a * e = d * d + 21 := by omega\n  exact ⟨d, e, rfl, rfl, by omega, he, aa_pres a d e he ha hc⟩\n\ntheorem bb_diff (u v : Nat) (h : u*u + v*v = 1 + 2*u*v) : u ≤ v+1 := by\n  apply Classical.byContradiction\n  intro hn\n  obtain ⟨k,hk⟩ := Nat.exists_eq_add_of_le (show v+2 ≤ u by omega)\n  subst u\n  have h' : (v+2+k)*(v+2+k)+v*v=(k*k+4*k+4)+2*(v+2+k)*v := by\n    clear h hn\n    grind\n  omega\n\ntheorem bb_mono (x y z w K L : Nat) (hK : 0 < K)\n    (hd : K*x*x + L*y*y ≤ K*x*z + L*y*w)\n    (hu : x*w ≤ y*z + 1) : x ≤ z := by\n  apply Classical.byContradiction\n  intro h\n  have hz : z+1 ≤ x := by omega\n  have hx : 0 < x := by omega\n  have hlt := Nat.mul_lt_mul_of_pos_left (show z < x from hz) (Nat.mul_pos hK hx)\n  have hy : y<w := by\n    by_cases h' : y<w\n    · exact h'\n    have hw := Nat.mul_le_mul_left (L*y) (show w≤y by omega)\n    omega\n  have hw := Nat.mul_le_mul_left x (show y+1 ≤ w from hy)\n  have hz' := Nat.mul_le_mul_left y hz\n  rw [Nat.mul_add, Nat.mul_one] at hw hz'\n  rw [Nat.mul_comm y x] at hz'\n  have hzro : y=0 := by omega\n  subst y\n  simp at hd\n  omega\n\ntheorem bb_det (x y z w a d e : Nat)\n    (ha : a = x*x+21*y*y) (hb : a+d = x*z+21*y*w) (hc : a+d+d+e = z*z+21*w*w)\n    (h : a*e=d*d+21) :\n    x*w*(x*w)+y*z*(y*z) = 1+2*(x*w)*(y*z) := by\n  have H : (x*x+21*y*y)*(z*z+21*w*w)+21*(2*(x*w)*(y*z)) =\n      (x*z+21*y*w)*(x*z+21*y*w) + 21*(x*w*(x*w)+y*z*(y*z)) := by\n    clear ha hb hc h\n    grind\n  rw [← ha, ← hb, ← hc] at H\n  have H₁ : a*(a+d+d+e) = (a*a+(a*d+a*d))+a*e := by\n    clear ha hb hc h H\n    grind\n  have H₂ : (a+d)*(a+d) = (a*a+(a*d+a*d))+d*d := by\n    clear ha hb hc h H H₁\n    grind\n  rw [H₁,H₂] at H\n  omega\n\ntheorem v6b : (∀ a d e : Nat, a * e = d * d + 21 → ∀ r : Frame, Represents a (a + d) (a + d + d + e) r → ∃ s : Frame, Represents a d e s ∧ r = ⟨s.x, s.y, s.x + s.z, s.y + s.w⟩) := by\n  intro a d e h r hR\n  rcases r with ⟨x,y,z,w⟩\n  change a = x*x+21*y*y ∧ a+d = x*z+21*y*w ∧ a+d+d+e = z*z+21*w*w at hR\n  obtain ⟨ha,hb,hc⟩ := hR\n  have hdet := bb_det x y z w a d e ha hb hc h\n  have hxz : x ≤ z := by\n    apply bb_mono x y z w 1 21 (by decide)\n    · simp only [Nat.one_mul]\n      omega\n    · exact bb_diff _ _ hdet\n  have hyw : y ≤ w := by\n    apply bb_mono y x w z 21 1 (by decide)\n    · simp only [Nat.one_mul]\n      omega\n    · apply bb_diff\n      rw [Nat.add_comm (y*z*(y*z)) (x*w*(x*w)), hdet, Nat.mul_right_comm 2 (x*w) (y*z)]\n  obtain ⟨u,hu⟩ := Nat.exists_eq_add_of_le hxz\n  obtain ⟨v,hv⟩ := Nat.exists_eq_add_of_le hyw\n  subst z\n  subst w\n  have db : d = x*u+21*y*v := by\n    have H : x*(x+u)+21*y*(y+v) = (x*x+21*y*y)+(x*u+21*y*v) := by\n      clear ha hb hc h hdet hxz hyw\n      grind\n    omega\n  have dc : e = u*u+21*v*v := by\n    have H : (x+u)*(x+u)+21*(y+v)*(y+v) =\n        (x*x+21*y*y)+(x*u+21*y*v)+(x*u+21*y*v)+(u*u+21*v*v) := by\n      clear ha hb hc h hdet hxz hyw db\n      grind\n    omega\n  exact ⟨⟨x,y,u,v⟩, ⟨ha,db,dc⟩,rfl⟩\n\ntheorem cc_admissible (x y : Nat) : Admissible (x * x + 21 * y * y) := by\n  constructor\n  · have hx : x % 3 = 0 ∨ x % 3 = 1 ∨ x % 3 = 2 := by omega\n    have hy : y % 3 = 0 ∨ y % 3 = 1 ∨ y % 3 = 2 := by omega\n    rw [Nat.add_mod, Nat.mul_mod x x, Nat.mul_mod (21 * y) y, Nat.mul_mod 21 y]\n    rcases hx with h | h | h <;> rcases hy with k | k | k <;> rw [h, k] <;> decide\n  · have hx : x % 4 = 0 ∨ x % 4 = 1 ∨ x % 4 = 2 ∨ x % 4 = 3 := by omega\n    have hy : y % 4 = 0 ∨ y % 4 = 1 ∨ y % 4 = 2 ∨ y % 4 = 3 := by omega\n    rw [Nat.add_mod, Nat.mul_mod x x, Nat.mul_mod (21 * y) y, Nat.mul_mod 21 y]\n    rcases hx with h | h | h | h <;> rcases hy with k | k | k | k <;> rw [h, k] <;> decide\n\ntheorem cc_necessary {a b c : Nat} {r : Frame} (h : Represents a b c r) :\n    Admissible a ∧ Admissible c := by\n  rw [h.1, h.2.2]\n  exact ⟨cc_admissible _ _, cc_admissible _ _⟩\n\ndef cc_unique (a b c : Nat) : Prop :=\n  ∃ r : Frame, Represents a b c r ∧ ∀ s : Frame, Represents a b c s → s = r\n\ndef cc_flip (r : Frame) : Frame := ⟨r.z, r.w, r.x, r.y⟩\n\ntheorem cc_flip_rep {a b c : Nat} {r : Frame} (h : Represents a b c r) :\n    Represents c b a (cc_flip r) := by\n  refine ⟨h.2.2, ?_, h.1⟩\n  change b = r.z * r.x + 21 * r.w * r.y\n  rw [h.2.1]\n  simp only [Nat.mul_left_comm, Nat.mul_comm]\n\ntheorem cc_swap {a b c : Nat} (h : cc_unique a b c) : cc_unique c b a := by\n  obtain ⟨r, hr, hu⟩ := h\n  refine ⟨cc_flip r, cc_flip_rep hr, ?_⟩\n  intro s hs\n  exact congrArg cc_flip (hu (cc_flip s) (cc_flip_rep hs))\n\ntheorem cc_sq_one {n : Nat} (h : n * n = 1) : n = 1 := by\n  cases n with\n  | zero => simp at h\n  | succ n =>\n    rw [Nat.succ_mul] at h\n    omega\n\ntheorem cc_terminal : cc_unique 1 0 21 := by\n  refine ⟨⟨1, 0, 0, 1⟩, ⟨rfl, rfl, rfl⟩, ?_⟩\n  rintro ⟨x, y, z, w⟩ ⟨h₁, h₂, h₃⟩\n  change 1 = x * x + 21 * y * y at h₁\n  change 0 = x * z + 21 * y * w at h₂\n  change 21 = z * z + 21 * w * w at h₃\n  have hy : y = 0 := by\n    rw [Nat.mul_assoc] at h₁\n    cases y with\n    | zero => rfl\n    | succ y =>\n      rw [Nat.succ_mul y] at h₁\n      omega\n  subst y\n  simp only [Nat.mul_zero, Nat.zero_mul, Nat.add_zero] at h₁ h₂\n  have hx := cc_sq_one h₁.symm\n  subst x\n  rw [Nat.one_mul] at h₂\n  subst z\n  rw [Nat.zero_mul, Nat.zero_add, Nat.mul_assoc] at h₃\n  have hw : w = 1 := cc_sq_one (by omega)\n  subst w\n  rfl\n\ntheorem cc_forward {a d e : Nat} {r : Frame} (h : Represents a d e r) :\n    Represents a (a + d) (a + d + d + e) ⟨r.x, r.y, r.x + r.z, r.y + r.w⟩ := by\n  refine ⟨h.1, ?_, ?_⟩\n  · change a + d = r.x * (r.x + r.z) + 21 * r.y * (r.y + r.w)\n    rw [h.1, h.2.1]\n    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_left_comm, Nat.mul_comm,\n      Nat.add_assoc, Nat.add_left_comm]\n  · change a + d + d + e = (r.x + r.z) * (r.x + r.z) + 21 * (r.y + r.w) * (r.y + r.w)\n    rw [h.1, h.2.1, h.2.2]\n    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_left_comm, Nat.mul_comm,\n      Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]\n\ntheorem v6c (v6a : (∀ a b c : Nat, a * c = b * b + 21 → Admissible a → Admissible c → a ≤ c → (a = 1 ∧ b = 0 ∧ c = 21) ∨ ∃ d e : Nat, b = a + d ∧ c = a + d + d + e ∧ d < b ∧ a * e = d * d + 21 ∧ Admissible e)) (v6b : (∀ a d e : Nat, a * e = d * d + 21 → ∀ r : Frame, Represents a (a + d) (a + d + d + e) r → ∃ s : Frame, Represents a d e s ∧ r = ⟨s.x, s.y, s.x + s.z, s.y + s.w⟩)) : Claim := by\n  have solveAll : ∀ b a c : Nat, a * c = b * b + 21 → Admissible a → Admissible c →\n      cc_unique a b c := by\n    intro b\n    induction b using Nat.strongRecOn with\n    | ind b ih =>\n      have ordered : ∀ a c : Nat, a * c = b * b + 21 → Admissible a → Admissible c →\n          a ≤ c → cc_unique a b c := by\n        intro a c h ha hc hac\n        rcases v6a a b c h ha hc hac with ⟨rfl, rfl, rfl⟩ | ⟨d, e, rfl, rfl, hd, he, hae⟩\n        · exact cc_terminal\n        · obtain ⟨r, hr, hu⟩ := ih d hd a e he ha hae\n          refine ⟨⟨r.x, r.y, r.x + r.z, r.y + r.w⟩, cc_forward hr, ?_⟩\n          intro s hs\n          obtain ⟨t, ht, hst⟩ := v6b a d e he s hs\n          rw [hst, hu t ht]\n      intro a c h ha hc\n      rcases Nat.le_total a c with hac | hca\n      · exact ordered a c h ha hc hac\n      · exact cc_swap (ordered c a ((Nat.mul_comm c a).trans h) hc ha hca)\n  intro a b c h\n  constructor\n  · constructor\n    · rintro ⟨ha, hc⟩\n      obtain ⟨r, hr, _⟩ := solveAll b a c h ha hc\n      exact ⟨r, hr⟩\n    · rintro ⟨r, hr⟩\n      exact cc_necessary hr\n  · intro r s hr hs\n    obtain ⟨ha, hc⟩ := cc_necessary hr\n    obtain ⟨t, _, hu⟩ := solveAll b a c h ha hc\n    exact (hu r hr).trans (hu s hs).symm\n\ntheorem solution : Claim := (@v6c (@v6a) (@v6b))\n",
+    "kernel": {
+      "target": "solution",
+      "digest": "233b7b78247051fc88be120e20db4b8d1af40a35574eb146aac070bbb4849b2b",
+      "bytes": 10686,
+      "pass": true,
+      "status": "pass",
+      "diagnostic": "",
+      "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "reachable": [
+        "solution",
+        "v6c",
+        "v6a",
+        "v6b",
+        "cc_unique",
+        "cc_terminal",
+        "cc_forward",
+        "cc_swap",
+        "cc_necessary",
+        "aa_small",
+        "v6a._proof_1",
+        "v6a._proof_2",
+        "v6a._proof_3",
+        "v6a._proof_4",
+        "v6a._proof_5",
+        "v6a._proof_6",
+        "v6a._proof_7",
+        "aa_pres",
+        "bb_det",
+        "bb_mono",
+        "v6b._proof_1",
+        "bb_diff",
+        "v6b._proof_2",
+        "v6b._proof_3",
+        "v6b._proof_4",
+        "v6b._proof_5",
+        "v6b._proof_6",
+        "cc_terminal._proof_1",
+        "cc_sq_one",
+        "cc_terminal._proof_2",
+        "cc_flip",
+        "cc_flip_rep",
+        "cc_admissible",
+        "aa_small._proof_1",
+        "aa_small._proof_2",
+        "aa_small._proof_3",
+        "aa_small._proof_4",
+        "aa_small._proof_5",
+        "aa_small._proof_6",
+        "aa_small._proof_7",
+        "aa_small._proof_8",
+        "aa_small._proof_9",
+        "aa_small._proof_10",
+        "aa_small._proof_11",
+        "aa_small._proof_12",
+        "aa_small._proof_13",
+        "aa_small._proof_14",
+        "aa_small._proof_15",
+        "aa_small._proof_16",
+        "aa_small._proof_17",
+        "aa_small._proof_18",
+        "aa_small._proof_19",
+        "aa_small._proof_20",
+        "aa_small._proof_21",
+        "aa_small._proof_22",
+        "aa_small._proof_23",
+        "aa_small._proof_24",
+        "aa_small._proof_25",
+        "aa_small._proof_26",
+        "aa_small._proof_27",
+        "aa_small._proof_28",
+        "aa_small._proof_29",
+        "aa_small._proof_30",
+        "aa_small._proof_31",
+        "aa_small._proof_32",
+        "aa_small._proof_33",
+        "aa_small._proof_34",
+        "aa_small._proof_35",
+        "aa_small._proof_36",
+        "aa_small._proof_37",
+        "aa_small._proof_38",
+        "aa_small._proof_39",
+        "aa_small._proof_40",
+        "aa_small._proof_41",
+        "aa_small._proof_42",
+        "aa_small._proof_43",
+        "aa_small._proof_44",
+        "aa_small._proof_45",
+        "aa_small._proof_46",
+        "aa_small._proof_47",
+        "aa_small._proof_48",
+        "aa_small._proof_49",
+        "aa_small._proof_50",
+        "aa_small._proof_51",
+        "aa_small._proof_52",
+        "aa_small._proof_53",
+        "aa_small._proof_54",
+        "aa_small._proof_55",
+        "aa_pres._proof_1",
+        "aa_pres._proof_2",
+        "aa_pres._proof_3",
+        "aa_pres._proof_4",
+        "aa_pres._proof_5",
+        "aa_pres._proof_6",
+        "aa_pres._proof_7",
+        "aa_pres._proof_8",
+        "aa_pres._proof_9",
+        "aa_pres._proof_10",
+        "aa_pres._proof_11",
+        "aa_pres._proof_12",
+        "aa_pres._proof_13",
+        "aa_pres._proof_14",
+        "aa_pres._proof_15",
+        "aa_pres._proof_16",
+        "aa_pres._proof_17",
+        "aa_pres._proof_18",
+        "aa_pres._proof_19",
+        "aa_pres._proof_20",
+        "aa_pres._proof_21",
+        "aa_pres._proof_22",
+        "bb_det._proof_1",
+        "bb_det._proof_2",
+        "bb_det._proof_3",
+        "bb_det._proof_4",
+        "bb_mono._proof_1",
+        "bb_mono._proof_2",
+        "bb_mono._proof_3",
+        "bb_mono._proof_4",
+        "bb_mono._proof_5",
+        "bb_mono._proof_6",
+        "bb_diff._proof_1",
+        "bb_diff._proof_2",
+        "bb_diff._proof_3",
+        "cc_sq_one._proof_1",
+        "cc_admissible._proof_1",
+        "cc_admissible._proof_2"
+      ],
+      "edges": [
+        [
+          "solution",
+          "v6c"
+        ],
+        [
+          "solution",
+          "v6a"
+        ],
+        [
+          "solution",
+          "v6b"
+        ],
+        [
+          "v6c",
+          "cc_unique"
+        ],
+        [
+          "v6c",
+          "cc_terminal"
+        ],
+        [
+          "v6c",
+          "cc_forward"
+        ],
+        [
+          "v6c",
+          "cc_swap"
+        ],
+        [
+          "v6c",
+          "cc_necessary"
+        ],
+        [
+          "v6a",
+          "aa_small"
+        ],
+        [
+          "v6a",
+          "v6a._proof_1"
+        ],
+        [
+          "v6a",
+          "v6a._proof_2"
+        ],
+        [
+          "v6a",
+          "v6a._proof_3"
+        ],
+        [
+          "v6a",
+          "v6a._proof_4"
+        ],
+        [
+          "v6a",
+          "v6a._proof_5"
+        ],
+        [
+          "v6a",
+          "v6a._proof_6"
+        ],
+        [
+          "v6a",
+          "v6a._proof_7"
+        ],
+        [
+          "v6a",
+          "aa_pres"
+        ],
+        [
+          "v6b",
+          "bb_det"
+        ],
+        [
+          "v6b",
+          "bb_mono"
+        ],
+        [
+          "v6b",
+          "v6b._proof_1"
+        ],
+        [
+          "v6b",
+          "bb_diff"
+        ],
+        [
+          "v6b",
+          "v6b._proof_2"
+        ],
+        [
+          "v6b",
+          "v6b._proof_3"
+        ],
+        [
+          "v6b",
+          "v6b._proof_4"
+        ],
+        [
+          "v6b",
+          "v6b._proof_5"
+        ],
+        [
+          "v6b",
+          "v6b._proof_6"
+        ],
+        [
+          "cc_terminal",
+          "cc_terminal._proof_1"
+        ],
+        [
+          "cc_terminal",
+          "cc_sq_one"
+        ],
+        [
+          "cc_terminal",
+          "cc_terminal._proof_2"
+        ],
+        [
+          "cc_swap",
+          "cc_unique"
+        ],
+        [
+          "cc_swap",
+          "cc_flip"
+        ],
+        [
+          "cc_swap",
+          "cc_flip_rep"
+        ],
+        [
+          "cc_necessary",
+          "cc_admissible"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_1"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_2"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_3"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_4"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_5"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_6"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_7"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_8"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_9"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_10"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_11"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_12"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_13"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_14"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_15"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_16"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_17"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_18"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_19"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_20"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_21"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_22"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_23"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_24"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_25"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_26"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_27"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_28"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_29"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_30"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_31"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_32"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_33"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_34"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_35"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_36"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_37"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_38"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_39"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_40"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_41"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_42"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_43"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_44"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_45"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_46"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_47"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_48"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_49"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_50"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_51"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_52"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_53"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_54"
+        ],
+        [
+          "aa_small",
+          "aa_small._proof_55"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_1"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_2"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_3"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_4"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_5"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_6"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_7"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_8"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_9"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_10"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_11"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_12"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_13"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_14"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_15"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_16"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_17"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_18"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_19"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_20"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_21"
+        ],
+        [
+          "aa_pres",
+          "aa_pres._proof_22"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_1"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_2"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_3"
+        ],
+        [
+          "bb_det",
+          "bb_det._proof_4"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_1"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_2"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_3"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_4"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_5"
+        ],
+        [
+          "bb_mono",
+          "bb_mono._proof_6"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_1"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_2"
+        ],
+        [
+          "bb_diff",
+          "bb_diff._proof_3"
+        ],
+        [
+          "cc_sq_one",
+          "cc_sq_one._proof_1"
+        ],
+        [
+          "cc_flip_rep",
+          "cc_flip"
+        ],
+        [
+          "cc_admissible",
+          "cc_admissible._proof_1"
+        ],
+        [
+          "cc_admissible",
+          "cc_admissible._proof_2"
+        ]
+      ],
+      "usedArgs": {
+        "aa_pres": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_10": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_11": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_12": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_13": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_14": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_15": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_16": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_17": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_18": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_19": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_2": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_20": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_21": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_22": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_4": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_5": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_6": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_7": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_8": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_pres._proof_9": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_10": [
+          true,
+          true
+        ],
+        "aa_small._proof_11": [
+          true,
+          true
+        ],
+        "aa_small._proof_12": [
+          true,
+          true
+        ],
+        "aa_small._proof_13": [
+          true,
+          true
+        ],
+        "aa_small._proof_14": [
+          true,
+          true
+        ],
+        "aa_small._proof_15": [
+          true,
+          true
+        ],
+        "aa_small._proof_16": [
+          true,
+          true
+        ],
+        "aa_small._proof_17": [
+          true,
+          true
+        ],
+        "aa_small._proof_18": [
+          true,
+          true
+        ],
+        "aa_small._proof_19": [
+          true,
+          true
+        ],
+        "aa_small._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_20": [
+          true,
+          true
+        ],
+        "aa_small._proof_21": [
+          true,
+          true
+        ],
+        "aa_small._proof_22": [
+          true,
+          true
+        ],
+        "aa_small._proof_23": [
+          true,
+          true
+        ],
+        "aa_small._proof_24": [
+          true,
+          true
+        ],
+        "aa_small._proof_25": [
+          true,
+          true
+        ],
+        "aa_small._proof_26": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_27": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_28": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_29": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_30": [
+          true,
+          true
+        ],
+        "aa_small._proof_31": [
+          true,
+          true
+        ],
+        "aa_small._proof_32": [
+          true,
+          true
+        ],
+        "aa_small._proof_33": [
+          true,
+          true
+        ],
+        "aa_small._proof_34": [
+          true,
+          true
+        ],
+        "aa_small._proof_35": [
+          true,
+          true
+        ],
+        "aa_small._proof_36": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_37": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_38": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_39": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_40": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_41": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_42": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_43": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_44": [
+          true,
+          true
+        ],
+        "aa_small._proof_45": [
+          true,
+          true
+        ],
+        "aa_small._proof_46": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_47": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_48": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_49": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_50": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_51": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_52": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_53": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_54": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_55": [
+          true,
+          true
+        ],
+        "aa_small._proof_6": [
+          true,
+          true,
+          true
+        ],
+        "aa_small._proof_7": [
+          true,
+          true
+        ],
+        "aa_small._proof_8": [
+          true,
+          true
+        ],
+        "aa_small._proof_9": [
+          true,
+          true
+        ],
+        "bb_det": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_2": [
+          true,
+          true,
+          true
+        ],
+        "bb_det._proof_3": [
+          true,
+          true
+        ],
+        "bb_det._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_diff": [
+          true,
+          true,
+          true
+        ],
+        "bb_diff._proof_1": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_diff._proof_2": [
+          true,
+          true
+        ],
+        "bb_diff._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "bb_mono._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_admissible": [
+          true,
+          true
+        ],
+        "cc_admissible._proof_1": [
+          true,
+          true
+        ],
+        "cc_admissible._proof_2": [
+          true,
+          true
+        ],
+        "cc_flip": [
+          true
+        ],
+        "cc_flip_rep": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_forward": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_necessary": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_sq_one": [
+          true,
+          true
+        ],
+        "cc_sq_one._proof_1": [
+          true,
+          true,
+          true
+        ],
+        "cc_swap": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_terminal": [],
+        "cc_terminal._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "cc_terminal._proof_2": [
+          true,
+          true,
+          true
+        ],
+        "cc_unique": [
+          true,
+          true,
+          true
+        ],
+        "solution": [],
+        "v6a": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_2": [
+          true,
+          true
+        ],
+        "v6a._proof_3": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_4": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_5": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6a._proof_7": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_1": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_2": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_3": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_4": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_5": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6b._proof_6": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "v6c": [
+          true,
+          true
+        ]
+      },
+      "paths": {
+        "solution": [
+          "solution"
+        ],
+        "v6c": [
+          "solution",
+          "v6c"
+        ],
+        "v6a": [
+          "solution",
+          "v6a"
+        ],
+        "v6b": [
+          "solution",
+          "v6b"
+        ],
+        "cc_unique": [
+          "solution",
+          "v6c",
+          "cc_unique"
+        ],
+        "cc_terminal": [
+          "solution",
+          "v6c",
+          "cc_terminal"
+        ],
+        "cc_forward": [
+          "solution",
+          "v6c",
+          "cc_forward"
+        ],
+        "cc_swap": [
+          "solution",
+          "v6c",
+          "cc_swap"
+        ],
+        "cc_necessary": [
+          "solution",
+          "v6c",
+          "cc_necessary"
+        ],
+        "aa_small": [
+          "solution",
+          "v6a",
+          "aa_small"
+        ],
+        "v6a._proof_1": [
+          "solution",
+          "v6a",
+          "v6a._proof_1"
+        ],
+        "v6a._proof_2": [
+          "solution",
+          "v6a",
+          "v6a._proof_2"
+        ],
+        "v6a._proof_3": [
+          "solution",
+          "v6a",
+          "v6a._proof_3"
+        ],
+        "v6a._proof_4": [
+          "solution",
+          "v6a",
+          "v6a._proof_4"
+        ],
+        "v6a._proof_5": [
+          "solution",
+          "v6a",
+          "v6a._proof_5"
+        ],
+        "v6a._proof_6": [
+          "solution",
+          "v6a",
+          "v6a._proof_6"
+        ],
+        "v6a._proof_7": [
+          "solution",
+          "v6a",
+          "v6a._proof_7"
+        ],
+        "aa_pres": [
+          "solution",
+          "v6a",
+          "aa_pres"
+        ],
+        "bb_det": [
+          "solution",
+          "v6b",
+          "bb_det"
+        ],
+        "bb_mono": [
+          "solution",
+          "v6b",
+          "bb_mono"
+        ],
+        "v6b._proof_1": [
+          "solution",
+          "v6b",
+          "v6b._proof_1"
+        ],
+        "bb_diff": [
+          "solution",
+          "v6b",
+          "bb_diff"
+        ],
+        "v6b._proof_2": [
+          "solution",
+          "v6b",
+          "v6b._proof_2"
+        ],
+        "v6b._proof_3": [
+          "solution",
+          "v6b",
+          "v6b._proof_3"
+        ],
+        "v6b._proof_4": [
+          "solution",
+          "v6b",
+          "v6b._proof_4"
+        ],
+        "v6b._proof_5": [
+          "solution",
+          "v6b",
+          "v6b._proof_5"
+        ],
+        "v6b._proof_6": [
+          "solution",
+          "v6b",
+          "v6b._proof_6"
+        ],
+        "cc_terminal._proof_1": [
+          "solution",
+          "v6c",
+          "cc_terminal",
+          "cc_terminal._proof_1"
+        ],
+        "cc_sq_one": [
+          "solution",
+          "v6c",
+          "cc_terminal",
+          "cc_sq_one"
+        ],
+        "cc_terminal._proof_2": [
+          "solution",
+          "v6c",
+          "cc_terminal",
+          "cc_terminal._proof_2"
+        ],
+        "cc_flip": [
+          "solution",
+          "v6c",
+          "cc_swap",
+          "cc_flip"
+        ],
+        "cc_flip_rep": [
+          "solution",
+          "v6c",
+          "cc_swap",
+          "cc_flip_rep"
+        ],
+        "cc_admissible": [
+          "solution",
+          "v6c",
+          "cc_necessary",
+          "cc_admissible"
+        ],
+        "aa_small._proof_1": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_1"
+        ],
+        "aa_small._proof_2": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_2"
+        ],
+        "aa_small._proof_3": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_3"
+        ],
+        "aa_small._proof_4": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_4"
+        ],
+        "aa_small._proof_5": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_5"
+        ],
+        "aa_small._proof_6": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_6"
+        ],
+        "aa_small._proof_7": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_7"
+        ],
+        "aa_small._proof_8": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_8"
+        ],
+        "aa_small._proof_9": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_9"
+        ],
+        "aa_small._proof_10": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_10"
+        ],
+        "aa_small._proof_11": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_11"
+        ],
+        "aa_small._proof_12": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_12"
+        ],
+        "aa_small._proof_13": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_13"
+        ],
+        "aa_small._proof_14": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_14"
+        ],
+        "aa_small._proof_15": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_15"
+        ],
+        "aa_small._proof_16": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_16"
+        ],
+        "aa_small._proof_17": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_17"
+        ],
+        "aa_small._proof_18": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_18"
+        ],
+        "aa_small._proof_19": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_19"
+        ],
+        "aa_small._proof_20": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_20"
+        ],
+        "aa_small._proof_21": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_21"
+        ],
+        "aa_small._proof_22": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_22"
+        ],
+        "aa_small._proof_23": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_23"
+        ],
+        "aa_small._proof_24": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_24"
+        ],
+        "aa_small._proof_25": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_25"
+        ],
+        "aa_small._proof_26": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_26"
+        ],
+        "aa_small._proof_27": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_27"
+        ],
+        "aa_small._proof_28": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_28"
+        ],
+        "aa_small._proof_29": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_29"
+        ],
+        "aa_small._proof_30": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_30"
+        ],
+        "aa_small._proof_31": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_31"
+        ],
+        "aa_small._proof_32": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_32"
+        ],
+        "aa_small._proof_33": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_33"
+        ],
+        "aa_small._proof_34": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_34"
+        ],
+        "aa_small._proof_35": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_35"
+        ],
+        "aa_small._proof_36": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_36"
+        ],
+        "aa_small._proof_37": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_37"
+        ],
+        "aa_small._proof_38": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_38"
+        ],
+        "aa_small._proof_39": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_39"
+        ],
+        "aa_small._proof_40": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_40"
+        ],
+        "aa_small._proof_41": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_41"
+        ],
+        "aa_small._proof_42": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_42"
+        ],
+        "aa_small._proof_43": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_43"
+        ],
+        "aa_small._proof_44": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_44"
+        ],
+        "aa_small._proof_45": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_45"
+        ],
+        "aa_small._proof_46": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_46"
+        ],
+        "aa_small._proof_47": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_47"
+        ],
+        "aa_small._proof_48": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_48"
+        ],
+        "aa_small._proof_49": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_49"
+        ],
+        "aa_small._proof_50": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_50"
+        ],
+        "aa_small._proof_51": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_51"
+        ],
+        "aa_small._proof_52": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_52"
+        ],
+        "aa_small._proof_53": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_53"
+        ],
+        "aa_small._proof_54": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_54"
+        ],
+        "aa_small._proof_55": [
+          "solution",
+          "v6a",
+          "aa_small",
+          "aa_small._proof_55"
+        ],
+        "aa_pres._proof_1": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_1"
+        ],
+        "aa_pres._proof_2": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_2"
+        ],
+        "aa_pres._proof_3": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_3"
+        ],
+        "aa_pres._proof_4": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_4"
+        ],
+        "aa_pres._proof_5": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_5"
+        ],
+        "aa_pres._proof_6": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_6"
+        ],
+        "aa_pres._proof_7": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_7"
+        ],
+        "aa_pres._proof_8": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_8"
+        ],
+        "aa_pres._proof_9": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_9"
+        ],
+        "aa_pres._proof_10": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_10"
+        ],
+        "aa_pres._proof_11": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_11"
+        ],
+        "aa_pres._proof_12": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_12"
+        ],
+        "aa_pres._proof_13": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_13"
+        ],
+        "aa_pres._proof_14": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_14"
+        ],
+        "aa_pres._proof_15": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_15"
+        ],
+        "aa_pres._proof_16": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_16"
+        ],
+        "aa_pres._proof_17": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_17"
+        ],
+        "aa_pres._proof_18": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_18"
+        ],
+        "aa_pres._proof_19": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_19"
+        ],
+        "aa_pres._proof_20": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_20"
+        ],
+        "aa_pres._proof_21": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_21"
+        ],
+        "aa_pres._proof_22": [
+          "solution",
+          "v6a",
+          "aa_pres",
+          "aa_pres._proof_22"
+        ],
+        "bb_det._proof_1": [
+          "solution",
+          "v6b",
+          "bb_det",
+          "bb_det._proof_1"
+        ],
+        "bb_det._proof_2": [
+          "solution",
+          "v6b",
+          "bb_det",
+          "bb_det._proof_2"
+        ],
+        "bb_det._proof_3": [
+          "solution",
+          "v6b",
+          "bb_det",
+          "bb_det._proof_3"
+        ],
+        "bb_det._proof_4": [
+          "solution",
+          "v6b",
+          "bb_det",
+          "bb_det._proof_4"
+        ],
+        "bb_mono._proof_1": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_1"
+        ],
+        "bb_mono._proof_2": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_2"
+        ],
+        "bb_mono._proof_3": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_3"
+        ],
+        "bb_mono._proof_4": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_4"
+        ],
+        "bb_mono._proof_5": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_5"
+        ],
+        "bb_mono._proof_6": [
+          "solution",
+          "v6b",
+          "bb_mono",
+          "bb_mono._proof_6"
+        ],
+        "bb_diff._proof_1": [
+          "solution",
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_1"
+        ],
+        "bb_diff._proof_2": [
+          "solution",
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_2"
+        ],
+        "bb_diff._proof_3": [
+          "solution",
+          "v6b",
+          "bb_diff",
+          "bb_diff._proof_3"
+        ],
+        "cc_sq_one._proof_1": [
+          "solution",
+          "v6c",
+          "cc_terminal",
+          "cc_sq_one",
+          "cc_sq_one._proof_1"
+        ],
+        "cc_admissible._proof_1": [
+          "solution",
+          "v6c",
+          "cc_necessary",
+          "cc_admissible",
+          "cc_admissible._proof_1"
+        ],
+        "cc_admissible._proof_2": [
+          "solution",
+          "v6c",
+          "cc_necessary",
+          "cc_admissible",
+          "cc_admissible._proof_2"
+        ]
+      }
+    },
+    "cuts": [
+      {
+        "from": "v6a",
+        "to": "v6c",
+        "used": true,
+        "inGraph": true,
+        "broken": true,
+        "cut": {
+          "target": "v6c",
+          "digest": "5b7913a8c62bd2a3710cb34b7e0b65c62c0b42a072a005e0f881a597d4022b70",
+          "bytes": 4516,
+          "pass": false,
+          "status": "compile",
+          "diagnostic": "Candidate.lean:89:15: error(lean.unknownIdentifier): Unknown identifier `v6a`\n\nCandidate.lean:89:42: error: Tactic `rcases` failed: `x✝ : ?m.104` is not an inductive datatype\n\n",
+          "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+          "axioms": [],
+          "edges": [],
+          "reachable": [],
+          "usedArgs": {},
+          "paths": {}
+        }
+      },
+      {
+        "from": "v6b",
+        "to": "v6c",
+        "used": true,
+        "inGraph": true,
+        "broken": true,
+        "cut": {
+          "target": "v6c",
+          "digest": "a4d806ec015e30c0d07e2bd05154de3cc1bbaa97ac971f102c96dfaa76cadb67",
+          "bytes": 4555,
+          "pass": false,
+          "status": "compile",
+          "diagnostic": "Candidate.lean:94:33: error(lean.unknownIdentifier): Unknown identifier `v6b`\n\nCandidate.lean:94:17: error: Tactic `rcases` failed: `x✝ : ?m.272` is not an inductive datatype\n\n",
+          "version": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+          "axioms": [],
+          "edges": [],
+          "reachable": [],
+          "usedArgs": {},
+          "paths": {}
+        }
+      }
+    ],
+    "contributors": [
+      "v6c",
+      "v6b",
+      "v6a"
+    ],
+    "failed": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "input": "9f910af3fc3d9394728148ad7c529a028cbf7f1ea0dd0ee0d811fdd29002703b",
+  "at": 1797126569124,
+  "elapsed": 2121,
+  "num": 2,
+  "left": 16,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:42:54: error: Application type mismatch: The argument\n  h\nhas type\n  RingRoutes.total n f + RingRoutes.total k f = RingRoutes.total k f + RingRoutes.total n fun j => f (k + j)\nbut is expected to have type\n  (RingRoutes.total n fun i => f (k + i)) + ?m.50 = ?m.50 + RingRoutes.total n f\nin the application\n  Eq.trans (Nat.add_comm ?m.50 (RingRoutes.total n fun i => f (k + i))) h\n"
+}

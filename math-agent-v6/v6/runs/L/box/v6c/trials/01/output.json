@@ -1,0 +1,9 @@
+{
+  "input": "a6d3e18a46a77d8e9518f081ddaa0f368536f6049121ace5919423e84dba546b",
+  "at": 1797126769934,
+  "elapsed": 1141,
+  "num": 1,
+  "left": 5,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:27:38: error: unsolved goals\nf : Nat → Nat\nih : 0 < 0 → ∃ t, t < 0 ∧ ∀ (i : Nat), i < 0 → f i ≤ f t\nh : 0 < 0 + 1\ni : Nat\nhi : i < 0 + 1\nthis : i = 0\n⊢ f 0 ≤ f 0\nCandidate.lean:34:6: error: unsolved goals\ncase pos\nf : Nat → Nat\nn : Nat\nih : 0 < n → ∃ t, t < n ∧ ∀ (i : Nat), i < n → f i ≤ f t\nh : 0 < n + 1\nhn : ¬n = 0\nt : Nat\nht : t < n\nhs : ∀ (i : Nat), i < n → f i ≤ f t\nhf : f t ≤ f n\ni : Nat\nhi : i < n + 1\nhe : i = n\n⊢ f n ≤ f n\n"
+}

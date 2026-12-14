@@ -1,0 +1,235 @@
+def cc_sum {α : Type} (l : List α) (f : α → Int) : Int :=
+  (l.map f).sum
+
+theorem cc_nil {α : Type} (f : α → Int) :
+    cc_sum [] f = 0 := by
+  simp [cc_sum]
+
+theorem cc_cons {α : Type} (a : α) (l : List α) (f : α → Int) :
+    cc_sum (a :: l) f = f a + cc_sum l f := by
+  simp [cc_sum]
+
+theorem cc_append {α : Type} (l t : List α) (f : α → Int) :
+    cc_sum (l ++ t) f = cc_sum l f + cc_sum t f := by
+  induction l with
+  | nil => simp [cc_nil]
+  | cons a l ih => rw [List.cons_append, cc_cons, cc_cons, ih, Int.add_assoc]
+
+theorem cc_map {α β : Type} (l : List α) (g : α → β) (f : β → Int) :
+    cc_sum (l.map g) f = cc_sum l (fun a => f (g a)) := by
+  induction l with
+  | nil => rw [List.map_nil, cc_nil, cc_nil]
+  | cons a l ih => rw [List.map_cons, cc_cons, cc_cons, ih]
+
+theorem cc_congr {α : Type} {l : List α} {f g : α → Int}
+    (h : ∀ a ∈ l, f a = g a) : cc_sum l f = cc_sum l g := by
+  induction l with
+  | nil => rw [cc_nil, cc_nil]
+  | cons a l ih =>
+    rw [cc_cons, cc_cons, h a (by simp), ih (fun b hb => h b (by simp [hb]))]
+
+theorem cc_cast {α : Type} (l : List α) (f : α → Nat) :
+    ((l.map f).sum : Int) = cc_sum l (fun a => (f a : Int)) := by
+  induction l with
+  | nil => simp [cc_nil]
+  | cons a l ih => rw [List.map_cons, List.sum_cons, Int.natCast_add, ih, cc_cons]
+
+theorem cc_zero {α : Type} (l : List α) : cc_sum l (fun _ => 0) = 0 := by
+  induction l with
+  | nil => exact cc_nil _
+  | cons a l ih => rw [cc_cons, ih, Int.add_zero]
+
+theorem cc_add {α : Type} (l : List α) (f g : α → Int) :
+    cc_sum l (fun a => f a + g a) = cc_sum l f + cc_sum l g := by
+  induction l with
+  | nil => simp only [cc_nil, Int.add_zero]
+  | cons a l ih =>
+    simp only [cc_cons, ih]
+    omega
+
+theorem cc_sub {α : Type} (l : List α) (f g : α → Int) :
+    cc_sum l (fun a => f a - g a) = cc_sum l f - cc_sum l g := by
+  induction l with
+  | nil => simp [cc_nil]
+  | cons a l ih =>
+    simp only [cc_cons, ih]
+    omega
+
+theorem cc_mul {α : Type} (l : List α) (f : α → Int) (z : Int) :
+    cc_sum l (fun a => f a * z) = cc_sum l f * z := by
+  induction l with
+  | nil => simp [cc_nil]
+  | cons a l ih => rw [cc_cons, cc_cons, ih, Int.add_mul]
+
+theorem cc_lmul {α : Type} (l : List α) (z : Int) (f : α → Int) :
+    cc_sum l (fun a => z * f a) = z * cc_sum l f := by
+  induction l with
+  | nil => simp [cc_nil]
+  | cons a l ih => rw [cc_cons, cc_cons, ih, Int.mul_add]
+
+theorem cc_swap {α β : Type} (l : List α) (t : List β) (f : α → β → Int) :
+    cc_sum l (fun a => cc_sum t (f a)) =
+      cc_sum t (fun b => cc_sum l (fun a => f a b)) := by
+  induction l with
+  | nil => simp only [cc_nil, cc_zero]
+  | cons a l ih =>
+    simp only [cc_cons, ih, cc_add]
+
+theorem cc_choice_cons {α : Type} (x : α) (l : List α) (f : List α → Int) :
+    cc_sum (Choices (x :: l)) f =
+      cc_sum (Choices l) f + cc_sum (Choices l) (fun a => f (x :: a)) := by
+  rw [Choices, cc_append, cc_map]
+
+theorem cc_choice_app {α : Type} (l t : List α) (f : List α → Int) :
+    cc_sum (Choices (l ++ t)) f =
+      cc_sum (Choices l) (fun a => cc_sum (Choices t) (fun b => f (a ++ b))) := by
+  induction l generalizing f with
+  | nil => simp only [List.nil_append, Choices, cc_cons, cc_nil, Int.add_zero]
+  | cons a l ih =>
+    rw [List.cons_append, cc_choice_cons, cc_choice_cons, ih, ih]
+    rfl
+
+theorem cc_choice_perm {α : Type} {l t : List α} (e : List.Perm l t)
+    (f : List α → Int) (hf : ∀ a b, List.Perm a b → f a = f b) :
+    cc_sum (Choices l) f = cc_sum (Choices t) f := by
+  induction e generalizing f with
+  | nil => rfl
+  | cons x e ih =>
+    rw [cc_choice_cons, cc_choice_cons, ih f hf,
+        ih (fun a => f (x :: a)) (fun _ _ h => hf _ _ (.cons x h))]
+  | swap x y l =>
+    have hs : cc_sum (Choices l) (fun a => f (y :: x :: a)) =
+        cc_sum (Choices l) (fun a => f (x :: y :: a)) := by
+      apply cc_congr
+      intro a _
+      exact hf _ _ (.swap _ _ _)
+    simp only [cc_choice_cons, hs]
+    omega
+  | trans _ _ h₁ h₂ => exact (h₁ f hf).trans (h₂ f hf)
+
+def cc_both {α : Type} (l : List α) (f : List α → List α → Int) : Int :=
+  cc_sum (Choices l) (fun a => cc_sum (Choices l) (f a))
+
+theorem cc_both_congr {α : Type} {l : List α} {f g : List α → List α → Int}
+    (h : ∀ a b, a ∈ Choices l → b ∈ Choices l → f a b = g a b) :
+    cc_both l f = cc_both l g := by
+  exact cc_congr (fun a ha => cc_congr (fun b hb => h a b ha hb))
+
+theorem cc_both_sub {α : Type} (l : List α) (f g : List α → List α → Int) :
+    cc_both l (fun a b => f a b - g a b) = cc_both l f - cc_both l g := by
+  simp only [cc_both, cc_sub]
+
+theorem cc_both_mul {α : Type} (l : List α) (f : List α → List α → Int) (z : Int) :
+    cc_both l (fun a b => f a b * z) = cc_both l f * z := by
+  simp only [cc_both, cc_mul]
+
+theorem cc_both_lmul {α : Type} (l : List α) (z : Int) (f : List α → List α → Int) :
+    cc_both l (fun a b => z * f a b) = z * cc_both l f := by
+  simp only [cc_both, cc_lmul]
+
+theorem cc_both_swap {α : Type} (l : List α) (f : List α → List α → Int) :
+    cc_both l f = cc_both l (fun a b => f b a) := by
+  exact cc_swap _ _ f
+
+theorem cc_both_app {α : Type} (l t : List α) (f : List α → List α → Int) :
+    cc_both (l ++ t) f =
+      cc_both l (fun a b => cc_both t (fun c d => f (a ++ c) (b ++ d))) := by
+  simp only [cc_both, cc_choice_app]
+  apply cc_congr
+  intro a _
+  exact cc_swap (Choices t) (Choices l)
+    (fun c b => cc_sum (Choices t) (fun d => f (a ++ c) (b ++ d)))
+
+theorem cc_both_perm {α : Type} {l t : List α} (e : List.Perm l t)
+    (f : List α → List α → Int)
+    (hf : ∀ a b c d, List.Perm a c → List.Perm b d → f a b = f c d) :
+    cc_both l f = cc_both t f := by
+  unfold cc_both
+  refine Eq.trans (cc_choice_perm e _ ?_) ?_
+  · intro a c hac
+    exact cc_congr (fun b _ => hf a b c b hac (.refl b))
+  · apply cc_congr
+    intro a _
+    exact cc_choice_perm e (f a) (fun b d h => hf a b a d (.refl a) h)
+
+theorem cc_mem {α : Type} {l a : List α} (h : a ∈ Choices l) :
+    ∀ x ∈ a, x ∈ l := by
+  induction l generalizing a with
+  | nil =>
+    simp [Choices] at h
+    subst a
+    simp
+  | cons y l ih =>
+    rw [Choices, List.mem_append, List.mem_map] at h
+    rcases h with ha | ⟨a, ha, rfl⟩
+    · intro x hx
+      exact List.mem_cons_of_mem _ (ih ha x hx)
+    · intro x hx
+      rcases List.mem_cons.mp hx with hxy | hx
+      · exact List.mem_cons.mpr (.inl hxy)
+      · exact List.mem_cons_of_mem _ (ih ha x hx)
+
+theorem cc_side {n : Nat} {side : Fin n → Bool} {r p : Fin n} {s : Bool}
+    {l a b : List (Edge n)} (hs : OnSide side r p s l)
+    (ha : a ∈ Choices l) (hb : b ∈ Choices l) : OnSide side r p s (a ++ b) := by
+  intro x hx
+  apply hs
+  rcases List.mem_append.mp hx with h | h
+  · exact cc_mem ha x h
+  · exact cc_mem hb x h
+
+noncomputable def cc_hit {n : Nat} (T : Fin n → Bool) (u v : Fin n) (s : Bool)
+    (a b : List (Edge n)) : Int :=
+  V6ind (Path (Linked T a b) (u,false) (v,s))
+
+noncomputable def cc_diff {n : Nat} (T : Fin n → Bool) (u r : Fin n)
+    (a b : List (Edge n)) : Int :=
+  cc_hit T u r false a b - cc_hit T u r true a b
+
+noncomputable def cc_mark {n : Nat} (T : Fin n → Bool) (u r p : Fin n) (s : Bool)
+    (a b : List (Edge n)) : Int :=
+  V6ind (Marked T a b u r p s) * cc_diff T u r a b
+
+theorem cc_hit_perm {n : Nat} {l t : List (Edge n)} (e : List.Perm l t)
+    (T : Fin n → Bool) (u v : Fin n) (s : Bool) :
+    cc_both l (cc_hit T u v s) = cc_both t (cc_hit T u v s) := by
+  apply cc_both_perm e
+  intro a b c d hac hbd
+  have hl : Linked T a b = Linked T c d := by
+    funext x y
+    have hp : List.Perm (if x.2 then b else a) (if x.2 then d else c) := by
+      split
+      · exact hbd
+      · exact hac
+    unfold Linked Joins
+    rw [hp.mem_iff, hp.mem_iff]
+  unfold cc_hit
+  rw [hl]
+
+theorem cc_count {n : Nat} (l : List (Edge n)) (T : Fin n → Bool) (u v : Fin n) (s : Bool) :
+    (Count l T u v s : Int) = cc_both l (cc_hit T u v s) := by
+  classical
+  unfold Count cc_both
+  rw [cc_cast]
+  apply cc_congr
+  intro a _
+  rw [cc_cast]
+  apply cc_congr
+  intro b _
+  unfold cc_hit V6ind
+  by_cases h : Path (Linked T a b) (u,false) (v,s) <;> simp [h]
+
+theorem cc_gap {n : Nat} (l : List (Edge n)) (T : Fin n → Bool) (u v : Fin n) :
+    Gap l T u v = cc_both l (cc_diff T u v) := by
+  unfold Gap
+  rw [cc_count, cc_count]
+  exact (cc_both_sub l (cc_hit T u v false) (cc_hit T u v true)).symm
+
+theorem cc_marked {n : Nat} (l : List (Edge n)) (T : Fin n → Bool) (u r p : Fin n) (s : Bool) :
+    MarkedGap l T u r p s = cc_both l (cc_mark T u r p s) := by
+  classical
+  change cc_both l (fun a b => if Marked T a b u r p s then cc_diff T u r a b else 0) = _
+  apply cc_both_congr
+  intro a b _ _
+  unfold cc_mark V6ind
+  by_cases h : Marked T a b u r p s <;> simp [h]

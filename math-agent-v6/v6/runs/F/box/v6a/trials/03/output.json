@@ -1,0 +1,9 @@
+{
+  "input": "346ab97cc39e7a066617884a66199f66dc90486b0251ec6357352f41a29618b8",
+  "at": 1797126474559,
+  "elapsed": 2263,
+  "num": 3,
+  "left": 2,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:108:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  k ≥ 0\n  j ≥ 0\n  i ≥ 0\n  i - j - 2*k ≥ 1\n  g ≥ 0\n  f ≥ 0\n  e ≥ 0\n  2*e - f ≥ 0\n  b ≥ 1\nwhere\n b := ↑d\n e := ↑(BatchTank.occupancy h ((m + 1) * d))\n f := ↑(2 * (m + 1 - 1)) * ↑c\n g := ↑d * ↑(d - 1)\n i := ↑(2 * m + 2) * ↑c\n j := ↑(2 * m) * ↑c\n k := ↑c\nCandidate.lean:271:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?n * ?m * ?k\nin the target expression\n  (fun i => i * b % d) (i * d) = 0\n\na b : Nat\nha : 0 < a\nhb : 0 < b\nhab : a.gcd b = 1\nd : Nat := a + b\nhd : 0 < d\nhca : d.gcd a = 1\nhcb : d.gcd b = 1\nq i : Nat\nx✝¹ : 0 < i\nx✝ : i < q\n⊢ (fun i => i * b % d) (i * d) = 0\n"
+}

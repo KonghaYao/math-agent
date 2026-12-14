@@ -1,0 +1,9 @@
+{
+  "input": "2f45ca19b4cf841e86c2eb6d9437d6762d051cf2d8b1f33b8ea892c193b5a6c3",
+  "at": 1797126627913,
+  "elapsed": 2494,
+  "num": 5,
+  "left": 13,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:235:65: error: No goals to be solved\nCandidate.lean:235:36: error: unsolved goals\nf : Nat → Nat\nih : 0 < 0 → ∃ i, i < 0 ∧ ∀ (j : Nat), j < 0 → f j ≤ f i\nhn : 0 < 0 + 1\nj : Nat\nhj : j < 0 + 1\nthis : j = 0\n⊢ f j ≤ f 0\n"
+}

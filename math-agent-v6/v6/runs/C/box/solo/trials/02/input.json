@@ -1,0 +1,9 @@
+{
+  "id": "5afdea76-afc5-4131-930f-ec705dd46bbd/solo",
+  "num": 2,
+  "source": "import Problem\ntheorem t1 : False := by exact @List.countP_flatMap\ntheorem t2 : False := by exact @List.countP_map\ntheorem t3 : False := by exact @List.finRange_succ\ntheorem t4 : False := by exact @List.Nodup.mem_erase_iff\ntheorem t5 : False := by exact @List.cons_sublist_cons\ntheorem t6 : False := by exact @List.sublist_cons_iff\ntheorem t7 : False := by exact @List.countP_eq_zero\ntheorem t8 : False := by exact @List.Nodup.sublist\ntheorem t9 : False := by exact @List.Sublist.drop\ntheorem t10 : False := by exact @List.drop_sublist\ntheorem t11 : False := by exact @List.Nodup.map\ntheorem t12 : False := by exact @List.Nodup.map_on\ntheorem t13 : False := by exact @List.mem_erase_of_ne\ntheorem t14 : False := by exact @List.mem_erase_iff_of_mem\ntheorem t15 : False := by exact @List.mem_erase_of_mem\ntheorem t16 : False := by exact @List.mem_of_mem_erase\ntheorem t17 : False := by exact @List.drop_append_of_le_length\ntheorem t18 : False := by exact @List.take_append_of_le_length\n",
+  "digest": "b5afbace3882241506f20e2f07aff2a05ba67ab74aff3b19c7c643e007a145df",
+  "request": "5b5c54945f8d97bf18809b74478f56b470d5ba824497640e0944b05cea5a9a4f",
+  "problem": "f7366cf34dbc8a18c239302d869bc2af2cc968ad35f4866723247c765c4276e7",
+  "at": 1797125641659
+}

@@ -1,0 +1,9 @@
+{
+  "id": "ce4b6132-cbb5-4132-8785-24fa6e405e36/solo",
+  "num": 1,
+  "source": "import Problem\n\ntheorem test (a b c d n : Nat) (ha : 0 < a) (hb : 0 < b) (g : Nat.gcd a b = 1) (hc : (a+b) ∣ n*a) : (a+b) ∣ n := by\n  have t := Nat.gcd_dvd_left a b\n  have h := Nat.dvd_of_dvd_mul_left_of_gcd_one hc\n  exact h (by simpa [Nat.gcd_comm] using g)\n\ntheorem ringtest (a b c d n : Nat) (ha : 0 < a) (hb : 0 < b) (g : Nat.gcd a b = 1) (hc : n = a+b) : (n+b)*a*a=(a*a)*a+2*b*a*a := by\n  grind\n\n",
+  "digest": "42238e3f06e6fc2e82df4379c6c9c19bd977c797d8f34d4c63e27b06440cd9ef",
+  "request": "6f197c46e0dbf48ff604a8fc338a870a1079f5de21753861c978c2fcfc87d5b5",
+  "problem": "5bb340e11438633bc5d2a4840c670807f0dacb29d79e48db674455c4607b225a",
+  "at": 1797126061704
+}

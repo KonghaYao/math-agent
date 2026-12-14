@@ -1,0 +1,265 @@
+{
+  "name": "F",
+  "head": "492fbe679b69d625aed8493871bc366e23bf8b2d17534782cf27fe59a7e49334",
+  "problem": "5bb340e11438633bc5d2a4840c670807f0dacb29d79e48db674455c4607b225a",
+  "roles": {
+    "planner": {
+      "sent": 1797126015279,
+      "at": 1797126064485,
+      "seconds": 49,
+      "bytes": 2097,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "retest": {
+      "sent": 1797126361907,
+      "at": 1797126675133,
+      "seconds": 313,
+      "bytes": 30410,
+      "limit": 18,
+      "checks": 10,
+      "ms": 46194,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 525,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 1088,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 5801,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 10706,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 15785,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 20141,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 24156,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 27619,
+          "type": "compiled"
+        },
+        {
+          "status": "compiled",
+          "bytes": 29224,
+          "type": "compiled"
+        },
+        {
+          "status": "compiled",
+          "bytes": 29210,
+          "type": "compiled"
+        }
+      ]
+    },
+    "review1": {
+      "sent": 1797126768726,
+      "at": 1797126801717,
+      "seconds": 33,
+      "bytes": 3174,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review2": {
+      "sent": 1797126768732,
+      "at": 1797126810413,
+      "seconds": 42,
+      "bytes": 4489,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review3": {
+      "sent": 1797126768737,
+      "at": 1797126815667,
+      "seconds": 47,
+      "bytes": 4097,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "solo": {
+      "sent": 1797126036984,
+      "at": 1797126336405,
+      "seconds": 299,
+      "bytes": 28317,
+      "limit": 18,
+      "checks": 8,
+      "ms": 35735,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 405,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 966,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 4482,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 10733,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 17665,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 22047,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 27126,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 27169,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6a": {
+      "sent": 1797126371153,
+      "at": 1797126489933,
+      "seconds": 119,
+      "bytes": 12078,
+      "limit": 5,
+      "checks": 4,
+      "ms": 6720,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 1948,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 5253,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 11369,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 11411,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6b": {
+      "sent": 1797126371161,
+      "at": 1797126540998,
+      "seconds": 170,
+      "bytes": 13648,
+      "limit": 5,
+      "checks": 3,
+      "ms": 9370,
+      "states": [
+        {
+          "status": "compiled",
+          "bytes": 5430,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 12231,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 12362,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6c": {
+      "sent": 1797126371169,
+      "at": 1797126524920,
+      "seconds": 154,
+      "bytes": 13786,
+      "limit": 5,
+      "checks": 2,
+      "ms": 6474,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 13009,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 13018,
+          "type": "compiled"
+        }
+      ]
+    }
+  },
+  "solo": true,
+  "team": true,
+  "cooperative": true,
+  "strict": false,
+  "soloObserved": true,
+  "retestObserved": true,
+  "retest": true,
+  "teamChecks": 9,
+  "modules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "initialModules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "authors": [
+    "v6c",
+    "v6b",
+    "v6a"
+  ],
+  "claims": {
+    "solo": "9a107c2a849c8156d0b29d1b57182e7c518a2cbf743ec9e038005da3e43ba649",
+    "retest": "532123de7cce87aca2f259d62f0d31c3522ad738b387a1d458d43de1fd41d20e",
+    "team": "c0896e9a2710bb98975d2fd05a0bf79b3eb07bb41147c6fe1ab65b2f38a9a0df"
+  }
+}

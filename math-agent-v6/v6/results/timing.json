@@ -1,0 +1,56 @@
+{
+  "design": 61688,
+  "ms": {
+    "solo": 294073,
+    "retest": 308885,
+    "team": 227479
+  },
+  "early": {
+    "solo": [],
+    "retest": [
+      {
+        "at": 298345,
+        "digest": "845cc188da9b2184a65cfa0170e094af6e1307daa1f86b161a79ef0111e5849e",
+        "pass": true,
+        "status": "pass"
+      }
+    ]
+  },
+  "windows": [
+    {
+      "sec": 180,
+      "solo": false,
+      "retest": false,
+      "team": false,
+      "teamOnly": false
+    },
+    {
+      "sec": 240,
+      "solo": false,
+      "retest": false,
+      "team": true,
+      "teamOnly": true
+    },
+    {
+      "sec": 300,
+      "solo": true,
+      "retest": false,
+      "team": true,
+      "teamOnly": false
+    },
+    {
+      "sec": 420,
+      "solo": true,
+      "retest": true,
+      "team": true,
+      "teamOnly": false
+    },
+    {
+      "sec": 900,
+      "solo": true,
+      "retest": true,
+      "team": true,
+      "teamOnly": false
+    }
+  ]
+}

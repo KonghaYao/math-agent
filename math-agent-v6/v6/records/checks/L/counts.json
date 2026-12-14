@@ -1,0 +1,273 @@
+{
+  "totals": {
+    "strings": 8190,
+    "strict": 7716,
+    "equality": 474,
+    "withOffset": 474,
+    "inequalityFailures": 0,
+    "equalityWithoutOffset": 0,
+    "offsetWithoutEquality": 0
+  },
+  "byLength": [
+    {
+      "n": 1,
+      "strings": 2,
+      "strict": 0,
+      "equality": 2,
+      "withOffset": 2,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        1
+      ]
+    },
+    {
+      "n": 2,
+      "strings": 4,
+      "strict": 0,
+      "equality": 4,
+      "withOffset": 4,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "n": 3,
+      "strings": 8,
+      "strict": 0,
+      "equality": 8,
+      "withOffset": 8,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "n": 4,
+      "strings": 16,
+      "strict": 4,
+      "equality": 12,
+      "withOffset": 12,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        4,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "n": 5,
+      "strings": 32,
+      "strict": 10,
+      "equality": 22,
+      "withOffset": 22,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        5,
+        5,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "n": 6,
+      "strings": 64,
+      "strict": 42,
+      "equality": 22,
+      "withOffset": 22,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        6,
+        3,
+        2,
+        3,
+        6,
+        1
+      ]
+    },
+    {
+      "n": 7,
+      "strings": 128,
+      "strict": 84,
+      "equality": 44,
+      "withOffset": 44,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        1
+      ]
+    },
+    {
+      "n": 8,
+      "strings": 256,
+      "strict": 212,
+      "equality": 44,
+      "withOffset": 44,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        8,
+        4,
+        8,
+        2,
+        8,
+        4,
+        8,
+        1
+      ]
+    },
+    {
+      "n": 9,
+      "strings": 512,
+      "strict": 450,
+      "equality": 62,
+      "withOffset": 62,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        9,
+        9,
+        3,
+        9,
+        9,
+        3,
+        9,
+        9,
+        1
+      ]
+    },
+    {
+      "n": 10,
+      "strings": 1024,
+      "strict": 960,
+      "equality": 64,
+      "withOffset": 64,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        10,
+        5,
+        10,
+        5,
+        2,
+        5,
+        10,
+        5,
+        10,
+        1
+      ]
+    },
+    {
+      "n": 11,
+      "strings": 2048,
+      "strict": 1936,
+      "equality": 112,
+      "withOffset": 112,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        1
+      ]
+    },
+    {
+      "n": 12,
+      "strings": 4096,
+      "strict": 4018,
+      "equality": 78,
+      "withOffset": 78,
+      "inequalityFailures": 0,
+      "equalityWithoutOffset": 0,
+      "offsetWithoutEquality": 0,
+      "equalityByOnes": [
+        1,
+        12,
+        6,
+        4,
+        3,
+        12,
+        2,
+        12,
+        3,
+        4,
+        6,
+        12,
+        1
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "word": "0011",
+      "n": 4,
+      "m": 2,
+      "S": 26,
+      "B": 30,
+      "lhs": 94,
+      "rhs": 96,
+      "offsets": []
+    },
+    {
+      "word": "0101",
+      "n": 4,
+      "m": 2,
+      "S": 28,
+      "B": 30,
+      "lhs": 96,
+      "rhs": 96,
+      "offsets": [
+        0,
+        1
+      ]
+    }
+  ],
+  "firstFailure": null
+}

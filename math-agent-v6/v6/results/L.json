@@ -1,0 +1,102 @@
+{
+  "name": "L",
+  "head": "161609543c69937cb7f90b3225cae9ea32895aed9c3b275dd9cca3b14280b82c",
+  "seconds": 210,
+  "roles": {
+    "solo": {
+      "checks": 7,
+      "limit": 18,
+      "seconds": 130.128,
+      "bytes": 13658,
+      "origin": "response",
+      "reportAt": 130.128,
+      "states": [
+        "compile_failed",
+        "compile_failed",
+        "compiled",
+        "compile_failed",
+        "compile_failed",
+        "compile_failed",
+        "compiled"
+      ]
+    },
+    "retest": {
+      "checks": 6,
+      "limit": 18,
+      "seconds": 129.441,
+      "bytes": 13055,
+      "origin": "response",
+      "reportAt": 129.441,
+      "states": [
+        "compile_failed",
+        "compile_failed",
+        "compile_failed",
+        "compile_failed",
+        "compile_failed",
+        "compiled"
+      ]
+    },
+    "v6a": {
+      "checks": 4,
+      "limit": 6,
+      "seconds": 74.57,
+      "bytes": 6324,
+      "origin": "response",
+      "reportAt": 74.57,
+      "states": [
+        "compiled",
+        "compiled",
+        "compile_failed",
+        "compiled"
+      ]
+    },
+    "v6b": {
+      "checks": 3,
+      "limit": 6,
+      "seconds": 66.402,
+      "bytes": 6641,
+      "origin": "response",
+      "reportAt": 66.402,
+      "states": [
+        "compile_failed",
+        "compile_failed",
+        "compiled"
+      ]
+    },
+    "v6c": {
+      "checks": 4,
+      "limit": 6,
+      "seconds": 69.366,
+      "bytes": 6563,
+      "origin": "response",
+      "reportAt": 69.366,
+      "states": [
+        "compile_failed",
+        "compiled",
+        "compile_failed",
+        "compiled"
+      ]
+    }
+  },
+  "marks": {
+    "solo": true,
+    "retest": true,
+    "v6a": true,
+    "v6b": true,
+    "v6c": true
+  },
+  "pass": {
+    "solo": true,
+    "retest": true,
+    "team": true
+  },
+  "noSingle": false,
+  "cooperative": true,
+  "teamChecks": 11,
+  "modules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "latencyWin": false
+}

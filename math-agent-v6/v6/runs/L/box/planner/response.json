@@ -1,0 +1,25 @@
+{
+  "id": "4503e363-b6f8-4fb8-b256-5906bb506781/planner",
+  "shared": "def v6WindowSum (n : Nat) (w : Nat → Nat) : Nat :=\n  RingRoutes.total n fun k =>\n    RingRoutes.total n fun i =>\n      2 ^ (RingRoutes.total k fun j => w (i + j))",
+  "parts": [
+    {
+      "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.score n w + 2 * (v6WindowSum n w + n) =\n    2 * n * (n + 1 - m) * 2 ^ m",
+      "deps": [],
+      "scope": "Establish the exact identity relating the route score to the sum over cyclic windows."
+    },
+    {
+      "goal": "∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →\n  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧\n    (v6WindowSum n w = RingRoutes.benchmark n m ↔\n      ∀ (i k : Nat), i < n → k < n →\n        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧\n        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n)",
+      "deps": [],
+      "scope": "Prove the benchmark lower bound for the window sum and characterize equality by the two strict inequalities for every cyclic window of length less than n."
+    },
+    {
+      "goal": "Claim",
+      "deps": [
+        "v6a",
+        "v6b"
+      ],
+      "scope": "Establish the equivalence between the window conditions and the prescribed formula with one common offset for all nonnegative sites, and conclude the claim."
+    }
+  ],
+  "risk": "Window starts and lengths are both indexed from zero through n−1. The score includes routes of distance n, while the offset formula covers unbounded indices. The strict bounds also cover lengths for which n divides k*m and the constant rings."
+}

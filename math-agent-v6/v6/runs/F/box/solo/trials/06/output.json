@@ -1,0 +1,9 @@
+{
+  "input": "eb315baade7dd302295334b3885f6679a798118e8ed3e860c9291c5c56a615a1",
+  "at": 1797126270225,
+  "elapsed": 5994,
+  "num": 6,
+  "left": 12,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:495:62: error: No goals to be solved\nCandidate.lean:514:4: error: unsolved goals\ncase pos\na b r m : Nat\nha : 0 < a\nhb : 0 < b\ng : a.gcd b = 1\nhr : 0 < r\nhc : a + b ≤ r * a * b\nhm : 0 < m\nd : Nat := a + b\nu : Nat := min m r\np : Nat := u * b\ns : Nat := u * a\nq : Nat := (m - u) * d\nN : Nat := m * d\nx : Nat := u * a * b\npd : 0 < d\npu : 0 < u\num : u ≤ m\nur : u ≤ r\nhp : 0 < p\nhs : 0 < s\nhn : N = p + q + s\ne1 : x = p * a\ne2 : x = s * b\ne3 : x = (N - (p + q)) * b\nhq : d ∣ q\nh1 : x ≤ r * a * b\nh2 : 0 < q → x = r * a * b\nh3 : 0 < q → d ≤ x\nH : (p + s) * x = u * u * a * b * d\nl : q = 0\n⊢ u * u * a * b * d = min m r * min m r * a * b * (a + b)\nCandidate.lean:516:67: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  o ≥ 0\n  n ≥ 0\n  n ≥ 0\n  l ≥ 0\n  k ≥ 0\n  j ≥ 1\n  j - k ≤ -1\n  j - k + o ≤ 0\n  i ≥ 1\n  h ≥ 0\n  h - l ≥ 0\n  f ≥ 1\n  f - i ≥ 0\n  e ≥ 1\n  c ≥ 1\n  c + e ≥ 1\n  c + e - h ≤ 0\nwhere\n c := ↑a\n e := ↑b\n f := ↑r\n h := ↑(r * a) * ↑b\n i := if ↑m ≤ ↑r then ↑m else ↑r\n j := ↑u * ↑a\n k := ↑m * ↑d\n l := ↑(N - (p + q)) * ↑b\n n := ↑(BatchTank.occupancy (tankPath a b d p q N x) N)\n o := ↑m * ↑(a + b)\nCandidate.lean:572:9: error: unsolved goals\ncase zero\na b r : Nat\nha : 0 < a\nhb : 0 < b\nhr : 0 < r\nm : Nat\nhm : 0 < m\n⊢ a * b * (a + b) + tankUpper a b r m ≤ a * b * (a + b) + tankUpper a b r m\n"
+}

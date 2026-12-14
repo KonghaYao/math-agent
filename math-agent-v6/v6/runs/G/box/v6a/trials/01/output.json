@@ -1,0 +1,9 @@
+{
+  "input": "412a2293954aa7d421d0c78784aec82a42b5f6f09041e27167c6d2bf3ef1548a",
+  "at": 1797125995119,
+  "elapsed": 910,
+  "num": 1,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:61:69: error: Application type mismatch: The argument\n  aa_along fun {a b} => g\nhas type\n  Path (fun {a b} => Linked T A B ?m.103 ?m.103) ?m.104 ?m.105 → f ?m.103 = f ?m.103\nbut is expected to have type\n  Path (Linked T A B) (r, true) (p, false) → f (r, true) = f (p, false)\nin the application\n  ⟨?m.94, aa_along fun {a b} => g⟩\nCandidate.lean:173:66: error: Expected type must not contain free variables\n  (p, true).snd ≠ (p, false).snd\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nCandidate.lean:174:66: error: Expected type must not contain free variables\n  (p, true).snd ≠ (p, false).snd\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nCandidate.lean:196:30: error: Application type mismatch: The argument\n  path\nhas type\n  Path (Linked T (A ++ C) (B ++ D)) (u, false) (v, b)\nbut is expected to have type\n  Path (fun {a b} => Linked T (A ++ C) (B ++ D) ?m.886 ?m.886) ?m.887 ?m.888\nin the application\n  aa_along (fun {a b} => same) path\n"
+}

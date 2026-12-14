@@ -1,0 +1,6 @@
+theorem v6b : (∀ (n m : Nat) (w : Nat → Nat), 0 < n → m ≤ n → RingRoutes.Ring n m w →
+  RingRoutes.benchmark n m ≤ v6WindowSum n w ∧
+    (v6WindowSum n w = RingRoutes.benchmark n m ↔
+      ∀ (i k : Nat), i < n → k < n →
+        (RingRoutes.total k (fun j => w (i + j))) * n < k * m + n ∧
+        k * m < (RingRoutes.total k (fun j => w (i + j))) * n + n)) := by

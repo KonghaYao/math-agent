@@ -1,0 +1,9 @@
+{
+  "input": "4fda5f5853931d31db4340252d5bc5457948a3f503b102a5c92f314b83f4ef61",
+  "at": 1797126623738,
+  "elapsed": 2504,
+  "num": 4,
+  "left": 14,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:247:9: error: unsolved goals\ncase zero\nw : Nat → Nat\nn m j : Nat\nhj : j ≤ 0\n⊢ RingRoutes.total 0 w * n + 0 * m ≤ RingRoutes.total 0 w * n + 0 * m\n"
+}

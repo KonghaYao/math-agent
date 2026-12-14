@@ -1,0 +1,9 @@
+{
+  "input": "e9111fdf1df5c8564aee529536bd62c94516485e07fde7af9a239572a3f23b0e",
+  "at": 1797126797064,
+  "elapsed": 1469,
+  "num": 2,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:93:17: warning: This simp argument is unused:\n  Nat.one_mul\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.o̵n̵e̵_̵m̵u̵l̵,̵ ̵N̵a̵t̵.̵pow_zero]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:146:7: error: unknown tactic\nCandidate.lean:146:4: error: unsolved goals\ncase mpr.left\nn t : Nat\nf : Nat → Nat\nhn : 0 < n\nhs : RingRoutes.total n f = t\nq : Nat := ⋯\na : t % n + q * n = t\nb : t % n < n\nh : ∀ (i : Nat), i < n → f i * n < t + n ∧ t < f i * n + n\ni : Nat\nhi : i < n\nc : f i * n < t + n ∧ t < f i * n + n\n⊢ q ≤ f i\nCandidate.lean:143:2: error: unsolved goals\ncase mpr.right\nn t : Nat\nf : Nat → Nat\nhn : 0 < n\nhs : RingRoutes.total n f = t\nq : Nat := ⋯\na : t % n + q * n = t\nb : t % n < n\nh : ∀ (i : Nat), i < n → f i * n < t + n ∧ t < f i * n + n\ni : Nat\nhi : i < n\nc : f i * n < t + n ∧ t < f i * n + n\n⊢ f i ≤ q + 1\n"
+}

@@ -1,0 +1,9 @@
+{
+  "input": "b7ab4f71070973a313f376259fbb6b2b6457de2181035202cfa7dee726f8fa51",
+  "at": 1797125961212,
+  "elapsed": 1368,
+  "num": 1,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:77:10: warning: This simp argument is unused:\n  List.countP_cons\n\nHint: Omit it from the simp argument list.\n  simp [L̵i̵s̵t̵.̵c̵o̵u̵n̵t̵P̵_̵c̵o̵n̵s̵,̵ ̵ha, ht]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:178:2: error: `simp` made no progress\nCandidate.lean:181:8: error(lean.unknownIdentifier): Unknown constant `List.nodup_finRange`\nCandidate.lean:189:78: error: unsolved goals\nq r : Nat\nw : List (Fin q)\na✝¹ : 2 ≤ q\na✝ : r + 1 ≤ w.length\n⊢ aa_d r w (List.finRange q) ≤\n      (List.map (fun i => if ↑i < w.length then Deletion.diversity (List.drop (↑i + 1) w) r else 0)\n          (List.finRange q)).sum ∧\n    ((List.take (min q (w.length - r)) w).Nodup →\n        aa_d r w (List.finRange q) =\n          (List.map (fun i => if ↑i < w.length then Deletion.diversity (List.drop (↑i + 1) w) r else 0)\n              (List.finRange q)).sum) ∧\n      (((if min q (w.length - r) < w.length then Deletion.diversity (List.drop (min q (w.length - r) + 1) w) r else 0) <\n          if min q (w.length - r) - 1 < w.length then Deletion.diversity (List.drop (min q (w.length - r) - 1 + 1) w) r\n          else 0) →\n        aa_d r w (List.finRange q) =\n            (List.map (fun i => if ↑i < w.length then Deletion.diversity (List.drop (↑i + 1) w) r else 0)\n                (List.finRange q)).sum →\n          (List.take (min q (w.length - r)) w).Nodup)\n"
+}

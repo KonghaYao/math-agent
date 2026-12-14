@@ -1,0 +1,25 @@
+ by
+  intro n E L R T side u v r p _ perm hr hp hl hR hu hv
+  calc
+    Gap E T u v = cc_both (L ++ R) (cc_hit T u v false) -
+        cc_both (L ++ R) (cc_hit T u v true) := by
+      unfold Gap
+      rw [cc_count, cc_count, cc_hit_perm perm, cc_hit_perm perm]
+    _ = cc_both L (fun A B => cc_both R (fun C D =>
+          cc_hit T u v false (A ++ C) (B ++ D) -
+          cc_hit T u v true (A ++ D) (B ++ C))) := by
+      rw [cc_both_app, cc_both_app, ← cc_both_sub]
+      apply cc_both_congr
+      intro A B _ _
+      rw [cc_both_sub, cc_both_swap R (fun C D => cc_hit T u v true (A ++ D) (B ++ C))]
+    _ = cc_both L (fun A B => cc_both R (fun C D =>
+          cc_diff T u r A B * cc_diff T v r C D -
+          cc_mark T u r p false A B * cc_mark T v r p false C D -
+          cc_mark T u r p true A B * cc_mark T v r p true C D)) := by
+      apply cc_both_congr
+      intro A B ha hb
+      apply cc_both_congr
+      intro C D hc hd
+      exact v6b n A B C D T side u v r p hr hp (cc_side hl ha hb) (cc_side hR hc hd) hu hv
+    _ = _ := by
+      simp only [cc_gap, cc_marked, cc_both_sub, cc_both_lmul, cc_both_mul]

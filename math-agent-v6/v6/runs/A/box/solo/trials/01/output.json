@@ -1,0 +1,9 @@
+{
+  "input": "4f051bfd53707355698ade4e2c0dcba9f9575feef7751e21b82a21b23c67f31d",
+  "at": 1797125608263,
+  "elapsed": 1739,
+  "num": 1,
+  "left": 17,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:17:13: warning: Possibly looping simp theorem: `Nat.add_mod`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\nCandidate.lean:17:26: warning: Possibly looping simp theorem: `Nat.mul_mod`\n\nHint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.\nCandidate.lean:17:2: error: Tactic `simp` failed with a nested error:\nmaximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information\nCandidate.lean:25:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  0 ≤ b - 3*c ≤ 2\n  0 ≤ b - 3*c - 3*d ≤ 2\n  3*a - b + 3*c + 3*d ≥ -2\nwhere\n a := ↑(x % 3 * (x % 3)) / 3\n b := ↑(21 % 3 * (y % 3) % 3) * ↑(y % 3)\n c := ↑(21 % 3 * (y % 3) % 3 * (y % 3)) / 3\n d := ↑(x % 3 * (x % 3) % 3 + 21 % 3 * (y % 3) % 3 * (y % 3) % 3) / 3\nCandidate.lean:27:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  0 ≤ b - 4*c ≤ 3\n  0 ≤ b - 4*c - 4*d ≤ 3\n  4*a - b + 4*c + 4*d ≥ -3\nwhere\n a := ↑(x % 4 * (x % 4)) / 4\n b := ↑(21 % 4 * (y % 4) % 4) * ↑(y % 4)\n c := ↑(21 % 4 * (y % 4) % 4 * (y % 4)) / 4\n d := ↑(x % 4 * (x % 4) % 4 + 21 % 4 * (y % 4) % 4 * (y % 4) % 4) / 4\n"
+}

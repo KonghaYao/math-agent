@@ -1,0 +1,9 @@
+{
+  "id": "bf6f57cf-4ce4-4ddf-b143-207864868c8a/solo",
+  "num": 1,
+  "source": "import Problem\n\ntheorem calc1 (x y z w : Nat) :\n  (x*x+21*y*y)*(z*z+21*w*w) + 42*(x*w)*(y*z)\n  = (x*z+21*y*w)*(x*z+21*y*w) + 21*(x*w)*(x*w)+21*(y*z)*(y*z) := by\n  grind\n\ntheorem calc2 (a b c d : Nat) (h : a*c=b*b+21) (g : d+2*b=c+a) (k : a ≤ b) :\n    a*d=(b-a)*(b-a)+21 := by\n  have u : b = b-a+a := by omega\n  grind\n\ntheorem test3 (a b c d : Nat) (h : a*c=b*b+21) (g : d+2*b=c+a)\n    (ha : Admissible a) (hc : Admissible c) : Admissible d := by\n  have h3 := congrArg (· % 3) h\n  have h4 := congrArg (· % 4) h\n  simp only [Nat.add_mod, Nat.mul_mod] at h3 h4\n  unfold Admissible at *\n  omega\n\ntheorem test4 (x y : Nat) : Admissible (x*x+21*y*y) := by\n  unfold Admissible\n  constructor\n  · rw [Nat.add_mod, Nat.mul_mod, Nat.mul_mod (21*y), Nat.mul_mod 21]\n    omega\n  · rw [Nat.add_mod, Nat.mul_mod, Nat.mul_mod (21*y), Nat.mul_mod 21]\n    omega\n",
+  "digest": "14f0ad502d5a02094c5464eb44734da13e0f585eaa822da5522940a3dfea075a",
+  "request": "bddb227215a5fa6c6f0f8d21507749fedd7f4859a894a88503e46dcc5c832759",
+  "problem": "b705161b7f9af67f95f63320bbfcc70fdadbb970d24dd4d2946c381a41881cea",
+  "at": 1797125606524
+}

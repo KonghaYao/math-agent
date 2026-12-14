@@ -1,0 +1,13 @@
+case,group,solution_sha256,solution_bytes,theorem_declarations,votes,standard_axioms,used_and_broken_edges
+A,solo,4399dcfc74251e1c755cb51298339557e767b09ff31b472c61c9a063e42472df,9037,20,3,propext|Classical.choice|Quot.sound,0
+A,team,233b7b78247051fc88be120e20db4b8d1af40a35574eb146aac070bbb4849b2b,10686,16,3,propext|Quot.sound|Classical.choice,2
+C,solo,c09c4d5de59c6be952bb6499a47b08ed7d1dd7e7c4ce95c8987cadd37c9c5cae,21073,40,3,propext|Classical.choice|Quot.sound,0
+C,team,3a23f2833fd3f1255de874c6caf53d91867b06843bb63f59db456fb1fc1f551f,32431,53,3,propext|Classical.choice|Quot.sound,2
+G,solo,0e5d9f19292d247229e3f394df5ee68e27c606e56a7653b564ad32c8962dc2ac,21369,38,3,Classical.choice|propext|Quot.sound,0
+G,team,76d3b052510f670420b0fa4131ec97a48dd2d66f5b36870e44083c0ffda02d6e,29355,62,3,Classical.choice|propext|Quot.sound,2
+F,retest,532123de7cce87aca2f259d62f0d31c3522ad738b387a1d458d43de1fd41d20e,29210,57,3,propext|Quot.sound|Classical.choice,0
+F,solo,9a107c2a849c8156d0b29d1b57182e7c518a2cbf743ec9e038005da3e43ba649,27169,41,3,propext|Quot.sound|Classical.choice,0
+F,team,c0896e9a2710bb98975d2fd05a0bf79b3eb07bb41147c6fe1ab65b2f38a9a0df,36817,51,3,propext|Quot.sound|Classical.choice,3
+L,retest,d06df706c8347d1aaacf058fb86b89b7a866730a37c5e4071a4026ba72a55836,13055,33,3,Quot.sound|propext|Classical.choice,0
+L,solo,44a72391752d5609e2103260cafffb609d6c041b5bb06fe4d49386061f6c5447,13658,28,3,propext|Quot.sound|Classical.choice,0
+L,team,365c0374100671f3ccee34cb983fcdf2251c40d62ed292591933a0c737a8e8f3,19215,41,3,propext|Quot.sound|Classical.choice,2

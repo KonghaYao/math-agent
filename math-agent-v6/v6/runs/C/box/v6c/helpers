@@ -1,0 +1,200 @@
+theorem cc_tail {q : Nat} (u v : List (Fin q)) (hd : (u ++ v).Nodup) : v.Nodup := by
+  induction u with
+  | nil => exact hd
+  | cons x u ih => exact ih (List.nodup_cons.mp hd).2
+
+theorem cc_take {q : Nat} (a b : List (Fin q)) : (a ++ b).take a.length = a := by
+  induction a with
+  | nil => rfl
+  | cons x a ih =>
+    change x :: (a ++ b).take a.length = x :: a
+    rw [ih]
+
+theorem cc_drop {q : Nat} (a b : List (Fin q)) (d : Nat) (hd : d ≤ a.length) :
+    (a ++ b).drop d = a.drop d ++ b := by
+  induction d generalizing a with
+  | zero => rfl
+  | succ d ih =>
+    cases a with
+    | nil => simp at hd
+    | cons x a =>
+      rw [List.length_cons] at hd
+      exact ih a (by omega)
+
+theorem cc_forward {q r : Nat} {w : List (Fin q)} (hq : 2 ≤ q)
+    (lo : r + 1 ≤ w.length) (hi : w.length ≤ (r + 1) * q)
+    (hw : Deletion.windows w (r + 1)) :
+    (w.take (min q (w.length - r))).Nodup ∧
+    ∀ d : Nat, 1 ≤ d → d ≤ q → r ≤ (w.drop d).length → (w.drop d).length ≤ r * q →
+      Deletion.windows (w.drop d) r := by
+  rw [Nat.succ_mul] at hi
+  have hrq : r ≤ r * q := by simpa using Nat.mul_le_mul_left r (show 1 ≤ q by omega)
+  constructor
+  · let t := min q (w.length - r)
+    apply hw [] (w.take t) (w.drop t) 0 r
+    · simp
+    · omega
+    · simp
+    · simp
+    · rw [List.length_drop]
+      unfold t
+      omega
+    · rw [List.length_drop]
+      unfold t
+      omega
+    · rw [List.length_take]
+      unfold t
+      omega
+  · intro d hd hdq low high a b c j k hfac hsum hja haj hkc hck hb
+    rw [List.length_drop] at low high hb
+    let A := w.take d ++ a
+    have hA : A.length = d + a.length := by
+      simp only [A, List.length_append, List.length_take]
+      omega
+    have hf : w = A ++ b ++ c := by
+      have e : w.take d ++ w.drop d = w := List.take_append_drop _ _
+      rw [hfac] at e
+      simpa only [A, List.append_assoc] using e.symm
+    let t := min q (w.length - (r + 1) + 1)
+    have hbmax : b.length ≤ t := by unfold t; omega
+    have hbmin : t + 1 ≤ d + b.length := by unfold t; omega
+    let x := A.length + b.length - t
+    have hx : j + 1 ≤ x := by unfold x; omega
+    have hxl : x ≤ A.length := by unfold x; omega
+    have hl : (A.take x).length = x := by rw [List.length_take]; omega
+    apply cc_tail (A.drop x) b
+    apply hw (A.take x) (A.drop x ++ b) c (j + 1) k
+    · rw [← List.append_assoc (A.take x) (A.drop x) b, List.take_append_drop]
+      exact hf
+    · omega
+    · rw [hl]
+      exact hx
+    · rw [hl, Nat.succ_mul]
+      omega
+    · exact hkc
+    · exact hck
+    · rw [List.length_append, List.length_drop]
+      change A.length - x + b.length = t
+      unfold x
+      omega
+
+theorem cc_backward {q r : Nat} {w : List (Fin q)} (hq : 2 ≤ q)
+    (lo : r + 1 ≤ w.length)
+    (pre : (w.take (min q (w.length - r))).Nodup)
+    (recw : ∀ d : Nat, 1 ≤ d → d ≤ q → r ≤ (w.drop d).length →
+      (w.drop d).length ≤ r * q → Deletion.windows (w.drop d) r) :
+    Deletion.windows w (r + 1) := by
+  intro a b c j k hw hs hja haj hkc hck hb
+  have hlen : w.length = a.length + b.length + c.length := by
+    rw [hw, List.length_append, List.length_append]
+  cases j with
+  | zero =>
+    rw [Nat.zero_mul] at haj
+    have ha : a = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst a
+    rw [List.nil_append] at hw
+    have hm : min q (w.length - r) = b.length := by omega
+    rw [hm, hw, cc_take] at pre
+    exact pre
+  | succ j =>
+    rw [Nat.succ_mul] at haj
+    have hr : r * q = j * q + q + k * q := by
+      have he : r = j + 1 + k := by omega
+      rw [he, Nat.add_mul, Nat.succ_mul]
+    have hj : j ≤ j * q := by
+      have h := Nat.mul_le_mul_left j (show 1 ≤ q by omega)
+      simpa using h
+    let d := max 1 (a.length - j * q)
+    have hd1 : 1 ≤ d := by unfold d; omega
+    have hd2 : d ≤ q := by unfold d; omega
+    have hd3 : d + j ≤ a.length := by unfold d; omega
+    have hd4 : a.length ≤ d + j * q := by unfold d; omega
+    have hdw : (w.drop d).length = w.length - d := List.length_drop
+    have hda : d ≤ a.length := by omega
+    apply recw d hd1 hd2 (by omega) (by omega) (a.drop d) b c j k
+    · rw [hw, List.append_assoc, cc_drop a (b ++ c) d hda, List.append_assoc]
+    · omega
+    · rw [List.length_drop]
+      omega
+    · rw [List.length_drop]
+      omega
+    · exact hkc
+    · exact hck
+    · omega
+
+def cc_word (q : Nat) (hq : 2 ≤ q) : Nat → List (Fin q)
+  | 0 => []
+  | n + 1 => ⟨n % q, Nat.mod_lt _ (by omega)⟩ :: cc_word q hq n
+
+theorem cc_len (q : Nat) (hq : 2 ≤ q) (n : Nat) :
+    (cc_word q hq n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [cc_word, List.length_cons, ih]
+
+theorem cc_index (q : Nat) (hq : 2 ≤ q) (b c : List (Fin q)) (x : Fin q)
+    (n : Nat) (he : cc_word q hq n = b ++ c) (hx : x ∈ b) :
+    ∃ t : Nat, c.length ≤ t ∧ t < n ∧ x.val = t % q := by
+  induction b generalizing n with
+  | nil => simp at hx
+  | cons y b ih =>
+    cases n with
+    | zero => simp [cc_word] at he
+    | succ n =>
+      rw [cc_word, List.cons_append] at he
+      obtain ⟨hy, htail⟩ := List.cons.inj he
+      rcases List.mem_cons.mp hx with hxy | hxb
+      · have hl := cc_len q hq n
+        rw [htail, List.length_append] at hl
+        refine ⟨n, by omega, by omega, ?_⟩
+        rw [hxy, ← hy]
+      · obtain ⟨t, ht, ht', ht''⟩ := ih n htail hxb
+        exact ⟨t, ht, by omega, ht''⟩
+
+theorem cc_mod (q t n : Nat) (hlt : t < n) (hgap : n < t + q) :
+    n % q ≠ t % q := by
+  intro he
+  have hn := Nat.mod_add_div n q
+  have ht := Nat.mod_add_div t q
+  have hd : t / q < n / q := by
+    by_cases h : n / q ≤ t / q
+    · have hm := Nat.mul_le_mul_left q h
+      omega
+    · omega
+  have hm := Nat.mul_le_mul_left q (Nat.succ_le_of_lt hd)
+  rw [Nat.mul_succ] at hm
+  omega
+
+theorem cc_prefix (q : Nat) (hq : 2 ≤ q) (b c : List (Fin q))
+    (n : Nat) (he : cc_word q hq n = b ++ c) (hb : b.length ≤ q) :
+    b.Nodup := by
+  induction b generalizing n with
+  | nil => exact List.nodup_nil
+  | cons y b ih =>
+    cases n with
+    | zero => simp [cc_word] at he
+    | succ n =>
+      rw [cc_word, List.cons_append] at he
+      obtain ⟨hy, htail⟩ := List.cons.inj he
+      rw [List.length_cons] at hb
+      refine List.nodup_cons.mpr ⟨?_, ih n htail (by omega)⟩
+      intro hym
+      obtain ⟨t, ht, ht', hval⟩ := cc_index q hq b c y n htail hym
+      have hl := cc_len q hq n
+      rw [htail, List.length_append] at hl
+      apply cc_mod q t n ht' (by omega)
+      rw [← hy] at hval
+      exact hval
+
+theorem cc_window (q : Nat) (hq : 2 ≤ q) (a b c : List (Fin q))
+    (n : Nat) (he : cc_word q hq n = a ++ b ++ c) (hb : b.length ≤ q) :
+    b.Nodup := by
+  induction a generalizing n with
+  | nil => exact cc_prefix q hq b c n he hb
+  | cons y a ih =>
+    cases n with
+    | zero => simp [cc_word] at he
+    | succ n =>
+      rw [cc_word, List.cons_append, List.cons_append] at he
+      exact ih n (List.cons.inj he).2
+

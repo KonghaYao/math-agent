@@ -1,0 +1,9 @@
+{
+  "input": "c3f29066c5f21b5b0d6c740ce7f5438459d62ea67374aeb309c64f6f2d9b7cdc",
+  "at": 1797125636852,
+  "elapsed": 807,
+  "num": 1,
+  "left": 17,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:5:11: error(lean.unknownIdentifier): Unknown constant `List.nodup_finRange`\nCandidate.lean:6:11: error(lean.unknownIdentifier): Unknown constant `List.mem_finRange`\nCandidate.lean:12:12: error(lean.unknownIdentifier): Unknown constant `List.Sublist.cons_cons_iff`\nCandidate.lean:15:12: error(lean.unknownIdentifier): Unknown constant `List.countP_le_countP`\nCandidate.lean:16:12: error(lean.unknownIdentifier): Unknown constant `List.countP_mono`\nCandidate.lean:19:12: error(lean.unknownIdentifier): Unknown constant `List.sum_map_erase`\nCandidate.lean:20:12: error(lean.unknownIdentifier): Unknown constant `List.sum_erase_add`\nCandidate.lean:21:12: error(lean.unknownIdentifier): Unknown constant `List.Nodup.length_le`\nCandidate.lean:25:12: error(lean.unknownIdentifier): Unknown constant `List.Nodup.append_left`\nCandidate.lean:26:12: error(lean.unknownIdentifier): Unknown constant `List.Nodup.of_append_right`\n"
+}

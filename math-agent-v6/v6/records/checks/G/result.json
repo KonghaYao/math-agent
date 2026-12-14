@@ -1,0 +1,115 @@
+{
+  "example": {
+    "input": {
+      "n": 4,
+      "E": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "L": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "R": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "T": [
+        1
+      ],
+      "sideTrue": [
+        3
+      ],
+      "u": 2,
+      "v": 3,
+      "r": 0,
+      "p": 1
+    },
+    "left": {
+      "configurations": 16,
+      "lower": 8,
+      "upper": 2,
+      "gap": 6,
+      "M_false": 1,
+      "M_true": 2
+    },
+    "right": {
+      "configurations": 16,
+      "lower": 8,
+      "upper": 2,
+      "gap": 6,
+      "M_false": 1,
+      "M_true": 2
+    },
+    "full": {
+      "configurations": 256,
+      "lower": 112,
+      "upper": 81,
+      "gap": 31
+    },
+    "product": 36,
+    "correctionFalse": 1,
+    "correctionTrue": 4,
+    "rhs": 31
+  },
+  "checks": {
+    "bySize": [
+      {
+        "n": 2,
+        "connectedGraphs": 1,
+        "partitions": 4,
+        "instances": 32,
+        "bothCorrectionsNonzero": 0
+      },
+      {
+        "n": 3,
+        "connectedGraphs": 4,
+        "partitions": 84,
+        "instances": 2016,
+        "bothCorrectionsNonzero": 36
+      },
+      {
+        "n": 4,
+        "connectedGraphs": 38,
+        "partitions": 2040,
+        "instances": 134976,
+        "bothCorrectionsNonzero": 3816
+      }
+    ],
+    "instances": 137024,
+    "mismatches": 0
+  },
+  "notes": [
+    "Vertex labels start at zero. T and sideTrue list the vertices assigned true.",
+    "Lower and upper count connections from the lower source. The local gap is D, with the right source v.",
+    "All connected simple labeled graphs with 2 to 4 vertices, all ordered r and p, all compatible edge partitions and side assignments, all T containing p, and all allowed ordered terminal pairs were tested.",
+    "Partitions count choices of graph, ordered boundary, side assignment and edge split before T and terminal choices. Edge lists use lexicographic order and both irrelevant boundary side bits are fixed to false.",
+    "Each tally exhausts the ordered pairs of layer subsets. Identical tallies are reused. There is no random sampling. This finite check does not prove the general claim."
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "input": "3f6dc4e64af7dcd92909805fbd6b3973f268628443b3724ddd6089ab62bd7d9d",
+  "at": 1797125768401,
+  "elapsed": 12913,
+  "num": 6,
+  "left": 12,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:372:58: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - d ≥ 1\n  a ≥ 0\n  a - b ≥ 0\nwhere\n a := ↑w.length\n b := ↑k * ↑q\n c := ↑(Deletion.bound q m✝ k)\n d := ↑m✝\nCandidate.lean:391:37: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 1\n  c ≥ 0\n  c ≥ 0\n  c ≥ 0\n  c + d ≥ 0\n  b ≥ 0\n  b - c ≤ -1\n  a ≥ 2\n  a - d ≥ 1\n  a + b - c - d ≥ 0\nwhere\n a := ↑q\n b := ↑m * ↑q\n c := ↑(w.length - min q (w.length - m))\n d := ↑(w.length - m)\n"
+}

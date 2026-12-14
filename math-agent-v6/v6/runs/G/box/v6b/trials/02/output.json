@@ -1,0 +1,9 @@
+{
+  "input": "b5a05c6ad6a18c03440e2525ad11da9250955d7766c24fb54024f376f1c6831b",
+  "at": 1797126055167,
+  "elapsed": 6187,
+  "num": 2,
+  "left": 3,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:107:33: error: Expected type must not contain free variables\n  (p, true).snd ≠ (p, false).snd\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\nCandidate.lean:199:13: error(lean.unknownIdentifier): Unknown identifier `not_not`\nCandidate.lean:195:29: error: unsolved goals\ncase h\nb : Bool\nP : Prop\nh : b = true ↔ ¬P\nhk : (!b) = true ↔ ¬b = true\n⊢ ¬¬P ↔ P\n"
+}

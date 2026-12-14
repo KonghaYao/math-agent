@@ -1,0 +1,15 @@
+{
+  "id": "5afdea76-afc5-4131-930f-ec705dd46bbd/review2",
+  "votes": [
+    {
+      "digest": "3a23f2833fd3f1255de874c6caf53d91867b06843bb63f59db456fb1fc1f551f",
+      "decision": "ACCEPT",
+      "evidence": "The proof of Claim is closed by v6c (v6b v6a), with no new assumptions or placeholders. The head split aa_hit/aa_miss counts subsequence words, not embeddings. In v6b the local premise v6a supplies the inductive upper bound in hall and the direct bound hs. Its necessity clause ha.2.2 takes the strict step at h from bb_lt using a realizable cost n-h. Even when h=q only the term at h-1 needs equality, since hb.2.2 bounds the term at h. Its sufficiency clause ha.2.1 is composed with the termwise equalities proved using bb_rev, which handles long suffixes by dropping to length rq and short ones by zero counts. In v6c the local premise v6b provides hin.1 for the bound and hin.2.trans for both directions of the equality induction. cc_forward extends a child's block on the left, and cc_backward removes max(1, |a|-jq) for a positive original left count j+1. The zero left count uses the prefix directly. The zero-output base and the cyclic witness via cc_mod cover the endpoints and existence. Presentation caveat for final packaging: helpers precede solution and the last proof is a term. To meet the literal requested opening, place the proof after 'theorem solution : Claim := by' using local helpers."
+    },
+    {
+      "digest": "c09c4d5de59c6be952bb6499a47b08ed7d1dd7e7c4ce95c8987cadd37c9c5cae",
+      "decision": "ACCEPT",
+      "evidence": "The final solution proves the imported Claim without extra hypotheses or placeholders. bound_eq partitions by the first positive cost and fee handles exhausted budgets. scan_hit removes a first letter exactly once and scan_miss skips an unavailable letter. In scan_bound the lower-order bound h w controls the matched contribution. In scan_iff the length cap makes cap_str_aux applicable on a miss, using fee_str for strictness, while a hit forces both summand equalities by upper and scan_bound. Thus max_iff gives a distinct prefix and every required maximal suffix. win_child extends a shorter child block by the width difference, which is less than the drop. win_parent handles j=0 by the prefix and j+1 by dropping min(q, |a|-j), preserving the block width and suffix length constraints. For longer suffixes equality uses a suffix of length mq and max_larger via fee_sat and sublist monotonicity. The zero-order base is valid, and exists_word prepends a letter outside the first q-1 positions, giving the required witness. Presentation caveat for final packaging: helper declarations currently intervene between the import and the requested theorem opening."
+    }
+  ]
+}

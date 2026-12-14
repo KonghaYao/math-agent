@@ -1,0 +1,9 @@
+{
+  "input": "bc38361ce842fd5faf1c4368ba9c84ff62d9a2eb1ddfebf42147d7ef28c1ca65",
+  "at": 1797126529780,
+  "elapsed": 3196,
+  "num": 5,
+  "left": 13,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:159:35: warning: unused variable `hd`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nCandidate.lean:315:27: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  d ≥ 0\n  c ≥ 1\n  c - f ≤ 0\n  c + d - f ≥ 1\n  c + d - g ≤ 0\nwhere\n c := ↑a\n d := ↑b\n f := ↑(b * i) % ↑(a + b)\n g := ↑b * ↑i\nCandidate.lean:316:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h ≥ 0\n  g ≥ 0\n  f ≥ 0\n  d ≥ 0\n  c ≥ 1\n  c - f ≤ 0\n  c + g - h ≥ 1\n  c + d - f ≥ 1\nwhere\n c := ↑a\n d := ↑b\n f := ↑(b * i) % ↑(a + b)\n g := ↑(b * i + b - (a + b)) % ↑(a + b)\n h := ↑b * ↑i\nCandidate.lean:432:57: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  n ≥ 0\n  m ≥ 0\n  l ≥ 0\n  k ≥ 0\n  j ≥ 0\n  g ≥ 0\n  g + j ≤ 0\n  f ≥ 0\n  f - g - j ≥ 0\n  f - n ≥ 0\n  d ≥ 1\n  d - m ≤ 0\n  d + k - m ≥ 1\n  d + k + l - m ≥ 1\nwhere\n d := ↑p\n f := ↑c\n g := ↑a\n j := ↑b\n k := ↑w\n l := ↑q\n m := ↑i\n n := ↑(h i)\n"
+}

@@ -1,0 +1,95 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test ../../../tests/fusion/*.test.ts
+
+﹣ H01–H03 • Lean checks the revised bridge, every local dependency and the frozen final theorem (0.655548ms) # set LEAN to a Lean 4.24.0 executable
+✔ P01 / H01 • seal before reveal and preserve both sources (17.621067ms)
+✔ H02 • draft placeholders leave obligations open, fills cannot change declarations (3.233112ms)
+✔ H03 • invalidate transitively, bind reuse to a fresh check, replay exact bytes (5.10822ms)
+✔ H02 / H03 • failed local replay reopens affected chain, failed final yields no candidate (0.868262ms)
+✔ R02 queue pins bytes, keeps all origins and rechecks each stage independently (fixture) (5.314279ms)
+✔ R02 on-disk changes revoke old votes even after the original bytes are restored (4.396811ms)
+✔ R02 a newly selected revision starts with no prior approvals (fixture) (0.587437ms)
+✔ R02 rejection, changed branch, gate outage and expired authority block closure (fixture) (1.86943ms)
+✔ R03 source gate rejects added axiom, fragment, changed target and disjunction separately (5.85274ms)
+﹣ R03 Lean positive fixture with three synthetic votes and a fresh final replay (0.231091ms) # requires Lean 4.24.0
+✔ R04 no candidate means no positive or review evidence (0.321956ms)
+✔ connectivity public inputs identify a reconstruction and contain only definitions and task (2.699575ms)
+﹣ Lean checks the reconstructed graph semantics and mutually exclusive result types (0.145064ms) # set LEAN to Lean 4.24.0
+✔ D02 challenge seals before disclosure, isolates judgment and deduplicates (10.124456ms)
+✔ D02 malformed responses, missing approvals, outages and self-approval leave the main line pending (1.713479ms)
+✔ D03 reviewer votes cannot replace missing implication or external status (0.584243ms)
+✔ D04 controller example dispatches once for each eligible wake under the original cap (6.527715ms)
+✔ fork isolates seats, starts each cohort together, and presents only authorized bytes (26.383947ms)
+✔ fork blocks bad baselines before dispatch and quarantines a changed request after dispatch (3.147306ms)
+✔ fork interruptions remain infrastructure failures and a failed final check produces no candidate (5.013431ms)
+✔ fork rejects escaped material in hidden-arm feedback but permits the released recipient to reuse it (2.620488ms)
+✔ fork rejects a checker diagnostic containing an unrelated private source (1.990578ms)
+✔ R01 expired owner and simultaneous processes recover one checkpoint and settle once (454.840144ms)
+✔ R01 interrupted dispatch preserves identity, input, paused state and budget (34.556812ms)
+✔ controller state is versioned and custom events cannot impersonate internal operations (24.099049ms)
+✔ source policy rejects directives, escapes, bogus declarations and wrong targets (10.006652ms)
+✔ only exact final bytes go to the gate, policy and frozen inputs cannot be bypassed (7.062491ms)
+✔ missing compiler and changed pins are infrastructure failures (5.311801ms)
+✔ expected hashes bind both files before the first check, including exact line endings (6.638129ms)
+﹣ real Lean separates draft, local and audited final, leaves no compiled artifacts (0.226684ms) # set LEAN to a Lean 4.24.0 executable
+﹣ real Lean verifies Counterexample and rejects inherited unapproved axioms (0.15555ms) # set LEAN to a Lean 4.24.0 executable
+✔ a pinned file cannot hide a mismatched executable version (7.452411ms)
+﹣ real Lean audits a standard axiom and binds the original source hash (0.14228ms) # set LEAN to a Lean 4.24.0 executable
+✔ P01 permission decisions require the full H barrier and a designated recipient (2.362397ms)
+✔ P02 explicit rejection and immutable provenance including embedded private bytes (10.328437ms)
+✔ P03 entire copies, changed names, embedded copies and formatting differences (2.630173ms)
+✔ P04 release schedule, balanced inputs, unknown sources and triplet quarantine (9.924991ms)
+✔ P05 counts only delivered, digest-bound, checked dependency edges and deduplicates replays (1.015218ms)
+✔ P04 input metadata and post-release feedback are verified against origin (0.491376ms)
+✔ parseDecision accepts exactly one object and rejects malformed or non-object JSON (2.187589ms)
+✔ R01 invalid JSON settles once and replays the same failure without releasing the lease (122.735754ms)
+✔ R01 accepted request resumes with GET only and then replays locally without a second debit (90.306733ms)
+✔ R01 missing ACK retries the events POST with the very same key, session and packet (42.834882ms)
+✔ R01 a rewritten intent cannot switch the session after interruption (48.825835ms)
+✔ R01 reject altered proof metadata, inconsistent API reread or mismatched native identities (41.653858ms)
+✔ R01 a completed turn with a late assistant projection rereads the same turn and succeeds (5120.169ms)
+✔ R01 a completed turn without an assistant message fails after five bounded rereads (25219.759428ms)
+✔ R01 commentary before the final_answer is accepted, ignored for the answer and never rereads (47.959312ms)
+✔ R01 commentary without a final_answer fails after five bounded rereads (25128.052397ms)
+✔ R01 a completed turn with both messages never writes the reread journal (47.453617ms)
+✔ offline report checks receipts, groups by native seat round, preserves source bytes (150.329433ms)
+✔ CLI accepts operator context counts, does not treat missing result or changed proof as success (303.036871ms)
+✔ invalid ledger hashes and redirected report directories fail closed (49.09026ms)
+✔ a rewritten receipt with a fresh outer digest cannot override the stored checkpoint (42.038817ms)
+✔ P05 • a wrong problem or toolchain hash blocks reuse before any compilation (7.935053ms)
+﹣ P05 • even a successful Lean audit loses credit if its input bytes change during compilation (0.210691ms) # set LEAN to a Lean 4.24.0 executable
+✔ P05 • no compiler, duplicate identity, withdrawn material, source rejection and wrong pin fail closed (8.929521ms)
+﹣ P05 • Lean identifies only the exact named dependencies of new compiled declarations (0.139216ms) # set LEAN to a Lean 4.24.0 executable
+﹣ P05 • Lean rejects failed proofs, mere copies and comment-only sources (0.200016ms) # set LEAN to a Lean 4.24.0 executable
+﹣ P05 • CRLF and Unicode positions do not truncate the end of a declaration (0.125345ms) # set LEAN to a Lean 4.24.0 executable
+✔ D01 local stops, source and compiler errors, infrastructure stay distinct (2.362758ms)
+✔ D02 evidence access follows sealing, approval and final review use participant identity (0.964674ms)
+✔ D02 prior exposure between assignment and sealing invalidates the blind plan (0.40661ms)
+✔ D03 conditional route, lower bound and research status are separate obligations (0.762705ms)
+✔ D04 only affected routes wake, AND/OR and cycles respect the original budget (3.020169ms)
+✔ D02 an alternative keeps the main line open; deciding does not dispatch (0.259854ms)
+✔ D04 suspension binds verified dependency versions; only changes there reopen once (0.635128ms)
+✔ D04 an unverified missing dependency or a viable alternative prevents suspension (0.451466ms)
+✔ worker CLI delivers only bound requests to separate fresh local processes, with no inherited secrets (838.598479ms)
+✔ worker rejects traversal, unassigned seats, symlinks, nonabsolute commands and changed requests (709.395298ms)
+✔ worker rejects malformed, excessive, multiple and nonobject replies without publishing (939.773902ms)
+✔ competing worker and late result cannot overwrite the first reply (945.903067ms)
+✔ worker stops an active process at the run result or turn timeout (1435.526473ms)
+✔ released leases, closed relay slots and existing replies never reach the backend (630.861594ms)
+✔ workflow: fail closed when one H plan is incomplete, independent seats stay isolated (6.890061ms)
+﹣ workflow: visible next wave only, exact Lean reuse required, pool rejected (0.085135ms) # requires Lean 4.24.0
+✔ workflow: blind plan precedes evidence and independent verdict, personal stop is scoped (2.124797ms)
+﹣ workflow: whole proof, three blind votes, final replay and immutable choice (0.056684ms) # requires Lean 4.24.0
+✔ workflow: insufficient budget ends cleanly without a partial wave (1.53759ms)
+✔ workflow: one malformed decision cannot end another seat (3.106816ms)
+﹣ workflow: verified repair wakes the waiting recipient only after the exact declaration passes (0.130122ms) # requires Lean 4.24.0
+ℹ tests 82
+ℹ suites 0
+ℹ pass 69
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 13
+ℹ todo 0
+ℹ duration_ms 56522.407743

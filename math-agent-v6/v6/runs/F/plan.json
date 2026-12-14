@@ -1,0 +1,31 @@
+{
+  "shared": "",
+  "parts": [
+    {
+      "name": "v6a",
+      "goal": "∀ a b : Nat, 0 < a → 0 < b → Nat.gcd a b = 1 →\n  let d := a + b\n  (∀ q : Nat, 2 * BatchTank.occupancy (fun i => (i * b) % d) (q * d) =\n    q * d * (d - 1)) ∧\n  (∀ (C len : Nat) (h : Nat → Nat), BatchTank.Cycle a b C len h →\n    ∃ m j : Nat, 0 < m ∧ len = m * d ∧\n      2 * BatchTank.occupancy h len =\n        m * d * (d - 1) + 2 * (m - 1) * d + 2 * d * j ∧\n      ∀ i : Nat, i ≤ j →\n        ∃ g : Nat → Nat, BatchTank.Cycle a b C len g ∧\n          2 * BatchTank.occupancy g len =\n            m * d * (d - 1) + 2 * (m - 1) * d + 2 * d * i)",
+      "deps": [],
+      "scope": "Establish the full-period residue sum and the length, lower occupancy progression, and downward closure of every single cycle at fixed capacity and length.",
+      "prefix": "aa_"
+    },
+    {
+      "name": "v6b",
+      "goal": "∀ a b r m A : Nat,\n  0 < a → 0 < b → Nat.gcd a b = 1 → 0 < r →\n  a + b ≤ r * a * b → 0 < m →\n  let d := a + b\n  let C := r * a * b\n  let u := min m r\n  (∃ h : Nat → Nat, BatchTank.Cycle a b C (m * d) h ∧\n    BatchTank.occupancy h (m * d) = A) ↔\n    (∃ j : Nat, 2 * A = m * d * (d - 1) + 2 * (m - 1) * d + 2 * d * j) ∧\n    2 * A ≤ u * u * a * b * d + (m - u) * d * (2 * C + 1 - d)",
+      "deps": [
+        "v6a"
+      ],
+      "scope": "Characterize the exact occupancy spectrum of one cycle of prescribed positive length in periods, including the sharp upper bound in both capacity regimes.",
+      "prefix": "bb_"
+    },
+    {
+      "name": "v6c",
+      "goal": "Claim",
+      "deps": [
+        "v6a",
+        "v6b"
+      ],
+      "scope": "Prove the exact spectrum for an arbitrary prescribed number of cycles and total length, including the optimal combined upper bound and attainment of every allowed total.",
+      "prefix": "cc_"
+    }
+  ]
+}

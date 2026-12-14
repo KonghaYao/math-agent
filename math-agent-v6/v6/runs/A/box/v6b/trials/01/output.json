@@ -1,0 +1,9 @@
+{
+  "input": "c693c06ef7708c878f1d26952e5a95805af58b3b8a5f15197b19a5792b321ab5",
+  "at": 1797125776017,
+  "elapsed": 2966,
+  "num": 1,
+  "left": 4,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:7:30: error: `grind` failed\ncase grind.1\nu v : Nat\nh : u * u + v * v = 2 * u * v + 1\nhn : v + 2 ≤ u\nk : Nat\nhk : u = v + k + 2\nh_2 : v = k\n⊢ False\n[grind] Goal diagnostics\n  [facts] Asserted facts\n    [prop] u * u + v * v = 2 * u * v + 1\n    [prop] v + 2 ≤ u\n    [prop] u = v + k + 2\n    [prop] v = k\n  [eqc] True propositions\n    [prop] v = k\n    [prop] v + 2 ≤ u\n  [eqc] Equivalence classes\n    [eqc] {u, v + k + 2}\n    [eqc] {v, k}\n    [eqc] {↑v, ↑k}\n    [eqc] {↑u, ↑(v + k + 2)}\n    [eqc] {↑v, ↑k}\n    [eqc] {↑(u * u + v * v), ↑(2 * u * v + 1)}\n    [eqc] {u * u + v * v, 2 * u * v + 1}\n  [cases] Case analyses\n    [cases] [1/2]: v = k\n      [cases] source: Model-based theory combination at argument #2 of\n            ↑k\n          and\n            ↑v\n  [cutsat] Assignment satisfying linear constraints\n    [assign] u := 2\n    [assign] v := 0\n    [assign] k := 0\n    [assign] 「↑u ^ 2」 := 0\n    [assign] 「↑v ^ 2」 := 1\n  [ring] Ring `Lean.Grind.Ring.OfSemiring.Q Nat`\n    [basis] Basis\n      [_] ↑k ^ 2 + 4 * ↑k + 3 = 0\n      [_] ↑u + -1 * ↑v + -1 * ↑k + -2 = 0\n      [_] ↑v + -1 * ↑k = 0\n"
+}

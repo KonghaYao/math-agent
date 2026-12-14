@@ -1,0 +1,40 @@
+{
+  "project": "Math Agents",
+  "original_filename": "math-v4-fusion-20261211(1).zip",
+  "pinned_file": "original/math-v4-fusion-20261211(1).zip",
+  "sha256": "6468d62986f14a86c2f68f1179231ec11e3611651237f5ebd077700c0e582fef",
+  "root": "math-v4-fusion-20261211",
+  "baseline_commit_as_reported": "7723600",
+  "uncompressed_files": 143,
+  "original_manifest_sha256": "f641dc76a8f2a58c12cbc69e6cb69b7533d4c67269b3606e920c296aec30694e",
+  "original_patch_sha256": "3c9855c9211f9ef32eef1f9c8248890cb9d2f52b4707044048911356d2feaf16",
+  "case37": {
+    "fixture": "code/fixtures/fusion-case37/public",
+    "problemSha": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+    "taskSha": "8d09def504e746a2bd625ecde2dcc4d856119d4a07b18c7580270c8e9cdf742a",
+    "toolchainSha": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+    "evidence": [
+      {
+        "run": "37-fusion-20261211T072752Z",
+        "matching_inputs": {
+          "task": 16,
+          "problem": 8
+        }
+      },
+      {
+        "run": "37-fusion-20261211T083257Z",
+        "matching_inputs": {
+          "task": 15,
+          "problem": 7
+        }
+      },
+      {
+        "run": "37-fusion-20261211T093655Z",
+        "matching_inputs": {
+          "task": 13,
+          "problem": 5
+        }
+      }
+    ]
+  }
+}

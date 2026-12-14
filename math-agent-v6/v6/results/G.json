@@ -1,0 +1,208 @@
+{
+  "name": "G",
+  "head": "b071337432fa0728c93647b52b487a6c94d3e8b3b5b1c0f92f0543a5a149a268",
+  "problem": "31f8277a248e6c23e21cf462d8c058229983be95420b0341102110a5d9bf5977",
+  "roles": {
+    "planner": {
+      "sent": 1797125552016,
+      "at": 1797125617497,
+      "seconds": 65,
+      "bytes": 2834,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review1": {
+      "sent": 1797126109129,
+      "at": 1797126138599,
+      "seconds": 29,
+      "bytes": 3014,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review2": {
+      "sent": 1797126109133,
+      "at": 1797126152394,
+      "seconds": 43,
+      "bytes": 3104,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "review3": {
+      "sent": 1797126151447,
+      "at": 1797126178908,
+      "seconds": 27,
+      "bytes": 2809,
+      "limit": 0,
+      "checks": 0,
+      "ms": 0,
+      "states": []
+    },
+    "solo": {
+      "sent": 1797125582535,
+      "at": 1797125832111,
+      "seconds": 250,
+      "bytes": 22281,
+      "limit": 18,
+      "checks": 11,
+      "ms": 26413,
+      "states": [
+        {
+          "status": "compiled",
+          "bytes": 185,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 1023,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 2586,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 2721,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 2742,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 3369,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 7999,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 12222,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 16208,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 20788,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 21369,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6a": {
+      "sent": 1797125908093,
+      "at": 1797126008283,
+      "seconds": 100,
+      "bytes": 8617,
+      "limit": 5,
+      "checks": 3,
+      "ms": 2635,
+      "states": [
+        {
+          "status": "compile_failed",
+          "bytes": 7901,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 8121,
+          "type": "compiled"
+        },
+        {
+          "status": "compiled",
+          "bytes": 8036,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6b": {
+      "sent": 1797125908097,
+      "at": 1797126069259,
+      "seconds": 161,
+      "bytes": 12125,
+      "limit": 5,
+      "checks": 3,
+      "ms": 14803,
+      "states": [
+        {
+          "status": "compiled",
+          "bytes": 1950,
+          "type": "compiled"
+        },
+        {
+          "status": "compile_failed",
+          "bytes": 10927,
+          "type": "compile_failed"
+        },
+        {
+          "status": "compiled",
+          "bytes": 11012,
+          "type": "compiled"
+        }
+      ]
+    },
+    "v6c": {
+      "sent": 1797125960908,
+      "at": 1797126069787,
+      "seconds": 109,
+      "bytes": 12654,
+      "limit": 5,
+      "checks": 1,
+      "ms": 1657,
+      "states": [
+        {
+          "status": "compiled",
+          "bytes": 11353,
+          "type": "compiled"
+        }
+      ]
+    }
+  },
+  "solo": true,
+  "team": true,
+  "cooperative": true,
+  "strict": false,
+  "soloObserved": true,
+  "retestObserved": false,
+  "retest": null,
+  "teamChecks": 7,
+  "modules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "initialModules": [
+    "v6a",
+    "v6b",
+    "v6c"
+  ],
+  "authors": [
+    "v6c",
+    "v6b",
+    "v6a"
+  ],
+  "claims": {
+    "solo": "0e5d9f19292d247229e3f394df5ee68e27c606e56a7653b564ad32c8962dc2ac",
+    "team": "76d3b052510f670420b0fa4131ec97a48dd2d66f5b36870e44083c0ffda02d6e"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "math-agents-v4-fusion",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.12.0" },
+  "scripts": {
+    "test": "node --test ../../../tests/fusion/*.test.ts",
+    "check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": { "openai": "7.71.0" },
+  "devDependencies": { "@types/node": "24.10.1", "typescript": "5.9.3" }
+}

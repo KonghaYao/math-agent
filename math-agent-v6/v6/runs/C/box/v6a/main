@@ -1,0 +1,17 @@
+  intro q r w _ _
+  let S := List.finRange q
+  have hl : S.length = q := by simp [S]
+  have hd : S.Nodup := aa_nd q
+  dsimp only
+  change aa_d r w S ≤ aa_cap q (aa_f r w) ∧
+    ((w.take (min q (w.length-r))).Nodup → aa_d r w S = aa_cap q (aa_f r w)) ∧
+    (aa_f r w (min q (w.length-r)) < aa_f r w (min q (w.length-r) - 1) →
+      aa_d r w S = aa_cap q (aa_f r w) → (w.take (min q (w.length-r))).Nodup)
+  refine ⟨?_, ?_, ?_⟩
+  · simpa only [hl] using aa_le r w S hd
+  · intro hn
+    have hn' : (w.take (min S.length (w.length-r))).Nodup := by rwa [hl]
+    simpa only [hl] using aa_suff r w S hd hn' (fun y _ => aa_all y)
+  · intro hf he
+    have he' : aa_d r w S = aa_cap S.length (aa_f r w) := by rwa [hl]
+    exact (aa_nec r w S (min q (w.length-r)) hd (by omega) hf he').1

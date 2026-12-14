@@ -1,0 +1,9 @@
+{
+  "input": "340c67a9fb58047b54b8b3eacf14b3805c7d9599a61180d57f557cd7f9c2dd5d",
+  "at": 1797126783056,
+  "elapsed": 2621,
+  "num": 2,
+  "left": 4,
+  "status": "compiled",
+  "diagnostic": "Candidate.lean:66:44: warning: This simp argument is unused:\n  Nat.add_right_comm i 1\n\nHint: Omit it from the simp argument list.\n  simp only [Nat.add_zero, ← Nat.add_assoc,̵ ̵N̵a̵t̵.̵a̵d̵d̵_̵r̵i̵g̵h̵t̵_̵c̵o̵m̵m̵ ̵i̵ ̵1̵] at h\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nCandidate.lean:112:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  simp only [̵N̵a̵t̵.̵s̵u̵c̵c̵_̵e̵q̵_̵a̵d̵d̵_̵o̵n̵e̵]̵ ̵at *\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n"
+}

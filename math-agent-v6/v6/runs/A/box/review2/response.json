@@ -1,0 +1,15 @@
+{
+  "id": "bf6f57cf-4ce4-4ddf-b143-207864868c8a/review2",
+  "votes": [
+    {
+      "digest": "233b7b78247051fc88be120e20db4b8d1af40a35574eb146aac070bbb4849b2b",
+      "decision": "ACCEPT",
+      "evidence": "The two conditional premises of v6c are both used substantively inside solveAll. Its ordered case splits on the local v6a applied to the determinant, both admissibilities and a ≤ c. The terminal equalities select cc_terminal. Otherwise the returned equalities rewrite b and c, and hd, he, hae supply the strict decrease, determinant and new admissibility in ih d hd a e he ha hae. For an arbitrary competing frame s, the local v6b applied to he and hs produces t, ht and the exact reconstruction hst. Rewriting by hst and hu t ht proves that s is the constructed lift. The final application discharges both premises with proved theorems. In v6a the small-case bounds follow from (a+b)k ≤ 21 for b+k ≤ a, and the residue and finite cases leave (1,0,21). The other case uses a>0 and a(c−a−2d)=d²+21. For forbidden e modulo 3 or 4, the determinant forces either an impossible square or a forbidden residue of c. In v6b the determinant gives (xw−yz)²=1, and both coordinate comparisons justify the inverse to the lift over Nat. Swapping twice preserves the ordered frame. The two norm equations force admissibility, so the final uniqueness proof applies even without admissibility as an explicit premise. The solution term has exactly type Claim with no open assumptions, placeholders or added axioms."
+    },
+    {
+      "digest": "4399dcfc74251e1c755cb51298339557e767b09ff31b472c61c9a063e42472df",
+      "decision": "ACCEPT",
+      "evidence": "The bound induction in ascend is well founded. The zero bound contradicts determinant_pos. In ascend_sorted, a ≤ b and a>0 give 2b ≤ c+a by a(c+a)=2ab+(b−a)²+21, so d=c+a−2b has d+2b=c+a and a+d ≤ a+c−a ≤ n. The induction hypothesis is applied to the reduced determinant and admissibility from reduce_det and reduce_adm. The latter checks both forbidden residues via the original determinant and the linear relation modulo 3 and 4. When b<a≤c, (b+1)²≤a²≤b²+21 gives b≤10 and a≤11, so small_case covers all possibilities and the admissible divisor and quotient force a=1. Then b=0 and c=21, with unique frame (1,0,0,1). For uniqueness in the step, coord_pair derives both determinant bounds. If x>z, the weighted inequality forces y>0 and w>y, so xw≥(z+1)(y+1)>zy+1, a contradiction. Interchanging coordinates proves y≤w. Thus shortening loses no data to Nat subtraction, and extend_unique uses the reduced uniqueness on this shortened competitor and the reconstruction identity. Reversal covers the opposite ordering. norm_adm supplies necessity and permits comparison of any two representations, as required by Claim. No placeholders, extra axioms or residual hypotheses appear."
+    }
+  ]
+}

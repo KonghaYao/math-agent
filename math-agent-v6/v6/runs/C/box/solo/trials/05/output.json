@@ -1,0 +1,9 @@
+{
+  "input": "883a64d6f22c0b01f4ad84fe89e565ab5f1c1db2cc34e04cb98c4bc573c012c9",
+  "at": 1797125735673,
+  "elapsed": 3614,
+  "num": 5,
+  "left": 13,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:326:22: error: Application type mismatch: The argument\n  rfl\nhas type\n  ?m.48 = ?m.48\nbut is expected to have type\n  True\nin the application\n  iff_of_true rfl\nCandidate.lean:370:26: error(lean.unknownIdentifier): Unknown constant `Nat.le_induction`\n"
+}

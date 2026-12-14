@@ -1,0 +1,9 @@
+{
+  "input": "d985e762e518b56e260ec4ad2911c70eaea81d5fe893c59d541bc44012d3cb7f",
+  "at": 1797126601069,
+  "elapsed": 2996,
+  "num": 3,
+  "left": 15,
+  "status": "compile_failed",
+  "diagnostic": "Error: Candidate.lean:198:36: error: Application type mismatch: The argument\n  h.right.mpr a\nhas type\n  B n m k + n * (2 ^ q * q) = F n w k + 2 ^ q * (n * q)\nbut is expected to have type\n  B n m k + ?m.313 a = F n w k + ?m.313 a\nin the application\n  Nat.add_right_cancel (h.right.mpr a)\n"
+}

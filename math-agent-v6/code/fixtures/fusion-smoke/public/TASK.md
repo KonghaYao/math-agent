@@ -1,0 +1,1 @@
+This is an engineering smoke test. Decide the given statement about addition of two natural numbers. Submit a complete Lean file importing only Problem and proving exactly one theorem named solution of type Claim or Counterexample. No extra axioms or placeholders.

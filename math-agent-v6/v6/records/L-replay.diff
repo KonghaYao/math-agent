@@ -1,0 +1,45 @@
+--- src/window.ts	2026-12-12 17:47:45.083568901 -0800
++++ src/window-replay.ts	2026-12-12 17:58:24.015378415 -0800
+@@ -61,7 +61,7 @@
+   }
+   save('stop'+g,{at:Date.now()})
+ }
+-function candidates(i:string){
++function sourceOptions(i:string){
+   const snap=load('at/'+i),r=reply(i),q=req(i)
+   const list:any[]=[]
+   const maybe=(text:string,at:number,origin:string)=>{
+@@ -89,7 +89,7 @@
+   for(const i of group(g)){
+     const r=collect(dir,i)
+     assert(r&&typeof r.source==='string'&&['PARTIAL','COMPLETE'].includes(r.status))
+-    set[i]=candidates(i).choice
++    set[i]=sourceOptions(i).choice
+   }
+   save('frozen'+g,set)
+ }
+@@ -97,13 +97,13 @@
+   const S=load('frozenS'),T=load('frozenT')
+   const singles:any={}
+   for(const i of solos){
+-    const {choice,others}=candidates(i)
++    const {choice,others}=sourceOptions(i)
+     eq(choice,S[i])
+     const v=single(problem,{...reply(i),source:choice.source})
+     const alternatives=others.map(x=>grade(problem,x.source,'solution'))
+     singles[i]={v,alternatives}
+   }
+-  for(const i of ids)eq(candidates(i).choice,T[i])
++  for(const i of ids)eq(sourceOptions(i).choice,T[i])
+   return {singles,team:team(problem,plan,T)}
+ }
+ if(action==='grade'){
+@@ -161,7 +161,7 @@
+         assert(x.at>=q.sent&&x.at<=q.cutoff&&x.at<=y.at)
+         states.push(y.status==='infrastructure'||/ETIMEDOUT|SIGKILL/.test(y.diagnostic)?'failure':y.status)
+       }
+-      const {choice}=candidates(i)
++      const {choice}=sourceOptions(i)
+       eq(snap[i],choice)
+       const report=typeof r.summary==='string'&&r.summary.trim().length>0&&['COMPLETE','PARTIAL'].includes(r.status)&&(r.status==='COMPLETE'||!!r.gap?.trim())
+       marks[i]=!!(report&&choice.source.length&&ts.length&&!states.includes('failure')&&choice.source===r.source)

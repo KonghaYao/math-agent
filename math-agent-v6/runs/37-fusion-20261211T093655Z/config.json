@@ -1,0 +1,27 @@
+{
+  "arm": "B",
+  "model": "deepseek-flash",
+  "roster": [
+    "s1",
+    "i1",
+    "i2",
+    "f1",
+    "f2",
+    "h1",
+    "h2",
+    "h3"
+  ],
+  "turns": 4,
+  "forkTurns": 0,
+  "concurrency": 3,
+  "budget": 38,
+  "minutes": 90,
+  "problemSha": "fb4e73952eee67b34c4b8bc1a939339f25f1be4907cfc18abac0a2aacf70b4e2",
+  "taskSha": "8d09def504e746a2bd625ecde2dcc4d856119d4a07b18c7580270c8e9cdf742a",
+  "toolchainSha": "42779d67b81608af8a12aa4328d2ab47ca201925b3b2bd68369587b5340bb434",
+  "relay": false,
+  "run": "b53f0f26-7ea3-45e1-807a-dce8ff95ebd6",
+  "seed": "2f831496-2b3d-4087-968e-3cab546fcf9d",
+  "deadline": 1796987230717,
+  "turnMs": 900000
+}

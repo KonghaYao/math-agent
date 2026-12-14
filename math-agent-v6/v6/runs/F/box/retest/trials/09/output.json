@@ -1,0 +1,9 @@
+{
+  "input": "c287e008afe612ca32f25abb1fc4b53ce3cd65226389dba53ccb7e588bf6eb04",
+  "at": 1797126660252,
+  "elapsed": 6593,
+  "num": 9,
+  "left": 9,
+  "status": "compiled",
+  "diagnostic": "Candidate.lean:159:35: warning: unused variable `hd`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n"
+}
