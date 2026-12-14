@@ -1,1 +1,0 @@
-math-exp: Case 37 requires MINI_MODEL=fable|opus|sonnet|haiku (config profile alias), got deepseek-v4-flash; raw models are not accepted
