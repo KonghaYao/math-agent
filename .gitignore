@@ -22,3 +22,5 @@ research/v4-sweep/dry-run/
 research/v4-sweep/REPORT.fixture.html
 research/v4-sweep/report-loop.log
 research/v4-sweep/case-*.log
+# handoff packages (zips and extracted review bundles)
+handoff-package/
