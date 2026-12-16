@@ -1,0 +1,17 @@
+{
+  "caseId": "example-only",
+  "model": "replace-before-freeze",
+  "filesUrl": "http://127.0.0.1:7391/mcp",
+  "rounds": 3,
+  "selfRepairs": 1,
+  "handoffs": 1,
+  "replans": 1,
+  "requests": 60,
+  "probes": 12,
+  "systemChecks": 40,
+  "concurrency": 3,
+  "armMs": 600000,
+  "requestMs": 240000,
+  "reviewMs": 300000,
+  "stopAt": 1
+}

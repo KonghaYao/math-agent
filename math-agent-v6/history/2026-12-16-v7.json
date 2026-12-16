@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-16",
+  "delivery": "git patch",
+  "protocol": 7,
+  "repository": "https://github.com/KonghaYao/math-agent",
+  "parent_commit": "1bcdc58316c63988b44fb0805d3f67a1b6e3183b",
+  "parent_path": "math-agent-v6",
+  "parent_tree": "d31c67b1629e53b3013d217393824ccac8b9d414",
+  "parent_manifest_sha256": "904ffdd4389f4ae6226336e1e13d739870890b0a8f5fa0f3c82f20651edfb98a",
+  "parent_manifest_rows": 637,
+  "parent_verification": {
+    "checked": 635,
+    "absent": [
+      {
+        "path": "Math-Agent-v6-Blind.zip",
+        "expected_sha256": "9b338142aef444a1b015b97e0cc974d935021cd93f92907e8d7ce1b9bae36966"
+      },
+      {
+        "path": "original/math-v4-fusion-20261211(1).zip",
+        "expected_sha256": "6468d62986f14a86c2f68f1179231ec11e3611651237f5ebd077700c0e582fef"
+      }
+    ],
+    "complete_release_verified": false
+  },
+  "changes": {
+    "PROGRESS.md": {
+      "preserved_prefix_bytes": 7012,
+      "before": "12dbc9586417eba04ca1b0fce9e7775458b0e4b9b7a4ef1f291f224b4fe85377",
+      "after": "62d6b0984c05426b653fe2236f718ef6a40a2fc68503703822bb82e14cbd59d5"
+    },
+    "SHA256SUMS": "Keep 637 rows in order, refresh PROGRESS.md and append one SHA-256 per addition. Exclude manifest itself.",
+    "added": [
+      "history/2026-12-16-v7.json",
+      "code/scripts/fusion-v7.ts",
+      "v7/PLAN.example.json",
+      "v7/README.md",
+      "v7/docs/DESIGN-REVIEW.md",
+      "v7/docs/LOOP-SPEC.md",
+      "v7/src/base.ts",
+      "v7/src/graph.ts",
+      "v7/src/journal.ts",
+      "v7/src/mini.ts",
+      "v7/src/research.ts",
+      "v7/src/reviews.ts",
+      "v7/src/runtime.ts",
+      "v7/src/verify.ts",
+      "v7/test/base.test.ts",
+      "v7/test/cli-smoke.ts",
+      "v7/test/graph.test.ts",
+      "v7/test/journal.test.ts",
+      "v7/test/mini.test.ts",
+      "v7/test/research.test.ts",
+      "v7/test/reviews.test.ts",
+      "v7/test/runtime.test.ts",
+      "v7/test/verify.test.ts",
+      "v7/tsconfig.json"
+    ]
+  },
+  "validation": {
+    "node": "24.24.0",
+    "lean": "4.24.0",
+    "v7_tests": 51,
+    "fusion_tests": 82,
+    "v6_gate_tests": 11,
+    "v6_replayed_proofs": 12,
+    "cli": "synthetic Mini responses, actual v4 transport and Lean, offline replay",
+    "root_v4": "incomplete: missing .archive fixtures"
+  },
+  "new_model_experiments": 0
+}
