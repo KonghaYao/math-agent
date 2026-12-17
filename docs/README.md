@@ -21,6 +21,10 @@
 - [核心日志索引](core-log/README.md)
 - [history.md](history.md) 与 [Mini-feedback.md](Mini-feedback.md) 作为历史证据保留；引用它们的 core-log 条目见 [002-transfer](core-log/entries/002-transfer.md) 与 [005-recovery](core-log/entries/005-recovery.md)。
 
+## 评估
+
+- [Peri Swarm 与 V4 技术基础评估](v4-foundation-review-20261210.md)
+
 ## 验证
 
 在仓库根运行：
