@@ -1,0 +1,11847 @@
+{
+  "status": "PASS",
+  "verifier": "independent TypeScript re-computation (no third-party dependencies)",
+  "paperNumbersStatus": "PASS",
+  "localReplyPolicy": "legal",
+  "notes": [
+    "Reconstruction: 722 rows, 898 inline expressions, 1620 combination nodes, 4089 references; card 6 |A|=5 |T|=8 h=2; card 727 |A|=0 |T|=251 h=21; Table top remaining cells [35, 31, 21, 12, 4, 0].",
+    "Local-reply split: the literal brief formula sum |T \\ intersection T_i| + 1 gives 40754, overcounting 3712 Maker-owned cells (row roots 1205, inline 2507). The paper's \"minimal Maker ownership after the pivot\" reading, sum |T \\ (intersection T_i union A union {p})| + 1, gives 37042, exactly the paper's 37042. The literal formula is reported as a diagnostic discrepancy; it never changes the verdict.",
+    "No official Python verifier was read, invoked, copied or translated; semantics were derived from SPEC.md, templates.tex and certificate-proof.tex.",
+    "Input uses the canonical encoding (no leading-zero ids/references, final newline present)."
+  ],
+  "discrepancies": [
+    {
+      "id": "local-reply-classes-brief-formula",
+      "expected": 37042,
+      "actual": 40754,
+      "explanation": "The literal brief formula counts Maker-owned cells (A and p) as reply classes; it gives the value above instead of the paper's 37,042. This is a diagnostic discrepancy only; pass/fail uses the legal-reply count."
+    }
+  ],
+  "input": {
+    "path": "source/verification/certificate.txt",
+    "bytes": 38367,
+    "sha256": "3fa12d36a6d4dbb185e3f2808c8dfde13d85ee309afbca030d6ad17ae9fe3d04",
+    "expectedSha256": "3fa12d36a6d4dbb185e3f2808c8dfde13d85ee309afbca030d6ad17ae9fe3d04",
+    "sha256Matches": true
+  },
+  "encoding": {
+    "hasFinalNewline": true,
+    "leadingZeroCardIdsOrReferences": false,
+    "canonical": true,
+    "note": "Input uses the canonical encoding (no leading-zero ids/references, final newline present)."
+  },
+  "counts": {
+    "lines": 722,
+    "numberedCards": 722,
+    "cards": 728,
+    "parenExpressions": 898,
+    "combinationNodes": 1620,
+    "references": 4089,
+    "placedReferences": 3933,
+    "bareReferences": 156,
+    "maxHeight": 21
+  },
+  "checks": [
+    {
+      "id": "sha256",
+      "ok": true,
+      "expected": "3fa12d36a6d4dbb185e3f2808c8dfde13d85ee309afbca030d6ad17ae9fe3d04",
+      "actual": "3fa12d36a6d4dbb185e3f2808c8dfde13d85ee309afbca030d6ad17ae9fe3d04",
+      "detail": "certificate bytes match SPEC.md"
+    },
+    {
+      "id": "count-parens-token-vs-walk",
+      "ok": true,
+      "expected": 898,
+      "actual": 898,
+      "detail": "number of '(' tokens agrees with recursive expression count"
+    },
+    {
+      "id": "count-lines",
+      "ok": true,
+      "expected": 722,
+      "actual": 722,
+      "detail": "numbered nonbase rows"
+    },
+    {
+      "id": "first-card",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "first numbered card"
+    },
+    {
+      "id": "last-card",
+      "ok": true,
+      "expected": 727,
+      "actual": 727,
+      "detail": "last numbered card"
+    },
+    {
+      "id": "count-paren-expressions",
+      "ok": true,
+      "expected": 898,
+      "actual": 898,
+      "detail": "inline parenthesized combinations"
+    },
+    {
+      "id": "count-combination-nodes",
+      "ok": true,
+      "expected": 1620,
+      "actual": 1620,
+      "detail": "722 row roots + 898 inline nodes"
+    },
+    {
+      "id": "count-references",
+      "ok": true,
+      "expected": 4089,
+      "actual": 4089,
+      "detail": "all reference occurrences, including inside parentheses"
+    },
+    {
+      "id": "card-id-sequence",
+      "ok": true,
+      "expected": "6..727 consecutive",
+      "actual": true,
+      "detail": "numbered cards are consecutive"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 0"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 0"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 0"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 0"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 0"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(0,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 1"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 1"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 1"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 1"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 1"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 2"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 2"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 2"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 2"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 2"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,1), (4,1)}",
+      "detail": "card 3"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 3"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 3"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 3"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 3"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (4,1)}",
+      "detail": "card 4"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 4"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 4"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 4"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 4"
+    },
+    {
+      "id": "base-A",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1)}",
+      "detail": "card 5"
+    },
+    {
+      "id": "base-T",
+      "ok": true,
+      "expected": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "actual": "{(0,0), (1,0), (2,0), (3,0), (3,1), (4,1)}",
+      "detail": "card 5"
+    },
+    {
+      "id": "base-h",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "detail": "card 5"
+    },
+    {
+      "id": "base-Asize",
+      "ok": true,
+      "expected": 5,
+      "actual": 5,
+      "detail": "card 5"
+    },
+    {
+      "id": "base-Tsize",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "detail": "card 5"
+    },
+    {
+      "id": "validate-combination-formulas",
+      "ok": true,
+      "expected": {
+        "nodes": 1620,
+        "T": 0,
+        "A": 0,
+        "h": 0
+      },
+      "actual": {
+        "nodes": 1620,
+        "T": 0,
+        "A": 0,
+        "h": 0
+      },
+      "detail": "every row/inline node satisfies T={p} union union T_i, A=(union A_i union cap T_i)\\{p}, h=1+max h_i"
+    },
+    {
+      "id": "validate-reference-placements",
+      "ok": true,
+      "expected": {
+        "references": 4089,
+        "A": 0,
+        "T": 0,
+        "h": 0,
+        "unknown": 0
+      },
+      "actual": {
+        "references": 4089,
+        "A": 0,
+        "T": 0,
+        "h": 0,
+        "unknown": 0
+      },
+      "detail": "every reference equals R_s(child) translated by (U,V), with unchanged height"
+    },
+    {
+      "id": "validate-node-invariants",
+      "ok": true,
+      "expected": {
+        "aNotSubsetT": 0,
+        "heightInvalid": 0,
+        "pivotMissing": 0
+      },
+      "actual": {
+        "aNotSubsetT": 0,
+        "heightInvalid": 0,
+        "pivotMissing": 0
+      },
+      "detail": "A subset T, integer h >= 1, and pivot in T at every node"
+    },
+    {
+      "id": "validate-local-coverage",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": "at every combination node, the common child intersection is contained in A union {p}"
+    },
+    {
+      "id": "all-cards-A-subset-T",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "every reconstructed card has A subset T"
+    },
+    {
+      "id": "max-height",
+      "ok": true,
+      "expected": 21,
+      "actual": 21,
+      "detail": "maximum card height from the six bases"
+    },
+    {
+      "id": "card6-A",
+      "ok": true,
+      "expected": "{(0,0), (0,1), (0,2), (0,3), (0,4)}",
+      "actual": "{(0,0), (0,1), (0,2), (0,3), (0,4)}",
+      "detail": "card 6 required set"
+    },
+    {
+      "id": "card6-T",
+      "ok": true,
+      "expected": "{(0,0), (0,1), (0,2), (0,3), (0,4), (1,3), (1,4), (1,5)}",
+      "actual": "{(0,0), (0,1), (0,2), (0,3), (0,4), (1,3), (1,4), (1,5)}",
+      "detail": "card 6 envelope"
+    },
+    {
+      "id": "card6-h",
+      "ok": true,
+      "expected": 2,
+      "actual": 2,
+      "detail": "card 6 height"
+    },
+    {
+      "id": "card7-A",
+      "ok": true,
+      "expected": "{(0,1), (0,2), (0,3), (0,4)}",
+      "actual": "{(0,1), (0,2), (0,3), (0,4)}",
+      "detail": "card 7 required set (paper after card 6)"
+    },
+    {
+      "id": "card7-T",
+      "ok": true,
+      "expected": "{(0,1), (0,2), (0,3), (0,4), (0,5), (1,0), (1,1), (1,2), (1,4), (1,5), (1,6)}",
+      "actual": "{(0,1), (0,2), (0,3), (0,4), (0,5), (1,0), (1,1), (1,2), (1,4), (1,5), (1,6)}",
+      "detail": "card 7 envelope (paper after card 6)"
+    },
+    {
+      "id": "card7-h",
+      "ok": true,
+      "expected": 3,
+      "actual": 3,
+      "detail": "card 7 height (paper after card 6)"
+    },
+    {
+      "id": "final-card-pivot",
+      "ok": true,
+      "expected": [
+        8,
+        8
+      ],
+      "actual": [
+        8,
+        8
+      ],
+      "detail": "card 727 pivot"
+    },
+    {
+      "id": "final-card-A-empty",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": "A727 = {}"
+    },
+    {
+      "id": "final-card-h",
+      "ok": true,
+      "expected": 21,
+      "actual": 21,
+      "detail": "h727"
+    },
+    {
+      "id": "final-card-T-size",
+      "ok": true,
+      "expected": 251,
+      "actual": 251,
+      "detail": "|T727|"
+    },
+    {
+      "id": "final-card-T-in-square",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "T727 subset [0,16]^2"
+    },
+    {
+      "id": "final-card-child-count",
+      "ok": true,
+      "expected": 32,
+      "actual": 32,
+      "detail": "children of card 727"
+    },
+    {
+      "id": "final-card-children-are-references",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "all 32 children are references"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": "card 648"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 648 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 648 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 87,
+      "actual": [
+        87,
+        87,
+        87,
+        87
+      ],
+      "detail": "card 648 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 15,
+      "actual": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "detail": "card 648 placed h"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": "card 708"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 708 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 708 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 225,
+      "actual": [
+        225,
+        225,
+        225,
+        225
+      ],
+      "detail": "card 708 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 20,
+      "actual": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "detail": "card 708 placed h"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 8,
+      "actual": 8,
+      "detail": "card 712"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 712 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 712 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 96,
+      "actual": [
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "detail": "card 712 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 15,
+      "actual": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "detail": "card 712 placed h"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": "card 713"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 713 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 713 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 98,
+      "actual": [
+        98,
+        98,
+        98,
+        98
+      ],
+      "detail": "card 713 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 15,
+      "actual": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "detail": "card 713 placed h"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 8,
+      "actual": 8,
+      "detail": "card 725"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 725 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 725 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 167,
+      "actual": [
+        167,
+        167,
+        167,
+        167,
+        167,
+        167,
+        167,
+        167
+      ],
+      "detail": "card 725 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 20,
+      "actual": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "detail": "card 725 placed h"
+    },
+    {
+      "id": "final-group-placement-count",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": "card 726"
+    },
+    {
+      "id": "final-group-placed-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": [
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ],
+        [
+          [
+            8,
+            8
+          ]
+        ]
+      ],
+      "detail": "card 726 placed required sets"
+    },
+    {
+      "id": "final-group-union-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 726 union of placed required sets"
+    },
+    {
+      "id": "final-group-placed-T-size",
+      "ok": true,
+      "expected": 169,
+      "actual": [
+        169,
+        169,
+        169,
+        169
+      ],
+      "detail": "card 726 placed |T|"
+    },
+    {
+      "id": "final-group-h",
+      "ok": true,
+      "expected": 20,
+      "actual": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "detail": "card 726 placed h"
+    },
+    {
+      "id": "final-card-group-membership",
+      "ok": true,
+      "expected": [],
+      "actual": [],
+      "detail": "all card 727 references belong to the six table groups"
+    },
+    {
+      "id": "final-card-group-order",
+      "ok": true,
+      "expected": [
+        648,
+        708,
+        712,
+        713,
+        725,
+        726
+      ],
+      "actual": [
+        648,
+        708,
+        712,
+        713,
+        725,
+        726
+      ],
+      "detail": "first appearance order of child cards"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(4,5)}",
+      "actual": "{(4,5)}",
+      "detail": "card 648"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 87,
+      "actual": 87,
+      "detail": "card 648"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 15,
+      "actual": 15,
+      "detail": "card 648"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "card 708"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 225,
+      "actual": 225,
+      "detail": "card 708"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": "card 708"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(5,5)}",
+      "actual": "{(5,5)}",
+      "detail": "card 712"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 96,
+      "actual": 96,
+      "detail": "card 712"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 15,
+      "actual": 15,
+      "detail": "card 712"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(5,5)}",
+      "actual": "{(5,5)}",
+      "detail": "card 713"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 98,
+      "actual": 98,
+      "detail": "card 713"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 15,
+      "actual": 15,
+      "detail": "card 713"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(7,7)}",
+      "actual": "{(7,7)}",
+      "detail": "card 725"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 167,
+      "actual": 167,
+      "detail": "card 725"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": "card 725"
+    },
+    {
+      "id": "table-top-card-A",
+      "ok": true,
+      "expected": "{(7,7)}",
+      "actual": "{(7,7)}",
+      "detail": "card 726"
+    },
+    {
+      "id": "table-top-card-T-size",
+      "ok": true,
+      "expected": 169,
+      "actual": 169,
+      "detail": "card 726"
+    },
+    {
+      "id": "table-top-card-h",
+      "ok": true,
+      "expected": 20,
+      "actual": 20,
+      "detail": "card 726"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 35,
+      "actual": 35,
+      "detail": "after group 648"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 648"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 31,
+      "actual": 31,
+      "detail": "after group 708"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 708"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 21,
+      "actual": 21,
+      "detail": "after group 712"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 712"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 12,
+      "actual": 12,
+      "detail": "after group 713"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 713"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "detail": "after group 725"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 725"
+    },
+    {
+      "id": "table-top-remaining",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "detail": "after group 726"
+    },
+    {
+      "id": "table-top-cumulative-contains-pivot",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "after group 726"
+    },
+    {
+      "id": "final-card-all-child-intersection",
+      "ok": true,
+      "expected": "{(8,8)}",
+      "actual": "{(8,8)}",
+      "detail": "intersection of all 32 placed envelopes"
+    },
+    {
+      "id": "illustrative-tactic",
+      "ok": true,
+      "expected": {
+        "child708": {
+          "A": [
+            [
+              8,
+              8
+            ]
+          ],
+          "TSize": 225,
+          "h": 20,
+          "pivot": [
+            8,
+            7
+          ]
+        },
+        "child684": {
+          "A": [
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "TSize": 170,
+          "h": 18,
+          "pivot": [
+            11,
+            8
+          ]
+        }
+      },
+      "actual": {
+        "child708": {
+          "A": [
+            [
+              8,
+              8
+            ]
+          ],
+          "TSize": 225,
+          "h": 20,
+          "pivot": [
+            8,
+            7
+          ]
+        },
+        "child684": {
+          "A": [
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "TSize": 170,
+          "h": 18,
+          "pivot": [
+            11,
+            8
+          ]
+        }
+      },
+      "detail": "paper's illustrative continuation data hold: 708:100 pivot (8,7), then 684:011 pivot (11,8)"
+    },
+    {
+      "id": "local-reply-classes-legal-replies",
+      "ok": true,
+      "expected": 37042,
+      "actual": 37042,
+      "detail": "paper-consistent legal-reply formula: sum |T \\ (intersection T_i union A union {p})| + one exterior class per node"
+    }
+  ],
+  "failures": [],
+  "localReplyClasses": {
+    "diffTotal": 39134,
+    "exteriorClasses": 1620,
+    "total": 40754,
+    "expected": 37042,
+    "matches": false,
+    "nodes": 1620,
+    "byKind": {
+      "root": {
+        "nodes": 722,
+        "diffTotal": 18142,
+        "classes": 18864
+      },
+      "inline": {
+        "nodes": 898,
+        "diffTotal": 20992,
+        "classes": 21890
+      }
+    },
+    "byArity": {
+      "2": {
+        "nodes": 893,
+        "diffTotal": 12920,
+        "classes": 13813
+      },
+      "3": {
+        "nodes": 287,
+        "diffTotal": 6864,
+        "classes": 7151
+      },
+      "4": {
+        "nodes": 220,
+        "diffTotal": 7216,
+        "classes": 7436
+      },
+      "5": {
+        "nodes": 88,
+        "diffTotal": 3654,
+        "classes": 3742
+      },
+      "6": {
+        "nodes": 55,
+        "diffTotal": 2909,
+        "classes": 2964
+      },
+      "7": {
+        "nodes": 38,
+        "diffTotal": 1924,
+        "classes": 1962
+      },
+      "8": {
+        "nodes": 10,
+        "diffTotal": 606,
+        "classes": 616
+      },
+      "9": {
+        "nodes": 9,
+        "diffTotal": 656,
+        "classes": 665
+      },
+      "10": {
+        "nodes": 6,
+        "diffTotal": 470,
+        "classes": 476
+      },
+      "11": {
+        "nodes": 3,
+        "diffTotal": 347,
+        "classes": 350
+      },
+      "12": {
+        "nodes": 3,
+        "diffTotal": 303,
+        "classes": 306
+      },
+      "13": {
+        "nodes": 3,
+        "diffTotal": 292,
+        "classes": 295
+      },
+      "15": {
+        "nodes": 1,
+        "diffTotal": 168,
+        "classes": 169
+      },
+      "16": {
+        "nodes": 3,
+        "diffTotal": 555,
+        "classes": 558
+      },
+      "32": {
+        "nodes": 1,
+        "diffTotal": 250,
+        "classes": 251
+      }
+    },
+    "byEnvelopeSize": {
+      "1-8": {
+        "nodes": 27,
+        "diffTotal": 108,
+        "classes": 135
+      },
+      "9-16": {
+        "nodes": 433,
+        "diffTotal": 3919,
+        "classes": 4352
+      },
+      "17-32": {
+        "nodes": 732,
+        "diffTotal": 14037,
+        "classes": 14769
+      },
+      "33-64": {
+        "nodes": 352,
+        "diffTotal": 14268,
+        "classes": 14620
+      },
+      "65-128": {
+        "nodes": 68,
+        "diffTotal": 5378,
+        "classes": 5446
+      },
+      "129-256": {
+        "nodes": 8,
+        "diffTotal": 1424,
+        "classes": 1432
+      }
+    },
+    "legalReply": {
+      "definition": "sum over combination nodes of |T \\ (intersection_i T_i union A union {p})|, plus one exterior class per node",
+      "diffTotal": 35422,
+      "exteriorClasses": 1620,
+      "total": 37042,
+      "expected": 37042,
+      "matches": true,
+      "nodes": 1620,
+      "byKind": {
+        "root": {
+          "nodes": 722,
+          "diffTotal": 16937,
+          "classes": 17659
+        },
+        "inline": {
+          "nodes": 898,
+          "diffTotal": 18485,
+          "classes": 19383
+        }
+      },
+      "byEnvelopeSize": {
+        "1-8": {
+          "nodes": 27,
+          "diffTotal": 54,
+          "classes": 81
+        },
+        "9-16": {
+          "nodes": 433,
+          "diffTotal": 2686,
+          "classes": 3119
+        },
+        "17-32": {
+          "nodes": 732,
+          "diffTotal": 12360,
+          "classes": 13092
+        },
+        "33-64": {
+          "nodes": 352,
+          "diffTotal": 13599,
+          "classes": 13951
+        },
+        "65-128": {
+          "nodes": 68,
+          "diffTotal": 5302,
+          "classes": 5370
+        },
+        "129-256": {
+          "nodes": 8,
+          "diffTotal": 1421,
+          "classes": 1429
+        }
+      }
+    },
+    "alternativeTotals": {
+      "diffTI": 39134,
+      "diffTIA": 35422,
+      "diffTIplusExterior": 40754,
+      "diffTIAplusExterior": 37042
+    },
+    "makerOwnedCountedAsReplies": {
+      "total": 3712,
+      "byKind": {
+        "root": 1205,
+        "inline": 2507
+      }
+    }
+  },
+  "card6": {
+    "A": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "T": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "TSize": 8,
+    "h": 2,
+    "expectedA": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "expectedT": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "expectedH": 2
+  },
+  "finalCard": {
+    "pivot": [
+      8,
+      8
+    ],
+    "A": [],
+    "ASize": 0,
+    "T": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        11
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        1,
+        13
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        2,
+        10
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        2,
+        13
+      ],
+      [
+        2,
+        14
+      ],
+      [
+        2,
+        15
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        3,
+        12
+      ],
+      [
+        3,
+        13
+      ],
+      [
+        3,
+        14
+      ],
+      [
+        3,
+        15
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        4,
+        15
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        16
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        6,
+        9
+      ],
+      [
+        6,
+        10
+      ],
+      [
+        6,
+        11
+      ],
+      [
+        6,
+        12
+      ],
+      [
+        6,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        6,
+        15
+      ],
+      [
+        6,
+        16
+      ],
+      [
+        7,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        11
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        7,
+        16
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        8,
+        5
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        8,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        8,
+        15
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        2
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        9,
+        5
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        9,
+        15
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        1
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        3
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        10,
+        16
+      ],
+      [
+        11,
+        0
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        11,
+        6
+      ],
+      [
+        11,
+        7
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        11,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        13
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        11,
+        15
+      ],
+      [
+        11,
+        16
+      ],
+      [
+        12,
+        1
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        12,
+        4
+      ],
+      [
+        12,
+        5
+      ],
+      [
+        12,
+        6
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        8
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        12,
+        11
+      ],
+      [
+        12,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        12,
+        15
+      ],
+      [
+        12,
+        16
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        3
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        13,
+        5
+      ],
+      [
+        13,
+        6
+      ],
+      [
+        13,
+        7
+      ],
+      [
+        13,
+        8
+      ],
+      [
+        13,
+        9
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        13,
+        11
+      ],
+      [
+        13,
+        12
+      ],
+      [
+        13,
+        13
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        13,
+        15
+      ],
+      [
+        14,
+        1
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        14,
+        3
+      ],
+      [
+        14,
+        4
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        14,
+        6
+      ],
+      [
+        14,
+        7
+      ],
+      [
+        14,
+        8
+      ],
+      [
+        14,
+        9
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        14,
+        11
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        14,
+        13
+      ],
+      [
+        14,
+        14
+      ],
+      [
+        15,
+        3
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        15,
+        6
+      ],
+      [
+        15,
+        7
+      ],
+      [
+        15,
+        8
+      ],
+      [
+        15,
+        9
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        15,
+        12
+      ],
+      [
+        15,
+        13
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        16,
+        4
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        16,
+        6
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        16,
+        9
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        16,
+        11
+      ]
+    ],
+    "TSize": 251,
+    "h": 21,
+    "childCount": 32,
+    "allChildrenAreReferences": true,
+    "subsetOfSquare": true,
+    "envelopeMaxAbsCoordinate": 16,
+    "intersectionAllChildren": [
+      [
+        8,
+        8
+      ]
+    ],
+    "intersectionAllChildrenSize": 1,
+    "cumulativeIntersections": [
+      [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      [
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          9
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      [
+        [
+          8,
+          8
+        ]
+      ]
+    ],
+    "groups": [
+      {
+        "card": 648,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            9
+          ]
+        ],
+        "intersectionTSize": 36,
+        "placedTSizes": [
+          87,
+          87,
+          87,
+          87
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "expectedTSize": 87,
+        "expectedH": 15,
+        "expectedPlacements": 4,
+        "expectedRemaining": 35,
+        "actualRemaining": 35
+      },
+      {
+        "card": 708,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            10
+          ],
+          [
+            1,
+            11
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            10
+          ],
+          [
+            2,
+            11
+          ],
+          [
+            2,
+            12
+          ],
+          [
+            2,
+            13
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            11
+          ],
+          [
+            3,
+            12
+          ],
+          [
+            3,
+            13
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            4,
+            14
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            5,
+            14
+          ],
+          [
+            5,
+            15
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            6,
+            15
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            8,
+            15
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            9,
+            15
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            11,
+            15
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ],
+          [
+            13,
+            10
+          ],
+          [
+            13,
+            11
+          ],
+          [
+            13,
+            12
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            14,
+            7
+          ],
+          [
+            14,
+            8
+          ],
+          [
+            14,
+            9
+          ],
+          [
+            14,
+            10
+          ],
+          [
+            14,
+            11
+          ],
+          [
+            14,
+            12
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            15,
+            7
+          ],
+          [
+            15,
+            8
+          ],
+          [
+            15,
+            9
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            11
+          ],
+          [
+            16,
+            8
+          ]
+        ],
+        "intersectionTSize": 189,
+        "placedTSizes": [
+          225,
+          225,
+          225,
+          225
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "expectedTSize": 225,
+        "expectedH": 20,
+        "expectedPlacements": 4,
+        "expectedRemaining": 31,
+        "actualRemaining": 31
+      },
+      {
+        "card": 712,
+        "placements": 8,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            12,
+            8
+          ]
+        ],
+        "intersectionTSize": 37,
+        "placedTSizes": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "expectedTSize": 96,
+        "expectedH": 15,
+        "expectedPlacements": 8,
+        "expectedRemaining": 21,
+        "actualRemaining": 21
+      },
+      {
+        "card": 713,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            13,
+            9
+          ]
+        ],
+        "intersectionTSize": 65,
+        "placedTSizes": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "expectedTSize": 98,
+        "expectedH": 15,
+        "expectedPlacements": 4,
+        "expectedRemaining": 12,
+        "actualRemaining": 12
+      },
+      {
+        "card": 725,
+        "placements": 8,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            4,
+            12
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            7
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ]
+        ],
+        "intersectionTSize": 85,
+        "placedTSizes": [
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "expectedTSize": 167,
+        "expectedH": 20,
+        "expectedPlacements": 8,
+        "expectedRemaining": 4,
+        "actualRemaining": 4
+      },
+      {
+        "card": 726,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "unionA": [
+          [
+            8,
+            8
+          ]
+        ],
+        "intersectionT": [
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            4,
+            10
+          ],
+          [
+            4,
+            11
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            13
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            7
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            9,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            6
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            10,
+            8
+          ],
+          [
+            10,
+            9
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            6
+          ],
+          [
+            11,
+            7
+          ],
+          [
+            11,
+            8
+          ],
+          [
+            11,
+            9
+          ],
+          [
+            11,
+            10
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            12,
+            7
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            9
+          ],
+          [
+            12,
+            10
+          ],
+          [
+            12,
+            11
+          ]
+        ],
+        "intersectionTSize": 79,
+        "placedTSizes": [
+          169,
+          169,
+          169,
+          169
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "expectedTSize": 169,
+        "expectedH": 20,
+        "expectedPlacements": 4,
+        "expectedRemaining": 0,
+        "actualRemaining": 0
+      }
+    ]
+  },
+  "illustrativeTactic": {
+    "child708": {
+      "card": 708,
+      "placement": "708:100",
+      "A": [
+        [
+          8,
+          8
+        ]
+      ],
+      "ASize": 1,
+      "T": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ]
+      ],
+      "TSize": 225,
+      "h": 20,
+      "pivot": [
+        8,
+        7
+      ]
+    },
+    "child684": {
+      "card": 684,
+      "placement": "684:011",
+      "A": [
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "ASize": 2,
+      "T": [
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          6,
+          13
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          12,
+          5
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          3
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          14,
+          5
+        ],
+        [
+          14,
+          6
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          14,
+          13
+        ],
+        [
+          15,
+          4
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          15,
+          7
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          15,
+          11
+        ],
+        [
+          15,
+          12
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          15,
+          14
+        ],
+        [
+          16,
+          5
+        ],
+        [
+          16,
+          6
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          16,
+          11
+        ]
+      ],
+      "TSize": 170,
+      "h": 18,
+      "pivot": [
+        11,
+        8
+      ]
+    },
+    "makerAfterPivot": [
+      [
+        8,
+        7
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "breakerReplies": [
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "child684Available": true,
+    "failures": []
+  },
+  "tableTop": {
+    "rows": [
+      {
+        "card": 648,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          87,
+          87,
+          87,
+          87
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "tSize": 87,
+        "h": 15,
+        "expectedTSize": 87,
+        "expectedH": 15,
+        "expectedPlacements": 4,
+        "expectedRemaining": 35,
+        "actualRemaining": 35
+      },
+      {
+        "card": 708,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          225,
+          225,
+          225,
+          225
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "tSize": 225,
+        "h": 20,
+        "expectedTSize": 225,
+        "expectedH": 20,
+        "expectedPlacements": 4,
+        "expectedRemaining": 31,
+        "actualRemaining": 31
+      },
+      {
+        "card": 712,
+        "placements": 8,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "tSize": 96,
+        "h": 15,
+        "expectedTSize": 96,
+        "expectedH": 15,
+        "expectedPlacements": 8,
+        "expectedRemaining": 21,
+        "actualRemaining": 21
+      },
+      {
+        "card": 713,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          98,
+          98,
+          98,
+          98
+        ],
+        "hs": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "tSize": 98,
+        "h": 15,
+        "expectedTSize": 98,
+        "expectedH": 15,
+        "expectedPlacements": 4,
+        "expectedRemaining": 12,
+        "actualRemaining": 12
+      },
+      {
+        "card": 725,
+        "placements": 8,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167,
+          167
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "tSize": 167,
+        "h": 20,
+        "expectedTSize": 167,
+        "expectedH": 20,
+        "expectedPlacements": 8,
+        "expectedRemaining": 4,
+        "actualRemaining": 4
+      },
+      {
+        "card": 726,
+        "placements": 4,
+        "placedASets": [
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ],
+          [
+            [
+              8,
+              8
+            ]
+          ]
+        ],
+        "placedTSizes": [
+          169,
+          169,
+          169,
+          169
+        ],
+        "hs": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "tSize": 169,
+        "h": 20,
+        "expectedTSize": 169,
+        "expectedH": 20,
+        "expectedPlacements": 4,
+        "expectedRemaining": 0,
+        "actualRemaining": 0
+      }
+    ],
+    "expectedRemaining": [
+      35,
+      31,
+      21,
+      12,
+      4,
+      0
+    ],
+    "actualRemaining": [
+      35,
+      31,
+      21,
+      12,
+      4,
+      0
+    ]
+  },
+  "cards": [
+    {
+      "id": 0,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 1,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 2,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 3,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 4,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 5,
+      "aSize": 5,
+      "tSize": 6,
+      "h": 1
+    },
+    {
+      "id": 6,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 7,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 8,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 9,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 10,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 11,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 12,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 13,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 14,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 15,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 16,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 17,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 18,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 19,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 20,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 21,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 22,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 23,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 24,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 25,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 26,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 27,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 28,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 29,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 30,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 31,
+      "aSize": 3,
+      "tSize": 18,
+      "h": 4
+    },
+    {
+      "id": 32,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 33,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 34,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 35,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 36,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 37,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 38,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 39,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 40,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 41,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 42,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 43,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 44,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 45,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 46,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 47,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 48,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 49,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 50,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 51,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 52,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 53,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 54,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 55,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 56,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 57,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 58,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 59,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 5
+    },
+    {
+      "id": 60,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 61,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 62,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 63,
+      "aSize": 4,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 64,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 65,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 66,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 67,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 68,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 69,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 70,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 71,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 72,
+      "aSize": 5,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 73,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 74,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 75,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 76,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 77,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 78,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 79,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 4
+    },
+    {
+      "id": 80,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 81,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 82,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 83,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 84,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 85,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 6
+    },
+    {
+      "id": 86,
+      "aSize": 8,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 87,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 88,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 89,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 90,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 91,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 92,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 93,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 94,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 95,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 96,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 97,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 98,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 99,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 100,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 101,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 102,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 103,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 104,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 5
+    },
+    {
+      "id": 105,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 106,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 107,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 108,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 109,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 110,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 111,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 5
+    },
+    {
+      "id": 112,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 113,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 114,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 115,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 116,
+      "aSize": 3,
+      "tSize": 25,
+      "h": 7
+    },
+    {
+      "id": 117,
+      "aSize": 3,
+      "tSize": 25,
+      "h": 7
+    },
+    {
+      "id": 118,
+      "aSize": 3,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 119,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 120,
+      "aSize": 3,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 121,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 122,
+      "aSize": 4,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 123,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 124,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 125,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 126,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 127,
+      "aSize": 4,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 128,
+      "aSize": 4,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 129,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 130,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 131,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 132,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 133,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 5
+    },
+    {
+      "id": 134,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 135,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 136,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 137,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 138,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 139,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 140,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 141,
+      "aSize": 5,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 142,
+      "aSize": 4,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 143,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 144,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 145,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 146,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 147,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 148,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 149,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 150,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 151,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 152,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 153,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 154,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 155,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 156,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 157,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 158,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 159,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 160,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 161,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 162,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 163,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 164,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 165,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 166,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 167,
+      "aSize": 6,
+      "tSize": 17,
+      "h": 6
+    },
+    {
+      "id": 168,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 169,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 170,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 171,
+      "aSize": 4,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 172,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 173,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 174,
+      "aSize": 2,
+      "tSize": 41,
+      "h": 8
+    },
+    {
+      "id": 175,
+      "aSize": 5,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 176,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 177,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 178,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 179,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 5
+    },
+    {
+      "id": 180,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 181,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 182,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 183,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 5
+    },
+    {
+      "id": 184,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 185,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 186,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 187,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 188,
+      "aSize": 3,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 189,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 190,
+      "aSize": 3,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 191,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 192,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 193,
+      "aSize": 3,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 194,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 195,
+      "aSize": 4,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 196,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 197,
+      "aSize": 4,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 198,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 199,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 200,
+      "aSize": 5,
+      "tSize": 8,
+      "h": 2
+    },
+    {
+      "id": 201,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 202,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 203,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 6
+    },
+    {
+      "id": 204,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 7
+    },
+    {
+      "id": 205,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 3
+    },
+    {
+      "id": 206,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 207,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 208,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 209,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 210,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 211,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 212,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 213,
+      "aSize": 4,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 214,
+      "aSize": 5,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 215,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 216,
+      "aSize": 4,
+      "tSize": 15,
+      "h": 4
+    },
+    {
+      "id": 217,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 218,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 219,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 220,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 221,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 222,
+      "aSize": 7,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 223,
+      "aSize": 7,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 224,
+      "aSize": 6,
+      "tSize": 9,
+      "h": 2
+    },
+    {
+      "id": 225,
+      "aSize": 4,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 226,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 227,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 228,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 229,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 230,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 231,
+      "aSize": 4,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 232,
+      "aSize": 4,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 233,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 234,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 235,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 236,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 3
+    },
+    {
+      "id": 237,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 238,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 6
+    },
+    {
+      "id": 239,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 3
+    },
+    {
+      "id": 240,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 241,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 242,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 243,
+      "aSize": 6,
+      "tSize": 23,
+      "h": 5
+    },
+    {
+      "id": 244,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 245,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 246,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 247,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 248,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 249,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 250,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 251,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 252,
+      "aSize": 6,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 253,
+      "aSize": 5,
+      "tSize": 23,
+      "h": 6
+    },
+    {
+      "id": 254,
+      "aSize": 4,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 255,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 256,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 257,
+      "aSize": 3,
+      "tSize": 27,
+      "h": 8
+    },
+    {
+      "id": 258,
+      "aSize": 3,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 259,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 260,
+      "aSize": 8,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 261,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 262,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 3
+    },
+    {
+      "id": 263,
+      "aSize": 5,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 264,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 4
+    },
+    {
+      "id": 265,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 266,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 267,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 268,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 269,
+      "aSize": 4,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 270,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 6
+    },
+    {
+      "id": 271,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 272,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 273,
+      "aSize": 6,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 274,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 5
+    },
+    {
+      "id": 275,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 276,
+      "aSize": 3,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 277,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 278,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 279,
+      "aSize": 5,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 280,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 281,
+      "aSize": 7,
+      "tSize": 10,
+      "h": 2
+    },
+    {
+      "id": 282,
+      "aSize": 5,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 283,
+      "aSize": 5,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 284,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 6
+    },
+    {
+      "id": 285,
+      "aSize": 4,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 286,
+      "aSize": 5,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 287,
+      "aSize": 7,
+      "tSize": 25,
+      "h": 6
+    },
+    {
+      "id": 288,
+      "aSize": 7,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 289,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 290,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 7
+    },
+    {
+      "id": 291,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 4
+    },
+    {
+      "id": 292,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 293,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 5
+    },
+    {
+      "id": 294,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 5
+    },
+    {
+      "id": 295,
+      "aSize": 5,
+      "tSize": 23,
+      "h": 7
+    },
+    {
+      "id": 296,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 297,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 298,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 299,
+      "aSize": 4,
+      "tSize": 30,
+      "h": 5
+    },
+    {
+      "id": 300,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 301,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 302,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 303,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 304,
+      "aSize": 3,
+      "tSize": 17,
+      "h": 4
+    },
+    {
+      "id": 305,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 306,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 307,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 308,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 309,
+      "aSize": 3,
+      "tSize": 29,
+      "h": 7
+    },
+    {
+      "id": 310,
+      "aSize": 5,
+      "tSize": 10,
+      "h": 3
+    },
+    {
+      "id": 311,
+      "aSize": 4,
+      "tSize": 11,
+      "h": 4
+    },
+    {
+      "id": 312,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 313,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 6
+    },
+    {
+      "id": 314,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 315,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 316,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 6
+    },
+    {
+      "id": 317,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 318,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 7
+    },
+    {
+      "id": 319,
+      "aSize": 4,
+      "tSize": 31,
+      "h": 8
+    },
+    {
+      "id": 320,
+      "aSize": 5,
+      "tSize": 26,
+      "h": 7
+    },
+    {
+      "id": 321,
+      "aSize": 4,
+      "tSize": 27,
+      "h": 8
+    },
+    {
+      "id": 322,
+      "aSize": 3,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 323,
+      "aSize": 5,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 324,
+      "aSize": 4,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 325,
+      "aSize": 4,
+      "tSize": 29,
+      "h": 9
+    },
+    {
+      "id": 326,
+      "aSize": 5,
+      "tSize": 30,
+      "h": 9
+    },
+    {
+      "id": 327,
+      "aSize": 5,
+      "tSize": 32,
+      "h": 9
+    },
+    {
+      "id": 328,
+      "aSize": 3,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 329,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 7
+    },
+    {
+      "id": 330,
+      "aSize": 3,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 331,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 332,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 333,
+      "aSize": 4,
+      "tSize": 9,
+      "h": 3
+    },
+    {
+      "id": 334,
+      "aSize": 3,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 335,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 336,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 337,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 338,
+      "aSize": 3,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 339,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 7
+    },
+    {
+      "id": 340,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 341,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 342,
+      "aSize": 7,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 343,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 344,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 7
+    },
+    {
+      "id": 345,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 8
+    },
+    {
+      "id": 346,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 347,
+      "aSize": 6,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 348,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 6
+    },
+    {
+      "id": 349,
+      "aSize": 3,
+      "tSize": 26,
+      "h": 6
+    },
+    {
+      "id": 350,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 351,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 352,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 353,
+      "aSize": 6,
+      "tSize": 37,
+      "h": 7
+    },
+    {
+      "id": 354,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 355,
+      "aSize": 4,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 356,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 357,
+      "aSize": 7,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 358,
+      "aSize": 8,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 359,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 360,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 361,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 7
+    },
+    {
+      "id": 362,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 363,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 364,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 365,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 366,
+      "aSize": 4,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 367,
+      "aSize": 3,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 368,
+      "aSize": 3,
+      "tSize": 39,
+      "h": 9
+    },
+    {
+      "id": 369,
+      "aSize": 3,
+      "tSize": 22,
+      "h": 6
+    },
+    {
+      "id": 370,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 371,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 372,
+      "aSize": 6,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 373,
+      "aSize": 5,
+      "tSize": 28,
+      "h": 8
+    },
+    {
+      "id": 374,
+      "aSize": 6,
+      "tSize": 11,
+      "h": 3
+    },
+    {
+      "id": 375,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 376,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 377,
+      "aSize": 4,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 378,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 379,
+      "aSize": 5,
+      "tSize": 23,
+      "h": 7
+    },
+    {
+      "id": 380,
+      "aSize": 5,
+      "tSize": 27,
+      "h": 9
+    },
+    {
+      "id": 381,
+      "aSize": 5,
+      "tSize": 12,
+      "h": 4
+    },
+    {
+      "id": 382,
+      "aSize": 8,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 383,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 384,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 385,
+      "aSize": 4,
+      "tSize": 31,
+      "h": 7
+    },
+    {
+      "id": 386,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 387,
+      "aSize": 6,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 388,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 389,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 390,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 6
+    },
+    {
+      "id": 391,
+      "aSize": 7,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 392,
+      "aSize": 6,
+      "tSize": 17,
+      "h": 6
+    },
+    {
+      "id": 393,
+      "aSize": 7,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 394,
+      "aSize": 5,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 395,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 396,
+      "aSize": 3,
+      "tSize": 26,
+      "h": 9
+    },
+    {
+      "id": 397,
+      "aSize": 3,
+      "tSize": 30,
+      "h": 9
+    },
+    {
+      "id": 398,
+      "aSize": 3,
+      "tSize": 38,
+      "h": 9
+    },
+    {
+      "id": 399,
+      "aSize": 2,
+      "tSize": 42,
+      "h": 10
+    },
+    {
+      "id": 400,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 9
+    },
+    {
+      "id": 401,
+      "aSize": 4,
+      "tSize": 33,
+      "h": 10
+    },
+    {
+      "id": 402,
+      "aSize": 8,
+      "tSize": 15,
+      "h": 3
+    },
+    {
+      "id": 403,
+      "aSize": 7,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 404,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 7
+    },
+    {
+      "id": 405,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 8
+    },
+    {
+      "id": 406,
+      "aSize": 5,
+      "tSize": 27,
+      "h": 9
+    },
+    {
+      "id": 407,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 9
+    },
+    {
+      "id": 408,
+      "aSize": 3,
+      "tSize": 28,
+      "h": 10
+    },
+    {
+      "id": 409,
+      "aSize": 3,
+      "tSize": 28,
+      "h": 10
+    },
+    {
+      "id": 410,
+      "aSize": 3,
+      "tSize": 31,
+      "h": 10
+    },
+    {
+      "id": 411,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 10
+    },
+    {
+      "id": 412,
+      "aSize": 7,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 413,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 414,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 6
+    },
+    {
+      "id": 415,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 7
+    },
+    {
+      "id": 416,
+      "aSize": 6,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 417,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 6
+    },
+    {
+      "id": 418,
+      "aSize": 6,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 419,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 420,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 421,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 9
+    },
+    {
+      "id": 422,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 423,
+      "aSize": 6,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 424,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 425,
+      "aSize": 5,
+      "tSize": 14,
+      "h": 5
+    },
+    {
+      "id": 426,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 427,
+      "aSize": 4,
+      "tSize": 29,
+      "h": 11
+    },
+    {
+      "id": 428,
+      "aSize": 3,
+      "tSize": 32,
+      "h": 12
+    },
+    {
+      "id": 429,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 430,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 431,
+      "aSize": 5,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 432,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 433,
+      "aSize": 7,
+      "tSize": 22,
+      "h": 5
+    },
+    {
+      "id": 434,
+      "aSize": 4,
+      "tSize": 35,
+      "h": 9
+    },
+    {
+      "id": 435,
+      "aSize": 3,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 436,
+      "aSize": 3,
+      "tSize": 31,
+      "h": 7
+    },
+    {
+      "id": 437,
+      "aSize": 3,
+      "tSize": 31,
+      "h": 7
+    },
+    {
+      "id": 438,
+      "aSize": 4,
+      "tSize": 42,
+      "h": 8
+    },
+    {
+      "id": 439,
+      "aSize": 8,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 440,
+      "aSize": 6,
+      "tSize": 29,
+      "h": 8
+    },
+    {
+      "id": 441,
+      "aSize": 5,
+      "tSize": 31,
+      "h": 9
+    },
+    {
+      "id": 442,
+      "aSize": 5,
+      "tSize": 32,
+      "h": 9
+    },
+    {
+      "id": 443,
+      "aSize": 6,
+      "tSize": 23,
+      "h": 9
+    },
+    {
+      "id": 444,
+      "aSize": 5,
+      "tSize": 26,
+      "h": 10
+    },
+    {
+      "id": 445,
+      "aSize": 7,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 446,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 447,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 448,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 8
+    },
+    {
+      "id": 449,
+      "aSize": 3,
+      "tSize": 34,
+      "h": 9
+    },
+    {
+      "id": 450,
+      "aSize": 4,
+      "tSize": 29,
+      "h": 9
+    },
+    {
+      "id": 451,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 452,
+      "aSize": 4,
+      "tSize": 33,
+      "h": 8
+    },
+    {
+      "id": 453,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 454,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 455,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 8
+    },
+    {
+      "id": 456,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 457,
+      "aSize": 3,
+      "tSize": 25,
+      "h": 9
+    },
+    {
+      "id": 458,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 9
+    },
+    {
+      "id": 459,
+      "aSize": 2,
+      "tSize": 40,
+      "h": 10
+    },
+    {
+      "id": 460,
+      "aSize": 2,
+      "tSize": 37,
+      "h": 10
+    },
+    {
+      "id": 461,
+      "aSize": 4,
+      "tSize": 32,
+      "h": 10
+    },
+    {
+      "id": 462,
+      "aSize": 2,
+      "tSize": 47,
+      "h": 13
+    },
+    {
+      "id": 463,
+      "aSize": 5,
+      "tSize": 53,
+      "h": 11
+    },
+    {
+      "id": 464,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 465,
+      "aSize": 6,
+      "tSize": 26,
+      "h": 6
+    },
+    {
+      "id": 466,
+      "aSize": 5,
+      "tSize": 30,
+      "h": 7
+    },
+    {
+      "id": 467,
+      "aSize": 4,
+      "tSize": 62,
+      "h": 11
+    },
+    {
+      "id": 468,
+      "aSize": 4,
+      "tSize": 44,
+      "h": 11
+    },
+    {
+      "id": 469,
+      "aSize": 5,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 470,
+      "aSize": 5,
+      "tSize": 41,
+      "h": 9
+    },
+    {
+      "id": 471,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 6
+    },
+    {
+      "id": 472,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 7
+    },
+    {
+      "id": 473,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 8
+    },
+    {
+      "id": 474,
+      "aSize": 3,
+      "tSize": 24,
+      "h": 9
+    },
+    {
+      "id": 475,
+      "aSize": 2,
+      "tSize": 36,
+      "h": 10
+    },
+    {
+      "id": 476,
+      "aSize": 4,
+      "tSize": 34,
+      "h": 10
+    },
+    {
+      "id": 477,
+      "aSize": 3,
+      "tSize": 23,
+      "h": 9
+    },
+    {
+      "id": 478,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 8
+    },
+    {
+      "id": 479,
+      "aSize": 3,
+      "tSize": 35,
+      "h": 10
+    },
+    {
+      "id": 480,
+      "aSize": 2,
+      "tSize": 39,
+      "h": 10
+    },
+    {
+      "id": 481,
+      "aSize": 2,
+      "tSize": 36,
+      "h": 10
+    },
+    {
+      "id": 482,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 483,
+      "aSize": 2,
+      "tSize": 36,
+      "h": 10
+    },
+    {
+      "id": 484,
+      "aSize": 5,
+      "tSize": 46,
+      "h": 8
+    },
+    {
+      "id": 485,
+      "aSize": 4,
+      "tSize": 60,
+      "h": 12
+    },
+    {
+      "id": 486,
+      "aSize": 5,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 487,
+      "aSize": 6,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 488,
+      "aSize": 6,
+      "tSize": 35,
+      "h": 7
+    },
+    {
+      "id": 489,
+      "aSize": 4,
+      "tSize": 66,
+      "h": 12
+    },
+    {
+      "id": 490,
+      "aSize": 3,
+      "tSize": 101,
+      "h": 13
+    },
+    {
+      "id": 491,
+      "aSize": 4,
+      "tSize": 32,
+      "h": 10
+    },
+    {
+      "id": 492,
+      "aSize": 7,
+      "tSize": 20,
+      "h": 5
+    },
+    {
+      "id": 493,
+      "aSize": 6,
+      "tSize": 30,
+      "h": 6
+    },
+    {
+      "id": 494,
+      "aSize": 6,
+      "tSize": 33,
+      "h": 8
+    },
+    {
+      "id": 495,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 5
+    },
+    {
+      "id": 496,
+      "aSize": 6,
+      "tSize": 13,
+      "h": 4
+    },
+    {
+      "id": 497,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 498,
+      "aSize": 6,
+      "tSize": 29,
+      "h": 6
+    },
+    {
+      "id": 499,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 500,
+      "aSize": 7,
+      "tSize": 14,
+      "h": 4
+    },
+    {
+      "id": 501,
+      "aSize": 8,
+      "tSize": 17,
+      "h": 5
+    },
+    {
+      "id": 502,
+      "aSize": 5,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 503,
+      "aSize": 4,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 504,
+      "aSize": 5,
+      "tSize": 26,
+      "h": 7
+    },
+    {
+      "id": 505,
+      "aSize": 6,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 506,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 5
+    },
+    {
+      "id": 507,
+      "aSize": 3,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 508,
+      "aSize": 2,
+      "tSize": 39,
+      "h": 10
+    },
+    {
+      "id": 509,
+      "aSize": 3,
+      "tSize": 35,
+      "h": 10
+    },
+    {
+      "id": 510,
+      "aSize": 3,
+      "tSize": 32,
+      "h": 8
+    },
+    {
+      "id": 511,
+      "aSize": 6,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 512,
+      "aSize": 4,
+      "tSize": 37,
+      "h": 9
+    },
+    {
+      "id": 513,
+      "aSize": 6,
+      "tSize": 26,
+      "h": 8
+    },
+    {
+      "id": 514,
+      "aSize": 5,
+      "tSize": 28,
+      "h": 9
+    },
+    {
+      "id": 515,
+      "aSize": 6,
+      "tSize": 15,
+      "h": 5
+    },
+    {
+      "id": 516,
+      "aSize": 7,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 517,
+      "aSize": 4,
+      "tSize": 40,
+      "h": 11
+    },
+    {
+      "id": 518,
+      "aSize": 3,
+      "tSize": 26,
+      "h": 8
+    },
+    {
+      "id": 519,
+      "aSize": 3,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 520,
+      "aSize": 3,
+      "tSize": 46,
+      "h": 10
+    },
+    {
+      "id": 521,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 522,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 523,
+      "aSize": 3,
+      "tSize": 31,
+      "h": 8
+    },
+    {
+      "id": 524,
+      "aSize": 3,
+      "tSize": 31,
+      "h": 8
+    },
+    {
+      "id": 525,
+      "aSize": 6,
+      "tSize": 20,
+      "h": 6
+    },
+    {
+      "id": 526,
+      "aSize": 5,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 527,
+      "aSize": 4,
+      "tSize": 40,
+      "h": 11
+    },
+    {
+      "id": 528,
+      "aSize": 4,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 529,
+      "aSize": 6,
+      "tSize": 57,
+      "h": 10
+    },
+    {
+      "id": 530,
+      "aSize": 4,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 531,
+      "aSize": 5,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 532,
+      "aSize": 3,
+      "tSize": 37,
+      "h": 8
+    },
+    {
+      "id": 533,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 8
+    },
+    {
+      "id": 534,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 8
+    },
+    {
+      "id": 535,
+      "aSize": 3,
+      "tSize": 49,
+      "h": 10
+    },
+    {
+      "id": 536,
+      "aSize": 3,
+      "tSize": 33,
+      "h": 9
+    },
+    {
+      "id": 537,
+      "aSize": 4,
+      "tSize": 35,
+      "h": 9
+    },
+    {
+      "id": 538,
+      "aSize": 6,
+      "tSize": 74,
+      "h": 13
+    },
+    {
+      "id": 539,
+      "aSize": 10,
+      "tSize": 32,
+      "h": 9
+    },
+    {
+      "id": 540,
+      "aSize": 9,
+      "tSize": 44,
+      "h": 10
+    },
+    {
+      "id": 541,
+      "aSize": 9,
+      "tSize": 35,
+      "h": 10
+    },
+    {
+      "id": 542,
+      "aSize": 8,
+      "tSize": 23,
+      "h": 7
+    },
+    {
+      "id": 543,
+      "aSize": 7,
+      "tSize": 55,
+      "h": 12
+    },
+    {
+      "id": 544,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 6
+    },
+    {
+      "id": 545,
+      "aSize": 3,
+      "tSize": 36,
+      "h": 10
+    },
+    {
+      "id": 546,
+      "aSize": 3,
+      "tSize": 35,
+      "h": 10
+    },
+    {
+      "id": 547,
+      "aSize": 4,
+      "tSize": 30,
+      "h": 8
+    },
+    {
+      "id": 548,
+      "aSize": 3,
+      "tSize": 39,
+      "h": 9
+    },
+    {
+      "id": 549,
+      "aSize": 4,
+      "tSize": 37,
+      "h": 9
+    },
+    {
+      "id": 550,
+      "aSize": 3,
+      "tSize": 54,
+      "h": 11
+    },
+    {
+      "id": 551,
+      "aSize": 6,
+      "tSize": 47,
+      "h": 12
+    },
+    {
+      "id": 552,
+      "aSize": 6,
+      "tSize": 85,
+      "h": 13
+    },
+    {
+      "id": 553,
+      "aSize": 5,
+      "tSize": 102,
+      "h": 14
+    },
+    {
+      "id": 554,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 7
+    },
+    {
+      "id": 555,
+      "aSize": 4,
+      "tSize": 41,
+      "h": 13
+    },
+    {
+      "id": 556,
+      "aSize": 4,
+      "tSize": 40,
+      "h": 10
+    },
+    {
+      "id": 557,
+      "aSize": 5,
+      "tSize": 64,
+      "h": 14
+    },
+    {
+      "id": 558,
+      "aSize": 4,
+      "tSize": 23,
+      "h": 8
+    },
+    {
+      "id": 559,
+      "aSize": 7,
+      "tSize": 32,
+      "h": 8
+    },
+    {
+      "id": 560,
+      "aSize": 6,
+      "tSize": 52,
+      "h": 10
+    },
+    {
+      "id": 561,
+      "aSize": 5,
+      "tSize": 34,
+      "h": 9
+    },
+    {
+      "id": 562,
+      "aSize": 3,
+      "tSize": 32,
+      "h": 9
+    },
+    {
+      "id": 563,
+      "aSize": 4,
+      "tSize": 47,
+      "h": 10
+    },
+    {
+      "id": 564,
+      "aSize": 5,
+      "tSize": 70,
+      "h": 13
+    },
+    {
+      "id": 565,
+      "aSize": 3,
+      "tSize": 21,
+      "h": 7
+    },
+    {
+      "id": 566,
+      "aSize": 2,
+      "tSize": 40,
+      "h": 8
+    },
+    {
+      "id": 567,
+      "aSize": 5,
+      "tSize": 59,
+      "h": 11
+    },
+    {
+      "id": 568,
+      "aSize": 5,
+      "tSize": 75,
+      "h": 13
+    },
+    {
+      "id": 569,
+      "aSize": 6,
+      "tSize": 45,
+      "h": 10
+    },
+    {
+      "id": 570,
+      "aSize": 6,
+      "tSize": 39,
+      "h": 9
+    },
+    {
+      "id": 571,
+      "aSize": 5,
+      "tSize": 49,
+      "h": 12
+    },
+    {
+      "id": 572,
+      "aSize": 6,
+      "tSize": 53,
+      "h": 13
+    },
+    {
+      "id": 573,
+      "aSize": 5,
+      "tSize": 71,
+      "h": 15
+    },
+    {
+      "id": 574,
+      "aSize": 5,
+      "tSize": 48,
+      "h": 9
+    },
+    {
+      "id": 575,
+      "aSize": 6,
+      "tSize": 50,
+      "h": 10
+    },
+    {
+      "id": 576,
+      "aSize": 7,
+      "tSize": 28,
+      "h": 7
+    },
+    {
+      "id": 577,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 9
+    },
+    {
+      "id": 578,
+      "aSize": 3,
+      "tSize": 34,
+      "h": 10
+    },
+    {
+      "id": 579,
+      "aSize": 2,
+      "tSize": 50,
+      "h": 11
+    },
+    {
+      "id": 580,
+      "aSize": 4,
+      "tSize": 32,
+      "h": 10
+    },
+    {
+      "id": 581,
+      "aSize": 2,
+      "tSize": 57,
+      "h": 11
+    },
+    {
+      "id": 582,
+      "aSize": 6,
+      "tSize": 61,
+      "h": 14
+    },
+    {
+      "id": 583,
+      "aSize": 5,
+      "tSize": 102,
+      "h": 15
+    },
+    {
+      "id": 584,
+      "aSize": 6,
+      "tSize": 29,
+      "h": 9
+    },
+    {
+      "id": 585,
+      "aSize": 4,
+      "tSize": 25,
+      "h": 10
+    },
+    {
+      "id": 586,
+      "aSize": 3,
+      "tSize": 28,
+      "h": 11
+    },
+    {
+      "id": 587,
+      "aSize": 2,
+      "tSize": 35,
+      "h": 12
+    },
+    {
+      "id": 588,
+      "aSize": 5,
+      "tSize": 33,
+      "h": 12
+    },
+    {
+      "id": 589,
+      "aSize": 3,
+      "tSize": 28,
+      "h": 11
+    },
+    {
+      "id": 590,
+      "aSize": 5,
+      "tSize": 39,
+      "h": 13
+    },
+    {
+      "id": 591,
+      "aSize": 6,
+      "tSize": 49,
+      "h": 13
+    },
+    {
+      "id": 592,
+      "aSize": 5,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 593,
+      "aSize": 5,
+      "tSize": 20,
+      "h": 7
+    },
+    {
+      "id": 594,
+      "aSize": 6,
+      "tSize": 49,
+      "h": 10
+    },
+    {
+      "id": 595,
+      "aSize": 8,
+      "tSize": 27,
+      "h": 9
+    },
+    {
+      "id": 596,
+      "aSize": 7,
+      "tSize": 37,
+      "h": 11
+    },
+    {
+      "id": 597,
+      "aSize": 6,
+      "tSize": 54,
+      "h": 13
+    },
+    {
+      "id": 598,
+      "aSize": 5,
+      "tSize": 79,
+      "h": 14
+    },
+    {
+      "id": 599,
+      "aSize": 5,
+      "tSize": 51,
+      "h": 12
+    },
+    {
+      "id": 600,
+      "aSize": 4,
+      "tSize": 21,
+      "h": 6
+    },
+    {
+      "id": 601,
+      "aSize": 7,
+      "tSize": 44,
+      "h": 11
+    },
+    {
+      "id": 602,
+      "aSize": 4,
+      "tSize": 126,
+      "h": 16
+    },
+    {
+      "id": 603,
+      "aSize": 2,
+      "tSize": 44,
+      "h": 13
+    },
+    {
+      "id": 604,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 8
+    },
+    {
+      "id": 605,
+      "aSize": 2,
+      "tSize": 47,
+      "h": 12
+    },
+    {
+      "id": 606,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 6
+    },
+    {
+      "id": 607,
+      "aSize": 4,
+      "tSize": 45,
+      "h": 8
+    },
+    {
+      "id": 608,
+      "aSize": 4,
+      "tSize": 51,
+      "h": 10
+    },
+    {
+      "id": 609,
+      "aSize": 6,
+      "tSize": 25,
+      "h": 6
+    },
+    {
+      "id": 610,
+      "aSize": 5,
+      "tSize": 35,
+      "h": 7
+    },
+    {
+      "id": 611,
+      "aSize": 3,
+      "tSize": 27,
+      "h": 6
+    },
+    {
+      "id": 612,
+      "aSize": 4,
+      "tSize": 16,
+      "h": 5
+    },
+    {
+      "id": 613,
+      "aSize": 3,
+      "tSize": 43,
+      "h": 11
+    },
+    {
+      "id": 614,
+      "aSize": 5,
+      "tSize": 42,
+      "h": 9
+    },
+    {
+      "id": 615,
+      "aSize": 5,
+      "tSize": 56,
+      "h": 11
+    },
+    {
+      "id": 616,
+      "aSize": 4,
+      "tSize": 36,
+      "h": 10
+    },
+    {
+      "id": 617,
+      "aSize": 3,
+      "tSize": 49,
+      "h": 11
+    },
+    {
+      "id": 618,
+      "aSize": 4,
+      "tSize": 71,
+      "h": 12
+    },
+    {
+      "id": 619,
+      "aSize": 3,
+      "tSize": 39,
+      "h": 8
+    },
+    {
+      "id": 620,
+      "aSize": 3,
+      "tSize": 32,
+      "h": 7
+    },
+    {
+      "id": 621,
+      "aSize": 4,
+      "tSize": 27,
+      "h": 7
+    },
+    {
+      "id": 622,
+      "aSize": 3,
+      "tSize": 45,
+      "h": 9
+    },
+    {
+      "id": 623,
+      "aSize": 3,
+      "tSize": 157,
+      "h": 17
+    },
+    {
+      "id": 624,
+      "aSize": 3,
+      "tSize": 42,
+      "h": 11
+    },
+    {
+      "id": 625,
+      "aSize": 3,
+      "tSize": 41,
+      "h": 11
+    },
+    {
+      "id": 626,
+      "aSize": 5,
+      "tSize": 61,
+      "h": 11
+    },
+    {
+      "id": 627,
+      "aSize": 4,
+      "tSize": 76,
+      "h": 16
+    },
+    {
+      "id": 628,
+      "aSize": 5,
+      "tSize": 33,
+      "h": 7
+    },
+    {
+      "id": 629,
+      "aSize": 4,
+      "tSize": 53,
+      "h": 9
+    },
+    {
+      "id": 630,
+      "aSize": 3,
+      "tSize": 118,
+      "h": 17
+    },
+    {
+      "id": 631,
+      "aSize": 3,
+      "tSize": 34,
+      "h": 10
+    },
+    {
+      "id": 632,
+      "aSize": 3,
+      "tSize": 43,
+      "h": 12
+    },
+    {
+      "id": 633,
+      "aSize": 4,
+      "tSize": 40,
+      "h": 7
+    },
+    {
+      "id": 634,
+      "aSize": 3,
+      "tSize": 56,
+      "h": 13
+    },
+    {
+      "id": 635,
+      "aSize": 2,
+      "tSize": 44,
+      "h": 12
+    },
+    {
+      "id": 636,
+      "aSize": 3,
+      "tSize": 66,
+      "h": 14
+    },
+    {
+      "id": 637,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 638,
+      "aSize": 3,
+      "tSize": 34,
+      "h": 9
+    },
+    {
+      "id": 639,
+      "aSize": 3,
+      "tSize": 47,
+      "h": 11
+    },
+    {
+      "id": 640,
+      "aSize": 5,
+      "tSize": 42,
+      "h": 9
+    },
+    {
+      "id": 641,
+      "aSize": 3,
+      "tSize": 29,
+      "h": 6
+    },
+    {
+      "id": 642,
+      "aSize": 3,
+      "tSize": 43,
+      "h": 13
+    },
+    {
+      "id": 643,
+      "aSize": 3,
+      "tSize": 43,
+      "h": 13
+    },
+    {
+      "id": 644,
+      "aSize": 2,
+      "tSize": 72,
+      "h": 14
+    },
+    {
+      "id": 645,
+      "aSize": 2,
+      "tSize": 67,
+      "h": 14
+    },
+    {
+      "id": 646,
+      "aSize": 3,
+      "tSize": 37,
+      "h": 11
+    },
+    {
+      "id": 647,
+      "aSize": 2,
+      "tSize": 62,
+      "h": 13
+    },
+    {
+      "id": 648,
+      "aSize": 1,
+      "tSize": 87,
+      "h": 15
+    },
+    {
+      "id": 649,
+      "aSize": 3,
+      "tSize": 45,
+      "h": 12
+    },
+    {
+      "id": 650,
+      "aSize": 2,
+      "tSize": 58,
+      "h": 13
+    },
+    {
+      "id": 651,
+      "aSize": 4,
+      "tSize": 37,
+      "h": 8
+    },
+    {
+      "id": 652,
+      "aSize": 4,
+      "tSize": 34,
+      "h": 10
+    },
+    {
+      "id": 653,
+      "aSize": 3,
+      "tSize": 38,
+      "h": 11
+    },
+    {
+      "id": 654,
+      "aSize": 2,
+      "tSize": 55,
+      "h": 12
+    },
+    {
+      "id": 655,
+      "aSize": 3,
+      "tSize": 37,
+      "h": 9
+    },
+    {
+      "id": 656,
+      "aSize": 2,
+      "tSize": 98,
+      "h": 15
+    },
+    {
+      "id": 657,
+      "aSize": 3,
+      "tSize": 61,
+      "h": 13
+    },
+    {
+      "id": 658,
+      "aSize": 4,
+      "tSize": 35,
+      "h": 8
+    },
+    {
+      "id": 659,
+      "aSize": 5,
+      "tSize": 38,
+      "h": 9
+    },
+    {
+      "id": 660,
+      "aSize": 3,
+      "tSize": 59,
+      "h": 11
+    },
+    {
+      "id": 661,
+      "aSize": 2,
+      "tSize": 44,
+      "h": 8
+    },
+    {
+      "id": 662,
+      "aSize": 4,
+      "tSize": 40,
+      "h": 9
+    },
+    {
+      "id": 663,
+      "aSize": 3,
+      "tSize": 51,
+      "h": 11
+    },
+    {
+      "id": 664,
+      "aSize": 3,
+      "tSize": 56,
+      "h": 11
+    },
+    {
+      "id": 665,
+      "aSize": 4,
+      "tSize": 73,
+      "h": 13
+    },
+    {
+      "id": 666,
+      "aSize": 5,
+      "tSize": 22,
+      "h": 8
+    },
+    {
+      "id": 667,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 9
+    },
+    {
+      "id": 668,
+      "aSize": 4,
+      "tSize": 28,
+      "h": 9
+    },
+    {
+      "id": 669,
+      "aSize": 4,
+      "tSize": 69,
+      "h": 14
+    },
+    {
+      "id": 670,
+      "aSize": 3,
+      "tSize": 97,
+      "h": 15
+    },
+    {
+      "id": 671,
+      "aSize": 5,
+      "tSize": 24,
+      "h": 7
+    },
+    {
+      "id": 672,
+      "aSize": 5,
+      "tSize": 18,
+      "h": 5
+    },
+    {
+      "id": 673,
+      "aSize": 6,
+      "tSize": 40,
+      "h": 9
+    },
+    {
+      "id": 674,
+      "aSize": 5,
+      "tSize": 42,
+      "h": 10
+    },
+    {
+      "id": 675,
+      "aSize": 3,
+      "tSize": 105,
+      "h": 13
+    },
+    {
+      "id": 676,
+      "aSize": 3,
+      "tSize": 36,
+      "h": 11
+    },
+    {
+      "id": 677,
+      "aSize": 2,
+      "tSize": 49,
+      "h": 12
+    },
+    {
+      "id": 678,
+      "aSize": 5,
+      "tSize": 32,
+      "h": 8
+    },
+    {
+      "id": 679,
+      "aSize": 6,
+      "tSize": 19,
+      "h": 5
+    },
+    {
+      "id": 680,
+      "aSize": 4,
+      "tSize": 22,
+      "h": 7
+    },
+    {
+      "id": 681,
+      "aSize": 5,
+      "tSize": 31,
+      "h": 7
+    },
+    {
+      "id": 682,
+      "aSize": 2,
+      "tSize": 73,
+      "h": 15
+    },
+    {
+      "id": 683,
+      "aSize": 3,
+      "tSize": 77,
+      "h": 16
+    },
+    {
+      "id": 684,
+      "aSize": 2,
+      "tSize": 170,
+      "h": 18
+    },
+    {
+      "id": 685,
+      "aSize": 4,
+      "tSize": 50,
+      "h": 11
+    },
+    {
+      "id": 686,
+      "aSize": 4,
+      "tSize": 41,
+      "h": 9
+    },
+    {
+      "id": 687,
+      "aSize": 3,
+      "tSize": 60,
+      "h": 12
+    },
+    {
+      "id": 688,
+      "aSize": 5,
+      "tSize": 35,
+      "h": 9
+    },
+    {
+      "id": 689,
+      "aSize": 3,
+      "tSize": 55,
+      "h": 11
+    },
+    {
+      "id": 690,
+      "aSize": 4,
+      "tSize": 61,
+      "h": 13
+    },
+    {
+      "id": 691,
+      "aSize": 3,
+      "tSize": 80,
+      "h": 18
+    },
+    {
+      "id": 692,
+      "aSize": 5,
+      "tSize": 65,
+      "h": 13
+    },
+    {
+      "id": 693,
+      "aSize": 4,
+      "tSize": 95,
+      "h": 14
+    },
+    {
+      "id": 694,
+      "aSize": 2,
+      "tSize": 126,
+      "h": 19
+    },
+    {
+      "id": 695,
+      "aSize": 2,
+      "tSize": 75,
+      "h": 13
+    },
+    {
+      "id": 696,
+      "aSize": 2,
+      "tSize": 81,
+      "h": 13
+    },
+    {
+      "id": 697,
+      "aSize": 3,
+      "tSize": 64,
+      "h": 14
+    },
+    {
+      "id": 698,
+      "aSize": 2,
+      "tSize": 92,
+      "h": 15
+    },
+    {
+      "id": 699,
+      "aSize": 3,
+      "tSize": 103,
+      "h": 15
+    },
+    {
+      "id": 700,
+      "aSize": 4,
+      "tSize": 54,
+      "h": 11
+    },
+    {
+      "id": 701,
+      "aSize": 2,
+      "tSize": 151,
+      "h": 18
+    },
+    {
+      "id": 702,
+      "aSize": 4,
+      "tSize": 32,
+      "h": 10
+    },
+    {
+      "id": 703,
+      "aSize": 6,
+      "tSize": 41,
+      "h": 8
+    },
+    {
+      "id": 704,
+      "aSize": 4,
+      "tSize": 44,
+      "h": 10
+    },
+    {
+      "id": 705,
+      "aSize": 3,
+      "tSize": 59,
+      "h": 14
+    },
+    {
+      "id": 706,
+      "aSize": 3,
+      "tSize": 79,
+      "h": 16
+    },
+    {
+      "id": 707,
+      "aSize": 2,
+      "tSize": 115,
+      "h": 17
+    },
+    {
+      "id": 708,
+      "aSize": 1,
+      "tSize": 225,
+      "h": 20
+    },
+    {
+      "id": 709,
+      "aSize": 2,
+      "tSize": 77,
+      "h": 13
+    },
+    {
+      "id": 710,
+      "aSize": 2,
+      "tSize": 45,
+      "h": 11
+    },
+    {
+      "id": 711,
+      "aSize": 2,
+      "tSize": 70,
+      "h": 14
+    },
+    {
+      "id": 712,
+      "aSize": 1,
+      "tSize": 96,
+      "h": 15
+    },
+    {
+      "id": 713,
+      "aSize": 1,
+      "tSize": 98,
+      "h": 15
+    },
+    {
+      "id": 714,
+      "aSize": 4,
+      "tSize": 24,
+      "h": 6
+    },
+    {
+      "id": 715,
+      "aSize": 2,
+      "tSize": 79,
+      "h": 12
+    },
+    {
+      "id": 716,
+      "aSize": 3,
+      "tSize": 51,
+      "h": 11
+    },
+    {
+      "id": 717,
+      "aSize": 2,
+      "tSize": 79,
+      "h": 12
+    },
+    {
+      "id": 718,
+      "aSize": 2,
+      "tSize": 81,
+      "h": 15
+    },
+    {
+      "id": 719,
+      "aSize": 3,
+      "tSize": 55,
+      "h": 15
+    },
+    {
+      "id": 720,
+      "aSize": 4,
+      "tSize": 62,
+      "h": 13
+    },
+    {
+      "id": 721,
+      "aSize": 5,
+      "tSize": 37,
+      "h": 10
+    },
+    {
+      "id": 722,
+      "aSize": 5,
+      "tSize": 35,
+      "h": 10
+    },
+    {
+      "id": 723,
+      "aSize": 3,
+      "tSize": 68,
+      "h": 12
+    },
+    {
+      "id": 724,
+      "aSize": 2,
+      "tSize": 115,
+      "h": 16
+    },
+    {
+      "id": 725,
+      "aSize": 1,
+      "tSize": 167,
+      "h": 20
+    },
+    {
+      "id": 726,
+      "aSize": 1,
+      "tSize": 169,
+      "h": 20
+    },
+    {
+      "id": 727,
+      "aSize": 0,
+      "tSize": 251,
+      "h": 21
+    }
+  ]
+}
